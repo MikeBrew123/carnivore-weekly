@@ -803,6 +803,10 @@ async function handleCheckout(request, env) {
 
     sessionParams.append('metadata[customer_name]', name || '');
     sessionParams.append('metadata[items]', items.join(','));
+    // Card statement BREWMEDIA* KETODIAL and the selling site on the PaymentIntent
+    // (Brew 2026-11-28, one Stripe account for all sites).
+    sessionParams.append('payment_intent_data[statement_descriptor_suffix]', 'KETODIAL');
+    sessionParams.append('payment_intent_data[metadata][site]', 'ketodial');
     // THE ONLY INTAKE REFERENCE IN STRIPE. 32 characters, bounded by construction,
     // and it points at calculator_sessions_v2 rather than trying to be it.
     //

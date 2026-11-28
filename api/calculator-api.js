@@ -6482,6 +6482,8 @@ async function handleGiftCheckout(request, env) {
   let extra = {};
   if (g.site === 'cw') {
     lineItem = { 'line_items[0][price]': 'price_1T5CZkEVDfkpGz8wnvZEnZH7' }; // $29 USD, same as self-purchase
+    // Card statement BREWMEDIA* CARNIVORE (Brew 2026-11-28). Page look stays the account default.
+    extra = { 'payment_intent_data[statement_descriptor_suffix]': 'CARNIVORE' };
   } else if (g.site === 'pd') {
     lineItem = {
       'line_items[0][price_data][currency]': 'usd',
@@ -6918,8 +6920,12 @@ async function handleCreateCheckout(request, env) {
       // PescoDial look on Stripe's page and on the card statement, this order only;
       // CW orders keep the account defaults (Brew, 2026-10-03).
       for (const [k, v] of Object.entries(PD_STRIPE_BRANDING)) formBody.append(k, v);
+      formBody.append('payment_intent_data[metadata][site]', 'pescodial');
     } else {
       formBody.append('line_items[0][price]', stripePriceId);
+      // Card statement BREWMEDIA* CARNIVORE (Brew 2026-11-28). Page look stays the account default.
+      formBody.append('payment_intent_data[statement_descriptor_suffix]', 'CARNIVORE');
+      formBody.append('payment_intent_data[metadata][site]', 'carnivoreweekly');
     }
     formBody.append('line_items[0][quantity]', '1');
     formBody.append('mode', 'payment');

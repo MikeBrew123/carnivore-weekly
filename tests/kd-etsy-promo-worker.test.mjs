@@ -50,7 +50,8 @@ const base = { email: 'promo-test@example.com', name: 'Test', token: TOKEN };
 
 // Captured from the worker BEFORE the promo change (2026-11-23), items ['protocol'],
 // no promo. A no-promo checkout must still send exactly this, byte for byte.
-const BASELINE_NO_PROMO = 'mode=payment&ui_mode=embedded&return_url=https%3A%2F%2Fketodial.com%2F%3Fsuccess%3Dtrue%26session_id%3D%7BCHECKOUT_SESSION_ID%7D&allow_promotion_codes=true&line_items%5B0%5D%5Bprice%5D=price_1Tcvd0EVDfkpGz8wCtiZSJT6&line_items%5B0%5D%5Bquantity%5D=1&customer_email=promo-test%40example.com&metadata%5Bcustomer_name%5D=Test&metadata%5Bitems%5D=protocol&metadata%5Bsession_token%5D=kd_promoTest0123456789';
+// Baseline updated 2026-11-28: KETODIAL statement suffix and site=ketodial added (Brew).
+const BASELINE_NO_PROMO = 'mode=payment&ui_mode=embedded&return_url=https%3A%2F%2Fketodial.com%2F%3Fsuccess%3Dtrue%26session_id%3D%7BCHECKOUT_SESSION_ID%7D&allow_promotion_codes=true&line_items%5B0%5D%5Bprice%5D=price_1Tcvd0EVDfkpGz8wCtiZSJT6&line_items%5B0%5D%5Bquantity%5D=1&customer_email=promo-test%40example.com&metadata%5Bcustomer_name%5D=Test&metadata%5Bitems%5D=protocol&payment_intent_data%5Bstatement_descriptor_suffix%5D=KETODIAL&payment_intent_data%5Bmetadata%5D%5Bsite%5D=ketodial&metadata%5Bsession_token%5D=kd_promoTest0123456789';
 
 if (process.argv.includes('--baseline')) {
   const r = await checkout({ ...base, items: ['protocol'] });
