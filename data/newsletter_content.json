@@ -1,45 +1,45 @@
 {
-  "date": "2026-11-22",
-  "subject_line": "Cook Once, Eat All Week on Carnivore",
-  "opening": "<p style='margin:0;'>Hey, it's Chloe. This week's issue is packed: a batch-cooking plan that takes one afternoon and covers five days of meals, plus some real talk about what happens to your body in week one. We've also got something for anyone hosting Thanksgiving while eating carnivore, because that situation is its own adventure. Let's get into it.</p>",
+  "date": "2026-11-29",
+  "subject_line": "The scale drops but your legs feel like jelly?",
+  "opening": "<p style='margin:0;'>Hey, good to see you here. This week we're digging into something that's quietly tripping up a lot of people over 50, and it has nothing to do with willpower or food choices. We've also got warm drink ideas for the coffee-free among us, some wild community wins, and a simple action you can take today. Let's get into it.</p>",
   "hero": {
-    "slug": "2026-11-21-carnivore-meal-prep-one-afternoon",
-    "title": "Carnivore Meal Prep: One Afternoon, Five Days of Food",
-    "writer": "Marcus",
-    "teaser": "Most people fall off carnivore not because the diet is hard, but because they're standing in the kitchen at 7pm with nothing ready. Marcus put together a batch-cooking plan that fits into one afternoon and keeps you fed, with portions already sized for weight loss, all the way through the week. The sequence matters more than you'd think. See the protocol before your next grocery run.",
-    "cta": "See the protocol"
+    "slug": "2026-11-24-losing-weight-getting-weaker-after-60",
+    "title": "Losing Weight but Getting Weaker After 60?",
+    "writer": "Sarah",
+    "teaser": "The scale is finally moving in the right direction. So why do the stairs feel harder than they did three months ago? It's one of the most confusing things that can happen on carnivore, and most people blame age and move on. Sarah explains what's actually going on inside your body, and the specific change that can turn this around fast.",
+    "cta": "Read this before your next weigh-in"
   },
   "supporting": [
     {
-      "slug": "2026-11-18-hosting-thanksgiving-carnivore-at-60",
-      "title": "Hosting Thanksgiving at 60 When You Eat Carnivore",
-      "teaser": "Chloe found a way to host twelve people without cooking two separate dinners, and the trick is simpler than you'd expect."
+      "slug": "2026-11-25-keto-stopped-working-after-50",
+      "title": "Keto Stopped Working After 50? Why Round Two Is Harder",
+      "teaser": "Sarah points to one specific shift that happens in your body after 50 that most keto advice completely ignores."
     },
     {
-      "slug": "2026-11-20-carnivore-frequent-urination-first-week",
-      "title": "Peeing All Night on Carnivore? Why Week One Does It",
-      "teaser": "Sarah explains what's actually happening in your body during week one, and at what point you can stop setting your alarm for 3am."
+      "slug": "2026-11-26-how-much-fat-carnivore-weight-loss",
+      "title": "How Much Fat Is Too Much on Carnivore for Weight Loss?",
+      "teaser": "Marcus has a number in mind, and it might surprise people who've been told to put butter on absolutely everything."
     },
     {
-      "slug": "2026-11-19-carnivore-fatty-liver-after-50",
-      "title": "Fatty Liver After 50: What Carnivore Changes",
-      "teaser": "Your doctor said lose weight, but Sarah goes deeper into what cutting carbs actually does to liver fat, and the answer isn't what most people expect."
+      "slug": "2026-11-28-warm-drinks-carnivore-no-coffee",
+      "title": "Warm Drinks on Carnivore When You Don't Drink Coffee",
+      "teaser": "Chloe asked the community what's actually in their mugs this winter, and the answers are way more interesting than you'd expect."
     }
   ],
   "community_pulse": [
     {
-      "question": "I've been eating carnivore for a couple of weeks now and I'm still waking up two or three times a night to pee. Is something wrong with me?",
-      "answer": "Nothing's wrong. Many people find that the first week or two brings a noticeable increase in bathroom trips, especially at night. It's your body releasing stored water as glycogen drops. Sarah's piece this week, 'Peeing All Night on Carnivore? Why Week One Does It,' walks through exactly when this tends to settle down."
+      "question": "I'm losing weight but I'm worried I'm losing muscle too. How do I even tell the difference?",
+      "answer": "This is such a real concern, and you're smart to pay attention to it. Many people find the first clue isn't the scale at all, it's things like stairs feeling harder, grip strength dropping, or struggling with tasks that used to be easy. Sarah's piece this week, 'Losing Weight but Getting Weaker After 60?', walks through exactly what to look for and what to adjust."
     },
     {
-      "question": "I want to tell my friends about carnivore because it's helped me so much, but I don't know how to bring it up without sounding preachy. Anyone else feel this way?",
-      "answer": "This one comes up a lot in our community. Many people find that leading with their own results, without prescribing anything, keeps the conversation relaxed and curious rather than defensive. A short, honest 'here's what changed for me' tends to land better than any amount of explaining the science."
+      "question": "Someone in my circle is saying I should be exercising more on carnivore, but I've been pretty sedentary. Is that actually a problem?",
+      "answer": "A lot of community members feel this tension, and it's worth taking seriously. Many long-term carnivore dieters find that pairing high-quality protein with some form of resistance work, even light strength training, makes a noticeable difference in how they feel and look. Movement doesn't have to be intense to matter, but doing nothing while eating a high-protein diet is leaving real gains on the table."
     },
     {
-      "question": "Keto stopped working for me after a couple of years. My weight crept back and my energy tanked. Is carnivore actually different, or will the same thing happen?",
-      "answer": "It's a fair question, and the honest answer is that it depends on what caused the stall. Many people find that going full carnivore removes the food variables that quietly slow progress on broader keto, things like hidden carbs or snacking on foods that feel compliant but aren't. Protein satiety tends to be stronger too, which makes sticking to it easier over time."
+      "question": "Has anyone actually seen their skin or autoimmune symptoms improve on a strict carnivore diet?",
+      "answer": "Yes, and community members share these stories often. This past week, one person documented a dramatic shift in very severe psoriasis after several months on a strict lion diet, with photos to show the change. Results like this aren't guaranteed and everyone's situation is different, but it's the kind of real-world outcome that keeps a lot of people motivated to stay the course."
     }
   ],
-  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Pick one cook-once anchor protein this week.</strong> Before you go grocery shopping, choose a single large cut, a brisket, a pork shoulder, a whole chicken, that you'll cook in bulk and portion out. Even one anchor protein ready in the fridge removes the 'nothing to eat' moment that derails most people. That's the first move in Marcus's prep plan, and it works on its own even if you don't do the rest yet.</p>",
-  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something a lot of you have asked about: what your blood work is actually supposed to look like after 90 days on carnivore, and which numbers your doctor might flag that aren't actually a problem.</p>"
+  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Do a quick strength check today.</strong> Pick something simple: a wall sit, a set of bodyweight squats, or carrying groceries up the stairs without stopping. Note how it feels right now. Do it again in two weeks and compare. If the scale is moving but this test is getting harder, that's your signal to bump up protein and add some resistance work before the gap gets wider.</p>",
+  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something almost nobody talks about: what your sleep and dreams can tell you about where you actually are in the adaptation process, and what it means when things get strange in week one.</p>"
 }

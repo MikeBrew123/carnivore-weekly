@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-11-29",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
       "rank": 1,
-      "appearances": 23,
+      "appearances": 24,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "Dr. Tony Hampton - The Metabolic Health Doc",
+      "name": "Jenny Mitich",
       "rank": 2,
-      "appearances": 19,
-      "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
+      "appearances": 20,
+      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
     },
     {
-      "name": "Dr. Eric Westman - Adapt Your Life",
+      "name": "Receitas Veganas da Patricia Leite",
       "rank": 3,
-      "appearances": 4,
-      "channel_id": "UCni9TCw0YPwTdu7BYF3j0Eg"
-    },
-    {
-      "name": "Meet Carnivore",
-      "rank": 4,
-      "appearances": 22,
-      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
-    },
-    {
-      "name": "Vegetable Police",
-      "rank": 5,
-      "appearances": 2,
-      "channel_id": "UCFuLNktnqqBEF_9ZcmjC_bw"
-    },
-    {
-      "name": "No Carb Life",
-      "rank": 6,
-      "appearances": 19,
-      "channel_id": "UCzcoPGdDRiPiWZYV4_EkzPQ"
+      "appearances": 1,
+      "channel_id": "UChA08dptIuv-O1QJ0wng8iQ"
     },
     {
       "name": "Carnivore Quest",
-      "rank": 7,
+      "rank": 4,
       "appearances": 15,
       "channel_id": "UCMXFshWv04QJPsjKMgtreFQ"
     },
     {
-      "name": "Catherine's Plates",
-      "rank": 8,
+      "name": "Chill008",
+      "rank": 5,
       "appearances": 1,
-      "channel_id": "UCuvgtfqhHTKI5kymcLKeyxg"
+      "channel_id": "UC593H2YVPoJ_0mrMo-cxdAA"
+    },
+    {
+      "name": "Receitas para diab\u00e9ticos.",
+      "rank": 6,
+      "appearances": 2,
+      "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ"
     },
     {
       "name": "Ferrigno Freedom",
-      "rank": 9,
+      "rank": 7,
       "appearances": 14,
       "channel_id": "UC1ev_bT3u-m6b6BoN39h1Ow"
     },
     {
-      "name": "Receitas para diab\u00e9ticos.",
+      "name": "Meet Carnivore",
+      "rank": 8,
+      "appearances": 22,
+      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+    },
+    {
+      "name": "Carnivore Teacher Alpha",
+      "rank": 9,
+      "appearances": 13,
+      "channel_id": "UCLoe46vokIWT50lOoqcr5kg"
+    },
+    {
+      "name": "Dr. Tony Hampton - The Metabolic Health Doc",
       "rank": 10,
-      "appearances": 2,
-      "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ"
+      "appearances": 20,
+      "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
     }
   ]
 }
