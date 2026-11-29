@@ -1,0 +1,40 @@
+{
+  "subject": "10 protein breakfasts, and one number to watch",
+  "title": "PescoDial weekly guide",
+  "preheader": "Plus easy salmon patties for dinner, and a tip that gives you a free breakfast.",
+  "date": "November 29, 2026",
+  "intro": {
+    "h1": "Better mornings, salmon patties and one extra fillet",
+    "greeting": "Hi there,",
+    "paragraphs": [
+      "Happy Sunday. This week we're talking about breakfast.",
+      "If your morning is toast and coffee, you probably know the 10:30 trip to the cupboard. The fix is simple, and it doesn't need bacon.",
+      "I've pulled the key facts from our breakfast guide. Below you'll also find a quick salmon dinner and a kitchen tip that gets you a free breakfast."
+    ],
+    "signoff": "Sarah"
+  },
+  "question": {
+    "question": "How do you build a pescatarian breakfast that keeps you full?",
+    "answer": "Put protein on the plate first, then add some fiber and a little fat. Two eggs, a slice of whole-grain rye and a tomato covers all three. Eggs, smoked fish, Greek yogurt and canned fish do the job, and most take under 10 minutes. The guide's ten breakfasts mostly land around 20 to 30 grams of protein. A spinach and tomato scramble is about 20 grams, a plain Greek yogurt bowl is about 22, and sardines with a soft-boiled egg is about 29. The guide doesn't give you a protein number, because yours depends on your size, age and activity. Use the PescoDial calculator for your own daily numbers, then treat the breakfast table as a menu. The number that catches people out is sodium. The Dietary Guidelines set the line at under 2,300 mg a day for adults. Two ounces of lox-style smoked salmon has about 1,130 mg. A lox plate with rye and cream cheese comes to about 1,370 mg, which is around 60% of the day gone before 9 a.m. Regular smoked salmon has about 380 mg for 2 ounces. Cottage cheese has about 700 mg in a cup. Three ounces of fresh cooked salmon has only about 50 mg. So the guide treats smoked fish as a two-mornings-a-week food, not a daily one. Look for low-sodium or no-salt-added canned fish, and skip the salt shaker. Lemon, black pepper, dill and vinegar add plenty of flavor. A few medicine notes. If you take blood-pressure medicine, the sodium numbers matter to you. Grapefruit and grapefruit juice can change how some statins and some blood-pressure medicines work. If you take a blood thinner such as warfarin, big swings in how much spinach and other leafy greens you eat can matter, because of their vitamin K. If you take diabetes medicine, changing what or when you eat in the morning can change your blood sugar. Ask your doctor or pharmacist before you change anything. Talk with your doctor first if you have high blood pressure, kidney or heart problems, diabetes, or are pregnant. Fish, eggs and milk are all major food allergens. If you're allergic to fish, the egg and yogurt plates still give you a full week. If you're allergic to eggs, the yogurt bowl, the cottage cheese plate and the overnight oats work as they are. The guide's plan is simple. Pick four of the ten and rotate them. Boring is what you actually repeat on a tired Tuesday.",
+    "link": "https://www.pescodial.com/guides/pescatarian-breakfast-ideas/",
+    "link_label": "Read the full breakfast guide"
+  },
+  "recipe": {
+    "title": "Quick salmon patties with cucumber and tomato",
+    "meta": "20 minutes · Serves 2 to 3",
+    "method": "Drain 1 large can of pink salmon well. Look for a low-sodium or no-salt-added can if your store has one. Put the salmon in a bowl and flake it with a fork. Add 2 eggs, 3 tablespoons of Greek yogurt, 1/3 cup of rolled oats, a spoonful of chopped fresh dill, the zest of half a lemon and a few grinds of black pepper. Stir until it holds together. Shape the mix into 6 small patties. Heat 1 tablespoon of olive oil in a nonstick pan over medium heat. Cook the patties for about 4 minutes on each side, until golden and set in the middle. While they cook, slice a cucumber and a couple of tomatoes onto plates. Serve the patties on top or beside them with lemon wedges. Taste before you reach for salt. The lemon and dill usually do the job."
+  },
+  "tip": {
+    "title": "Cook one extra fillet",
+    "text": "When you cook fish for dinner, cook one more fillet than you need. Let it cool, cover it and put it in the fridge. The next morning you have a ready breakfast: a few ounces of cold or warmed fish with an egg, sliced tomato and a few slices of avocado. Fresh cooked fish is much lower in sodium than smoked fish, and there's no extra cooking. Eat leftovers within 3 to 4 days."
+  },
+  "calculator": {
+    "heading": "Find your own protein number",
+    "text": "Breakfast works best when it fits your day. The free calculator gives you daily protein and calorie targets based on your age, height and weight, so you know what a good morning share looks like for you. If you'd like the planning done for you, there's also a 7-day plan built from your answers, $29 USD, one time. No pressure either way.",
+    "button": "See my numbers"
+  },
+  "reply": {
+    "lead": "Hit reply and tell me:",
+    "question": "What do you usually eat for breakfast on a busy weekday?"
+  }
+}
