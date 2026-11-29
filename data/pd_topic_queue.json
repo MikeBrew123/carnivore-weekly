@@ -6,7 +6,7 @@
     "published",
     "later"
   ],
-  "updated": "2026-11-14",
+  "updated": "2026-11-29",
   "queue": [
     {
       "order": 1,
@@ -191,6 +191,25 @@
       ],
       "status": "drafted",
       "slug": "pescatarian-dinner-ideas"
+    },
+    {
+      "order": 13,
+      "id": "P15",
+      "working_title": "How to Start a Pescatarian Diet After 50: Your First Two Weeks",
+      "writer": "sarah",
+      "category": "meal-plan",
+      "keyword_evidence": "pescatarian for beginners 80/mo (page title keyword, keyword map files it as a P1 intro section); what do pescatarians eat 270/mo (Fresh 460, difficulty 46) and what can pescatarians eat 270/mo (Fresh 220, difficulty 44) answered briefly in the intro only. P1 (food list) was ruled not a post, so these queries have no PD owner. A step-by-step two-week switch plan: what to swap first, how to shop, how to handle eating out. Written as a how-to, not a food list. Brew-approved, deck e1a5233d, 2026-11-29 (candidate C5, PescoDial-Topic-Candidates-2026-11-10)",
+      "safety_note": "Must not become a standalone food list (the P1 rule): short examples inside the steps only, no long categorised list or printable. Nutrient numbers from USDA FoodData Central at writing time, never from memory; fish and shellfish allergy note; statin, blood-thinner and blood-pressure medication readers check with their doctor before a big diet change; no supplement doses.",
+      "must_not_cannibalize": [
+        "P1 (not a post: no standalone food list, no printable)",
+        "P2 (link for a full week of meals, no weekly plan repeated)",
+        "P3 (one link for health benefits, no repeated benefits list)",
+        "P11 (one link for the vegetarian comparison)",
+        "P5 (one link for how much fish per week)"
+      ],
+      "pair_with": "P2",
+      "status": "queued",
+      "slug": "how-to-start-pescatarian-diet-after-50"
     }
   ],
   "later": [
