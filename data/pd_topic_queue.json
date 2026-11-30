@@ -6,7 +6,7 @@
     "published",
     "later"
   ],
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "queue": [
     {
       "order": 1,
@@ -210,6 +210,75 @@
       "pair_with": "P2",
       "status": "queued",
       "slug": "how-to-start-pescatarian-diet-after-50"
+    },
+    {
+      "order": 14,
+      "id": "P16",
+      "working_title": "Is Cod Healthy? Cod, Tilapia and Other White Fish After 50",
+      "writer": "marcus",
+      "category": "nutrition",
+      "keyword_evidence": "No SpyFu volume. Google Trends US 12-month 2026-11-29: is cod healthy 64.3 vs is canned tuna healthy 46.7 (L2 anchor, SpyFu 2,100/mo); is tilapia healthy 50.6 vs 54.9. Autocomplete 2026-11-29: is cod healthy to eat everyday, is tilapia healthy, is white fish healthier than salmon, white fish vs salmon nutrition. GSC 2026-11-29: cod and white fish queries currently land on P8 and L1 (1 to 2 impressions, pos 58 to 94). Honest verdict on mild white fish (cod, tilapia, pollock, haddock): lean protein, low mercury, little omega-3, and how to fit them into a heart-healthy week next to oily fish. Brew-approved, deck 7eef4282, 2026-11-29 (candidate D1, PescoDial-Topic-Candidates-2026-11-29)",
+      "safety_note": "Nutrient and mercury numbers from USDA FoodData Central and FDA at writing time, never from memory; fish allergy note; statin and blood-thinner readers check with their doctor before a big diet change; no supplement doses.",
+      "must_not_cannibalize": [
+        "P4 (omega-3 ranking gets one line and a link)",
+        "L1 (mercury gets one line and a link)",
+        "P8 (cholesterol: link only, no cholesterol section)",
+        "P14 (dinner recipes: no recipes here, link instead)"
+      ],
+      "pair_with": "P4",
+      "status": "queued",
+      "slug": "is-cod-healthy"
+    },
+    {
+      "order": 15,
+      "id": "P17",
+      "working_title": "Best Fish for Weight Loss After 50: Protein per Calorie",
+      "writer": "marcus",
+      "category": "nutrition",
+      "keyword_evidence": "No SpyFu volume. Google Trends US 12-month 2026-11-29: best fish for weight loss 41.0 vs is canned tuna healthy 46.7 (L2 anchor). Autocomplete 2026-11-29: best fish for weight loss and high protein, is fish better for weight loss than chicken, healthiest fish to eat for weight loss. Fit: 16 of 20 CW users who picked pescatarian want to lose weight (Blog Retro 2026-10-12). Fish ranked by protein per 100 calories and how filling they are, which to eat most often while losing weight and why oily fish still belongs. Brew-approved, deck 7eef4282, 2026-11-29 (candidate D2, PescoDial-Topic-Candidates-2026-11-29)",
+      "safety_note": "Protein and calorie numbers from USDA FoodData Central at writing time, never from memory; no personalised calorie or protein targets, route to /calculator/ for numbers; kidney disease readers check with their doctor before raising protein; fish allergy note; no supplement or protein powder doses.",
+      "must_not_cannibalize": [
+        "P6 (fish only and per calorie; one link for the full protein picture, no eggs, dairy or legumes ranking)",
+        "P2 (no meal plan or sample days, link for the weight-loss meal plan)",
+        "/calculator/ (tool page, this post feeds it)"
+      ],
+      "pair_with": "P2",
+      "status": "queued",
+      "slug": "best-fish-for-weight-loss"
+    },
+    {
+      "order": 16,
+      "id": "P18",
+      "working_title": "Farmed vs Wild Salmon: Which Is Better for Your Heart?",
+      "writer": "sarah",
+      "category": "health",
+      "keyword_evidence": "No SpyFu volume. Google Trends US 12-month 2026-11-29: farmed vs wild salmon 28.8 vs is canned tuna healthy 54.9 (L2 anchor); is farmed salmon healthy reads 0.3, so the title uses the vs phrasing. Autocomplete 2026-11-29: farmed vs wild salmon omega 3, farmed vs wild salmon mercury, which is healthier, nutrition, wild salmon vs farmed salmon difference. Side-by-side on omega-3, fat, contaminants, colour and cost, ending in a plain buy-this-one for a heart-focused reader on a budget. Brew-approved, deck 7eef4282, 2026-11-29 (candidate D3, PescoDial-Topic-Candidates-2026-11-29)",
+      "safety_note": "Omega-3, fat and contaminant figures from USDA FoodData Central, FDA or EPA at writing time, never from memory; food works alongside a statin, never instead of one; fish allergy note; no supplement doses.",
+      "must_not_cannibalize": [
+        "P4 (omega-3 per serving gets one line and a link)",
+        "P8 (cholesterol: link only)",
+        "L1 (mercury: link only)"
+      ],
+      "pair_with": "P4",
+      "status": "queued",
+      "slug": "farmed-vs-wild-salmon"
+    },
+    {
+      "order": 17,
+      "id": "P19",
+      "working_title": "Is Smoked Salmon Healthy? Salt, Blood Pressure and How Often",
+      "writer": "sarah",
+      "category": "health",
+      "keyword_evidence": "No SpyFu volume. Google Trends US 12-month 2026-11-29: is smoked salmon healthy 24.5 vs is canned tuna healthy 54.9 (L2 anchor). Autocomplete 2026-11-29: smoked salmon high blood pressure, does smoked salmon raise blood pressure, smoked salmon sodium content, is smoked salmon good for weight loss. The sodium trade-off for blood-pressure readers: salt in a typical serving, how it compares with fresh salmon, and how often fits a heart-healthy week. Brew-approved, deck 7eef4282, 2026-11-29 (candidate D4, PescoDial-Topic-Candidates-2026-11-29)",
+      "safety_note": "Sodium numbers from USDA FoodData Central at writing time, never from memory; blood-pressure medication readers check with their doctor; short listeria food-safety note, pregnancy out of scope (link FDA); fish allergy note; no supplement doses.",
+      "must_not_cannibalize": [
+        "P10 (one link, no breakfast recipes)",
+        "P3 (owns pescatarian high blood pressure as a diet section; this page is one food)",
+        "P5 (how much fish per week: link only)"
+      ],
+      "pair_with": "P3",
+      "status": "queued",
+      "slug": "is-smoked-salmon-healthy"
     }
   ],
   "later": [
