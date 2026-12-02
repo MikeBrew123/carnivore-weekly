@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-12-02",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
       "rank": 1,
-      "appearances": 24,
+      "appearances": 25,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "Jenny Mitich",
+      "name": "Ketogenic Woman",
       "rank": 2,
-      "appearances": 20,
-      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
-    },
-    {
-      "name": "Receitas Veganas da Patricia Leite",
-      "rank": 3,
-      "appearances": 1,
-      "channel_id": "UChA08dptIuv-O1QJ0wng8iQ"
-    },
-    {
-      "name": "Carnivore Quest",
-      "rank": 4,
       "appearances": 15,
-      "channel_id": "UCMXFshWv04QJPsjKMgtreFQ"
+      "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
+    },
+    {
+      "name": "FaceIQ",
+      "rank": 3,
+      "appearances": 2,
+      "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
     },
     {
       "name": "Chill008",
-      "rank": 5,
+      "rank": 4,
       "appearances": 1,
       "channel_id": "UC593H2YVPoJ_0mrMo-cxdAA"
     },
     {
-      "name": "Receitas para diab\u00e9ticos.",
+      "name": "Jenny Mitich",
+      "rank": 5,
+      "appearances": 21,
+      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
+    },
+    {
+      "name": "Shawn Baker MD",
       "rank": 6,
-      "appearances": 2,
-      "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ"
+      "appearances": 12,
+      "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
     },
     {
-      "name": "Ferrigno Freedom",
+      "name": "Emmathecarnivore",
       "rank": 7,
-      "appearances": 14,
-      "channel_id": "UC1ev_bT3u-m6b6BoN39h1Ow"
-    },
-    {
-      "name": "Meet Carnivore",
-      "rank": 8,
-      "appearances": 22,
-      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
-    },
-    {
-      "name": "Carnivore Teacher Alpha",
-      "rank": 9,
-      "appearances": 13,
-      "channel_id": "UCLoe46vokIWT50lOoqcr5kg"
+      "appearances": 20,
+      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
       "name": "Dr. Tony Hampton - The Metabolic Health Doc",
-      "rank": 10,
+      "rank": 8,
       "appearances": 20,
       "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
+    },
+    {
+      "name": "Courtney Luna",
+      "rank": 9,
+      "appearances": 6,
+      "channel_id": "UCzgj3pQycdp7SUUbz56wNCw"
+    },
+    {
+      "name": "MISSMEAT Carnivore",
+      "rank": 10,
+      "appearances": 2,
+      "channel_id": "UCIKX1-4yMDWkUR7gaKhxtWQ"
     }
   ]
 }
