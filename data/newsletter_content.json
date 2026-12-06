@@ -1,45 +1,45 @@
 {
-  "date": "2026-11-29",
-  "subject_line": "The scale drops but your legs feel like jelly?",
-  "opening": "<p style='margin:0;'>Hey, good to see you here. This week we're digging into something that's quietly tripping up a lot of people over 50, and it has nothing to do with willpower or food choices. We've also got warm drink ideas for the coffee-free among us, some wild community wins, and a simple action you can take today. Let's get into it.</p>",
+  "date": "2026-12-06",
+  "subject_line": "Your doctor wants studies. Here's the honest answer.",
+  "opening": "<p style='margin:0;'>Hey, it's Chloe. This week we've got something for every kind of reader: the one whose doctor is skeptical, the one who's confused about HRT and the scale, and the one who just needs to know if a hot dog counts. Grab your coffee, we've got a lot to cover.</p>",
   "hero": {
-    "slug": "2026-11-24-losing-weight-getting-weaker-after-60",
-    "title": "Losing Weight but Getting Weaker After 60?",
+    "slug": "2026-12-03-carnivore-diet-research-what-exists",
+    "title": "Is Carnivore Backed by Research? What Exists So Far",
     "writer": "Sarah",
-    "teaser": "The scale is finally moving in the right direction. So why do the stairs feel harder than they did three months ago? It's one of the most confusing things that can happen on carnivore, and most people blame age and move on. Sarah explains what's actually going on inside your body, and the specific change that can turn this around fast.",
-    "cta": "Read this before your next weigh-in"
+    "teaser": "Your doctor raised an eyebrow. Maybe a family member sent you a link. And now you're wondering if you're doing something that science actually supports, or if you're just out on a limb. Sarah doesn't sugarcoat it. The research picture is uneven, and knowing exactly what exists (and what doesn't yet) will make you a much more confident advocate for your own choices. There's also something you can track yourself that matters more than most people realize.",
+    "cta": "Read before your next appointment"
   },
   "supporting": [
     {
-      "slug": "2026-11-25-keto-stopped-working-after-50",
-      "title": "Keto Stopped Working After 50? Why Round Two Is Harder",
-      "teaser": "Sarah points to one specific shift that happens in your body after 50 that most keto advice completely ignores."
+      "slug": "2026-12-04-weight-gain-after-starting-hrt-menopause",
+      "title": "Gaining Weight After Starting HRT in Menopause",
+      "teaser": "Sarah explains what's usually happening on the scale after HRT starts, and why the number might be lying to you in a very specific way."
     },
     {
-      "slug": "2026-11-26-how-much-fat-carnivore-weight-loss",
-      "title": "How Much Fat Is Too Much on Carnivore for Weight Loss?",
-      "teaser": "Marcus has a number in mind, and it might surprise people who've been told to put butter on absolutely everything."
+      "slug": "2026-12-05-hot-dogs-sausage-deli-meat-carnivore",
+      "title": "Hot Dogs, Sausage and Deli Meat on Carnivore",
+      "teaser": "Marcus ran through the packaged meat aisle so you don't have to, and the thing that disqualifies most of them isn't what you'd guess."
     },
     {
-      "slug": "2026-11-28-warm-drinks-carnivore-no-coffee",
-      "title": "Warm Drinks on Carnivore When You Don't Drink Coffee",
-      "teaser": "Chloe asked the community what's actually in their mugs this winter, and the answers are way more interesting than you'd expect."
+      "slug": "2026-12-02-friends-ask-how-you-lost-weight-after-60",
+      "title": "When Friends Ask How You Lost Weight After 60",
+      "teaser": "Chloe shares how real readers handle the moment a friend asks what you've been doing, and why some of those conversations go sideways fast."
     }
   ],
   "community_pulse": [
     {
-      "question": "I'm losing weight but I'm worried I'm losing muscle too. How do I even tell the difference?",
-      "answer": "This is such a real concern, and you're smart to pay attention to it. Many people find the first clue isn't the scale at all, it's things like stairs feeling harder, grip strength dropping, or struggling with tasks that used to be easy. Sarah's piece this week, 'Losing Weight but Getting Weaker After 60?', walks through exactly what to look for and what to adjust."
+      "question": "I started carnivore and I'm not exercising at all. Is that going to be a problem?",
+      "answer": "Many people find that movement, even just walking, makes a real difference in how well your body uses all that protein and fat you're eating. You don't need a gym membership or a training plan to start. Even a short daily walk gives your muscles a reason to absorb what you're feeding them."
     },
     {
-      "question": "Someone in my circle is saying I should be exercising more on carnivore, but I've been pretty sedentary. Is that actually a problem?",
-      "answer": "A lot of community members feel this tension, and it's worth taking seriously. Many long-term carnivore dieters find that pairing high-quality protein with some form of resistance work, even light strength training, makes a noticeable difference in how they feel and look. Movement doesn't have to be intense to matter, but doing nothing while eating a high-protein diet is leaving real gains on the table."
+      "question": "A friend in our building tried my pork belly and now everyone wants to know what I made. How do people even cook this stuff?",
+      "answer": "Community members are loving simple oven roasts followed by a quick pan fry, and reporting that the smell alone does half the work of converting curious neighbors. Fat renders best low and slow, then a hot pan at the end gets you that crispy finish. It's one of those meals that looks impressive but honestly takes almost no skill."
     },
     {
-      "question": "Has anyone actually seen their skin or autoimmune symptoms improve on a strict carnivore diet?",
-      "answer": "Yes, and community members share these stories often. This past week, one person documented a dramatic shift in very severe psoriasis after several months on a strict lion diet, with photos to show the change. Results like this aren't guaranteed and everyone's situation is different, but it's the kind of real-world outcome that keeps a lot of people motivated to stay the course."
+      "question": "Someone I know online healed serious skin issues on a strict meat-only diet. Is that actually real, or just one person getting lucky?",
+      "answer": "It's not just one story. Community members report meaningful improvements in autoimmune skin conditions after going strict carnivore, though results vary and consistency seems to matter a lot. Sarah's piece on the research that does and doesn't exist covers some of the inflammation science behind why people see these changes. Worth a read if you're curious about the 'why' behind the wins."
     }
   ],
-  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Do a quick strength check today.</strong> Pick something simple: a wall sit, a set of bodyweight squats, or carrying groceries up the stairs without stopping. Note how it feels right now. Do it again in two weeks and compare. If the scale is moving but this test is getting harder, that's your signal to bump up protein and add some resistance work before the gap gets wider.</p>",
-  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something almost nobody talks about: what your sleep and dreams can tell you about where you actually are in the adaptation process, and what it means when things get strange in week one.</p>"
+  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Pick up one packaged meat this week and actually read the label.</strong> Marcus says the ingredient list on most deli meats and sausages hides a few things worth knowing about, and once you see it you can't unsee it. His post on hot dogs and deli meat gives you a short checklist so you know exactly what to look for before it goes in your cart.</p>",
+  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something a lot of you have asked about quietly: what happens when your digestion doesn't cooperate with this diet, and what to do before you give up on it entirely.</p>"
 }

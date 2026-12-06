@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-06",
   "leaderboard": [
     {
-      "name": "HomeSteadHow",
-      "rank": 1,
-      "appearances": 25,
-      "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
-    },
-    {
       "name": "Ketogenic Woman",
-      "rank": 2,
+      "rank": 1,
       "appearances": 15,
       "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
+    },
+    {
+      "name": "HomeSteadHow",
+      "rank": 2,
+      "appearances": 26,
+      "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
       "name": "FaceIQ",
@@ -20,46 +20,46 @@
       "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
     },
     {
-      "name": "Chill008",
+      "name": "Laura Spath",
       "rank": 4,
-      "appearances": 1,
-      "channel_id": "UC593H2YVPoJ_0mrMo-cxdAA"
+      "appearances": 6,
+      "channel_id": "UCBT6FNxVkQFgudbJXomqveA"
     },
     {
       "name": "Jenny Mitich",
       "rank": 5,
-      "appearances": 21,
+      "appearances": 22,
       "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
     },
     {
-      "name": "Shawn Baker MD",
+      "name": "Patricia Vegan Recipes",
       "rank": 6,
+      "appearances": 1,
+      "channel_id": "UC91D4KwxFIpEAEDnhtz1_Pg"
+    },
+    {
+      "name": "Shawn Baker MD",
+      "rank": 7,
       "appearances": 12,
       "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
     },
     {
+      "name": "Carnivore Quest",
+      "rank": 8,
+      "appearances": 16,
+      "channel_id": "UCMXFshWv04QJPsjKMgtreFQ"
+    },
+    {
       "name": "Emmathecarnivore",
-      "rank": 7,
-      "appearances": 20,
+      "rank": 9,
+      "appearances": 21,
       "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
-      "name": "Dr. Tony Hampton - The Metabolic Health Doc",
-      "rank": 8,
-      "appearances": 20,
-      "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
-    },
-    {
-      "name": "Courtney Luna",
-      "rank": 9,
-      "appearances": 6,
-      "channel_id": "UCzgj3pQycdp7SUUbz56wNCw"
-    },
-    {
-      "name": "MISSMEAT Carnivore",
+      "name": "Receitas para diab\u00e9ticos.",
       "rank": 10,
-      "appearances": 2,
-      "channel_id": "UCIKX1-4yMDWkUR7gaKhxtWQ"
+      "appearances": 3,
+      "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ"
     }
   ]
 }
