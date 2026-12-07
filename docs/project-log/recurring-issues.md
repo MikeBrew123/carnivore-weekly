@@ -1062,3 +1062,10 @@ Pattern: both cards printed a bare URL (not clickable) and asked the buyer to ca
 Attempts:
 - 2026-11-23 — cards rebuilt with QR + clickable link; CW modal auto-applies ETSY* codes from the URL (WEEK1/GRAD day-7 codes unchanged); KD carries ?promo= to /checkout and the worker pre-applies ETSY25 via discounts[promotion_code]. Tests: etsy-coupon-autoapply, kd-etsy-promo, kd-etsy-promo-worker.
 If recurs: walk the card as a buyer (scan, land, finish calculator, check the Stripe total) before blaming the offer. Also: etsy-write-first-guard blocks `cd <path containing "etsy"> && node x.mjs` even for non-Etsy tests; run tests by absolute path or avoid "etsy" in worktree names.
+
+## ISSUE-112 — Mini scheduled Claude tasks fail silently on "OAuth token revoked"
+🔴 OPEN — Last: 2026-12-07
+Pattern: every headless scheduled Claude run on the Mini (all projects, ~75 runs) exited at start with "Failed to authenticate: OAuth token revoked" from 2026-12-04 03:00 to 2026-12-06 ~23:00 PT. No GH issue, no heartbeat PROBLEM: the transcripts were the only trace. Missed CW Sun 12-06 gen, KD + PD Sat 12-05 gen (KD/PD 0 ready for 12-08/12-11).
+Attempts:
+- 2026-12-07 — found by weekly ops (grep "OAuth token revoked" in ~/.claude/projects/*/*.jsonl). Auth working again by 12-07 03:00; cause of revoke and of recovery unknown. Bead carnivore-weekly-8gp.
+If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); re-login on the Mini is Brew-only. Add a heartbeat check that counts auth-failure transcripts in the last 24h.
