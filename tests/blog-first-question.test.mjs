@@ -28,7 +28,10 @@ const check = (ok, msg) => {
   }
 }
 
-const posts = JSON.parse(readFileSync(join(root, 'data/first_question_cta.json'), 'utf8')).posts
+const cfg = JSON.parse(readFileSync(join(root, 'data/first_question_cta.json'), 'utf8'))
+const posts = cfg.posts
+const stagePosts = new Set(cfg.stage_ab_posts || [])
+const stageMarker = 'class="stage-question-cta"'
 
 for (const slug of posts) {
   const html = readFileSync(join(blogDir, `${slug}.html`), 'utf8')
@@ -47,6 +50,17 @@ for (const slug of posts) {
   check(!/[?&]sex=/.test(block), `${slug}: block no longer asks sex`)
   check(!/<p[\s>]/.test(block), `${slug}: block uses no <p>, so paragraph counts stay put`)
   check(!/30-day|meal plan|\u2014/i.test(block), `${slug}: block promises only what is free, no em dash`)
+  const hasStage = html.includes(stageMarker)
+  check(hasStage === stagePosts.has(slug), `${slug}: stage A/B block present only when listed in stage_ab_posts`)
+  if (hasStage) {
+    const sStart = html.indexOf(`<div ${stageMarker}`)
+    const sBlock = html.slice(sStart, html.indexOf(blockEnd, sStart) + blockEnd.length)
+    check(sBlock.includes('display:none'), `${slug}: stage block starts hidden, goal block is the no-JS default`)
+    for (const v of ['week1', 'month1', '3mo', 'notyet'])
+      check(sBlock.includes(`?stage=${v}&amp;src=blog-q1s-${slug}#calculator-start`), `${slug}: stage ${v} button links with its answer`)
+    check(!/<p[\s>]|30-day|meal plan|\u2014/i.test(sBlock), `${slug}: stage block has no <p>, no paid promise, no em dash`)
+    check(html.includes("blog_first_question_impression"), `${slug}: variant impression is tracked`)
+  }
   const early = html.indexOf('early-calc-cta')
   check(early === -1 || early > start, `${slug}: block sits above the early calculator line`)
 }
@@ -54,7 +68,8 @@ for (const slug of posts) {
 const listed = new Set(posts.map((slug) => `${slug}.html`))
 for (const file of readdirSync(blogDir)) {
   if (!file.endsWith('.html') || listed.has(file)) continue
-  check(!readFileSync(join(blogDir, file), 'utf8').includes(marker), `${file}: not listed, must not carry the block`)
+  const other = readFileSync(join(blogDir, file), 'utf8')
+  check(!other.includes(marker) && !other.includes(stageMarker), `${file}: not listed, must not carry either block`)
 }
 
 const app = readFileSync(join(root, 'calculator2-demo/src/components/calculator/CalculatorApp.tsx'), 'utf8')

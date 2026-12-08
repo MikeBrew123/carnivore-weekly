@@ -1,5 +1,5 @@
 {
-  "_readme": "Test XR-18 (Brew: Go, 2026-11-11). scripts/generate_blog_pages.py inserts the calculator's goal question (Fat Loss, Maintenance, Muscle Gain) after the 1st paragraph of these posts. The tapped answer reaches the calculator as ?goal= and is preselected there. Brew chose the goal question over biological sex on 2026-11-12. These are the ten highest-traffic CW posts by GA4 landing sessions 2026-10-21 to 2026-11-10. Live no earlier than 2026-11-21, read 2026-12-05. Bar and record: BSM vault decision-ledger 2026-11-11 'XR-18 CW', and the Experiment Review Queue. Do not add or remove posts while the test reads. To end the test, empty this list and regenerate. No em dashes, no health claims, promise only what is free.",
+  "_readme": "XR-18 (Brew: Go, 2026-11-11; passed 2026-12-07). scripts/generate_blog_pages.py inserts the calculator's goal question (Fat Loss, Maintenance, Muscle Gain) after the 1st paragraph of these posts. The tapped answer reaches the calculator as ?goal= and is preselected there. First ten: the original test (GA4 landing sessions 10-21 to 11-10). Next twenty added 2026-12-08 (Brew: 'Yes, widen and test'), the busiest posts by GA4 landing sessions 11-08 to 12-07 outside other open tests and the prune plan. stage_ab_posts: January A/B, a subset of posts that also carry the 'How far in are you?' block; each browser is assigned goal or stage 50/50 (localStorage cw_q1_variant) and fires blog_first_question_impression with the variant. Keep stage_ab_posts EMPTY until Brew approves the phone preview. Read on emails per 100 impressions by variant (src=blog-q1- vs blog-q1s-). No em dashes, no health claims, promise only what is free.",
   "posts": [
     "2026-02-09-carnivore-food-list-complete",
     "2026-02-09-carnivore-meal-plan-complete-guide",
@@ -10,6 +10,27 @@
     "2026-08-28-heart-palpitations-carnivore",
     "2026-08-09-carnivore-without-gallbladder",
     "2026-01-07-fasting-protocols",
-    "2026-03-17-cholesterol-ldl-carnivore-what-data-shows"
-  ]
+    "2026-03-17-cholesterol-ldl-carnivore-what-data-shows",
+    "2026-10-15-how-long-carnivore-lower-blood-pressure",
+    "2026-09-08-sick-after-eating-meat-months-in",
+    "2026-06-07-two-meal-carnivore-day",
+    "2026-09-29-always-cold-carnivore",
+    "2026-09-04-high-ferritin-carnivore",
+    "2026-06-06-carnivore-hair-loss",
+    "2026-02-08-endurance-running-marathon",
+    "2026-04-10-costco-whole-loin-bulk-buying-carnivore",
+    "2026-02-19-carnivore-sleep-insomnia",
+    "2026-05-09-carnivore-digestion-transition",
+    "2026-07-20-starting-carnivore-after-60",
+    "2026-07-27-liver-organ-dosing",
+    "2025-12-23-adhd-connection",
+    "2026-06-15-carnivore-and-alcohol",
+    "2026-05-14-carnivore-skin-clearing-60-days",
+    "2026-09-03-blood-pressure-drops-too-low",
+    "2026-10-05-signs-not-eating-enough-carnivore",
+    "2026-10-18-can-you-eat-mushrooms-on-carnivore",
+    "2026-02-09-carnivore-weight-loss-results",
+    "2026-02-13-carnivore-diabetes-blood-sugar"
+  ],
+  "stage_ab_posts": []
 }

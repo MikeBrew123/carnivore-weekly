@@ -56,11 +56,12 @@ def load_early_ctas():
 FIRST_QUESTION_PATH = Path(__file__).resolve().parent.parent / "data" / "first_question_cta.json"
 
 
-def load_first_question_posts():
-    """Slugs that show the calculator's first question near the top (data/first_question_cta.json)."""
+def load_first_question_posts(key="posts"):
+    """Slugs from data/first_question_cta.json: "posts" show the goal question near the top,
+    "stage_ab_posts" (a subset) also carry the stage question as a 50/50 A/B variant."""
     try:
         with open(FIRST_QUESTION_PATH) as fh:
-            return set(json.load(fh).get("posts", []))
+            return set(json.load(fh).get(key, []))
     except FileNotFoundError:
         return set()
 
@@ -97,7 +98,50 @@ def insert_early_calculator_cta(content, slug, lead):
     return content
 
 
-def insert_first_question_block(content, slug):
+def stage_question_block(slug):
+    """Stage question, January A/B on symptom posts (Brew 2026-12-08). Hidden until the variant
+    script picks it. Answers travel as ?stage= with src=blog-q1s-, recorded in landing_page only;
+    the calculator does not use them, so the helper line promises nothing about them."""
+
+    def button(value, label):
+        return (
+            f'<a href="/calculator.html?stage={value}&amp;src=blog-q1s-{slug}#calculator-start" '
+            'style="text-align:center;padding:12px 8px;'
+            "background:#2d5016;color:#fff !important;font-weight:600;font-size:1.05rem;text-decoration:none;"
+            'border-radius:4px;" '
+            f"onclick=\"try{{gtag('event','blog_first_question_click',{{event_category:'engagement',"
+            f"post:'{slug}',answer:'{value}',variant:'stage'}})}}catch(e){{}}\">{label}</a>"
+        )
+
+    return (
+        '<div class="stage-question-cta" style="display:none;background:#f8f6f0;border-left:4px solid #2d5016;'
+        'padding:16px 18px;margin:24px 0;line-height:1.5;">'
+        '<div style="font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:#5a5a4a;">'
+        "Free Carnivore Calculator</div>"
+        '<div style="font-size:1.15rem;font-weight:600;margin:6px 0 12px;">'
+        "How far in are you?</div>"
+        '<div style="display:flex;flex-direction:column;gap:10px;max-width:340px;margin-bottom:12px;">'
+        f'{button("week1", "First week")}{button("month1", "First month")}'
+        f'{button("3mo", "3+ months")}{button("notyet", "Not started yet")}</div>'
+        '<div style="font-size:0.9rem;color:#5a5a4a;">A few quick questions give you protein, fat and '
+        "calorie targets for your age, weight and goal, plus a sample day of meals. Free, about two "
+        "minutes. Email required.</div>"
+        "</div>"
+    )
+
+
+STAGE_AB_SCRIPT = (
+    "<script>(function(){try{var k='cw_q1_variant',v=localStorage.getItem(k);"
+    "if(v!=='goal'&&v!=='stage'){v=Math.random()<0.5?'goal':'stage';localStorage.setItem(k,v);}"
+    "}catch(e){v='goal';}"
+    "if(v==='stage'){var g=document.querySelector('.first-question-cta'),s=document.querySelector('.stage-question-cta');"
+    "if(g&&s){g.style.display='none';s.style.display='block';}}"
+    "try{gtag('event','blog_first_question_impression',{event_category:'engagement',variant:v,"
+    "post:location.pathname});}catch(e){}})();</script>"
+)
+
+
+def insert_first_question_block(content, slug, stage_ab=False):
     """Calculator's goal question after paragraph 1. Test XR-18.
 
     The tapped answer travels to the calculator as ?goal=, which CalculatorApp preselects.
@@ -130,6 +174,8 @@ def insert_first_question_block(content, slug):
         "of meals. Free, about two minutes. Email required.</div>"
         "</div>"
     )
+    if stage_ab:
+        block = block + stage_question_block(slug) + STAGE_AB_SCRIPT
     return _insert_after_paragraph(content, 1, block)
 
 
@@ -296,6 +342,7 @@ def find_related_posts(current_post, all_posts, n=3):
 
 EARLY_CTAS = load_early_ctas()
 FIRST_QUESTION_POSTS = load_first_question_posts()
+STAGE_AB_POSTS = load_first_question_posts("stage_ab_posts") & FIRST_QUESTION_POSTS
 
 
 def generate_blog_posts(env, posts, validator=None):
@@ -346,7 +393,9 @@ def generate_blog_posts(env, posts, validator=None):
         # Calculator's goal question near the top, XR-18 test posts only (data/first_question_cta.json).
         # Runs after the early line so that line's paragraph positions are unchanged.
         if post.get("slug") in FIRST_QUESTION_POSTS:
-            content = insert_first_question_block(content, post.get("slug"))
+            content = insert_first_question_block(
+                content, post.get("slug"), stage_ab=post.get("slug") in STAGE_AB_POSTS
+            )
 
         # Prepare SEO data
         seo = post.get("seo", {})
