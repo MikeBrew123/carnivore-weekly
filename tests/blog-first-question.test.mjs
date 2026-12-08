@@ -60,6 +60,7 @@ for (const slug of posts) {
       check(sBlock.includes(`?stage=${v}&amp;src=blog-q1s-${slug}#calculator-start`), `${slug}: stage ${v} button links with its answer`)
     check(!/<p[\s>]|30-day|meal plan|\u2014/i.test(sBlock), `${slug}: stage block has no <p>, no paid promise, no em dash`)
     check(html.includes("blog_first_question_impression"), `${slug}: variant impression is tracked`)
+    check(html.includes(`Date.parse('${cfg.stage_ab_start}T00:00:00-08:00')`), `${slug}: stage test waits for its start date`)
   }
   const early = html.indexOf('early-calc-cta')
   check(early === -1 || early > start, `${slug}: block sits above the early calculator line`)

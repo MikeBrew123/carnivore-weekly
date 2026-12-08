@@ -56,6 +56,15 @@ def load_early_ctas():
 FIRST_QUESTION_PATH = Path(__file__).resolve().parent.parent / "data" / "first_question_cta.json"
 
 
+def load_stage_ab_start():
+    """ISO date the stage A/B starts showing (data/first_question_cta.json stage_ab_start)."""
+    try:
+        with open(FIRST_QUESTION_PATH) as fh:
+            return json.load(fh).get("stage_ab_start", "2027-01-01")
+    except FileNotFoundError:
+        return "2027-01-01"
+
+
 def load_first_question_posts(key="posts"):
     """Slugs from data/first_question_cta.json: "posts" show the goal question near the top,
     "stage_ab_posts" (a subset) also carry the stage question as a 50/50 A/B variant."""
@@ -131,7 +140,8 @@ def stage_question_block(slug):
 
 
 STAGE_AB_SCRIPT = (
-    "<script>(function(){try{var k='cw_q1_variant',v=localStorage.getItem(k);"
+    "<script>(function(){if(Date.now()<Date.parse('__START__T00:00:00-08:00'))return;"
+    "try{var k='cw_q1_variant',v=localStorage.getItem(k);"
     "if(v!=='goal'&&v!=='stage'){v=Math.random()<0.5?'goal':'stage';localStorage.setItem(k,v);}"
     "}catch(e){v='goal';}"
     "if(v==='stage'){var g=document.querySelector('.first-question-cta'),s=document.querySelector('.stage-question-cta');"
@@ -175,7 +185,7 @@ def insert_first_question_block(content, slug, stage_ab=False):
         "</div>"
     )
     if stage_ab:
-        block = block + stage_question_block(slug) + STAGE_AB_SCRIPT
+        block = block + stage_question_block(slug) + STAGE_AB_SCRIPT.replace("__START__", load_stage_ab_start())
     return _insert_after_paragraph(content, 1, block)
 
 

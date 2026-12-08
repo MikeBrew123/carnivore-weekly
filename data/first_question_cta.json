@@ -1,5 +1,5 @@
 {
-  "_readme": "XR-18 (Brew: Go, 2026-11-11; passed 2026-12-07). scripts/generate_blog_pages.py inserts the calculator's goal question (Fat Loss, Maintenance, Muscle Gain) after the 1st paragraph of these posts. The tapped answer reaches the calculator as ?goal= and is preselected there. First ten: the original test (GA4 landing sessions 10-21 to 11-10). Next twenty added 2026-12-08 (Brew: 'Yes, widen and test'), the busiest posts by GA4 landing sessions 11-08 to 12-07 outside other open tests and the prune plan. stage_ab_posts: January A/B, a subset of posts that also carry the 'How far in are you?' block; each browser is assigned goal or stage 50/50 (localStorage cw_q1_variant) and fires blog_first_question_impression with the variant. Keep stage_ab_posts EMPTY until Brew approves the phone preview. Read on emails per 100 impressions by variant (src=blog-q1- vs blog-q1s-). No em dashes, no health claims, promise only what is free.",
+  "_readme": "XR-18 (Brew: Go, 2026-11-11; passed 2026-12-07). scripts/generate_blog_pages.py inserts the calculator's goal question (Fat Loss, Maintenance, Muscle Gain) after the 1st paragraph of these posts. The tapped answer reaches the calculator as ?goal= and is preselected there. First ten: the original test (GA4 landing sessions 10-21 to 11-10). Next twenty added 2026-12-08 (Brew: 'Yes, widen and test'), the busiest posts by GA4 landing sessions 11-08 to 12-07 outside other open tests and the prune plan. stage_ab_posts: January A/B, a subset of posts that also carry the 'How far in are you?' block; each browser is assigned goal or stage 50/50 (localStorage cw_q1_variant) and fires blog_first_question_impression with the variant. Brew approved the preview and the 4th button 2026-12-08 ('Yes, switch it on'); 14 symptom posts; the variant script does nothing before stage_ab_start (Pacific midnight), so before then everyone sees the goal question. Read on emails per 100 impressions by variant (src=blog-q1- vs blog-q1s-). No em dashes, no health claims, promise only what is free.",
   "posts": [
     "2026-02-09-carnivore-food-list-complete",
     "2026-02-09-carnivore-meal-plan-complete-guide",
@@ -32,5 +32,21 @@
     "2026-02-09-carnivore-weight-loss-results",
     "2026-02-13-carnivore-diabetes-blood-sugar"
   ],
-  "stage_ab_posts": []
+  "stage_ab_posts": [
+    "2026-08-10-acid-reflux-on-carnivore",
+    "2026-08-18-carnivore-diarrhea-timeline",
+    "2026-09-08-sick-after-eating-meat-months-in",
+    "2026-08-28-heart-palpitations-carnivore",
+    "2026-08-09-carnivore-without-gallbladder",
+    "2026-02-08-adaptation-timeline",
+    "2026-09-29-always-cold-carnivore",
+    "2026-09-04-high-ferritin-carnivore",
+    "2026-06-06-carnivore-hair-loss",
+    "2026-02-19-carnivore-sleep-insomnia",
+    "2026-05-09-carnivore-digestion-transition",
+    "2026-05-14-carnivore-skin-clearing-60-days",
+    "2026-09-03-blood-pressure-drops-too-low",
+    "2026-10-15-how-long-carnivore-lower-blood-pressure"
+  ],
+  "stage_ab_start": "2027-01-01"
 }
