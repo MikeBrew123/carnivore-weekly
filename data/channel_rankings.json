@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-09",
   "leaderboard": [
     {
-      "name": "Ketogenic Woman",
-      "rank": 1,
-      "appearances": 15,
-      "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
-    },
-    {
       "name": "HomeSteadHow",
-      "rank": 2,
-      "appearances": 26,
+      "rank": 1,
+      "appearances": 27,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "FaceIQ",
-      "rank": 3,
-      "appearances": 2,
-      "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
-    },
-    {
       "name": "Laura Spath",
-      "rank": 4,
+      "rank": 2,
       "appearances": 6,
       "channel_id": "UCBT6FNxVkQFgudbJXomqveA"
     },
     {
-      "name": "Jenny Mitich",
-      "rank": 5,
-      "appearances": 22,
-      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
-    },
-    {
       "name": "Patricia Vegan Recipes",
-      "rank": 6,
+      "rank": 3,
       "appearances": 1,
       "channel_id": "UC91D4KwxFIpEAEDnhtz1_Pg"
     },
     {
-      "name": "Shawn Baker MD",
-      "rank": 7,
-      "appearances": 12,
-      "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
-    },
-    {
       "name": "Carnivore Quest",
-      "rank": 8,
+      "rank": 4,
       "appearances": 16,
       "channel_id": "UCMXFshWv04QJPsjKMgtreFQ"
     },
     {
-      "name": "Emmathecarnivore",
-      "rank": 9,
-      "appearances": 21,
-      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
+      "name": "Shawn Baker MD",
+      "rank": 5,
+      "appearances": 13,
+      "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
     },
     {
-      "name": "Receitas para diab\u00e9ticos.",
+      "name": "Meet Carnivore",
+      "rank": 6,
+      "appearances": 24,
+      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+    },
+    {
+      "name": "Maurice Daher",
+      "rank": 7,
+      "appearances": 4,
+      "channel_id": "UCfTFC21wySyEZcoxtXAqi3w"
+    },
+    {
+      "name": "Hoosier Ali",
+      "rank": 8,
+      "appearances": 5,
+      "channel_id": "UCC0t5RvSq30NmeCVxVgMtWg"
+    },
+    {
+      "name": "Jenny Mitich",
+      "rank": 9,
+      "appearances": 23,
+      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
+    },
+    {
+      "name": "No Carb Life",
       "rank": 10,
-      "appearances": 3,
-      "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ"
+      "appearances": 20,
+      "channel_id": "UCzcoPGdDRiPiWZYV4_EkzPQ"
     }
   ]
 }
