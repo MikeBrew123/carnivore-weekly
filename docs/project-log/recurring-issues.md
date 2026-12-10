@@ -1078,3 +1078,10 @@ If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); r
 **Attempts:**
 - 2026-12-04: added step 9 to the task (Mini `~/.claude/scheduled-tasks/writer-inbox-daily-check/SKILL.md`, MacBook copy synced): one Telegram push via `~/bin/notify.sh` for anything new, reminders at 2, 5, then every 7 days. Subject template em dash changed to a colon. Test push sent OK.
 **If recurs:** check `tasks/writer-inbox-daily-check-*.log` on the Mini for 'push sent'; then notify.sh / hermes send.
+
+## ISSUE-114 — Main checkout drifted 220 commits behind, decisions left uncommitted
+**Status:** 🟢 FIXED 2026-12-10
+**Pattern:** Sessions worked in worktrees and merged PRs but never pulled main here; others wrote decisions and issue notes straight into the main folder's log files and never committed them. Sessions starting here read stale rules and could not see those decisions.
+**Attempts:**
+- 2026-12-10: notes saved (PR #198, conflicts kept both sides, ISSUE-105 dup renumbered 113); main fast-forwarded. Added SessionStart `scripts/hooks/checkout-drift-guard.sh` (auto fast-forward, UNSAVED NOTES warning) + CLAUDE.md rule. 9 tests, mutation-checked.
+**If recurs:** run the guard by hand (`bash scripts/hooks/checkout-drift-guard.sh`); if it is silent while drift exists, check the hook is still in `.claude/settings.json`.
