@@ -31,6 +31,10 @@
           {
             "type": "command",
             "command": "bd prime"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/hooks/checkout-drift-guard.sh\""
           }
         ]
       }
