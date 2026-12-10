@@ -1,0 +1,27 @@
+# PescoDial
+
+> PescoDial (www.pescodial.com) is a free pescatarian calculator and guide site for people who eat fish and seafood. It works out daily calories, protein and fish meals in about two minutes. Many of its guides are aimed at readers over 50.
+
+Key facts:
+- The calculator is free. It covers four pescatarian styles: Mediterranean, Low Carb, Keto and Carnivore.
+- Paid option: a personal 7-day plan built from the reader's answers, $29 USD, one-time. It includes a meal plan, grocery list, recipes, a weekly fish plan, an eating-out guide and questions to take to a doctor.
+- Written by Sarah, an editorial health-coach persona. Not a doctor or dietitian; the site explains research in plain words.
+
+## Core Pages
+
+- [Pescatarian Calculator](https://www.pescodial.com/calculator/): Daily calories, protein and fish meals for a pescatarian diet
+- [Guides](https://www.pescodial.com/guides/): Plain-language guides to eating fish and seafood for heart health
+- [About](https://www.pescodial.com/about/): Who writes PescoDial and how the calculator works
+
+## Popular Guides
+
+- [Low-Mercury Fish](https://www.pescodial.com/guides/low-mercury-fish/)
+- [Fish High in Omega-3](https://www.pescodial.com/guides/fish-high-in-omega-3/)
+- [Best Fish for High Cholesterol](https://www.pescodial.com/guides/best-fish-for-high-cholesterol/)
+- [How Much Fish per Week After 60](https://www.pescodial.com/guides/how-much-fish-per-week-after-60/)
+- [Pescatarian Protein Sources](https://www.pescodial.com/guides/pescatarian-protein-sources/)
+
+## Sister Sites
+
+- [Carnivore Weekly](https://carnivoreweekly.com/): Carnivore diet site with a free macro calculator, articles and a weekly newsletter
+- [KetoDial](https://ketodial.com/): Keto-focused site with its own macro calculator, recipes and guides

@@ -1,10 +1,11 @@
 # Carnivore Weekly
 
-> Carnivore Weekly (carnivoreweekly.com) is a weekly intelligence site for the carnivore diet community: a free macro calculator, evidence-based articles from three staff writers, curated YouTube channel coverage, and a weekly newsletter. Content targets adults (most readers are 45+) using carnivore, keto, or low-carb eating for weight loss, energy, and inflammation.
+> Carnivore Weekly (carnivoreweekly.com) is a weekly intelligence site for the carnivore diet community: a free macro calculator, evidence-based articles from three staff writers, curated YouTube channel coverage, and a weekly newsletter. Content is written for adults 45 to 70, most of them women, using carnivore, keto, or low-carb eating for weight loss, energy, and inflammation.
 
 Key facts:
 - The Carnivore Macro Calculator is free and computes daily protein, fat, and calorie targets from age, sex, height, weight, activity, and goal. It supports carnivore, keto, and low-carb diet types.
 - Protein targets are goal-based (higher floors for weight loss to preserve muscle); fat supplies remaining calories. Methodology is explained on the calculator page.
+- Paid option: after the free results, a personalized report is $29 USD, one-time. It adds a 30-day meal plan matched to the reader's targets.
 - Editorial voice: practical, research-first, no influencer hype. Writers: Sarah (health science), Marcus (performance), Chloe (community).
 
 ## Core Pages
@@ -21,6 +22,7 @@ Key facts:
 - [The Carnivore Diet and ADHD](https://carnivoreweekly.com/blog/2025-12-23-adhd-connection.html): Reader gold-standard post
 - [Best Macro Calculator for Carnivore, Keto & Low-Carb](https://carnivoreweekly.com/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.html): Calculator methodology deep-dive
 
-## Sister Site
+## Sister Sites
 
 - [KetoDial](https://ketodial.com/): Keto-focused sister site with its own macro calculator, recipes, and guides
+- [PescoDial](https://www.pescodial.com/): Free pescatarian calculator for daily calories, protein and fish meals, with plain-language guides on fish and seafood
