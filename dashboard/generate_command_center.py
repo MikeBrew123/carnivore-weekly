@@ -2686,9 +2686,10 @@ def paid_funnel_html(d):
                    f'<div class="branches">'
                    f'<div class="branch"><span>Arrived from the email</span>'
                    f'<span class="n">{rc["landings"]:,} sessions</span></div>'
-                   f'<div class="branch"><span>Payment modal opened</span>'
-                   f'<span class="n">{rc["modal_opened"]:,} sessions</span></div>'
-                   f'<div class="branch"><span>Checkout started</span>'
+                   + (f'<div class="branch"><span>Payment modal opened</span>'
+                      f'<span class="n">{rc["modal_opened"]:,} sessions</span></div>'
+                      if rc.get('modal_opened') else '')
+                   + f'<div class="branch"><span>Checkout started</span>'
                    f'<span class="n">{rc["checkouts"]:,} sessions</span></div>'
                    f'<div class="branch"><span>Purchase</span>'
                    f'<span class="n">{rc["purchases_ga4"]:,} sessions</span></div></div>'

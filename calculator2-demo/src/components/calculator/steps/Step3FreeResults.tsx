@@ -8,6 +8,7 @@ import { ADULT_MIN_AGE, ADULT_ONLY_MESSAGE } from '../../../lib/calculations'
 // @ts-ignore — shared plain-JS module, same pattern as api/goal-semantics.js
 import { buildSampleDay, getDietSampleDay } from '../../../../../api/sample-day.js'
 import { resolveGoal } from '../../../../../api/goal-semantics.js'
+import type { CouponNote } from '../../../hooks/useDirectCheckout'
 
 declare global {
   interface Window {
@@ -23,6 +24,12 @@ interface Step3FreeResultsProps {
   // True when the user already paid — CTAs continue to Step 4 instead of
   // opening the payment modal (CalculatorApp handles the routing)
   alreadyPaid?: boolean
+  // Direct checkout (Phase 1, 2026-12-11): which button is opening Stripe, a
+  // refusal or error to show beside the button that was clicked, and the note
+  // about a saved or expired discount code.
+  checkoutBusySurface?: string | null
+  checkoutError?: { surface: string; text: string } | null
+  couponNote?: CouponNote
 }
 
 // Map raw activity values to readable labels
@@ -31,6 +38,9 @@ const activityLabels: Record<string, string> = {
   'light': 'Lightly Active',
   'moderate': 'Moderately Active',
   'very': 'Very Active',
+  // Step 2 saves 'extreme'; the old key 'extra' matched nothing, so these readers
+  // saw the raw word. 'extra' kept for any stored session from before.
+  'extreme': 'Extremely Active',
   'extra': 'Extremely Active'
 }
 
@@ -45,80 +55,76 @@ const goalLabels: Record<string, string> = {
 // Brew decides (Deck, 2026-12-10).
 const PESCO_TO_PESCODIAL = false
 
-// ── Diet-specific meal configurations ──
+// ── Diet-specific card copy ──
+// Phase 1 copy (Sarah, 2026-12-11; Brew approves in the PR). The bridge card opens on
+// the goal the reader just picked; "Your numbers are the easy part" is retired. Every
+// line was checked against what the report actually contains:
+//   - stall help is fat-loss only (calculator-api.js, Report #12 under goalKey 'lose'),
+//     so only fat-loss readers are promised it; others get the week-by-week timeline
+//   - no calorie figure on the final card: readers who declare a medicine or a heart
+//     or blood-pressure condition get maintenance calories in the report
+//   - no keto-flu or electrolyte promise: that section is held back for medicines
+//   - low carb is the Keto family at 20 g carbs, so its cards say "strict"
+// Buyers are mostly 45-70 on a phone; short lines on purpose.
+type BridgeCopy = { headline: string; subline: string }
 const dietConfig: Record<string, {
   label: string
-  troubleshooting: string
-  socialProof: string
-  // The $29 bridge card, written per diet (Brew, 2026-10-03). Short on purpose: the
-  // buyers are mostly 55+ on a phone, and the 09-13 long card sold 0 of 113.
-  // See reports/offer-card-audience-analysis-2026-10-03.md in the BSM vault.
-  // fatLossLastBullet replaces the last bullet for fat-loss readers only. The report's
-  // stall section goes to fat-loss readers alone (resolveGoal in calculator-api.js), so
-  // only they may be promised it (Brew, 2026-10-31).
-  // outbound: the card sends the reader to a sister site instead of the $29 CW plan.
   bridge: {
-    headline: string; subline: string; bullets: string[]; fatLossLastBullet?: string
+    lose: BridgeCopy
+    other: BridgeCopy
     label?: string
-    outbound?: { href: string; button: string; footnote: string }
+    // A full replacement card that sends the reader to a sister site instead.
+    outbound?: { headline: string; subline: string; bullets: string[]; label: string; href: string; button: string; footnote: string }
+  }
+  final: {
+    mealsPhrase: string   // "It lays out {mealsPhrase} for 30 days"
+    mealsBullet: string   // "30 days of {mealsBullet} built around..."
+    stallTail: string     // end of the fat-loss stall bullet
   }
 }> = {
   'carnivore': {
     label: 'Carnivore',
-    troubleshooting: 'Fixes for night sweats and digestive stalls',
-    socialProof: 'carnivores',
     bridge: {
-      headline: 'Your numbers are the easy part.',
-      subline: 'Here\'s what to eat, every day, for 30 days.',
-      bullets: ['Meals planned around your goal', 'One grocery list a week', 'What to expect, week by week'],
-      fatLossLastBullet: 'What to do when the scale stops',
+      lose: { headline: 'Your fat-loss goal, planned meal by meal.', subline: 'Every carnivore meal for 30 days.' },
+      other: { headline: 'Eat for your goal, meal by meal.', subline: 'Every carnivore meal for 30 days.' },
     },
+    final: { mealsPhrase: 'every meal', mealsBullet: 'carnivore meals', stallTail: 'before you change anything else.' },
   },
   'keto': {
     label: 'Keto',
-    troubleshooting: 'Strategies for keto flu and electrolyte balance',
-    socialProof: 'keto dieters',
     bridge: {
-      // Draft 1 pattern, Sarah 2026-12-10 (preview for Brew). No keto-flu or electrolyte
-      // promise: that section is held back for readers on medicines.
-      headline: 'Your keto numbers are the easy part.',
-      subline: 'Here\'s what to eat, every day, for 30 days.',
-      bullets: ['Keto meals planned around your goal', 'One grocery list a week', 'What to expect, week by week'],
-      fatLossLastBullet: 'What to do when the scale stops',
+      lose: { headline: 'Your keto fat-loss goal, planned meal by meal.', subline: 'Every keto meal for 30 days.' },
+      other: { headline: 'Eat keto for your goal, meal by meal.', subline: 'Every keto meal for 30 days.' },
     },
+    final: { mealsPhrase: 'every keto meal', mealsBullet: 'keto meals', stallTail: 'including the hidden carbs that creep in.' },
   },
   'lowcarb': {
     label: 'Low Carb',
-    troubleshooting: 'Managing carb cravings and energy dips',
-    socialProof: 'low-carb followers',
     bridge: {
-      headline: 'Low carb, without the rules.',
-      subline: 'Real meals that fit your numbers.',
-      bullets: ['30 days of meals at your numbers', 'A grocery list each week', 'Easy swaps for eating out'],
+      lose: { headline: 'Your low-carb fat-loss goal, planned out.', subline: 'Every meal for 30 days, strict low carb.' },
+      other: { headline: 'Low carb for your goal, meal by meal.', subline: 'Every meal for 30 days, strict low carb.' },
     },
+    // Sarah's "inside your daily carb number" clause is left out until a generated
+    // calendar is checked against the 20 g budget.
+    final: { mealsPhrase: 'every strict low-carb meal', mealsBullet: 'strict low-carb meals', stallTail: 'including the hidden carbs that creep in.' },
   },
   'pescatarian': {
     label: 'Pescatarian',
-    troubleshooting: 'Optimizing Omega-3 ratios and mercury safety',
-    socialProof: 'pescatarians',
-    // Draft 1 pattern, Sarah 2026-12-10 (preview for Brew). PESCO_TO_PESCODIAL swaps in
-    // the sister-site card (PescoDial $29 7-day plan) if Brew picks that route.
-    bridge: PESCO_TO_PESCODIAL ? {
-      label: 'Your Next 7 Days',
-      headline: 'You eat fish. So does our sister site.',
-      subline: 'PescoDial plans a week of fish and seafood meals, just for you.',
-      bullets: ['A 7-day meal plan with recipes', 'One grocery list for the week', 'A fish plan for your week'],
-      outbound: {
+    bridge: {
+      lose: { headline: 'Your fat-loss goal, planned meal by meal.', subline: '30 days of fish and seafood meals.' },
+      other: { headline: 'Eat for your goal, fish and all.', subline: '30 days of fish and seafood meals.' },
+      // PESCO_TO_PESCODIAL swaps in the sister-site card (PescoDial 7-day plan).
+      outbound: PESCO_TO_PESCODIAL ? {
+        label: 'Your Next 7 Days',
+        headline: 'You eat fish. So does our sister site.',
+        subline: 'PescoDial plans a week of fish and seafood meals, just for you.',
+        bullets: ['A 7-day meal plan with recipes', 'One grocery list for the week', 'A fish plan for your week'],
         href: 'https://www.pescodial.com/calculator/?utm_source=carnivoreweekly&utm_medium=calculator&utm_campaign=pesco_offer_card',
         button: 'Get My 7-Day Plan at PescoDial',
         footnote: 'PescoDial is our sister site. $29, one time, no subscription.',
-      },
-    } : {
-      headline: 'Your numbers are the easy part.',
-      subline: 'Here\'s what to eat, fish and all, every day for 30 days.',
-      bullets: ['Fish and seafood meals for your goal', 'One grocery list a week', 'What to expect, week by week'],
-      fatLossLastBullet: 'What to do when the scale stops',
+      } : undefined,
     },
+    final: { mealsPhrase: 'every fish and seafood meal', mealsBullet: 'pescatarian meals', stallTail: 'before you change anything else.' },
   }
 }
 
@@ -176,6 +182,9 @@ export default function Step3FreeResults({
   onUpgrade,
   onBack,
   alreadyPaid = false,
+  checkoutBusySurface = null,
+  checkoutError = null,
+  couponNote = null,
 }: Step3FreeResultsProps) {
   const { resetForm } = useFormStore()
   const sessionToken = useFormStore((s) => s.sessionToken)
@@ -325,9 +334,52 @@ export default function Step3FreeResults({
   // macros.calories is the FINAL target: if the floor capped it, the sample day
   // is built around the capped number, never the raw one.
   const sampleDay = buildSampleDay(getDietSampleDay(data.diet), macros.calories)
-  const bridgeBullets = config.bridge.fatLossLastBullet && resolveGoal(data).key === 'lose'
-    ? [...config.bridge.bullets.slice(0, -1), config.bridge.fatLossLastBullet]
-    : config.bridge.bullets
+  const isFatLoss = resolveGoal(data).key === 'lose'
+  const outbound = config.bridge.outbound
+  const bridgeCopy = outbound || (isFatLoss ? config.bridge.lose : config.bridge.other)
+  const bridgeBullets = outbound ? outbound.bullets : [
+    'A grocery list each week',
+    'What to order at restaurants',
+    isFatLoss ? 'What to do when the scale stops' : 'What to expect, week by week',
+  ]
+
+  const checkoutBusy = !!checkoutBusySurface
+  const buttonLabel = (surface: string, idle: string) =>
+    alreadyPaid ? 'Continue to Your Health Profile →'
+      : checkoutBusySurface === surface ? 'Opening secure checkout...'
+      : idle
+
+  // Shown under a $29 button: the error for that button (refusal or failure), then
+  // the discount-code note. Both are role="status"/"alert" so screen readers hear them.
+  const checkoutFeedback = (surface: string, showCoupon: boolean) => {
+    if (alreadyPaid) return null
+    const err = checkoutError && checkoutError.surface === surface ? checkoutError.text : null
+    const note = showCoupon ? couponNote : null
+    if (!err && !note) return null
+    return (
+      <div style={{ margin: '0 0 12px 0' }}>
+        {err && (
+          <p role="alert" style={{ ...bodyFont, background: 'rgba(220,38,38,0.12)', border: '1px solid rgba(248,113,113,0.5)', color: '#fde2e2', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: note ? '0 0 8px 0' : 0, textAlign: 'left' }}>
+            {err}
+          </p>
+        )}
+        {note && (
+          <p role="status" style={{ ...bodyFont, background: note.kind === 'saved' ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.12)', border: `1px solid ${note.kind === 'saved' ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.5)'}`, color: '#f4e4d4', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: 0, textAlign: 'left' }}>
+            {note.kind === 'saved' ? '✓ ' : ''}{note.text}
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  const summaryParts = [
+    data.sex ? `${String(data.sex).charAt(0).toUpperCase()}${String(data.sex).slice(1)}` : null,
+    data.age ? `${data.age}` : null,
+    data.heightFeet ? `${data.heightFeet}'${data.heightInches ?? 0}"` : (data.heightCm ? `${data.heightCm} cm` : null),
+    data.weight ? `${data.weight} lbs` : null,
+    activityLabels[data.lifestyle] || data.lifestyle || null,
+    goalLabels[data.goal] || data.goal || null,
+  ].filter(Boolean)
 
   return (
     <div className="space-y-8">
@@ -340,7 +392,11 @@ export default function Step3FreeResults({
         <h2 className="text-2xl md:text-3xl lg:text-4xl" style={{ ...goldHeading, fontWeight: '700', marginBottom: '8px' }}>
           Your Personalized {config.label} Macros
         </h2>
-        <p style={{ ...bodyFont, fontSize: '16px', color: '#a0a0a0', marginBottom: '10px' }}>Based on your profile and goals</p>
+        {/* Phase 1: the six-row profile card became this one line, so the macros
+            and the first $29 button sit higher on a phone. */}
+        <p style={{ ...bodyFont, fontSize: '15px', color: '#d0d0d0', margin: '0 0 6px', lineHeight: '1.5' }}>
+          {summaryParts.join(' · ')}
+        </p>
         {/* Restart affordances must be findable WITHOUT scrolling past the
             upsell — returning users land here and the bottom link alone was
             repeatedly missed (Nancy, ISSUE-046 follow-up) */}
@@ -391,38 +447,6 @@ export default function Step3FreeResults({
       </div>
 
       {/* ════════════════════════════════════════════
-          SECTION 2: Profile Summary
-          ════════════════════════════════════════════ */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" style={sectionCard}>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Sex:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>{data.sex}</span>
-        </div>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Age:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>{data.age} years</span>
-        </div>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Height:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>
-            {data.heightFeet ? `${data.heightFeet}'${data.heightInches}"` : `${data.heightCm}cm`}
-          </span>
-        </div>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Weight:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>{data.weight} lbs</span>
-        </div>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Activity Level:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>{activityLabels[data.lifestyle] || data.lifestyle}</span>
-        </div>
-        <div style={{ fontSize: '14px' }}>
-          <span style={{ color: '#a0a0a0', ...bodyFont }}>Goal:</span>
-          <span style={{ fontWeight: '600', color: '#f5f5f5', marginLeft: '12px', ...bodyFont }}>{goalLabels[data.goal] || data.goal}</span>
-        </div>
-      </div>
-
-      {/* ════════════════════════════════════════════
           SECTION 3: Macro Cards
           ════════════════════════════════════════════ */}
       <MacroPreview macros={macros} />
@@ -466,13 +490,13 @@ export default function Step3FreeResults({
         <div style={{ height: '2px', background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.35) 30%, rgba(255,215,0,0.35) 70%, transparent)', marginBottom: '24px', marginTop: '-12px' }} />
 
         <p style={{ ...bodyFont, color: '#f59e0b', fontSize: '13px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 8px 0' }}>
-          {config.bridge.label || 'Your Next 30 Days'}
+          {outbound?.label || 'Your Next 30 Days'}
         </p>
         <h3 style={{ ...goldHeading, fontSize: '22px', fontWeight: '700', margin: '0 0 10px 0', lineHeight: '1.3' }}>
-          {config.bridge.headline}
+          {bridgeCopy.headline}
         </h3>
         <p style={{ ...bodyFont, color: '#f4e4d4', fontSize: '17px', lineHeight: '1.5', margin: '0 0 20px 0' }}>
-          {config.bridge.subline}
+          {bridgeCopy.subline}
         </p>
 
         {/* Three short lines, large and full contrast for older eyes on a phone. */}
@@ -503,7 +527,6 @@ export default function Step3FreeResults({
               'diet_type': data.diet,
               ...acquisitionGaParams(),
             })
-            const outbound = config.bridge.outbound
             if (outbound && !alreadyPaid) {
               window.gtag?.('event', 'calculator_sister_site_click', {
                 'event_category': 'calculator',
@@ -516,6 +539,8 @@ export default function Step3FreeResults({
             }
             onUpgrade('offer_bridge')
           }}
+          disabled={checkoutBusy}
+          aria-busy={checkoutBusySurface === 'offer_bridge'}
           style={{
             background: 'linear-gradient(135deg, #ffd700 0%, #f0c800 100%)',
             color: '#1a0d00',
@@ -530,15 +555,17 @@ export default function Step3FreeResults({
             boxShadow: '0 4px 20px rgba(255,215,0,0.2)',
             width: '100%',
             marginBottom: '10px',
+            opacity: checkoutBusy && checkoutBusySurface !== 'offer_bridge' ? 0.6 : 1,
           }}
         >
-          {alreadyPaid ? 'Continue to Your Health Profile →' : (config.bridge.outbound?.button || 'Get My 30-Day Plan for $29')}
+          {buttonLabel('offer_bridge', outbound?.button || 'Get My 30-Day Plan for $29')}
         </button>
+        {checkoutFeedback('offer_bridge', !outbound)}
         {/* Trust and support lines on the $29 cards: 15px at 0.6 opacity, the same
             colour as each card's body copy (about 5.9:1 here). They were 12px at 0.4
             (about 3.3:1), readable pitch, unreadable reassurance (mobile audit 2026-09-10). */}
         <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.6)', fontSize: '15px', lineHeight: '1.6', margin: 0 }}>
-          {alreadyPaid ? 'Already unlocked — no additional charge.' : (config.bridge.outbound?.footnote || "Print it. One time, no subscription. Money back within 30 days if it doesn't help.")}
+          {alreadyPaid ? 'Already unlocked — no additional charge.' : (outbound?.footnote || "Print it. One time, no subscription. Money back within 30 days if it doesn't help.")}
         </p>
       </div>
 
@@ -597,7 +624,11 @@ export default function Step3FreeResults({
             },
             {
               title: 'Troubleshooting Guide',
-              desc: 'What to do when weight stalls, digestion changes, energy drops, or cravings spike after the first week.',
+              // The stall section is fat-loss only in the report, so only fat-loss
+              // readers are told about stalls (resolveGoal, same as the server).
+              desc: isFatLoss
+                ? 'What to do when weight stalls, digestion changes, energy drops, or cravings spike after the first week.'
+                : 'What to do when digestion changes, energy drops, or cravings spike after the first week.',
               icon: '🔧',
             },
             {
@@ -685,6 +716,7 @@ export default function Step3FreeResults({
                 'event_category': 'calculator',
                 'event_label': 'lock_overlay_clicked'
               })
+              if (checkoutBusy) return
               onUpgrade('meal_lock_overlay')
             }}
             style={{
@@ -696,9 +728,10 @@ export default function Step3FreeResults({
             <span style={{ fontSize: '28px', marginBottom: '8px' }}>🔒</span>
             <p style={{ color: '#ffd700', fontWeight: 600, fontSize: '16px', margin: 0 }}>Your full 30-day meal plan is ready</p>
             <p style={{ color: '#a3a3a3', fontSize: '13px', marginTop: '6px' }}>4 more {config.label.toLowerCase()} meals + snack timing + grocery lists — included in your plan</p>
-            <p style={{ color: 'rgba(245, 158, 11, 0.7)', fontSize: '12px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked — tap to continue' : '$29, download and keep it'}</p>
+            <p style={{ color: 'rgba(245, 158, 11, 0.7)', fontSize: '12px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked — tap to continue' : checkoutBusySurface === 'meal_lock_overlay' ? 'Opening secure checkout...' : '$29, download and keep it'}</p>
           </div>
         </div>
+        {checkoutError?.surface === 'meal_lock_overlay' && <div style={{ marginTop: '12px' }}>{checkoutFeedback('meal_lock_overlay', false)}</div>}
       </div>
 
       {/* ════════════════════════════════════════════
@@ -726,10 +759,10 @@ export default function Step3FreeResults({
             Built From Your Results
           </p>
           <p style={{ color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: '700', margin: '0 0 8px 0', textAlign: 'center', lineHeight: '1.25', letterSpacing: '-0.02em' }}>
-            A plan for all 30 days, including the stall.
+            {isFatLoss ? 'Know what to eat, and what to do if the scale stalls.' : 'Know what to eat for all 30 days.'}
           </p>
           <p style={{ color: 'rgba(244,228,212,0.6)', fontSize: '13.5px', textAlign: 'center', margin: '0 0 22px 0', ...bodyFont, lineHeight: '1.6' }}>
-            Most diets don't fall apart in week one. They fall apart when progress slows and nothing tells you what to do next. This plan is built from your numbers, and it includes that part.
+            Your plan is built from the answers you just gave. It lays out {config.final.mealsPhrase} for 30 days, writes your grocery lists, and {isFatLoss ? 'tells you what to check, in order, if your weight stops moving.' : 'gives you a simple way to track how you actually feel.'}
           </p>
 
           <div style={{ height: '1px', background: 'linear-gradient(90deg,transparent,rgba(255,215,0,0.3) 20%,rgba(255,215,0,0.3) 80%,transparent)', margin: '0 0 22px 0' }} />
@@ -739,19 +772,21 @@ export default function Step3FreeResults({
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
               <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
-                <strong style={{ color: '#f4e4d4' }}>Eat to your numbers.</strong> 30 days of {config.label.toLowerCase()} meals matched to your {macros.calories} calories and {macros.protein}g protein, with weekly grocery lists included.
+                <strong style={{ color: '#f4e4d4' }}>Eat to your numbers.</strong> 30 days of {config.final.mealsBullet} built around your {macros.protein}g protein target, with a grocery list for each week.
               </p>
             </div>
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
               <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
-                <strong style={{ color: '#f4e4d4' }}>Get through the stall.</strong> A troubleshooting guide for when weight loss slows, energy dips, or cravings come back, so one bad week doesn't undo the whole month.
+                {isFatLoss
+                  ? <><strong style={{ color: '#f4e4d4' }}>Get past a stall.</strong> Four things to check, in order, if your weight stops moving after week two, {config.final.stallTail}</>
+                  : <><strong style={{ color: '#f4e4d4' }}>Know what's normal.</strong> What people commonly report in each of the first four weeks, plus a 30-day tracker for energy, sleep and digestion.</>}
               </p>
             </div>
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
               <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
-                <strong style={{ color: '#f4e4d4' }}>Keep your doctor in the loop.</strong> A plain-language conversation guide, plus which labs to request now and again at an 8-week recheck.
+                <strong style={{ color: '#f4e4d4' }}>Keep your doctor in the loop.</strong> A conversation guide to take to your appointment, plus which labs to ask for now and again at 8 weeks.
               </p>
             </div>
           </div>
@@ -772,6 +807,8 @@ export default function Step3FreeResults({
               })
               onUpgrade('offer_final_card')
             }}
+            disabled={checkoutBusy}
+            aria-busy={checkoutBusySurface === 'offer_final_card'}
             style={{
               width: '100%',
               background: 'linear-gradient(135deg,#ffd700 0%,#f0c800 100%)',
@@ -786,11 +823,13 @@ export default function Step3FreeResults({
               transition: 'all 0.25s ease',
               marginBottom: '16px',
               letterSpacing: '0.01em',
-              boxShadow: '0 4px 20px rgba(255,215,0,0.2), inset 0 1px 0 rgba(255,255,255,0.12)'
+              boxShadow: '0 4px 20px rgba(255,215,0,0.2), inset 0 1px 0 rgba(255,255,255,0.12)',
+              opacity: checkoutBusy && checkoutBusySurface !== 'offer_final_card' ? 0.6 : 1,
             }}
           >
-            {alreadyPaid ? 'Continue to Your Health Profile →' : 'Get My 30-Day Plan for $29'}
+            {buttonLabel('offer_final_card', 'Get My 30-Day Plan for $29')}
           </button>
+          {checkoutFeedback('offer_final_card', true)}
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: '8px' }}>
             <span style={{ fontSize: '15px', flexShrink: 0, marginTop: '1px' }}>🛡️</span>

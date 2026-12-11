@@ -17,6 +17,11 @@ declare global {
   }
 }
 import StripePaymentModal from '../ui/StripePaymentModal'
+import { useDirectCheckout } from '../../hooks/useDirectCheckout'
+
+// Phase 1 (Brew + Gemini audit, 2026-12-11): the $29 buttons go straight to Stripe.
+// false restores the old payment window in one line (rollback switch).
+const DIRECT_CHECKOUT = true
 import { detectGoalConflict } from '../../../../api/goal-semantics.js'
 import ReportGeneratingScreen from '../ui/ReportGeneratingScreen'
 
@@ -169,6 +174,10 @@ export default function CalculatorApp({
   const [successScreenError, setSuccessScreenError] = useState<string | null>(null)
   const [isEmailingSent, setIsEmailingSent] = useState(false)
   const [isEmailingReport, setIsEmailingReport] = useState(false)
+  const checkout = useDirectCheckout({
+    email: email || (formData as any).email || '',
+    formData: formData as Record<string, any>,
+  })
 
   // Helper: Scroll to a specific anchor after React render settles.
   // Polls for the element instead of firing once on a blind timeout — the old
@@ -464,6 +473,10 @@ export default function CalculatorApp({
     // subscription across two different addresses. Still editable in the modal.
     if (!email && formData.email) {
       setEmail(formData.email)
+    }
+    if (DIRECT_CHECKOUT) {
+      checkout.startCheckout(surface)
+      return
     }
     setShowPaymentModal(true)
   }
@@ -1170,6 +1183,9 @@ export default function CalculatorApp({
             onUpgrade={handleUpgradeClick}
             onBack={() => handleStepContinue(2)}
             alreadyPaid={isPremium && !!stripeSessionId}
+            checkoutBusySurface={checkout.busySurface}
+            checkoutError={checkout.error}
+            couponNote={checkout.couponNote}
           />
         )
       case 4:
@@ -1217,6 +1233,11 @@ export default function CalculatorApp({
             >
               Upgrade Now
             </button>
+            {checkout.error?.surface === 'step4_locked_prompt' && (
+              <p role="alert" style={{ color: '#f5f5f5', marginTop: '16px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+                {checkout.error.text}
+              </p>
+            )}
           </div>
         )
       default:

@@ -1,18 +1,20 @@
 /**
- * Payment-modal dismissal guard (audit 2026-09-10, P0).
+ * Checkout-button guard (audit 2026-09-10, P0; rewritten for direct checkout 2026-12-11).
  *
- * The $29 payment modal was rendered inside <AnimatePresence>. Its exit
- * animation ran to opacity 0 but the node was never unmounted, leaving a
- * full-screen position:fixed overlay at z-index 10000 with pointer-events:auto.
- * The page looked normal and was completely dead: every tap landed on the
- * invisible overlay, including a second attempt to press the $29 CTA. A
- * customer who opened the offer, read it, and closed it to think could not buy
- * without reloading the page.
+ * History: the $29 payment window used to strand an invisible full-screen overlay
+ * after it was closed, so every tap landed on nothing. Phase 1 (2026-12-11) removed
+ * the window: the $29 buttons go straight to Stripe. What this guards now:
  *
- * This test drives the real funnel in a real browser and asserts that after
- * dismissal the CTA is the element that actually receives a click at its own
- * coordinates — hit-testing, not merely "the overlay looks gone".
+ *  1. No overlay ever opens on a $29 click (direct checkout is on).
+ *  2. When the server refuses (under 18, suppressed target, goal conflict) the
+ *     reason shows beside the button, nothing navigates, and the button is the
+ *     element that receives a real click at its own coordinates, three times over.
+ *  3. On a 390px phone the first $29 button sits within about one screen of the
+ *     top of the results (it was about two screens down before Phase 1).
+ *  4. Source guard: the old window, kept behind DIRECT_CHECKOUT for rollback, is
+ *     still rendered without <AnimatePresence> and with a stable key.
  *
+ * The worker is intercepted: nothing reaches the live API or Stripe.
  * Run: node tests/payment-modal-dismiss.test.mjs
  */
 import { chromium } from '@playwright/test';
@@ -58,7 +60,21 @@ function check(name, cond, detail = '') {
 }
 
 // Drive the calculator to the free-results screen.
-async function reachResults(page) {
+async function reachResults(page, state) {
+  await page.context().route((url) => !/^http:\/\/localhost:/.test(url.toString()), async (route) => {
+    const url = route.request().url();
+    if (url.includes('carnivore-report-api-production.iambrew.workers.dev')) {
+      const u = new URL(url);
+      const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+      if (u.pathname === '/create-checkout') {
+        state.checkouts++;
+        return json(422, { code: 'GOAL_CONFLICT_UNRESOLVED', message: 'Please confirm your main goal before checkout.' });
+      }
+      if (u.pathname === '/api/v1/calculator/session') return json(200, { session_token: 'test-token', token: 'test-token', session_id: 'test-session' });
+      return json(200, {});
+    }
+    return route.abort();
+  });
   await page.goto(`http://localhost:${PORT}/calculator.html?test=modal-dismiss`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#root #email', { timeout: 20000 });
 
@@ -116,47 +132,40 @@ async function reachResults(page) {
   await page.waitForFunction(() => /Your Personalized/.test(document.getElementById('root').innerText), null, { timeout: 20000 });
 }
 
-// One open -> close -> "can I still click the CTA?" cycle.
-async function cycle(page, via) {
-  await page.evaluate(() => {
-    const R = document.getElementById('root');
-    [...R.querySelectorAll('button')].find((b) => /Get My 30-Day Plan for \$29/.test(b.innerText)).click();
-  });
-  await page.waitForFunction(
-    () => [...document.querySelectorAll('body *')].some(
-      (e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).zIndex === '10000'
-    ), null, { timeout: 15000 }
-  );
-
-  const opened = true;
-  await page.evaluate((v) => {
-    const ov = [...document.querySelectorAll('body *')].find(
-      (e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).zIndex === '10000'
-    );
-    const btns = [...ov.querySelectorAll('button')];
-    const target = v === 'Cancel'
-      ? btns.find((b) => /Cancel/.test(b.innerText))
-      : btns.find((b) => b.innerText.trim() === '✕');
-    target.click();
-  }, via);
-  await page.waitForTimeout(1500);
-
+// One click -> refusal -> "can I still click the CTA?" cycle.
+async function cycle(page, state) {
+  const before = state.checkouts;
+  const cta = page.locator('#root button', { hasText: /Get My 30-Day Plan for \$29/ }).first();
+  await cta.scrollIntoViewIfNeeded();
+  await cta.click();
+  for (let i = 0; i < 40 && state.checkouts === before; i++) await page.waitForTimeout(100);
+  await page.waitForTimeout(400);
   return page.evaluate(() => {
     const R = document.getElementById('root');
-    const overlay = [...document.querySelectorAll('body *')].find(
-      (e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).zIndex === '10000'
-    );
-    const cta = [...R.querySelectorAll('button')].find((b) => /Get My 30-Day Plan for \$29/.test(b.innerText));
-    cta.scrollIntoView({ block: 'center' });
-    const r = cta.getBoundingClientRect();
+    // A blocking overlay: fixed and covering most of the screen (the old payment
+    // window was full-screen). Small fixed bars such as a cookie notice do not count.
+    const overlay = [...document.querySelectorAll('body *')].find((e) => {
+      if (getComputedStyle(e).position !== 'fixed') return false;
+      // Only the part on screen counts: the phone menu is fixed but parked off-screen.
+      const b = e.getBoundingClientRect();
+      const w = Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0));
+      const h = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0));
+      return w * h > 0.5 * innerWidth * innerHeight;
+    });
+    const btn = [...R.querySelectorAll('button')].find((b) => /Get My 30-Day Plan for \$29/.test(b.innerText));
+    const alert = btn && btn.parentElement.querySelector('[role="alert"]');
+    btn.scrollIntoView({ block: 'center' });
+    const r = btn.getBoundingClientRect();
     const hit = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
     return {
       overlayPresent: !!overlay,
-      overlayBlocksTap: overlay ? overlay.contains(hit) : false,
-      ctaReceivesClick: hit === cta,
+      alertText: alert ? alert.innerText : '',
+      ctaReceivesClick: hit === btn,
+      ctaEnabled: !btn.disabled,
       hitTag: hit ? hit.tagName : null,
+      url: location.href,
     };
-  }).then((res) => ({ ...res, opened, via }));
+  }).then((res) => ({ ...res, sent: state.checkouts - before }));
 }
 
 /**
@@ -213,22 +222,34 @@ await checkSources();
 const server = await startServer();
 const browser = await chromium.launch();
 
-console.log('\n=== Payment modal dismissal ===\n');
+console.log('\n=== Direct checkout buttons ===\n');
 
 for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
   const label = `${viewport.width}x${viewport.height}`;
   console.log(`Viewport ${label}`);
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
-  await reachResults(page);
+  const state = { checkouts: 0 };
+  await reachResults(page, state);
 
-  // Repeated cycles: the original defect left one dead overlay per dismissal.
-  for (const via of ['✕', 'Cancel', '✕']) {
-    const r = await cycle(page, via);
-    check(`${label}: modal opens (closed via ${via})`, r.opened);
-    check(`${label}: overlay unmounted after ${via}`, !r.overlayPresent);
-    check(`${label}: dismissed overlay does not swallow the tap (${via})`, !r.overlayBlocksTap);
-    check(`${label}: CTA receives the click after ${via}`, r.ctaReceivesClick, `hit=${r.hitTag}`);
+  if (viewport.width === 390) {
+    // Distance from the top of the results to the bottom of the first $29 button.
+    const gap = await page.evaluate(() => {
+      const top = document.getElementById('free-results').getBoundingClientRect().top;
+      const btn = [...document.querySelectorAll('#root button')].find((b) => /Get My 30-Day Plan for \$29/.test(b.innerText));
+      return Math.round(btn.getBoundingClientRect().bottom - top);
+    });
+    console.log(`  (first $29 button ends ${gap}px below the top of the results)`);
+    check(`${label}: first $29 button within about one phone screen of the results (${gap}px <= 1100)`, gap <= 1100);
+  }
+
+  for (let n = 1; n <= 3; n++) {
+    const r = await cycle(page, state);
+    check(`${label}: click ${n} sends exactly one checkout request`, r.sent === 1, `sent=${r.sent}`);
+    check(`${label}: click ${n} opens no overlay`, !r.overlayPresent);
+    check(`${label}: click ${n} refusal shown beside the button`, /confirm your main goal.*You have not been charged/s.test(r.alertText), r.alertText);
+    check(`${label}: click ${n} did not navigate`, /calculator\.html/.test(r.url), r.url);
+    check(`${label}: CTA enabled and receives the next click`, r.ctaEnabled && r.ctaReceivesClick, `hit=${r.hitTag}`);
   }
 
   await context.close();
@@ -242,4 +263,4 @@ if (failures > 0) {
   console.error(`\n${failures} FAILED\n`);
   process.exit(1);
 }
-console.log('All payment-modal dismissal assertions passed.\n');
+console.log('All checkout-button assertions passed.\n');
