@@ -146,7 +146,11 @@ const ackText = Object.values(acked.reports).join('\n');
   check('B', 'it comes before anything the model wrote', w >= 0 && w < r1.indexOf(COMPLIANT_AI));
   check('B', 'it is the first thing in the warning box',
     w >= 0 && r1.indexOf('Conditions you reported') > w);
-  check('B', 'all thirteen sections generate', Object.keys(acked.reports).length === 13);
+  // Twelve, not thirteen (Brew, 2026-12-12): calories are at maintenance for this
+  // reader, so the fat-loss stall section is withheld and the tracker becomes #12.
+  check('B', 'all twelve sections generate, stall section withheld at maintenance',
+    Object.keys(acked.reports).length === 12 && !/Stall-Breaker Protocol/.test(ackText)
+    && /^## Report #12: 30-Day Symptom/.test(acked.reports[12] || ''));
   check('B', 'Report #3 is a real meal calendar, not the notice',
     !(acked.reports[3] || '').includes(NOTICE_3) && /\bDay\s*1\b/i.test(acked.reports[3] || ''));
   check('B', 'Report #4 is a real grocery list, not the notice',
