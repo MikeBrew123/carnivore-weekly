@@ -1205,8 +1205,17 @@ export default function CalculatorApp({
             <p style={{ color: '#f5f5f5', marginBottom: '24px', fontSize: '18px', fontFamily: "'Merriweather', Georgia, serif" }}>
               Please upgrade to access the full health profile.
             </p>
+            {/* Same feedback as the Step 3 buttons: code note above, busy label,
+                refusal or error below (Gemini audit, 2026-12-12). */}
+            {checkout.couponNote && (
+              <p role="status" data-testid="coupon-note" style={{ color: '#f5f5f5', margin: '0 auto 16px', maxWidth: '520px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+                {checkout.couponNote.kind === 'saved' ? '✓ ' : ''}{checkout.couponNote.text}
+              </p>
+            )}
             <button
               onClick={() => handleUpgradeClick('step4_locked_prompt')}
+              disabled={!!checkout.busySurface}
+              aria-busy={checkout.busySurface === 'step4_locked_prompt'}
               style={{
                 backgroundColor: '#ffd700',
                 color: '#1a120b',
@@ -1231,7 +1240,7 @@ export default function CalculatorApp({
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              Upgrade Now
+              {checkout.busySurface === 'step4_locked_prompt' ? 'Opening secure checkout...' : 'Upgrade Now'}
             </button>
             {checkout.error?.surface === 'step4_locked_prompt' && (
               <p role="alert" style={{ color: '#f5f5f5', marginTop: '16px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>

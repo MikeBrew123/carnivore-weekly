@@ -247,7 +247,7 @@ for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }
     const r = await cycle(page, state);
     check(`${label}: click ${n} sends exactly one checkout request`, r.sent === 1, `sent=${r.sent}`);
     check(`${label}: click ${n} opens no overlay`, !r.overlayPresent);
-    check(`${label}: click ${n} refusal shown beside the button`, /confirm your main goal.*You have not been charged/s.test(r.alertText), r.alertText);
+    check(`${label}: click ${n} refusal shown beside the button`, /choose one main goal\. You have not been charged/.test(r.alertText), r.alertText);
     check(`${label}: click ${n} did not navigate`, /calculator\.html/.test(r.url), r.url);
     check(`${label}: CTA enabled and receives the next click`, r.ctaEnabled && r.ctaReceivesClick, `hit=${r.hitTag}`);
   }

@@ -96,7 +96,7 @@ const dietConfig: Record<string, {
       lose: { headline: 'Your keto fat-loss goal, planned meal by meal.', subline: 'Every keto meal for 30 days.' },
       other: { headline: 'Eat keto for your goal, meal by meal.', subline: 'Every keto meal for 30 days.' },
     },
-    final: { mealsPhrase: 'every keto meal', mealsBullet: 'keto meals', stallTail: 'including the hidden carbs that creep in.' },
+    final: { mealsPhrase: 'every keto meal', mealsBullet: 'keto meals', stallTail: 'before you change anything else.' },
   },
   'lowcarb': {
     label: 'Low Carb',
@@ -106,13 +106,13 @@ const dietConfig: Record<string, {
     },
     // Sarah's "inside your daily carb number" clause is left out until a generated
     // calendar is checked against the 20 g budget.
-    final: { mealsPhrase: 'every strict low-carb meal', mealsBullet: 'strict low-carb meals', stallTail: 'including the hidden carbs that creep in.' },
+    final: { mealsPhrase: 'every strict low-carb meal', mealsBullet: 'strict low-carb meals', stallTail: 'before you change anything else.' },
   },
   'pescatarian': {
     label: 'Pescatarian',
     bridge: {
-      lose: { headline: 'Your fat-loss goal, planned meal by meal.', subline: '30 days of fish and seafood meals.' },
-      other: { headline: 'Eat for your goal, fish and all.', subline: '30 days of fish and seafood meals.' },
+      lose: { headline: 'Your fat-loss goal, planned meal by meal.', subline: '30 days of pescatarian meals.' },
+      other: { headline: 'Eat for your goal, fish and all.', subline: '30 days of pescatarian meals.' },
       // PESCO_TO_PESCODIAL swaps in the sister-site card (PescoDial 7-day plan).
       outbound: PESCO_TO_PESCODIAL ? {
         label: 'Your Next 7 Days',
@@ -124,7 +124,7 @@ const dietConfig: Record<string, {
         footnote: 'PescoDial is our sister site. $29, one time, no subscription.',
       } : undefined,
     },
-    final: { mealsPhrase: 'every fish and seafood meal', mealsBullet: 'pescatarian meals', stallTail: 'before you change anything else.' },
+    final: { mealsPhrase: 'every pescatarian meal', mealsBullet: 'pescatarian meals', stallTail: 'before you change anything else.' },
   }
 }
 
@@ -349,27 +349,44 @@ export default function Step3FreeResults({
       : checkoutBusySurface === surface ? 'Opening secure checkout...'
       : idle
 
-  // Shown under a $29 button: the error for that button (refusal or failure), then
-  // the discount-code note. Both are role="status"/"alert" so screen readers hear them.
-  const checkoutFeedback = (surface: string, showCoupon: boolean) => {
+  // The discount-code note sits ABOVE each $29 button: its copy says "click below",
+  // and a saved-code price should be read before the click (Gemini audit, 2026-12-12).
+  const couponNoteView = () => {
+    if (alreadyPaid || !couponNote) return null
+    const note = couponNote
+    return (
+      <p role="status" data-testid="coupon-note" style={{ ...bodyFont, background: note.kind === 'saved' ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.12)', border: `1px solid ${note.kind === 'saved' ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.5)'}`, color: '#f4e4d4', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: '0 0 12px 0', textAlign: 'left' }}>
+        {note.kind === 'saved' ? '✓ ' : ''}{note.text}
+      </p>
+    )
+  }
+
+  // Shown under a $29 button: the error for that button (refusal or failure).
+  const checkoutFeedback = (surface: string) => {
     if (alreadyPaid) return null
     const err = checkoutError && checkoutError.surface === surface ? checkoutError.text : null
-    const note = showCoupon ? couponNote : null
-    if (!err && !note) return null
+    if (!err) return null
     return (
-      <div style={{ margin: '0 0 12px 0' }}>
-        {err && (
-          <p role="alert" style={{ ...bodyFont, background: 'rgba(220,38,38,0.12)', border: '1px solid rgba(248,113,113,0.5)', color: '#fde2e2', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: note ? '0 0 8px 0' : 0, textAlign: 'left' }}>
-            {err}
-          </p>
-        )}
-        {note && (
-          <p role="status" style={{ ...bodyFont, background: note.kind === 'saved' ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.12)', border: `1px solid ${note.kind === 'saved' ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.5)'}`, color: '#f4e4d4', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: 0, textAlign: 'left' }}>
-            {note.kind === 'saved' ? '✓ ' : ''}{note.text}
-          </p>
-        )}
-      </div>
+      <p role="alert" style={{ ...bodyFont, background: 'rgba(220,38,38,0.12)', border: '1px solid rgba(248,113,113,0.5)', color: '#fde2e2', borderRadius: '8px', padding: '10px 12px', fontSize: '15px', lineHeight: '1.5', margin: '0 0 12px 0', textAlign: 'left' }}>
+        {err}
+      </p>
     )
+  }
+
+  // The blurred meals used to start checkout on a tap. Now a tap scrolls to the
+  // final $29 card, so nobody lands in Stripe by touching a preview, and an expired
+  // code is reported where its note can be read (Gemini audit, 2026-12-12).
+  const scrollToFinalCard = () => {
+    const el = finalCardRef.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY - 16
+    window.scrollTo({ top, behavior: 'smooth' })
+    const startY = window.scrollY
+    setTimeout(() => {
+      if (Math.abs(window.scrollY - startY) < 4 && Math.abs(el.getBoundingClientRect().top - 16) > 8) {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'auto' })
+      }
+    }, 700)
   }
 
   const summaryParts = [
@@ -511,6 +528,7 @@ export default function Step3FreeResults({
           ))}
         </div>
 
+        {!outbound && couponNoteView()}
         <button
           onClick={() => {
             // Fires ONLY from the bridge card's primary CTA. The two other controls that call
@@ -560,7 +578,7 @@ export default function Step3FreeResults({
         >
           {buttonLabel('offer_bridge', outbound?.button || 'Get My 30-Day Plan for $29')}
         </button>
-        {checkoutFeedback('offer_bridge', !outbound)}
+        {checkoutFeedback('offer_bridge')}
         {/* Trust and support lines on the $29 cards: 15px at 0.6 opacity, the same
             colour as each card's body copy (about 5.9:1 here). They were 12px at 0.4
             (about 3.3:1), readable pitch, unreadable reassurance (mobile audit 2026-09-10). */}
@@ -716,9 +734,12 @@ export default function Step3FreeResults({
                 'event_category': 'calculator',
                 'event_label': 'lock_overlay_clicked'
               })
-              if (checkoutBusy) return
-              onUpgrade('meal_lock_overlay')
+              // A buyer coming back still goes straight on to the health profile.
+              if (alreadyPaid) { onUpgrade('meal_lock_overlay'); return }
+              scrollToFinalCard()
             }}
+            role="button"
+            aria-label="See what is included in your 30-day plan"
             style={{
               position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -727,11 +748,12 @@ export default function Step3FreeResults({
           >
             <span style={{ fontSize: '28px', marginBottom: '8px' }}>🔒</span>
             <p style={{ color: '#ffd700', fontWeight: 600, fontSize: '16px', margin: 0 }}>Your full 30-day meal plan is ready</p>
-            <p style={{ color: '#a3a3a3', fontSize: '13px', marginTop: '6px' }}>4 more {config.label.toLowerCase()} meals + snack timing + grocery lists — included in your plan</p>
-            <p style={{ color: 'rgba(245, 158, 11, 0.7)', fontSize: '12px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked — tap to continue' : checkoutBusySurface === 'meal_lock_overlay' ? 'Opening secure checkout...' : '$29, download and keep it'}</p>
+            {/* Was "4 more meals + snack timing...", which undersold a 30-day plan and
+                was not always 4 (Gemini audit, 2026-12-12). */}
+            <p style={{ color: '#a3a3a3', fontSize: '13px', marginTop: '6px' }}>Every meal for 30 days, plus weekly grocery lists</p>
+            <p style={{ color: 'rgba(245, 158, 11, 0.7)', fontSize: '12px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked, tap to continue' : 'Tap to see everything in your plan'}</p>
           </div>
         </div>
-        {checkoutError?.surface === 'meal_lock_overlay' && <div style={{ marginTop: '12px' }}>{checkoutFeedback('meal_lock_overlay', false)}</div>}
       </div>
 
       {/* ════════════════════════════════════════════
@@ -797,6 +819,7 @@ export default function Step3FreeResults({
             <p style={{ color: 'rgba(244,228,212,0.6)', fontSize: '15px', lineHeight: '1.6', margin: 0, ...bodyFont }}>{alreadyPaid ? 'Your purchase covers this — continue below.' : 'No subscription · 30-day money-back guarantee'}</p>
           </div>
 
+          {couponNoteView()}
           <button
             className="cw-upgrade-btn"
             onClick={() => {
@@ -829,7 +852,7 @@ export default function Step3FreeResults({
           >
             {buttonLabel('offer_final_card', 'Get My 30-Day Plan for $29')}
           </button>
-          {checkoutFeedback('offer_final_card', true)}
+          {checkoutFeedback('offer_final_card')}
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: '8px' }}>
             <span style={{ fontSize: '15px', flexShrink: 0, marginTop: '1px' }}>🛡️</span>

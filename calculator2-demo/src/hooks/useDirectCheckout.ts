@@ -26,12 +26,18 @@ const REDIRECT_FALLBACK_MS = 400
 
 export const CHECKOUT_COPY = {
   savedCode: 'Your discount code is saved and will apply at checkout.',
+  savedWithPrice: (code: string, cents: number) =>
+    `Your discount code (${code}) is saved. Your price at checkout is $${(cents / 100).toFixed(2)}.`,
   expiredTimed: 'That 48-hour code has expired. Click below to continue at the regular $29 price.',
   expiredOther: 'That discount code is no longer valid. Click below to continue at the regular $29 price.',
   under18: 'This calculator is designed for adults 18 and over, so this plan is not available. You have not been charged.',
-  suppressed: 'We cannot build a self-guided plan from these numbers. Your estimated maintenance '
-    + 'calories are at or below the lower limit we use for automated plans, so this needs '
-    + 'a dietitian or your doctor rather than this calculator. You have not been charged.',
+  // Plain-English wording (Gemini audit, 2026-12-12). The server still decides.
+  suppressed: 'Your daily calorie estimate is too low for a self-guided plan to be safe, so we '
+    + 'recommend working with your doctor or a dietitian instead. You have not been charged.',
+  // The server's GOAL_CONFLICT_UNRESOLVED message is written for logs, not readers.
+  goalConflict: 'Your main goal and the other reasons you picked point in different directions, '
+    + 'so we cannot set your calorie target yet. Use "Start over" or "go back and edit" at the top '
+    + 'of your results to choose one main goal. You have not been charged.',
   generic: 'We could not start checkout just now. Please try again in a moment. You have not been charged.',
 }
 
@@ -98,9 +104,13 @@ export function useDirectCheckout(opts: { email: string; formData: Record<string
       if (r === null) {
         clearStoredCoupon()
         setCouponNote({ kind: 'expired', text: isTimedCode(code) ? CHECKOUT_COPY.expiredTimed : CHECKOUT_COPY.expiredOther })
-      } else {
-        // Unreachable: keep the code and the promise; the click re-checks it.
+      } else if (r === 'unreachable') {
+        // Keep the code and the promise; the click re-checks it. No price shown,
+        // because we do not know it.
         setCouponNote({ kind: 'saved', text: CHECKOUT_COPY.savedCode })
+      } else {
+        // Show the real price so a discounted reader is not put off by "for $29".
+        setCouponNote({ kind: 'saved', text: CHECKOUT_COPY.savedWithPrice(r.code, discounted(r)) })
       }
     })
     return () => { live = false }
@@ -162,6 +172,7 @@ export function useDirectCheckout(opts: { email: string; formData: Record<string
         const body = await res.json().catch(() => ({} as any))
         const text = body.code === 'UNDER_18_NOT_SUPPORTED' ? CHECKOUT_COPY.under18
           : body.code === 'CALORIE_TARGET_SUPPRESSED' ? CHECKOUT_COPY.suppressed
+          : body.code === 'GOAL_CONFLICT_UNRESOLVED' ? CHECKOUT_COPY.goalConflict
           : (res.status === 422 || res.status === 409) && body.message ? `${body.message} You have not been charged.`
           : CHECKOUT_COPY.generic
         setError({ surface, text })
@@ -176,9 +187,12 @@ export function useDirectCheckout(opts: { email: string; formData: Record<string
         stop()
         return
       }
-      // Read back by the purchase event after Stripe returns the reader.
-      localStorage.setItem('amountPaidCents', String(finalPrice))
-      sendBeginCheckout(finalPrice, coupon?.code || null, () => { window.location.href = target })
+      // Read back by the purchase event after Stripe returns the reader. Stripe's own
+      // total wins: when /validate-coupon was unreachable the code went to Stripe with
+      // an unknown discount, so finalPrice would wrongly record $29.
+      const chargedCents = typeof data.amount === 'number' ? data.amount : finalPrice
+      localStorage.setItem('amountPaidCents', String(chargedCents))
+      sendBeginCheckout(chargedCents, coupon?.code || null, () => { window.location.href = target })
     } catch {
       setError({ surface, text: CHECKOUT_COPY.generic })
       stop()
