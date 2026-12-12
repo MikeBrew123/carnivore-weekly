@@ -115,19 +115,8 @@ export default function Step4HealthProfile({
 
   return (
     <div className="space-y-8">
-      {/* Price + value callout */}
-      <div style={{ background: '#1a120b', borderRadius: '10px', padding: '20px 24px', border: '1px solid #ffd700' }}>
-        <p style={{ color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 'bold', margin: '0 0 10px 0' }}>
-          You're one step away — $29 unlocks your full protocol
-        </p>
-        <ul style={{ margin: 0, paddingLeft: '18px', color: '#f4e4d4', fontSize: '14px', lineHeight: '1.8' }}>
-          <li>30-day meal plan matched to your exact macros</li>
-          <li>Doctor conversation script for your next bloodwork appointment</li>
-          <li>Week-by-week adaptation guide + plateau protocol</li>
-        </ul>
-        <p style={{ color: '#a89080', fontSize: '13px', margin: '10px 0 0 0' }}>30-day money-back guarantee. No questions asked.</p>
-      </div>
-
+      {/* The "$29 unlocks your full protocol" callout was removed 2026-12-11 (Brew):
+          this step renders only for buyers who have already paid. */}
       <div>
         <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#d4a574', marginBottom: '8px', fontFamily: "'Playfair Display', Georgia, serif" }}>
           Tell us more about you
