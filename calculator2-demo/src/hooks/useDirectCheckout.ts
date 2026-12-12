@@ -32,12 +32,13 @@ export const CHECKOUT_COPY = {
   expiredOther: 'That discount code is no longer valid. Click below to continue at the regular $29 price.',
   under18: 'This calculator is designed for adults 18 and over, so this plan is not available. You have not been charged.',
   // Plain-English wording (Gemini audit, 2026-12-12). The server still decides.
-  suppressed: 'Your daily calorie estimate is too low for a self-guided plan to be safe, so we '
-    + 'recommend working with your doctor or a dietitian instead. You have not been charged.',
+  // Sarah's final wording, 2026-12-12.
+  suppressed: 'Your daily calorie estimate is too low for a self-guided plan to be safe. '
+    + 'Please work with your doctor or a dietitian instead. You have not been charged.',
   // The server's GOAL_CONFLICT_UNRESOLVED message is written for logs, not readers.
-  goalConflict: 'Your main goal and the other reasons you picked point in different directions, '
-    + 'so we cannot set your calorie target yet. Use "Start over" or "go back and edit" at the top '
-    + 'of your results to choose one main goal. You have not been charged.',
+  goalConflict: 'Your main goal and the other reasons you picked don\'t match, so we can\'t set '
+    + 'your calorie target yet. Tap "Start over" or "go back and edit" at the top of your results '
+    + 'and pick one main goal. You have not been charged.',
   generic: 'We could not start checkout just now. Please try again in a moment. You have not been charged.',
 }
 

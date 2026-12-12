@@ -328,8 +328,8 @@ for (const [id, param, expectCode] of [['E1', 'ETSY50', 'ETSY50'], ['E2', 'etsy5
 // R1-R3: refusals show beside the button; nothing navigates; button works again
 for (const [id, code, message, expect] of [
   ['R1', 'UNDER_18_NOT_SUPPORTED', 'This calculator is designed for adults 18 and over.', /designed for adults 18 and over, so this plan is not available\. You have not been charged\./],
-  ['R2', 'CALORIE_TARGET_SUPPRESSED', 'x', /Your daily calorie estimate is too low for a self-guided plan to be safe, so we recommend working with your doctor or a dietitian instead\. You have not been charged\./],
-  ['R3', 'GOAL_CONFLICT_UNRESOLVED', 'The primary goal is "Maintain", which sets the calorie target to ...', /point in different directions.*"Start over" or "go back and edit".*You have not been charged\./s],
+  ['R2', 'CALORIE_TARGET_SUPPRESSED', 'x', /Your daily calorie estimate is too low for a self-guided plan to be safe\. Please work with your doctor or a dietitian instead\. You have not been charged\./],
+  ['R3', 'GOAL_CONFLICT_UNRESOLVED', 'The primary goal is "Maintain", which sets the calorie target to ...', /don.t match, so we can.t set your calorie target yet.*"Start over" or "go back and edit".*You have not been charged\./s],
 ]) {
   const s = await newSession({ checkoutReply: () => [422, { code, message }] });
   await walk(s.page, '');
