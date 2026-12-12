@@ -2833,3 +2833,4 @@ Brew also approved (chat, 2026-12-11 15:52) deleting the '$29 unlocks your full 
 - Recorded purchase value uses Stripe's own total, so an unreachable code check no longer records $29 for a discounted sale.
 - Report check: the report's "hidden carbs" stall step and restaurant guide are carnivore content for Keto and Low Carb readers, so the Keto/Low Carb cards no longer promise "hidden carbs"; Pescatarian cards say "pescatarian meals" (the plan includes eggs and butter). Report-side fixes are a separate worker change under the paid-report rule.
 - Copy changes listed in PR 203 for Brew's OK before the Dec 19 merge.
+- Brew approved Sarah's final wording in chat, 2026-12-12 12:38. Sarah kept 5 of the 7 strings and rewrote the two refusal messages (calorie estimate too low; main goal and other reasons don't match, with "Start over"). PR 203 merges Dec 19 after a green CI run and the Dec 18 search baseline re-pull.
