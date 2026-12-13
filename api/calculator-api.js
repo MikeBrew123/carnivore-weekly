@@ -4629,8 +4629,16 @@ async function generateAllReports(data, apiKey) {
     // guidance nobody reviewed, so the section is omitted and the tracker moves up to
     // take its number. Renumbering is safe because nothing cross-references #12 or
     // #13; the only inline reference in any template points at Report #10.
+    //
+    // MAINTENANCE BY MEDICAL CONTEXT TOO (Brew, 2026-12-12). A fat-loss reader whose
+    // calories applyCalorieGuidance() moved to maintenance (any declared medicine, a
+    // heart or blood-pressure condition, kidney disease, pregnancy) was still told to
+    // cut added fat by 20% and dairy by 50%, which rebuilds the deficit the report
+    // removed for them. Gated on the same blunt signal that moved their calories,
+    // never on a keyword list, and suppressed exactly like a non-loss goal.
     const goalKey = resolveGoal(data).key;
-    if (goalKey === 'lose') {
+    const calorieGuidance = deriveMedicalContext(data).calorieGuidance;
+    if (goalKey === 'lose' && calorieGuidance === 'normal') {
       console.log('>>> Section 12: Stall Breaker - STARTING');
       reports[12] = await loadAndCustomizeTemplate('stallBreaker', data);
       console.log('<<< Section 12: Stall Breaker - DONE, length:', reports[12]?.length || 'NULL');
@@ -4639,7 +4647,7 @@ async function generateAllReports(data, apiKey) {
       reports[13] = await loadAndCustomizeTemplate('tracker', data);
       console.log('<<< Section 13: Progress Tracker - DONE, length:', reports[13]?.length || 'NULL');
     } else {
-      console.log(`>>> Section 12: Stall Breaker SUPPRESSED (goal=${goalKey}); tracker renumbered to #12`);
+      console.log(`>>> Section 12: Stall Breaker SUPPRESSED (goal=${goalKey}, calorieGuidance=${calorieGuidance}); tracker renumbered to #12`);
       const tracker = await loadAndCustomizeTemplate('tracker', data);
       const renumbered = tracker.replace('## Report #13:', '## Report #12:');
       if (renumbered === tracker) {
@@ -5102,6 +5110,140 @@ function buildObstacleProtocolPrompt(data) {
 // 11. TEMPLATE LOADER
 // ============================================================================
 
+// ============================================================================
+// KETO AND LOW CARB COPY FOR REPORTS #7 AND #12 (2026-12-12)
+// ============================================================================
+//
+// Until 2026-12-12 the restaurant guide and the stall section had two branches,
+// pescatarian and "everything else", so a Keto or Low Carb buyer was told to order
+// three beef patties, pack beef jerky, "Trust Carnivore" and "Don't add carbs", and the
+// stall section's hidden-carb check only looked at processed meat labels. Found by an
+// outside audit of the sales cards (PR 203), which promised keto readers help with
+// hidden carbs the report never gave.
+//
+// Wording is Sarah's (writer agent, 2026-12-12). No new numbers: the only reference
+// point is the reader's own carb figure on page one. The sugar-alcohol clause is
+// supported by doi:10.38212/2224-6614.3107 (polyols are partially digested) and
+// doi:10.2337/diacare.13.7.733 (a maltitol-based sweetener still raised glucose).
+//
+// Packing items carry an allergen tag. A tagged item is dropped, never swapped, when
+// the reader's allergies or avoid-list name it, and order lines that use eggs have
+// Sarah's own egg-free line for an egg allergy.
+const KETO_LOWCARB_COPY = {
+  keto: {
+    rule3Heading: 'Protein and Green Vegetables',
+    rule3Line: 'A plain steak, chicken breast or piece of grilled fish with butter and a side of broccoli or salad is on almost every menu.',
+    steakhouse: { order: 'Steak or grilled fish + butter + green vegetable or side salad', ask: 'Cooked in butter, no glaze or steak sauce, oil and vinegar on the side' },
+    diner: {
+      order: 'Eggs any style + bacon or sausage + sliced tomatoes instead of toast',
+      ask: "No toast, no hash browns, and please don't add pancake batter to the omelet",
+      eggFreeOrder: 'Burger patty or ham steak + bacon + side salad',
+      eggFreeAsk: 'No bun, no toast, no hash browns, dressing on the side',
+    },
+    mexican: { order: 'Steak or chicken fajitas + guacamole + sour cream', ask: 'No tortillas, no rice or beans, and can the meat skip the sweet marinade?' },
+    asian: { order: 'Grilled or steamed meat or fish + steamed vegetables', ask: 'Nothing breaded, sauce on the side, no sweet glaze or thick brown sauce' },
+    mcdonalds: 'Double Quarter Pounder with Cheese, no bun, no ketchup, extra pickles and mustard',
+    wendys: 'Baconator, no bun, no ketchup, keep the mayo',
+    wendysEggFree: 'Baconator, no bun, no ketchup, no mayo, add mustard and pickles',
+    chipotle: 'Salad bowl with steak or chicken, fajita vegetables, cheese, sour cream, guacamole and salsa verde. No rice, no beans, no corn salsa, and skip the vinaigrette because it is sweetened.',
+    tacoBell: "A bowl with steak or chicken, no rice, no beans, extra lettuce, cheese, guacamole and sour cream. Skip the red and creamy sauces unless you've checked them.",
+    packing: [
+      ['Beef jerky or meat sticks, unsweetened (read the label, many brands add sugar)'],
+      ['Single-serve olive packs'],
+      ['Hard cheese, like aged cheddar or parmesan, in small portions', 'dairy'],
+      ['Hard-boiled eggs in a small cooler bag', 'eggs'],
+      ['Tuna pouches with a fork in your bag', 'tuna'],
+      ['Nuts like macadamias or pecans, portioned into small bags before you leave', 'nuts'],
+    ],
+    diningClose: 'Most restaurant carbs hide in the sauce, not the steak. When you\'re not sure, ask for it on the side, and ask the server one plain question: "Is there any sugar, flour or cornstarch in this?"',
+    stallChecks: [
+      ['Real Stall or Normal Fluctuation?', 'Has the scale truly not moved for 7+ days? Have you stayed within your daily carb number from page one of this report every day, including weekends and meals out? Are you drinking enough water and getting your electrolytes? Weight moves up and down with water, salt and sleep. Wait 10-14 days before making changes.'],
+      ['Carbs Hiding in Sauces, Dressings and Condiments', "These add up quietly. Ketchup, barbecue sauce, teriyaki, honey mustard, sweet chili sauce, bottled dressings and most marinades carry sugar, and many restaurant sauces are thickened with flour or cornstarch. Write down every sauce, dressing and condiment for 3 days, including restaurant meals. Then read the labels on what's in your fridge, or ask at the restaurant. Plain mustard, hot sauce, olive oil, vinegar, butter, salt and herbs are the easy ones to keep."],
+      ['"Keto" and "Sugar-Free" Products', "A product labelled keto is still a processed food with a marketing label. Chips, crackers, bars, cookies and fat bombs sold as keto are the first thing to stop while you're stalled. Here's why. \"Net carbs\" is the company's own math, usually total carbs minus fiber and minus sugar alcohols. It is not an official label term, and some sugar alcohols, maltitol especially, are partly absorbed, so the net carb number on the front can be lower than what your body actually gets. Read the total carbs on the back, check the serving size, and be honest about how many servings you eat. For some people, sweeteners, including stevia, erythritol and maltitol, also keep cravings going even when the carb count looks small. You don't need a better substitute. A proper meal with enough protein, a little salt and some time is what quiets a craving."],
+      ['Nut, Cheese and Cream Creep', "Each one is small. Together they are not. A handful of almonds becomes three, a spoon of peanut butter becomes a few from the jar, a splash of cream becomes a pour, and cheese shows up at every meal. Nuts and nut butters carry more carbs than most people expect, and they are easy to eat without noticing. Track every handful, spoonful and splash for 3 days. Then trim these extras first, before you shrink your actual meals. If you've been adding fat to hit a number, let the fat that comes with your meat, fish and eggs do most of the work instead."],
+    ],
+    stallClose: "Don't quit {{diet}} • Stay within your daily carb number and check the extras before you cut your meals • Stalls happen, and they usually pass",
+  },
+  lowcarb: {
+    rule3Heading: 'Protein and Vegetables, Then One Small Starch',
+    rule3Line: 'Build the plate around meat or fish and vegetables, then choose one small starchy side if it fits your daily carb number from page one of this report.',
+    steakhouse: { order: 'Steak or grilled fish + butter + vegetable + a small baked potato or a few bites of the starch side', ask: 'Cooked in butter, sauce and dressing on the side, and you can skip the bread basket' },
+    diner: {
+      order: 'Veggie omelet + bacon + one slice of toast or a small side of home fries',
+      ask: "Just one slice of toast, and please don't add pancake batter to the omelet",
+      eggFreeOrder: 'Burger patty with lettuce and tomato + side salad + a small side of home fries',
+      eggFreeAsk: 'No bun, dressing on the side, just a small scoop of home fries',
+    },
+    mexican: { order: 'Steak or chicken fajitas + guacamole + a small scoop of black beans', ask: 'Corn tortillas instead of flour, no rice, and no chips basket for me' },
+    asian: { order: 'Grilled or stir-fried meat or fish + vegetables + a small scoop of steamed rice', ask: 'Nothing breaded, no sweet-and-sour, sauce on the side please' },
+    mcdonalds: 'Quarter Pounder with Cheese, eaten open-faced with half the bun, no ketchup',
+    wendys: "Dave's Single, no ketchup, keep the mayo, with a side salad instead of fries",
+    wendysEggFree: "Dave's Single, no ketchup, no mayo, add mustard, with a side salad instead of fries",
+    chipotle: 'Burrito bowl with steak or chicken, fajita vegetables, a small scoop of black beans or rice (pick one), salsa, cheese and guacamole. Skip the tortilla and the vinaigrette.',
+    tacoBell: 'Crunchy tacos with steak or chicken, or a bowl with a small scoop of beans and no rice. Go easy on the creamy and sweet sauces.',
+    packing: [
+      ['Beef jerky or meat sticks, low sugar (read the label, some are close to candy)'],
+      ['Cut vegetables like snap peas, cucumber and bell pepper'],
+      ['Cheese sticks or small portions of hard cheese', 'dairy'],
+      ['Hard-boiled eggs in a small cooler bag', 'eggs'],
+      ['Tuna pouches with a fork in your bag', 'tuna'],
+      ['Mixed nuts, portioned into small bags before you leave', 'nuts'],
+    ],
+    diningClose: "Low carb gives you room at a restaurant, so spend it on purpose. Pick your one starch, then ask for sauces and dressings on the side so the hidden carbs don't spend it for you.",
+    stallChecks: [
+      ['Real Stall or Normal Fluctuation?', 'Has the scale truly not moved for 7+ days? Have you stayed within your daily carb number from page one of this report most days, including weekends and meals out? Are you drinking enough water and getting your electrolytes? Weight moves up and down with water, salt and sleep. Wait 10-14 days before making changes.'],
+      ['Portion Creep', 'Low carb leaves room for some starch, and that room tends to grow. The small scoop of rice becomes a bowl. One slice of toast becomes two, and then a sandwich at lunch too. A handful of nuts becomes a few, and a spoon of peanut butter becomes a few from the jar. For 3 days, write down every starchy side, piece of bread, piece of fruit, handful of nuts and spoon of nut butter. Then add them up against your daily carb number from page one of this report. Most people find the gap right here.'],
+      ['Carbs Hiding in Sauces, Dressings and Condiments', 'Ketchup, barbecue sauce, teriyaki, honey mustard, sweet chili sauce, bottled dressings and most marinades carry sugar, and many restaurant sauces are thickened with flour or cornstarch. Flavored yogurt and coffee shop drinks belong on this list too. Write them down for the same 3 days and read the labels, or ask at the restaurant. Mustard, hot sauce, salsa, olive oil, vinegar, butter and herbs are the easy ones to keep.'],
+      ['"Low Carb", "Sugar-Free" and "Net Carb" Labels', "A \"low carb\" bar or \"sugar-free\" product is still a processed food with a marketing label. \"Net carbs\" is the company's own math, usually total carbs minus fiber and minus sugar alcohols. It is not an official label term, and some sugar alcohols, maltitol especially, are partly absorbed, so the net carb number on the front can be lower than what your body actually gets. Read the total carbs on the back and check the serving size. For some people, sweeteners, including stevia, erythritol and maltitol, also keep cravings going, so these products are worth stopping while you're stalled rather than swapping for another brand. A proper meal with enough protein, a little salt and some time is what quiets a craving."],
+    ],
+    stallClose: "Don't quit • Don't drop whole food groups in frustration • Check your portions against your daily carb number, then give it time. Stalls happen, and they usually pass",
+  },
+};
+
+/**
+ * 'keto' | 'lowcarb' | null. Resolved through the diet profiles so 'Low Carb',
+ * 'low-carb' and 'lowcarb' all land on the same copy. PescoDial's keto styles never
+ * reach here (they have their own report) and resolve to their own keys anyway.
+ */
+function ketoLowCarbKey(data) {
+  // dietProfile first: buildReportData() sets selectedProtocol to the content FAMILY,
+  // which is 'Keto' for a Low Carb reader too, so it cannot tell the two apart.
+  const key = (data && data.dietProfile && data.dietProfile.key)
+    || resolveDietProfile(data && data.selectedProtocol).key;
+  return key === 'keto' || key === 'lowcarb' ? key : null;
+}
+
+/** Which allergen tags the reader's allergies or avoid-list rule out. Fails toward dropping. */
+function blockedFoodTags(data) {
+  const text = `${data.allergies || ''} ${data.avoidFoods || ''}`.toLowerCase();
+  return {
+    eggs: /\begg/.test(text),
+    dairy: /dairy|milk|lactose|casein|cheese/.test(text),
+    nuts: /nut/.test(text),
+    tuna: /tuna|fish|seafood/.test(text),
+  };
+}
+
+function buildKetoLowCarbRestaurant(copy, data) {
+  const blocked = blockedFoodTags(data);
+  const noEggs = blocked.eggs;
+  const packing = copy.packing
+    .filter(([, tag]) => !tag || !blocked[tag])
+    .map(([item]) => `* [ ] ${item}`)
+    .join('\n');
+  const dinerOrder = noEggs ? copy.diner.eggFreeOrder : copy.diner.order;
+  const dinerAsk = noEggs ? copy.diner.eggFreeAsk : copy.diner.ask;
+  const wendys = noEggs ? copy.wendysEggFree : copy.wendys;
+  return `## Report #7: Dining Out & Travel Survival Guide\n\n*For {{firstName}} navigating the world on {{diet}}*\n\n## The Three Golden Rules\n\n### Rule #1: Be "That Person"\n- Your health comes first. Do not apologize for your dietary needs.\n\n### Rule #2: Beware the Seed Oils\n- Always ask: "What fat do you use for cooking?" Request butter, ghee, or olive oil.\n\n### Rule #3: When in Doubt, Order ${copy.rule3Heading}\n- ${copy.rule3Line}\n\n## Restaurant Strategy by Cuisine\n\n### Steakhouse / Seafood Restaurant\n- Order: ${copy.steakhouse.order}\n- Customization: "${copy.steakhouse.ask}"\n\n### Diner\n- Order: ${dinerOrder}\n- Customization: "${dinerAsk}"\n\n### Mexican\n- Order: ${copy.mexican.order}\n- Customization: "${copy.mexican.ask}"\n\n### Asian\n- Order: ${copy.asian.order}\n- Customization: "${copy.asian.ask}"\n\n## Fast Food Emergency Menu\n\n**McDonald's:** ${copy.mcdonalds}\n**Wendy's:** ${wendys}\n**Chipotle:** ${copy.chipotle}\n**Taco Bell:** ${copy.tacoBell}\n\n## Travel Packing\n${packing}\n\n${copy.diningClose}\n\n**Remember: Own your choices. Your health comes first.** 🍽️`;
+}
+
+function buildKetoLowCarbStallBreaker(copy) {
+  const checks = copy.stallChecks
+    .map(([title, body], i) => `### ${i + 1}. ${title}\n${body}`)
+    .join('\n\n');
+  return `## Report #12: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n${checks}\n\n## Keep Going\n\n${copy.stallClose}`;
+}
+
 /**
  * Get template content (stub - will be embedded or fetched)
  */
@@ -5155,6 +5297,8 @@ function getTemplateContent(templateName, dietOrData) {
 
     // Report #7: Restaurant & Travel Guide - DIET-AWARE
     restaurant: (() => {
+      const klKey = ketoLowCarbKey(data);
+      if (klKey) return buildKetoLowCarbRestaurant(KETO_LOWCARB_COPY[klKey], data);
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const hasEggAllergy = (data.allergies || '').toLowerCase().includes('egg');
       const hasShellfishAllergy = (data.allergies || '').toLowerCase().includes('shellfish');
@@ -5190,7 +5334,7 @@ function getTemplateContent(templateName, dietOrData) {
         travelItems.push('Salt packets');
         travelPacking = travelItems.map(item => `* [ ] ${item}`).join('\n');
       } else {
-        // Carnivore/Lion/Keto: Beef, meat-based options
+        // Carnivore/Lion: Beef, meat-based options (Keto and Low Carb returned above)
         dinerOrder = hasEggAllergy ? 'Burger (no bun) + bacon + extra patty' : 'Burger (no bun) + eggs + bacon';
         mcdonaldsOrder = hasEggAllergy ? '3x Beef Patties + cheese (no bun) + bacon' : '3x Beef Patties + cheese (no bun) + eggs + bacon';
         wendysOrder = "Dave's Single (no bun) + extra beef";
@@ -5220,6 +5364,8 @@ function getTemplateContent(templateName, dietOrData) {
     timeline: `## Report #11: The Adaptation Timeline\n\n*What people commonly report, week by week, on {{diet}}*\n\n## Week 1: Starting Out\n\n**Days 1-3:** Some early weight loss is mostly water, and that part is common. How you feel in these first days varies a lot from person to person.\n\n**Days 4-7:** Some people hit a rough patch in the first week. Others barely notice one. Both are normal.\n\n**Action:** Eat normally and stay hydrated. For electrolytes, follow Report #10, the section that knows what you told us about your health.\n\n## Week 2: The Adjustment Window\n\n**Days 8-10:** If you're going to feel off, this is a stretch where people often report it.\n\n**Days 11-14:** Some people start to feel steadier here. Others need longer, and that's not a sign you're doing it wrong.\n\n**Action:** Keep meals simple and keep following Report #10. Write down how you actually feel each day in Report #12, your 30-Day Symptom and Progress Tracker. If you feel genuinely unwell, that's a conversation with your doctor, not something to wait out.\n\n## Week 3: Checking In\n\n**Days 15-21:** Some people report things like steadier energy or hunger that's easier to predict by now. Plenty of people don't notice much yet.\n\n**Action:** Keep logging in your tracker. What you write down is more reliable than what you remember.\n\n## Week 4: Taking Stock\n\n**Days 22-30:** Some people say {{diet}} feels routine by this point. For others it still takes planning, and that's a normal place to be at day 30.\n\n**Action:** Read back through your tracker and see what actually changed for you.\n\n**Adaptation isn't a schedule. This is a rough map of what people commonly report, and your own notes in Report #12 are the only version that's about you.**`,
 
     stallBreaker: (() => {
+      const klKey = ketoLowCarbKey(data);
+      if (klKey) return buildKetoLowCarbStallBreaker(KETO_LOWCARB_COPY[klKey]);
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const isPescatarian = diet === 'pescatarian';
       const naturalFatSource = isPescatarian ? "fish's natural fat" : "meat's natural fat";
