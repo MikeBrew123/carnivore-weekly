@@ -208,7 +208,7 @@
         "P5 (one link for how much fish per week)"
       ],
       "pair_with": "P2",
-      "status": "queued",
+      "status": "drafted",
       "slug": "how-to-start-pescatarian-diet-after-50"
     },
     {
@@ -226,7 +226,7 @@
         "P14 (dinner recipes: no recipes here, link instead)"
       ],
       "pair_with": "P4",
-      "status": "queued",
+      "status": "drafted",
       "slug": "is-cod-healthy"
     },
     {

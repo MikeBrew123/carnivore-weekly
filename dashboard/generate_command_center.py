@@ -1127,17 +1127,50 @@ def compute_email_metrics(rows, is_fixture):
     return out
 
 
+REPEAT_BOUNCE_MIN = 3          # bounced messages in 14 days, with none delivered
+REPEAT_BOUNCE_DOMAIN_ALERT = 2  # readers on one domain before it is a pattern
+
+
+def compute_repeat_bouncers(rows, is_fixture):
+    """Readers whose mail bounced 3+ times in the window and never arrived.
+
+    Brew, 2026-12-11 (Deck 8a8de32b): one Optus reader's drip mail bounced
+    every time; drop that reader, but track it in case more readers hit it.
+    Two or more such readers on one domain points at the template, not the
+    reader. Reports counts and domains only, never addresses.
+    """
+    out = {}
+    for site in ('cw', 'kd'):
+        per = {}
+        for r in rows:
+            em = (r.get('email') or '').strip().lower()
+            if r.get('site') != site or not em or is_fixture(em) or not r.get('resend_id'):
+                continue
+            ev = r.get('event_type')
+            if ev in ('bounced', 'delivered'):
+                per.setdefault(em, {'bounced': set(), 'delivered': set()})[ev].add(r['resend_id'])
+        domains = {}
+        for em, s in per.items():
+            if len(s['bounced']) >= REPEAT_BOUNCE_MIN and not s['delivered']:
+                dom = em.rsplit('@', 1)[-1]
+                domains[dom] = domains.get(dom, 0) + 1
+        out[site] = {'readers': sum(domains.values()), 'domains': domains}
+    return out
+
+
 def fetch_email_engagement():
     d7, d8, d14 = iso_days_ago(7), iso_days_ago(8), iso_days_ago(14)
     is_fixture, fixture_ok = _load_fixture_filter()
 
     cur = compute_email_metrics(_fetch_events(d7), is_fixture)
     prev = compute_email_metrics(_fetch_events(d14, d8), is_fixture)
+    repeat = compute_repeat_bouncers(_fetch_events(d14), is_fixture)
 
     out = {'fixture_filter_active': fixture_ok, 'fixture_note': FIXTURE_EXCLUDED_NOTE}
     for site in ('cw', 'kd'):
         s = dict(cur[site])
         s['previous_7d'] = prev[site]
+        s['repeat_bouncers'] = repeat[site]
         out[site] = s
     return out
 

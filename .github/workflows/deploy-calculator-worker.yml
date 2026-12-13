@@ -31,7 +31,7 @@ jobs:
           for t in report-safety kd-report-safety report-integrity health-context-flow \
                    report-copy-gate-retry renal-meal-plan-suppression report-email-authorization report-init-auto-email \
                    deploy-tripwire goal-conflict-flow calorie-guardrail pd-meal-plan pd-meal-plan-styles pd-report \
-                   cw-report-warning brand-attribution-isolation; do
+                   cw-report-warning brand-attribution-isolation report-keto-lowcarb-content report-tracker-number; do
             echo "== $t"; node tests/$t.test.mjs
           done
           node tests/report-diet-fidelity.test.mjs

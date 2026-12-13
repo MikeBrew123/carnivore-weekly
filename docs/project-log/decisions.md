@@ -2834,3 +2834,19 @@ Brew also approved (chat, 2026-12-11 15:52) deleting the '$29 unlocks your full 
 - Report check: the report's "hidden carbs" stall step and restaurant guide are carnivore content for Keto and Low Carb readers, so the Keto/Low Carb cards no longer promise "hidden carbs"; Pescatarian cards say "pescatarian meals" (the plan includes eggs and butter). Report-side fixes are a separate worker change under the paid-report rule.
 - Copy changes listed in PR 203 for Brew's OK before the Dec 19 merge.
 - Brew approved Sarah's final wording in chat, 2026-12-12 12:38. Sarah kept 5 of the 7 strings and rewrote the two refusal messages (calorie estimate too low; main goal and other reasons don't match, with "Start over"). PR 203 merges Dec 19 after a green CI run and the Dec 18 search baseline re-pull.
+
+## 2026-12-12 — CW paid report: Keto and Low Carb get their own Reports #7 and #12; stall section withheld at maintenance (Brew)
+- Found after the Gemini audit of the sales cards (PR 203): Keto and Low Carb readers got the carnivore restaurant guide (beef patties, beef jerky) and the carnivore stall section ("Trust Carnivore", "Don't add carbs", a hidden-carb check that only read processed-meat labels).
+- Keto and Low Carb now have their own dining guide and stall section (Sarah's wording). Stall checks cover sauces, dressings, sweeteners and sugar alcohols, net vs total carbs, and nut/cheese/cream creep (keto) or portion creep (low carb). No new numbers; the only reference is the reader's own carb figure on page one. Sugar-alcohol clause checked on PubMed (doi:10.38212/2224-6614.3107, doi:10.2337/diacare.13.7.733).
+- Brew, in chat: the stall section is REMOVED (not rewritten) for fat-loss readers whose calories were moved to maintenance (calorieGuidance not 'normal': any declared medicine, heart or blood-pressure condition, kidney disease, pregnancy). Same suppression as maintain/gain readers: tracker becomes #12. Alternatives rejected: keep the section minus the fat/dairy cuts (new unreviewed guidance), leave as is (contradicts the maintenance message).
+- Knock-on: the fat-loss sales-card bullet "What to do when the scale stops" is shown before the health questions, so it is not true for these readers. Flagged in the PR for the Step 3 card work.
+- Pinned by tests/report-keto-lowcarb-content.test.mjs (139 assertions, mutation-tested 9 ways).
+
+## 2026-12-12: PescoDial coupon card for the pescatarian Etsy listings
+Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card for a PescoDial card (QR to www.pescodial.com/calculator?coupon=ETSY50, $29 to $14.50, copy by Sarah), via the weekly card-swap queue (deck pd, front of queue). Live test passed. Merge PR 206 only after Brew approves the card.
+
+## 2026-12-13 — CW paid report: tracker pointers name the real report number (Brew)
+- Found 12-13 reading a rendered Keto report: the timeline, science section, food guide and the Report #1 prompt all said "Report #12, your tracker". For healthy fat-loss readers the tracker is #13 (the stall section is #12), so they were sent to the wrong page. Pre-existing, not caused by PR 205.
+- Brew, 11:20 via the audit session: "Yes, all three" (includes this fix).
+- Fix: one section list (`cwReportSectionPlan`) decides which sections a reader gets; the stall and tracker headings and every pointer to the tracker are filled from it. `assertReportMatchesPlan` fails the report if a section number, heading or "Report #" disagrees with the plan.
+- Pinned by tests/report-tracker-number.test.mjs (154 assertions, 11 reader types), mutation-tested 5 ways.

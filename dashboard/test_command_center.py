@@ -351,6 +351,16 @@ class Attention(unittest.TestCase):
         self.assertEqual(X.build_needs_attention(d, {'wow': [], 'dod': []}, TODAY)[0]['severity'],
                          'red')
 
+    def test_repeat_bounces_on_one_domain_are_amber_single_reader_silent(self):
+        one = dict(self.base, email_engagement={
+            'cw': {'attempts': 5, 'repeat_bouncers': {'readers': 1, 'domains': {'a.example': 1}}}})
+        self.assertEqual(X.build_needs_attention(one, {'wow': [], 'dod': []}, TODAY), [])
+        two = dict(self.base, email_engagement={
+            'kd': {'attempts': 5, 'repeat_bouncers': {'readers': 2, 'domains': {'b.example': 2}}}})
+        items = X.build_needs_attention(two, {'wow': [], 'dod': []}, TODAY)
+        self.assertEqual([i['severity'] for i in items], ['amber'])
+        self.assertIn('b.example', items[0]['text'])
+
     def test_single_complaint_is_amber_not_red(self):
         d = dict(self.base, email_engagement={
             'cw': {'attempts': 432, 'complained': 1, 'complaint_rate_pct': 0.23,

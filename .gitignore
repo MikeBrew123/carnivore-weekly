@@ -60,6 +60,8 @@ data/*.csv
 !data/content-of-the-week.json
 !data/seen_video_ids.json
 !data/blog_posts.json
+# XR-19 translated posts (scripts/generate_translated_pages.py)
+!data/translated_posts.json
 !data/content-refresh-cohorts.json
 !data/scheduled_posts_batch.json
 !data/blog_topics_queue.json
