@@ -4521,6 +4521,62 @@ function withConcernWarningFirst(summary, ctx) {
     : banner + '\n\n' + summary;
 }
 
+/**
+ * THE CW PAID REPORT'S SECTIONS, IN ORDER (2026-12-13).
+ *
+ * The one place that decides which sections a reader gets. Every "Report #N" the
+ * reader sees for a section whose number can move (the stall section and the tracker)
+ * is counted from this list, never typed.
+ *
+ * Why: the stall section is shown to some fat-loss readers and not others, so the
+ * tracker is #13 for some and #12 for the rest. The timeline, science section and
+ * food guide all said "Report #12, your tracker", which sent every healthy fat-loss
+ * reader to the stall section instead (found 2026-12-13, while reading a rendered
+ * Keto report). The next section added or removed changes the count here and the
+ * text follows it.
+ */
+function cwReportSectionPlan(data) {
+  // The stall section is fat-loss only, and withheld when calories were moved to
+  // maintenance for a medical reason (Brew, 2026-12-12). Same blunt signal that moved
+  // the calories: deriveMedicalContext().calorieGuidance, never a keyword list.
+  const showStall = resolveGoal(data).key === 'lose'
+    && deriveMedicalContext(data).calorieGuidance === 'normal';
+  return [
+    'executiveSummary', 'foodGuide', 'mealCalendar', 'shoppingList', 'physicianConsult',
+    'obstacle', 'restaurant', 'science', 'labs', 'electrolytes', 'timeline',
+    ...(showStall ? ['stallBreaker'] : []),
+    'tracker',
+  ];
+}
+
+/** The report number this reader sees for a section. Throws if they do not get it. */
+function cwReportNumber(sectionKey, data) {
+  const i = cwReportSectionPlan(data).indexOf(sectionKey);
+  if (i < 0) throw new Error(`cwReportNumber: this reader's report has no "${sectionKey}" section`);
+  return i + 1;
+}
+
+/**
+ * Fail closed if the assembled report disagrees with the plan: a missing or extra
+ * section, a heading whose number is not the number it is filed under, or a
+ * "Report #" with no number after it (a placeholder the final sweep emptied).
+ */
+function assertReportMatchesPlan(reports, plan) {
+  const keys = Object.keys(reports).map(Number).sort((a, b) => a - b);
+  const want = plan.map((_, i) => i + 1);
+  if (keys.join(',') !== want.join(',')) {
+    throw new Error(`report sections ${keys.join(',')} do not match the plan ${want.join(',')}`);
+  }
+  for (const n of keys) {
+    const body = String(reports[n] || '');
+    const heading = body.match(/^\s*## Report #(\d+):/);
+    if (heading && Number(heading[1]) !== n) {
+      throw new Error(`Report #${n} is headed "Report #${heading[1]}"`);
+    }
+    if (/Report #(?!\d)/.test(body)) throw new Error(`Report #${n} names a report with no number`);
+  }
+}
+
 async function generateAllReports(data, apiKey) {
   // Fail closed before a single section is written or a single token is spent.
   assertReportInputsCoherent(data);
@@ -4627,8 +4683,9 @@ async function generateAllReports(data, apiKey) {
     //
     // SUPPRESS, DO NOT SUBSTITUTE. A goal-appropriate replacement would be new
     // guidance nobody reviewed, so the section is omitted and the tracker moves up to
-    // take its number. Renumbering is safe because nothing cross-references #12 or
-    // #13; the only inline reference in any template points at Report #10.
+    // take its number. Several sections DO cross-reference the tracker (timeline,
+    // science, food guide, the Report #1 prompt), so its number is never typed: it is
+    // filled from cwReportSectionPlan() (2026-12-13).
     //
     // MAINTENANCE BY MEDICAL CONTEXT TOO (Brew, 2026-12-12). A fat-loss reader whose
     // calories applyCalorieGuidance() moved to maintenance (any declared medicine, a
@@ -4636,28 +4693,22 @@ async function generateAllReports(data, apiKey) {
     // cut added fat by 20% and dairy by 50%, which rebuilds the deficit the report
     // removed for them. Gated on the same blunt signal that moved their calories,
     // never on a keyword list, and suppressed exactly like a non-loss goal.
-    const goalKey = resolveGoal(data).key;
-    const calorieGuidance = deriveMedicalContext(data).calorieGuidance;
-    if (goalKey === 'lose' && calorieGuidance === 'normal') {
-      console.log('>>> Section 12: Stall Breaker - STARTING');
-      reports[12] = await loadAndCustomizeTemplate('stallBreaker', data);
-      console.log('<<< Section 12: Stall Breaker - DONE, length:', reports[12]?.length || 'NULL');
-
-      console.log('>>> Section 13: Progress Tracker - STARTING');
-      reports[13] = await loadAndCustomizeTemplate('tracker', data);
-      console.log('<<< Section 13: Progress Tracker - DONE, length:', reports[13]?.length || 'NULL');
+    //
+    // Both decisions live in cwReportSectionPlan(), and the stall section and the
+    // tracker are filed under the number the plan gives them. Their headings and every
+    // reference to them are filled from the same plan, so they cannot disagree.
+    const plan = cwReportSectionPlan(data);
+    if (plan.includes('stallBreaker')) {
+      const n = plan.indexOf('stallBreaker') + 1;
+      console.log(`>>> Section ${n}: Stall Breaker - STARTING`);
+      reports[n] = await loadAndCustomizeTemplate('stallBreaker', data);
     } else {
-      console.log(`>>> Section 12: Stall Breaker SUPPRESSED (goal=${goalKey}, calorieGuidance=${calorieGuidance}); tracker renumbered to #12`);
-      const tracker = await loadAndCustomizeTemplate('tracker', data);
-      const renumbered = tracker.replace('## Report #13:', '## Report #12:');
-      if (renumbered === tracker) {
-        // The heading the renumber depends on has moved. Fail closed rather than ship
-        // a report whose sections jump from #11 to #13.
-        throw new Error('tracker template heading changed; section renumbering broke');
-      }
-      reports[12] = renumbered;
-      console.log('<<< Section 12: Progress Tracker (renumbered) - DONE, length:', reports[12]?.length || 'NULL');
+      console.log(`>>> Stall Breaker SUPPRESSED (goal=${resolveGoal(data).key}, calorieGuidance=${deriveMedicalContext(data).calorieGuidance})`);
     }
+    const trackerNumber = plan.indexOf('tracker') + 1;
+    console.log(`>>> Section ${trackerNumber}: Progress Tracker - STARTING`);
+    reports[trackerNumber] = await loadAndCustomizeTemplate('tracker', data);
+    assertReportMatchesPlan(reports, plan);
 
     // THE RENDER-TIME CLAIM GATE. Reads back what was actually written, for every
     // section, before any of it can reach a reader.
@@ -4980,7 +5031,7 @@ CONTENT REQUIREMENTS:
   vary and you must say so. Do NOT state what the reader's energy, digestion,
   bloating, mood, sleep, skin, hair or mental clarity will do: you do not know.
   Write "some people report", never "energy stabilizes" or "digestion simplifies".
-  Point them at Report #12, their own tracker, as the record of what changed for them.
+  Point them at Report #${cwReportNumber('tracker', data)}, their own tracker, as the record of what changed for them.
 - Biggest Challenge Addressed: Direct response to their stated concern
 - Medical Disclaimer: Required at bottom
 
@@ -5241,7 +5292,7 @@ function buildKetoLowCarbStallBreaker(copy) {
   const checks = copy.stallChecks
     .map(([title, body], i) => `### ${i + 1}. ${title}\n${body}`)
     .join('\n\n');
-  return `## Report #12: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n${checks}\n\n## Keep Going\n\n${copy.stallClose}`;
+  return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n${checks}\n\n## Keep Going\n\n${copy.stallClose}`;
 }
 
 /**
@@ -5351,7 +5402,7 @@ function getTemplateContent(templateName, dietOrData) {
     })(),
 
     // Report #8-13: Appendix Reports (Condensed)
-    science: `## Report #8: The Science & Evidence\n\n*What the evidence can and cannot tell us about {{diet}}*\n\n## How to read this section\n\nThree different bodies of research get talked about as if they were one. They are not, and the difference matters when you are deciding what to do:\n\n- **Carbohydrate-restricted and ketogenic diets** have been studied in randomised trials, including for type 2 diabetes and metabolic syndrome.\n\n- **A strict carnivore diet** has not. A 2026 scoping review in Nutrients found nine human studies in total, mostly case reports, case series, modelling analyses and social media surveys. There were no randomised controlled trials, no long-term cohort studies, and no data on hard endpoints such as cardiovascular events or mortality. The review judged the overall quality of evidence to be very limited, because of small samples, short durations and missing control groups.\n\n- **Your own results** are the only evidence about you, which is what Report #12 is for.\n\nEvidence from ketogenic or low-carbohydrate studies cannot simply be assumed to apply to a strict {{diet}} diet. The diets are not the same, and nobody has run the trials that would settle it.\n\n## What the carnivore studies actually reported\n\nWithin those limits, individual publications have reported weight reduction, increased satiety, and changes in some inflammatory and metabolic markers. Those are reports, not findings that generalise, and the same review also identified potential risks: shortfalls in vitamin C, vitamin D, calcium, magnesium, iodine and fibre, and raised LDL cholesterol and total cholesterol.\n\nNone of this is a finding about you, your questionnaire answers, or anything you told us you are dealing with.\n\n## Why people choose {{diet}}\n\nThese are reasons people give, not health claims:\n\n1. **Simple to follow** - A short food list and no calorie counting\n2. **Satiating** - Protein and fat are filling, so many people stop tracking portions\n3. **Easy to shop for** - The same cuts, week after week\n\n## What to ask your clinician\n\n- Given my history, what would you want to monitor if I eat this way?\n- Which of my results would make you want me to stop or change something?\n- Is there anything in my record that makes this a bad idea for me specifically?\n\nWhat any of this does for a condition you are living with is a question for a clinician who treats it, not for this report.\n\n**Work with your doctor for personalized guidance.**`,
+    science: `## Report #8: The Science & Evidence\n\n*What the evidence can and cannot tell us about {{diet}}*\n\n## How to read this section\n\nThree different bodies of research get talked about as if they were one. They are not, and the difference matters when you are deciding what to do:\n\n- **Carbohydrate-restricted and ketogenic diets** have been studied in randomised trials, including for type 2 diabetes and metabolic syndrome.\n\n- **A strict carnivore diet** has not. A 2026 scoping review in Nutrients found nine human studies in total, mostly case reports, case series, modelling analyses and social media surveys. There were no randomised controlled trials, no long-term cohort studies, and no data on hard endpoints such as cardiovascular events or mortality. The review judged the overall quality of evidence to be very limited, because of small samples, short durations and missing control groups.\n\n- **Your own results** are the only evidence about you, which is what Report #{{trackerReportNumber}} is for.\n\nEvidence from ketogenic or low-carbohydrate studies cannot simply be assumed to apply to a strict {{diet}} diet. The diets are not the same, and nobody has run the trials that would settle it.\n\n## What the carnivore studies actually reported\n\nWithin those limits, individual publications have reported weight reduction, increased satiety, and changes in some inflammatory and metabolic markers. Those are reports, not findings that generalise, and the same review also identified potential risks: shortfalls in vitamin C, vitamin D, calcium, magnesium, iodine and fibre, and raised LDL cholesterol and total cholesterol.\n\nNone of this is a finding about you, your questionnaire answers, or anything you told us you are dealing with.\n\n## Why people choose {{diet}}\n\nThese are reasons people give, not health claims:\n\n1. **Simple to follow** - A short food list and no calorie counting\n2. **Satiating** - Protein and fat are filling, so many people stop tracking portions\n3. **Easy to shop for** - The same cuts, week after week\n\n## What to ask your clinician\n\n- Given my history, what would you want to monitor if I eat this way?\n- Which of my results would make you want me to stop or change something?\n- Is there anything in my record that makes this a bad idea for me specifically?\n\nWhat any of this does for a condition you are living with is a question for a clinician who treats it, not for this report.\n\n**Work with your doctor for personalized guidance.**`,
 
     labs: `## Report #9: Laboratory Reference Guide\n\n*Understanding your lab results on {{diet}}*\n\n{{medicalContextBanner}}\n\n## Common Reference Ranges, and Who Interprets Them\n\n### Glucose & Insulin\n| Marker | Common reference | Note |\n|--------|----------|---|\n| Fasting Glucose | 70-100 | This report does not set a personal target |\n| Fasting Insulin | <10 | Measures insulin sensitivity. Your target is your doctor's call |\n| HbA1c | <5.7% | 3-month glucose average. Your target is your doctor's call |\n\n### Lipids\n| Marker | Common reference | What people on this way of eating sometimes report | Note |\n|--------|----------|---|---|\n| LDL-C | set by your risk, not by a single cutoff | Sometimes higher | A treatment target in current guidance. Your number is your doctor's call |\n| Non-HDL-C | set by your risk | Follows LDL-C | A treatment target alongside LDL-C |\n| HDL | >40 | Sometimes higher | Interpretation is your doctor's |\n| Triglycerides | <150 | Sometimes lower | Interpretation is your doctor's |\n| hs-CRP | <1.0 | Sometimes lower | Interpretation is your doctor's |\n\n**On fasting glucose:** this report does not give you a fasting glucose target, and it deliberately does not tell you that lower is better. A fasting glucose under 70 mg/dL is hypoglycemia, and if you take insulin, metformin, a sulfonylurea or any other glucose-lowering medication, chasing a low number is a hazard rather than an achievement. Your target is your doctor\u2019s call. Ask them what yours is.\n\n## What to Expect After 8 Weeks\n\nResults vary between people. Some report movement in HbA1c, glucose, triglycerides, hs-CRP or HDL. LDL-C sometimes rises, and that is one of the things to take to your doctor rather than interpret yourself.\n\n**Ask your doctor:** How do you read my LDL-C and non-HDL-C together, and would ApoB, Lp(a) or a CAC score change how you assess my risk?`,
 
@@ -5361,7 +5412,7 @@ function getTemplateContent(templateName, dietOrData) {
     // called without `data` for this template, so the placeholder is the seam.
     electrolytes: `## Report #10: The Electrolyte Protocol\n\n*Managing sodium, potassium, and magnesium on {{diet}}*\n\n{{medicalContextBanner}}\n\n## Why Electrolytes Matter\n\nOn {{diet}}, your body releases water and electrolytes more rapidly. This causes "keto flu" (headache, fatigue) in Week 1-2.\n\n{{electrolyteProtocol}}`,
 
-    timeline: `## Report #11: The Adaptation Timeline\n\n*What people commonly report, week by week, on {{diet}}*\n\n## Week 1: Starting Out\n\n**Days 1-3:** Some early weight loss is mostly water, and that part is common. How you feel in these first days varies a lot from person to person.\n\n**Days 4-7:** Some people hit a rough patch in the first week. Others barely notice one. Both are normal.\n\n**Action:** Eat normally and stay hydrated. For electrolytes, follow Report #10, the section that knows what you told us about your health.\n\n## Week 2: The Adjustment Window\n\n**Days 8-10:** If you're going to feel off, this is a stretch where people often report it.\n\n**Days 11-14:** Some people start to feel steadier here. Others need longer, and that's not a sign you're doing it wrong.\n\n**Action:** Keep meals simple and keep following Report #10. Write down how you actually feel each day in Report #12, your 30-Day Symptom and Progress Tracker. If you feel genuinely unwell, that's a conversation with your doctor, not something to wait out.\n\n## Week 3: Checking In\n\n**Days 15-21:** Some people report things like steadier energy or hunger that's easier to predict by now. Plenty of people don't notice much yet.\n\n**Action:** Keep logging in your tracker. What you write down is more reliable than what you remember.\n\n## Week 4: Taking Stock\n\n**Days 22-30:** Some people say {{diet}} feels routine by this point. For others it still takes planning, and that's a normal place to be at day 30.\n\n**Action:** Read back through your tracker and see what actually changed for you.\n\n**Adaptation isn't a schedule. This is a rough map of what people commonly report, and your own notes in Report #12 are the only version that's about you.**`,
+    timeline: `## Report #11: The Adaptation Timeline\n\n*What people commonly report, week by week, on {{diet}}*\n\n## Week 1: Starting Out\n\n**Days 1-3:** Some early weight loss is mostly water, and that part is common. How you feel in these first days varies a lot from person to person.\n\n**Days 4-7:** Some people hit a rough patch in the first week. Others barely notice one. Both are normal.\n\n**Action:** Eat normally and stay hydrated. For electrolytes, follow Report #10, the section that knows what you told us about your health.\n\n## Week 2: The Adjustment Window\n\n**Days 8-10:** If you're going to feel off, this is a stretch where people often report it.\n\n**Days 11-14:** Some people start to feel steadier here. Others need longer, and that's not a sign you're doing it wrong.\n\n**Action:** Keep meals simple and keep following Report #10. Write down how you actually feel each day in Report #{{trackerReportNumber}}, your 30-Day Symptom and Progress Tracker. If you feel genuinely unwell, that's a conversation with your doctor, not something to wait out.\n\n## Week 3: Checking In\n\n**Days 15-21:** Some people report things like steadier energy or hunger that's easier to predict by now. Plenty of people don't notice much yet.\n\n**Action:** Keep logging in your tracker. What you write down is more reliable than what you remember.\n\n## Week 4: Taking Stock\n\n**Days 22-30:** Some people say {{diet}} feels routine by this point. For others it still takes planning, and that's a normal place to be at day 30.\n\n**Action:** Read back through your tracker and see what actually changed for you.\n\n**Adaptation isn't a schedule. This is a rough map of what people commonly report, and your own notes in Report #{{trackerReportNumber}} are the only version that's about you.**`,
 
     stallBreaker: (() => {
       const klKey = ketoLowCarbKey(data);
@@ -5372,10 +5423,10 @@ function getTemplateContent(templateName, dietOrData) {
       const plainProteinAdvice = isPescatarian ? 'Switch to plain fish and eggs' : 'Switch to plain meats and dairy';
       const processedFoodCheck = isPescatarian ? 'processed fish, supplements, condiments' : 'processed meats, supplements, condiments';
       const trustMessage = isPescatarian ? 'Trust Pescatarian' : 'Trust Carnivore';
-      return `## Report #12: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n### 1. Real Stall or Normal Fluctuation?\n- It's been 7+ days with no weight loss?\n- You've been strict on {{diet}}?\n- You're drinking water and getting electrolytes?\n\nWait 10-14 days before making changes.\n\n### 2. Dairy Creep\nSmall amounts of cheese/cream add 1000+ calories.\n- Are you adding butter to everything? Using cream in coffee?\n- Solution: Track dairy for 3 days, reduce by 50%\n\n### 3. Too Much Fat\n{{diet}} is high-fat, but not unlimited.\n- How many grams of fat daily? Are you adding excessive cooking fat?\n- Solution: Reduce added fat by 20%, let ${naturalFatSource} be primary\n\n### 4. Hidden Carbs\n- Check labels on ${processedFoodCheck}\n- Solution: ${plainProteinAdvice}\n\n## Keep Going\n\nDon't quit {{diet}} • Don't add carbs • ${trustMessage}. Stalls are temporary`;
+      return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n### 1. Real Stall or Normal Fluctuation?\n- It's been 7+ days with no weight loss?\n- You've been strict on {{diet}}?\n- You're drinking water and getting electrolytes?\n\nWait 10-14 days before making changes.\n\n### 2. Dairy Creep\nSmall amounts of cheese/cream add 1000+ calories.\n- Are you adding butter to everything? Using cream in coffee?\n- Solution: Track dairy for 3 days, reduce by 50%\n\n### 3. Too Much Fat\n{{diet}} is high-fat, but not unlimited.\n- How many grams of fat daily? Are you adding excessive cooking fat?\n- Solution: Reduce added fat by 20%, let ${naturalFatSource} be primary\n\n### 4. Hidden Carbs\n- Check labels on ${processedFoodCheck}\n- Solution: ${plainProteinAdvice}\n\n## Keep Going\n\nDon't quit {{diet}} • Don't add carbs • ${trustMessage}. Stalls are temporary`;
     })(),
 
-    tracker: `## Report #13: 30-Day Symptom & Progress Tracker\n\n*Track what matters: How you FEEL, not just the scale*\n\n## How to Use This Tracker\n\n1. Weigh yourself (morning, after bathroom)\n2. Rate energy (1-10)\n3. Rate mood (1-10)\n4. Note digestion quality\n5. Track non-scale victories (NSVs)\n\n## Daily Tracker\n\n| Day | Weight | Energy | Mood | Digestion | NSVs |\n|-----|--------|--------|------|-----------|------|\n| 1 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 7 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 15 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 30 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n\n## Symptom Checklist\n\n| Symptom | Week 1 | Week 2 | Week 3 | Week 4 |\n|---------|--------|--------|--------|--------|\n| Brain fog | ☐ | ☐ | ☐ | ☐ |\n| Energy crashes | ☐ | ☐ | ☐ | ☐ |\n| Cravings | ☐ | ☐ | ☐ | ☐ |\n| Sleep quality | ☐ | ☐ | ☐ | ☐ |\n| Joint pain | ☐ | ☐ | ☐ | ☐ |\n| Bloating | ☐ | ☐ | ☐ | ☐ |\n| Mood | ☐ | ☐ | ☐ | ☐ |\n| Digestion | ☐ | ☐ | ☐ | ☐ |\n\n## End of 30 Days: Reflection\n\n**What improved the most?** _____________\n\n**What's still a challenge?** _____________\n\n**Continue {{diet}} past 30 days?** ☐ Yes ☐ Maybe ☐ No\n\n*Remember: This is YOUR data. Use it to make decisions about {{diet}}.*`
+    tracker: `## Report #{{trackerReportNumber}}: 30-Day Symptom & Progress Tracker\n\n*Track what matters: How you FEEL, not just the scale*\n\n## How to Use This Tracker\n\n1. Weigh yourself (morning, after bathroom)\n2. Rate energy (1-10)\n3. Rate mood (1-10)\n4. Note digestion quality\n5. Track non-scale victories (NSVs)\n\n## Daily Tracker\n\n| Day | Weight | Energy | Mood | Digestion | NSVs |\n|-----|--------|--------|------|-----------|------|\n| 1 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 7 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 15 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 30 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n\n## Symptom Checklist\n\n| Symptom | Week 1 | Week 2 | Week 3 | Week 4 |\n|---------|--------|--------|--------|--------|\n| Brain fog | ☐ | ☐ | ☐ | ☐ |\n| Energy crashes | ☐ | ☐ | ☐ | ☐ |\n| Cravings | ☐ | ☐ | ☐ | ☐ |\n| Sleep quality | ☐ | ☐ | ☐ | ☐ |\n| Joint pain | ☐ | ☐ | ☐ | ☐ |\n| Bloating | ☐ | ☐ | ☐ | ☐ |\n| Mood | ☐ | ☐ | ☐ | ☐ |\n| Digestion | ☐ | ☐ | ☐ | ☐ |\n\n## End of 30 Days: Reflection\n\n**What improved the most?** _____________\n\n**What's still a challenge?** _____________\n\n**Continue {{diet}} past 30 days?** ☐ Yes ☐ Maybe ☐ No\n\n*Remember: This is YOUR data. Use it to make decisions about {{diet}}.*`
   };
 
   return templates[templateName] || '';
@@ -5423,6 +5474,17 @@ function replacePlaceholders(template, data) {
   // Derived once, at the top, because several substitutions below it (shopping tips,
   // the doctor-facing diet description) also have to know what the reader declared.
   const medicalContext = deriveMedicalContext(data);
+
+  // Section numbers that move with the reader's section list (cwReportSectionPlan).
+  // Filled FIRST, before any early return below can sweep them away. Filled only where
+  // used: a reader with no stall section has no stall number, and cwReportNumber()
+  // throws rather than invent one.
+  if (result.includes('{{trackerReportNumber}}')) {
+    result = result.replace(/\{\{trackerReportNumber\}\}/g, String(cwReportNumber('tracker', data)));
+  }
+  if (result.includes('{{stallReportNumber}}')) {
+    result = result.replace(/\{\{stallReportNumber\}\}/g, String(cwReportNumber('stallBreaker', data)));
+  }
 
   // First, handle conditional blocks: {{#if condition}} ... {{else if condition}} ... {{else}} ... {{/if}}
   result = result.replace(/\{\{#if\s+([^}]+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (match, condition, content) => {
