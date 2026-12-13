@@ -80,7 +80,7 @@
       "slug": "2026-12-14-carnivore-diaet-abnehmen-zwei-monate",
       "date": "2026-12-14",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-04-13-carnivore-2-months-weight-loss-timeline",
       "source_version": "2026-04-13",
       "calc_tag": "weightloss",
@@ -97,7 +97,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -105,7 +105,7 @@
       "slug": "2026-12-15-durchfall-carnivore-diaet-dauer-hilfe",
       "date": "2026-12-15",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-08-18-carnivore-diarrhea-timeline",
       "source_version": "2026-08-18",
       "calc_tag": "diarrhea",
@@ -122,7 +122,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -130,7 +130,7 @@
       "slug": "2026-12-16-reflujo-acidez-dieta-carnivora-principio",
       "date": "2026-12-16",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-08-10-acid-reflux-on-carnivore",
       "source_version": "2026-08-10",
       "calc_tag": "reflux",
@@ -147,7 +147,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -155,7 +155,7 @@
       "slug": "2026-12-17-brulures-estomac-regime-carnivore-debut",
       "date": "2026-12-17",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-08-10-acid-reflux-on-carnivore",
       "source_version": "2026-08-10",
       "calc_tag": "reflux",
@@ -172,7 +172,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -180,7 +180,7 @@
       "slug": "2026-12-18-dieta-carnivora-perdida-peso-dos-meses",
       "date": "2026-12-18",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-04-13-carnivore-2-months-weight-loss-timeline",
       "source_version": "2026-04-13",
       "calc_tag": "weightloss",
@@ -197,7 +197,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -205,7 +205,7 @@
       "slug": "2026-12-19-regime-carnivore-perte-poids-deux-mois",
       "date": "2026-12-19",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-04-13-carnivore-2-months-weight-loss-timeline",
       "source_version": "2026-04-13",
       "calc_tag": "weightloss",
@@ -222,7 +222,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -230,7 +230,7 @@
       "slug": "2026-12-20-diarrea-dieta-carnivora-cuanto-dura",
       "date": "2026-12-20",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-08-18-carnivore-diarrhea-timeline",
       "source_version": "2026-08-18",
       "calc_tag": "diarrhea",
@@ -247,7 +247,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     },
     {
@@ -255,7 +255,7 @@
       "slug": "2026-12-21-diarrhee-regime-carnivore-duree",
       "date": "2026-12-21",
       "published": true,
-      "approved": false,
+      "approved": true,
       "source_slug": "2026-08-18-carnivore-diarrhea-timeline",
       "source_version": "2026-08-18",
       "calc_tag": "diarrhea",
@@ -272,7 +272,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "Gemini + ChatGPT 2026-12-13, targeted fixes applied (xr19/fixes-round1-batch.md)",
-        "brew": null
+        "brew": "approved 2026-12-13 11:57 (all 8)"
       }
     }
   ]
