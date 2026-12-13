@@ -13,7 +13,7 @@
       "thanks_up": "Danke für Ihr Feedback!",
       "thanks_down": "Danke! Welche Stellen klangen unnatürlich oder falsch?",
       "feedback_link": "Feedback geben",
-      "footer_note": "Wir testen gerade Übersetzungen dieses Artikels aus dem Englischen. Wenn etwas seltsam klingt, sagen Sie es uns bitte. Dieser Artikel dient nur der allgemeinen Information und ist keine medizinische Beratung. Bitte sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt, bevor Sie Ihre Ernährung oder Ihre Medikamente ändern."
+      "footer_note": "Wir testen derzeit die deutsche Übersetzung dieses Artikels. Wenn Ihnen etwas unnatürlich oder falsch vorkommt, sagen Sie es uns bitte. Dieser Artikel dient nur der allgemeinen Information und ersetzt keine ärztliche Beratung. Bitte sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt, bevor Sie Ihre Ernährung oder Ihre Medikamente ändern."
     },
     "es": {
       "locale": "es_ES",
@@ -27,7 +27,7 @@
       "thanks_up": "¡Gracias por su opinión!",
       "thanks_down": "¡Gracias! ¿Qué sonaba raro o incorrecto?",
       "feedback_link": "Cuéntenos",
-      "footer_note": "Estamos probando traducciones de este artículo desde el inglés. Si algo no se entiende bien, por favor avísenos. Este artículo es solo información general, no es consejo médico. Consulte a su médico antes de cambiar su alimentación o sus medicamentos."
+      "footer_note": "Estamos probando la traducción al español de este artículo. Si algo le suena raro o incorrecto, por favor avísenos. Este artículo es solo información general y no sustituye el consejo médico. Consulte a su médico antes de cambiar su alimentación o sus medicamentos."
     },
     "fr": {
       "locale": "fr_FR",
@@ -41,7 +41,7 @@
       "thanks_up": "Merci pour votre avis !",
       "thanks_down": "Merci ! Qu'est-ce qui semblait étrange ou faux ?",
       "feedback_link": "Nous le dire",
-      "footer_note": "Nous testons la traduction de cet article depuis l'anglais. Si quelque chose vous semble étrange, merci de nous le signaler. Cet article est fourni à titre d'information générale et ne constitue pas un avis médical. Parlez-en à votre médecin avant de modifier votre alimentation ou vos médicaments."
+      "footer_note": "Nous testons la traduction française de cet article. Si quelque chose vous semble étrange ou faux, merci de nous le signaler. Cet article est fourni à titre d'information générale et ne remplace pas un avis médical. Parlez-en à votre médecin avant de modifier votre alimentation ou vos médicaments."
     }
   },
   "english_medical_line": "This article is general information, not medical advice. Please talk to your doctor before changing your diet or your medicines.",
@@ -67,7 +67,7 @@
       "review": {
         "claude_backcheck": "2026-12-13",
         "other_llm": "round 1 + round 2 2026-12-13 (Gemini: yes; ChatGPT: 8/10, targeted fixes applied)",
-        "brew": null
+        "brew": "approved 2026-12-13 10:57"
       },
       "localization_notes": "Added 'Notruf 112' to the heart warning (Brew 2026-12-13 10:55); 112 works in Germany, Austria and Switzerland."
     }
