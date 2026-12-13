@@ -40,19 +40,33 @@ const want = Number(args[args.indexOf('--count') + 1]) || 3;
 const q = JSON.parse(readFileSync(QUEUE, 'utf8'));
 const token = await getEtsyToken();
 const headers = { 'x-api-key': `${ETSY_CLIENT_ID}:${ETSY_SHARED_SECRET}`, Authorization: `Bearer ${token}` };
-const getJson = async (url) => { const r = await fetch(url, { headers }); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); };
+// Reads only. Etsy answers 429 when a scan reads many listings in a row
+// (2026-12-10 twice, 2026-12-13): wait (Retry-After, else 2, 4, 8, 16 s) and retry.
+const getJson = async (url) => {
+  for (let i = 0; ; i++) {
+    const r = await fetch(url, { headers });
+    if (r.ok) return r.json();
+    if (r.status !== 429 || i >= 4) throw new Error(`${r.status} ${url}`);
+    const wait = Number(r.headers.get('retry-after')) || 2 ** (i + 1);
+    await new Promise((ok) => setTimeout(ok, wait * 1000));
+  }
+};
 const listing = (id) => getJson(`https://openapi.etsy.com/v3/application/listings/${id}?includes=Images,Videos`);
 const files = async (id) => (await getJson(`https://openapi.etsy.com/v3/application/shops/${SHOP}/listings/${id}/files`)).results || [];
 const fileUrl = (id, fid) => `https://openapi.etsy.com/v3/application/shops/${SHOP}/listings/${id}/files${fid ? '/' + fid : ''}`;
 
 // Progress lives on Etsy, not in a file: a listing is still to do while it holds
-// the old card file. Walk the queue in sales order until `want` such listings.
+// the old card file. Walk the queue in sales order and stop at `want` such listings:
+// reading the whole queue every week is what got the scan rate-limited.
 const todo = [];
-let left = 0;
+let scanned = 0;
 for (const x of q.queue) {
+  if (todo.length >= want) break;
+  scanned++;
   const has = (await files(x.id)).some((f) => String(f.listing_file_id) === String(q.old_file_ids[x.deck]));
-  if (has) { left++; if (todo.length < want) todo.push(x); }
+  if (has) todo.push(x);
 }
+let left = todo.length + (q.queue.length - scanned); // upper bound: the rest was not read
 if (!todo.length) { console.log('Queue empty: every listing has the new card.'); process.exit(0); }
 
 // 1. Cap: largest batch (<= want) that edit-cap.mjs accepts.
@@ -63,7 +77,7 @@ for (let n = Math.min(want, todo.length); n > 0; n--) {
   catch (e) { if (e.status !== 1) { console.error('edit-cap check failed to run; stopping (fail closed).'); process.exit(2); } }
 }
 if (!batch.length) { console.log('No headroom under the 3-listings-per-7-days cap this week. Nothing done.'); process.exit(0); }
-console.log(`${DRY ? 'DRY RUN: ' : ''}swapping ${batch.length} of ${left} remaining: ${batch.map((x) => x.id).join(', ')}`);
+console.log(`${DRY ? 'DRY RUN: ' : ''}swapping ${batch.length} of up to ${left} remaining: ${batch.map((x) => x.id).join(', ')}`);
 if (DRY) { for (const x of batch) console.log(`  would swap ${x.deck.toUpperCase()} card on ${x.id} ${x.title}`); process.exit(0); }
 
 // 2. Log rows first.
@@ -110,5 +124,5 @@ for (const x of batch) {
     console.log(`  swapped ${x.id} ${x.title}: files ${fBefore.length} -> ${fAfter.length}`);
   } catch (e) { failed++; console.log(`  FAILED ${x.id}: ${e.message}`); }
 }
-console.log(`${left} listings left in the queue.`);
+console.log(`Up to ${left} listings left in the queue (only the first ${scanned} were read).`);
 process.exit(failed ? 1 : 0);
