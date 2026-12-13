@@ -9,7 +9,7 @@ homepage, RSS, related posts, wiki links, the XR-18 question block and every scr
 that reads blog_posts.json never see them. English pages are never touched.
 
 Guards (the run fails, nothing is written, if any fails):
-  - language has UI strings; slug is YYYY-MM-DD-words, date not in the future
+  - language has UI strings; slug is YYYY-MM-DD-words; a page goes live only when approved and its date arrives
   - at most 2 posts (English CW + translated) share any date (ISSUE-021)
   - the translated URL contains no word of the English slug except "carnivore",
     and no XR-18 test slug, so referrer/landing matches cannot count it
@@ -52,6 +52,11 @@ def image_dims(url):
         return None, None
 
 
+def live(t, today):
+    """A translated page goes live only when published, approved by Brew and its date has come."""
+    return bool(t.get("published") and t.get("approved") and t.get("date", "9999") <= today)
+
+
 def check(data, english, today):
     errors, warnings = [], []
     ui = data["ui"]
@@ -61,10 +66,10 @@ def check(data, english, today):
         fq = json.loads(FIRST_QUESTION.read_text())
         test_slugs = set(fq.get("posts", [])) | set(fq.get("stage_ab_posts", []))
 
-    dates = Counter(p.get("date") for p in english if p.get("site", "cw") == "cw" and p.get("published"))
+    dates = Counter(p.get("date") for p in english if p.get("site", "cw") == "cw" and (p.get("published") or p.get("status") == "ready"))
     for t in data["posts"]:
         if t.get("published"):
-            dates[t["date"]] += 1
+            dates[t["date"]] += 1  # held pages count too, so a date never fills up later
 
     for t in data["posts"]:
         name = f"{t.get('lang')}/{t.get('slug')}"
@@ -73,8 +78,6 @@ def check(data, english, today):
         m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*", t.get("slug", ""))
         if not m or m.group(1) != t.get("date"):
             errors.append(f"{name}: slug must be <date>-<ascii words> and match date")
-        elif t["date"] > today:
-            errors.append(f"{name}: date {t['date']} is in the future")
         if t.get("published") and dates[t["date"]] > 2:
             errors.append(f"{name}: {dates[t['date']]} posts share {t['date']} (max 2)")
         src = by_slug.get(t.get("source_slug"))
@@ -140,7 +143,8 @@ def main():
 
     data = json.loads(DATA.read_text())
     english = json.loads(BLOG_POSTS.read_text())["blog_posts"]
-    errors, warnings = check(data, english, date.today().isoformat())
+    today = date.today().isoformat()
+    errors, warnings = check(data, english, today)
     for w in warnings:
         print(f"⚠️  {w}")
     if errors:
@@ -148,7 +152,7 @@ def main():
             print(f"❌ {e}")
         sys.exit(1)
     if args.check:
-        print(f"✅ {len(data['posts'])} translated posts pass")
+        print(f"✅ {len(data['posts'])} translated posts pass, {sum(live(t, today) for t in data['posts'])} live today")
         return
 
     env = Environment(loader=FileSystemLoader(PROJECT_ROOT / "templates"),
@@ -157,7 +161,9 @@ def main():
     by_slug = {p["slug"]: p for p in english}
     entries = []
     for t in data["posts"]:
-        if not t.get("published"):
+        if not live(t, today):
+            if t.get("published"):
+                print(f"⏸️  {t['lang']}/{t['slug']}: held ({'not approved' if not t.get('approved') else 'date ' + t['date']})")
             continue
         src = by_slug[t["source_slug"]]
         image = t.get("image", src.get("image"))
@@ -172,6 +178,7 @@ def main():
             author_name=AUTHOR_NAMES.get(t.get("author", src.get("author")), "Carnivore Weekly"),
             publish_date=t["date"], date_modified=t.get("date_modified"),
             display_date=date.fromisoformat(t["date"]).strftime(DATE_FORMATS.get(lang, "%Y-%m-%d")),
+            original_date=date.fromisoformat(src["date"]).strftime(DATE_FORMATS.get(lang, "%Y-%m-%d")),
             content=t["content"], post_image=image, post_image_width=w, post_image_height=h,
             sources=src.get("sources"), faq=None,
         )
