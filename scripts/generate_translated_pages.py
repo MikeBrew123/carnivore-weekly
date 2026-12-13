@@ -92,6 +92,17 @@ def check(data, english, today):
             changed = src.get("date_modified") or src.get("date")
             if changed and changed > t.get("source_version", ""):
                 warnings.append(f"{name}: English post changed {changed}, translated from {t.get('source_version')}: update the translation")
+        # Author gender in "I'm not a doctor" (Sarah and Chloe are women, Marcus is a man)
+        author = t.get("author") or (src or {}).get("author")
+        c = t.get("content", "")
+        wrong = {"female": ["kein Arzt", "No soy médico", "no soy médico"],
+                 "male": ["keine Ärztin", "No soy médica", "no soy médica"]}
+        for w in wrong["female" if author in ("sarah", "chloe") else "male"]:
+            if w in c:
+                errors.append(f"{name}: '{w}' does not match author {author}")
+        # Where the English calls something an emergency, the translation gives the number
+        if src and "emergency" in src.get("content", "").lower() and "112" not in c:
+            errors.append(f"{name}: English says emergency but no emergency number line")
         url = f"/{t.get('lang')}/blog/{t.get('slug')}.html"
         hits = [s for s in test_slugs if s in url]
         if hits:
