@@ -2850,3 +2850,4 @@ Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card 
 - Brew, 11:20 via the audit session: "Yes, all three" (includes this fix).
 - Fix: one section list (`cwReportSectionPlan`) decides which sections a reader gets; the stall and tracker headings and every pointer to the tracker are filled from it. `assertReportMatchesPlan` fails the report if a section number, heading or "Report #" disagrees with the plan.
 - Pinned by tests/report-tracker-number.test.mjs (154 assertions, 11 reader types), mutation-tested 5 ways.
+- Brew 2026-12-13 11:46, chat: "Leave it as is". The fat-loss cards keep the stall line ("what to do if the scale stalls" / "Get past a stall") even though, since PR 205, buyers who later declare a medicine or a heart condition get calories at maintenance and no stall section. Known gap, accepted by Brew; not reworded.
