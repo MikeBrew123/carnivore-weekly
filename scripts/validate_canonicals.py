@@ -122,6 +122,9 @@ def classify_page(rel_path: str) -> str:
     """Return a page type string for rule enforcement."""
     if rel_path.startswith("blog/"):
         return "blog"
+    # XR-19 translated posts live at <lang>/blog/<slug>.html (scripts/generate_translated_pages.py)
+    if re.match(r"^[a-z]{2}/blog/[^/]+\.html$", rel_path):
+        return "blog"
     if rel_path.startswith("archive/"):
         return "archive"
     if rel_path == "index.html":
