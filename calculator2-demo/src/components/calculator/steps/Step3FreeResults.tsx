@@ -860,6 +860,12 @@ export default function Step3FreeResults({
               Take a full 30 days to use it. If it doesn't help, one email gets you a complete refund, same day.
             </p>
           </div>
+          {/* Fine print (Brew, 2026-12-13): readers who declare a medicine or
+              condition get a limited report (no stall section, maintenance
+              calories), so the card says so instead of promising everything. */}
+          <p data-testid="offer-health-fine-print" style={{ color: 'rgba(244,228,212,0.45)', fontSize: '12px', textAlign: 'center', margin: '16px 0 0 0', lineHeight: '1.5', ...bodyFont }}>
+            Serious health conditions restrict our advice and may limit parts of the full report. Always consult a professional.
+          </p>
         </div>
       </div>
 

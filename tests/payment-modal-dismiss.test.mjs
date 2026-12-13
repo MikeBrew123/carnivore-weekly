@@ -241,6 +241,13 @@ for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }
     });
     console.log(`  (first $29 button ends ${gap}px below the top of the results)`);
     check(`${label}: first $29 button within about one phone screen of the results (${gap}px <= 1100)`, gap <= 1100);
+
+    // Fine print under the final $29 card (Brew, 2026-12-13).
+    const fine = page.locator('[data-testid="offer-health-fine-print"]');
+    await fine.scrollIntoViewIfNeeded();
+    const fineText = (await fine.innerText().catch(() => '')).trim();
+    check(`${label}: health fine print shown under the final card`, /Serious health conditions restrict our advice/.test(fineText) && /Always consult a professional\./.test(fineText), fineText);
+    if (process.env.SHOT_DIR) await page.locator('.cw-upgrade-card').screenshot({ path: `${process.env.SHOT_DIR}/final-card-390.png` });
   }
 
   for (let n = 1; n <= 3; n++) {
