@@ -96,6 +96,8 @@ def check(data, english, today):
         for field in ("title", "meta_description", "excerpt", "content"):
             if any(d in (t.get(field) or "") for d in DASHES):
                 errors.append(f"{name}: dash in {field}")
+        if len(t.get("title", "")) > 60:
+            errors.append(f"{name}: title over 60 characters")
         n = len(t.get("meta_description", ""))
         if not 120 <= n <= 165:
             warnings.append(f"{name}: meta description {n} chars")
