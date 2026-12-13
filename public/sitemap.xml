@@ -1992,4 +1992,10 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://carnivoreweekly.com/de/blog/2026-12-13-sodbrennen-carnivore-erst-schlimmer.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
 </urlset>
