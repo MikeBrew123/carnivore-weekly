@@ -1085,3 +1085,11 @@ If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); r
 **Attempts:**
 - 2026-12-10: notes saved (PR #198, conflicts kept both sides, ISSUE-105 dup renumbered 113); main fast-forwarded. Added SessionStart `scripts/hooks/checkout-drift-guard.sh` (auto fast-forward, UNSAVED NOTES warning) + CLAUDE.md rule. 9 tests, mutation-checked.
 **If recurs:** run the guard by hand (`bash scripts/hooks/checkout-drift-guard.sh`); if it is silent while drift exists, check the hook is still in `.claude/settings.json`.
+
+## ISSUE-115 — Etsy 429 on the weekly card-swap scan
+**Status:** 🟢 FIXED 2026-12-13
+**Pattern:** `etsy/swap-card-queue.mjs` read the files of every listing in the queue (38) before swapping any. Etsy answered 429 partway through, and the run died before touching anything.
+**Attempts:**
+- 2026-12-10: rate-limited twice. Retried the next day by hand (todo agent), which worked.
+- 2026-12-13: 429 at queue item ~10. Fix: the scan stops once it has `--count` listings, and reads retry a 429 up to 4 times (Retry-After, else 2/4/8/16 s). Writes are never retried.
+**If recurs:** space the reads (a fixed 250 ms gap), or keep a local done-list so done listings are not re-read. Never retry a write.
