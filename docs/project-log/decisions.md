@@ -2819,3 +2819,6 @@ Brew approved. `send_drip.py`, `send_newsletter.py`, `weekly_newsletter.py`, `pd
 
 ## 2026-11-24 — Personal note to a calculator buyer with a straining concern (Brew)
 A $29 report buyer (woman, 56, tight budget) noted a prolapse and hernia and a fear of straining. Brew approved a personal note from Sarah (sent via Resend from sarah@, id 01a20f1c-308e-7e34-989d-3ffd93e486aa). Precedent set by Brew: for readers worried about bowel changes, Sarah may say "there are no rules" and suggest keeping psyllium husk in at first and tapering, framed as the reader's own experiment. Guardrails kept: refer to family doctor/pharmacist/pelvic floor physio/RD by role, acknowledge cost kindly, no dose numbers or brands, water warning, "ease back rather than pushing through", no upsell.
+
+## 2026-12-12: PescoDial coupon card for the pescatarian Etsy listings
+Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card for a PescoDial card (QR to www.pescodial.com/calculator?coupon=ETSY50, $29 to $14.50, copy by Sarah), via the weekly card-swap queue (deck pd, front of queue). Live test passed. Merge PR 206 only after Brew approves the card.
