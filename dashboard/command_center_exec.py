@@ -603,6 +603,14 @@ def build_needs_attention(d, changes, today):
     for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
         eng = (d.get('email_engagement') or {}).get(site) or {}
         att = eng.get('attempts', 0)
+        # Brew 2026-12-11: one reader bouncing every email is dropped, not
+        # chased; two or more on the same provider means look at the template.
+        rb = (eng.get('repeat_bouncers') or {}).get('domains') or {}
+        for dom, n in sorted(rb.items()):
+            if n >= 2:
+                add('amber', f'{lbl}: {n} readers at {dom} had every email bounce for 2 weeks '
+                             f'and none arrive.',
+                    'Same provider more than once points at the email template, not the readers.')
         if att < MIN_SAMPLE['email']:
             continue
         if (eng.get('bounce_rate_pct') or 0) >= 5:

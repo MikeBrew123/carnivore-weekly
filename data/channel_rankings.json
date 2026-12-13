@@ -1,59 +1,59 @@
 {
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-13",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
       "rank": 1,
-      "appearances": 27,
+      "appearances": 28,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "Laura Spath",
-      "rank": 2,
-      "appearances": 6,
-      "channel_id": "UCBT6FNxVkQFgudbJXomqveA"
-    },
-    {
-      "name": "Patricia Vegan Recipes",
-      "rank": 3,
-      "appearances": 1,
-      "channel_id": "UC91D4KwxFIpEAEDnhtz1_Pg"
-    },
-    {
-      "name": "Carnivore Quest",
-      "rank": 4,
-      "appearances": 16,
-      "channel_id": "UCMXFshWv04QJPsjKMgtreFQ"
-    },
-    {
       "name": "Shawn Baker MD",
-      "rank": 5,
+      "rank": 2,
       "appearances": 13,
       "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
     },
     {
-      "name": "Meet Carnivore",
-      "rank": 6,
-      "appearances": 24,
-      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+      "name": "FaceIQ",
+      "rank": 3,
+      "appearances": 3,
+      "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
+    },
+    {
+      "name": "Emmathecarnivore",
+      "rank": 4,
+      "appearances": 22,
+      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
       "name": "Maurice Daher",
-      "rank": 7,
+      "rank": 5,
       "appearances": 4,
       "channel_id": "UCfTFC21wySyEZcoxtXAqi3w"
     },
     {
-      "name": "Hoosier Ali",
-      "rank": 8,
-      "appearances": 5,
-      "channel_id": "UCC0t5RvSq30NmeCVxVgMtWg"
+      "name": "Meet Carnivore",
+      "rank": 6,
+      "appearances": 25,
+      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+    },
+    {
+      "name": "Ketogenic Woman",
+      "rank": 7,
+      "appearances": 17,
+      "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
     },
     {
       "name": "Jenny Mitich",
-      "rank": 9,
-      "appearances": 23,
+      "rank": 8,
+      "appearances": 24,
       "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
+    },
+    {
+      "name": "Body on the Clock",
+      "rank": 9,
+      "appearances": 1,
+      "channel_id": "UCHVUk34C85mvvgd1J9bRTRA"
     },
     {
       "name": "No Carb Life",

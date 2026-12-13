@@ -2826,3 +2826,6 @@ A $29 report buyer (woman, 56, tight budget) noted a prolapse and hernia and a f
 - Brew, in chat: the stall section is REMOVED (not rewritten) for fat-loss readers whose calories were moved to maintenance (calorieGuidance not 'normal': any declared medicine, heart or blood-pressure condition, kidney disease, pregnancy). Same suppression as maintain/gain readers: tracker becomes #12. Alternatives rejected: keep the section minus the fat/dairy cuts (new unreviewed guidance), leave as is (contradicts the maintenance message).
 - Knock-on: the fat-loss sales-card bullet "What to do when the scale stops" is shown before the health questions, so it is not true for these readers. Flagged in the PR for the Step 3 card work.
 - Pinned by tests/report-keto-lowcarb-content.test.mjs (139 assertions, mutation-tested 9 ways).
+
+## 2026-12-12: PescoDial coupon card for the pescatarian Etsy listings
+Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card for a PescoDial card (QR to www.pescodial.com/calculator?coupon=ETSY50, $29 to $14.50, copy by Sarah), via the weekly card-swap queue (deck pd, front of queue). Live test passed. Merge PR 206 only after Brew approves the card.
