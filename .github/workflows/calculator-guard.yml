@@ -60,6 +60,7 @@ on:
       - 'data/drip-emails/pd/**'
       - 'tests/report-diet-fidelity.test.mjs'
       - 'tests/report-keto-lowcarb-content.test.mjs'
+      - 'tests/report-tracker-number.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -148,6 +149,7 @@ on:
       - 'data/drip-emails/pd/**'
       - 'tests/report-diet-fidelity.test.mjs'
       - 'tests/report-keto-lowcarb-content.test.mjs'
+      - 'tests/report-tracker-number.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -464,6 +466,9 @@ jobs:
 
       - name: Keto and Low Carb get their own dining and stall sections; no stall advice at maintenance
         run: node tests/report-keto-lowcarb-content.test.mjs
+
+      - name: Every pointer to the progress tracker names its real number
+        run: node tests/report-tracker-number.test.mjs
       # The P0 this batch fixed: dismissing the $29 modal used to leave an
       # invisible full-screen overlay that swallowed every subsequent click,
       # including the buy button. It serves public/ — the COMMITTED bundle, which

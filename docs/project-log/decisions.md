@@ -2829,3 +2829,9 @@ A $29 report buyer (woman, 56, tight budget) noted a prolapse and hernia and a f
 
 ## 2026-12-12: PescoDial coupon card for the pescatarian Etsy listings
 Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card for a PescoDial card (QR to www.pescodial.com/calculator?coupon=ETSY50, $29 to $14.50, copy by Sarah), via the weekly card-swap queue (deck pd, front of queue). Live test passed. Merge PR 206 only after Brew approves the card.
+
+## 2026-12-13 — CW paid report: tracker pointers name the real report number (Brew)
+- Found 12-13 reading a rendered Keto report: the timeline, science section, food guide and the Report #1 prompt all said "Report #12, your tracker". For healthy fat-loss readers the tracker is #13 (the stall section is #12), so they were sent to the wrong page. Pre-existing, not caused by PR 205.
+- Brew, 11:20 via the audit session: "Yes, all three" (includes this fix).
+- Fix: one section list (`cwReportSectionPlan`) decides which sections a reader gets; the stall and tracker headings and every pointer to the tracker are filled from it. `assertReportMatchesPlan` fails the report if a section number, heading or "Report #" disagrees with the plan.
+- Pinned by tests/report-tracker-number.test.mjs (154 assertions, 11 reader types), mutation-tested 5 ways.

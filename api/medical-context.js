@@ -809,7 +809,9 @@ export function buildAdaptationOutlook() {
     '**Week 1:** Early weight change is mostly water. How people feel in the first week varies a lot.',
     '**Week 2:** Some people feel off during this stretch. Others do not.',
     '**Weeks 3 and 4:** Some people report steadier energy or more predictable hunger. Plenty of people do not notice much yet, and that is normal.',
-    'Report #11 covers this week by week, and Report #12 is where you record what actually changed for you.',
+    // The tracker's number moves with the reader's section list, so it is a
+    // placeholder that replacePlaceholders() fills from cwReportSectionPlan().
+    'Report #11 covers this week by week, and Report #{{trackerReportNumber}} is where you record what actually changed for you.',
     // Blank line BETWEEN each row, so the renderer emits a paragraph per row. Joined
     // with a single newline the rows collapse into one flowing block and the labels
     // end up buried mid-sentence, which is the same density problem Report #11 had.
@@ -850,7 +852,7 @@ export function assertNoDeterministicOutcomes(sectionLabel, text) {
     if (m) {
       throw new Error(
         `${sectionLabel}: promises an outcome the report cannot know: "${m[0]}". ` +
-        'Describe variation and route the reader to Report #12 instead.'
+        'Describe variation and route the reader to their own tracker instead.'
       );
     }
   }
