@@ -30,6 +30,8 @@ const LOG = path.join(os.homedir(), 'Documents/Brew-Vault/00-Core/Live-Changes-L
 const CARDS = {
   cw: { src: 'products/pdfs/bonus-insert-calculator.pdf', name: 'Free-Calculator-50-Percent-Off.pdf' },
   kd: { src: 'products/pdfs/bonus-insert-kd-calculator.pdf', name: 'Free-KetoDial-Calculator-25-Percent-Off.pdf' },
+  // Pescatarian listings: KetoDial card out, PescoDial card in (Brew 2026-12-12 "Build a PD card").
+  pd: { src: 'products/pdfs/bonus-insert-pd-calculator.pdf', name: 'Free-PescoDial-Calculator-50-Percent-Off.pdf' },
 };
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
@@ -67,7 +69,10 @@ if (DRY) { for (const x of batch) console.log(`  would swap ${x.deck.toUpperCase
 // 2. Log rows first.
 const stamp = new Date().toLocaleString('sv-SE', { timeZone: 'America/Vancouver' }).slice(0, 16);
 for (const x of batch) {
-  appendFileSync(LOG, `| ${stamp} MST | Etsy listing ${x.id} (${x.title}): ${x.deck.toUpperCase()} calculator coupon card swapped to the new QR/link version (old card file removed, new added). Files only. | Brew 2026-11-23 "do 3 a week, best sellers first" (weekly card-swap queue). | Re-add the old card file from etsy/products/pdfs/*-pre-2026-11-23.pdf and remove the new one. |\n`);
+  const row = x.deck === 'pd'
+    ? `| ${stamp} MST | Etsy listing ${x.id} (${x.title}): KetoDial calculator card swapped for the new PescoDial calculator card (KD card file removed, PD card added). Files only. | Brew 2026-12-12 "Build a PD card" (weekly card-swap queue). | Re-add etsy/products/pdfs/bonus-insert-kd-calculator.pdf as Free-KetoDial-Calculator-25-Percent-Off.pdf and remove the PD card. |\n`
+    : `| ${stamp} MST | Etsy listing ${x.id} (${x.title}): ${x.deck.toUpperCase()} calculator coupon card swapped to the new QR/link version (old card file removed, new added). Files only. | Brew 2026-11-23 "do 3 a week, best sellers first" (weekly card-swap queue). | Re-add the old card file from etsy/products/pdfs/*-pre-2026-11-23.pdf and remove the new one. |\n`;
+  appendFileSync(LOG, row);
 }
 
 // 3. Swap.
