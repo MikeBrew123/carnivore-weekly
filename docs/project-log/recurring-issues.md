@@ -1072,6 +1072,7 @@ If recurs: walk the card as a buyer (scan, land, finish calculator, check the St
 Pattern: every headless scheduled Claude run on the Mini (all projects, ~75 runs) exited at start with "Failed to authenticate: OAuth token revoked" from 2026-12-04 03:00 to 2026-12-06 ~23:00 PT. No GH issue, no heartbeat PROBLEM: the transcripts were the only trace. Missed CW Sun 12-06 gen, KD + PD Sat 12-05 gen (KD/PD 0 ready for 12-08/12-11).
 Attempts:
 - 2026-12-07 — found by weekly ops (grep "OAuth token revoked" in ~/.claude/projects/*/*.jsonl). Auth working again by 12-07 03:00; cause of revoke and of recovery unknown. Bead carnivore-weekly-8gp.
+- 2026-12-14 — no recurrence 12-07..12-14. Knock-on found: KD weekly newsletter skipped 12-13 (weekly_newsletter.py skips KD when no KD post published in 7 days). KD/PD queues refilled by 12-12 gen.
 If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); re-login on the Mini is Brew-only. Add a heartbeat check that counts auth-failure transcripts in the last 24h.
 ## ISSUE-113 — Writer inbox reach-outs sat unseen (digest email is silently filtered)
 **Status:** 🟢 FIXED 2026-12-04
