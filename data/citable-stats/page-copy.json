@@ -1,0 +1,53 @@
+{
+  "title": "Carnivore Macro Calculator Statistics: Data from 733 People",
+  "meta_description": "Anonymous data from 733 people who used a free carnivore macro calculator: age, sex, diet, goal and calorie cut chosen. Free to cite with a link to this page.",
+  "h1": "Who Uses a Carnivore Macro Calculator? Anonymous Data from 733 People",
+  "lede": [
+    "This page shows what 733 people entered when they finished the free macro calculator on Carnivore Weekly between May 29 and December 15, 2026. You'll see their age, sex, which diet they picked, what goal they set, and how big a calorie cut they chose. It's counts only, with nothing that could identify anyone.",
+    "It's here for anyone writing about carnivore or low-carb eating: bloggers, journalists, researchers, and AI answer tools. You're welcome to quote and use these numbers for free. All we ask is a link back to this page."
+  ],
+  "key_findings": [
+    "Of the 733 people who finished the Carnivore Weekly macro calculator, 455 (62.1%) were women and 278 (37.9%) were men.",
+    "488 people (66.6%) were 45 or older, and 55 to 64 was the largest age band, with 176 people (24.0%).",
+    "Carnivore was the diet most people chose, picked by 538 of 733 users (73.4%).",
+    "Losing weight was the most common goal, chosen by 584 people (79.7%), including 387 of 455 women (85.1%) and 197 of 278 men (70.9%).",
+    "Of the 584 people aiming to lose weight, the most popular calorie cut was 15% below estimated maintenance, chosen by 207 people (35.4%), and 316 (54.1%) picked one of the two gentler options, 10% or 15%."
+  ],
+  "charts": {
+    "age": {
+      "heading": "Age",
+      "read": "The 55 to 64 band was the largest, with 176 people (24.0%). The other bands were 18 to 34: 121 (16.5%), 35 to 44: 124 (16.9%), 45 to 54: 157 (21.4%), and 65 and over: 155 (21.1%)."
+    },
+    "diet": {
+      "heading": "Diet chosen",
+      "read": "538 people (73.4%) chose carnivore, 90 (12.3%) chose keto, and 84 (11.5%) chose low carb. A small number chose a fourth option, which is not shown because it has fewer than 50 people."
+    },
+    "goal": {
+      "heading": "Goal",
+      "read": "584 people (79.7%) chose to lose weight, 93 (12.7%) chose to gain, and 56 (7.6%) chose to maintain. Among women, 387 of 455 (85.1%) chose to lose weight. Among men, it was 197 of 278 (70.9%)."
+    },
+    "deficit": {
+      "heading": "Calorie cut chosen (weight loss only)",
+      "read": "The calculator offers a cut of 10, 15, 20 or 25 percent below estimated maintenance. Of the 584 people who chose to lose weight, 97 (16.6%) picked 10%, 207 (35.4%) picked 15%, 171 (29.3%) picked 20%, and 109 (18.7%) picked 25%."
+    },
+    "goal_weight": {
+      "heading": "How much they hoped to lose",
+      "read": "Goal weight was optional. 304 people who chose to lose weight gave a usable goal below their current weight. Women (n = 209) hoped to lose a median of 35 lb (middle half 16 to 64 lb), or 19.7% of current body weight. Men (n = 95) hoped to lose a median of 31 lb (middle half 18 to 59 lb), or 15.4% of current body weight."
+    }
+  },
+  "method": [
+    "Where it comes from: every person counted here finished the free macro calculator on carnivoreweekly.com between May 29 and December 15, 2026.",
+    "What we removed: test entries, entries made by our own staff, and anyone under 18. That left 733 people.",
+    "Who this is: everything is self-reported, meaning it's what people typed in. These are people who chose to use a carnivore calculator, so they're not a random sample of the public and the numbers shouldn't be read as describing everyone.",
+    "The 50-person rule: any group with fewer than 50 people is hidden, so no small group can point back to a real person.",
+    "What we publish: counts and percentages only. No names, no email addresses, and nothing that could identify a person.",
+    "Why there are no macro targets: the calculator's formula was updated several times during these months, so we can't honestly rebuild the exact numbers each person saw. We'd rather leave them out than guess.",
+    "Updates: we plan to refresh this page every quarter with new data."
+  ],
+  "not_this": "These numbers describe what people chose inside a calculator. They don't show what works, they aren't medical advice, and they say nothing about anyone's results. A person who picked a goal here may or may not have followed it.",
+  "cite_intro": "If you use these numbers, please cite and link this page like this:",
+  "cite_text": "Carnivore Weekly. (2026). Carnivore Macro Calculator Statistics, May to December 2026 (n = 733). https://carnivoreweekly.com/data/carnivore-calculator-stats/",
+  "csv_note": "Download the same counts as a CSV file, with the 50-person rule already applied.",
+  "contact": "Need a cut of the data we didn't show? Write to sarah@carnivoreweekly.com and we'll share what we can, as long as every group has 50 people or more.",
+  "calculator_line": "Curious what you'd enter yourself? The free calculator is at carnivoreweekly.com/calculator.html."
+}

@@ -1,0 +1,44 @@
+section,category,subgroup,count,base_n,percent,value,unit,period_start,period_end,note
+all,all,,733,733,100.0,,,2026-05-29,2026-12-15,
+sex,women,,455,733,62.1,,,2026-05-29,2026-12-15,
+sex,men,,278,733,37.9,,,2026-05-29,2026-12-15,
+age,18-34,,121,733,16.5,,,2026-05-29,2026-12-15,
+age,35-44,,124,733,16.9,,,2026-05-29,2026-12-15,
+age,45-54,,157,733,21.4,,,2026-05-29,2026-12-15,
+age,55-64,,176,733,24.0,,,2026-05-29,2026-12-15,
+age,65+,,155,733,21.1,,,2026-05-29,2026-12-15,
+age_by_sex,18-34,women,53,455,11.6,,,2026-05-29,2026-12-15,
+age_by_sex,35-44,women,79,455,17.4,,,2026-05-29,2026-12-15,
+age_by_sex,45-54,women,96,455,21.1,,,2026-05-29,2026-12-15,
+age_by_sex,55-64,women,119,455,26.2,,,2026-05-29,2026-12-15,
+age_by_sex,65+,women,108,455,23.7,,,2026-05-29,2026-12-15,
+age_by_sex,18-34,men,68,278,24.5,,,2026-05-29,2026-12-15,
+age_by_sex,35-44,men,,278,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+age_by_sex,45-54,men,61,278,21.9,,,2026-05-29,2026-12-15,
+age_by_sex,55-64,men,57,278,20.5,,,2026-05-29,2026-12-15,
+age_by_sex,65+,men,,278,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+diet,carnivore,,538,733,73.4,,,2026-05-29,2026-12-15,
+diet,keto,,90,733,12.3,,,2026-05-29,2026-12-15,
+diet,low carb,,84,733,11.5,,,2026-05-29,2026-12-15,
+diet,pescatarian,,,733,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+goal,lose weight,,584,733,79.7,,,2026-05-29,2026-12-15,
+goal,gain weight,,93,733,12.7,,,2026-05-29,2026-12-15,
+goal,maintain,,56,733,7.6,,,2026-05-29,2026-12-15,
+goal_by_sex,lose weight,women,387,455,85.1,,,2026-05-29,2026-12-15,
+goal_by_sex,lose weight,men,197,278,70.9,,,2026-05-29,2026-12-15,
+goal_by_sex,gain weight,women,,455,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+goal_by_sex,gain weight,men,53,278,19.1,,,2026-05-29,2026-12-15,
+goal_by_sex,maintain,women,,455,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+goal_by_sex,maintain,men,,278,,,,2026-05-29,2026-12-15,"fewer than 50 people, not shown"
+calorie_cut_if_losing,10%,,97,584,16.6,,,2026-05-29,2026-12-15,base is people who chose lose weight
+calorie_cut_if_losing,15%,,207,584,35.4,,,2026-05-29,2026-12-15,base is people who chose lose weight
+calorie_cut_if_losing,20%,,171,584,29.3,,,2026-05-29,2026-12-15,base is people who chose lose weight
+calorie_cut_if_losing,25%,,109,584,18.7,,,2026-05-29,2026-12-15,base is people who chose lose weight
+goal_weight_to_lose,women,median_lb,209,,,35,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,women,p25_lb,209,,,16,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,women,p75_lb,209,,,64,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,women,median_pct,209,,,19.7,% of body weight,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,men,median_lb,95,,,31,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,men,p25_lb,95,,,18,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,men,p75_lb,95,,,59,lb,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight
+goal_weight_to_lose,men,median_pct,95,,,15.4,% of body weight,2026-05-29,2026-12-15,people who chose lose weight and gave a goal weight below current weight

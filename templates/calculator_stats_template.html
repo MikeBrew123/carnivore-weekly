@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- GENERATED from templates/calculator_stats_template.html by
+         scripts/build_calculator_stats_page.py. Do not edit the output file. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ copy.title }}</title>
+    <meta name="description" content="{{ copy.meta_description }}">
+    <link rel="canonical" href="{{ page_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:title" content="{{ copy.title }}">
+    <meta property="og:description" content="{{ copy.meta_description }}">
+    <meta property="og:image" content="https://carnivoreweekly.com/images/logo.png">
+    <meta property="og:site_name" content="Carnivore Weekly">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ copy.title }}">
+    <meta name="twitter:description" content="{{ copy.meta_description }}">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NR4JVKW2JV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NR4JVKW2JV');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/global.css">
+    <style>
+        .stats-page { max-width: 860px; margin: 0 auto 40px; padding: 0 16px; }
+        .stats-card {
+            background: #f8f1e7; color: #1a120b; border: 3px solid #8b4513;
+            border-radius: 14px; padding: 40px; box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+        }
+        .stats-card h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.2em; line-height: 1.2;
+            color: #1a120b; margin: 0 0 8px;
+        }
+        .stats-card .updated { font-size: 0.9em; color: #5a4636; margin: 0 0 24px; }
+        .stats-card h2 {
+            font-family: 'Playfair Display', serif; font-size: 1.6em; color: #2c1810;
+            border-bottom: 2px solid #c49a6c; padding-bottom: 8px; margin: 40px 0 16px;
+        }
+        .stats-card p, .stats-card li { font-family: 'Merriweather', Georgia, serif; font-size: 1.05em; line-height: 1.75; }
+        .stats-card p { margin: 0 0 16px; }
+        .stats-card a { color: #7a3a10; }
+        .findings { background: #efe1cc; border-left: 5px solid #8b4513; border-radius: 6px; padding: 18px 22px 18px 40px; margin: 24px 0; }
+        .findings li { margin-bottom: 10px; }
+        .figure { margin: 0 0 32px; }
+        .figure h3 { font-family: 'Playfair Display', serif; font-size: 1.3em; margin: 0 0 4px; color: #2c1810; }
+        .figure .fig-n { font-size: 0.85em; color: #5a4636; margin: 0 0 12px; }
+        table.bars { width: 100%; border-collapse: collapse; }
+        table.bars th, table.bars td { padding: 6px 0; vertical-align: middle; font-size: 0.95em; text-align: left; }
+        table.bars th { width: 30%; font-weight: 700; padding-right: 10px; }
+        table.bars td.val { width: 26%; text-align: right; white-space: nowrap; padding-left: 10px; font-variant-numeric: tabular-nums; }
+        .bar-track { background: #e6d6bf; border-radius: 4px; height: 22px; }
+        .bar { background: #8b4513; height: 22px; border-radius: 4px; min-width: 2px; }
+        tr.hidden-row th, tr.hidden-row td { color: #6b5a4a; font-style: italic; font-weight: 400; }
+        .figure .read { font-size: 0.95em; margin-top: 10px; }
+        table.split { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 0.92em; }
+        table.split th, table.split td { border-bottom: 1px solid #d8c3a5; padding: 7px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+        table.split th:first-child, table.split td:first-child { text-align: left; }
+        table.split thead th { background: #efe1cc; }
+        .cite-box { background: #fff; border: 2px dashed #8b4513; border-radius: 8px; padding: 18px 20px; margin: 16px 0 8px; }
+        .cite-box code { display: block; font-family: Menlo, Consolas, monospace; font-size: 0.9em; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #1a120b; }
+        .cite-copy { margin-top: 12px; background: #8b4513; color: #f8f1e7; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 0.95em; cursor: pointer; }
+        .cite-copy:focus-visible { outline: 3px solid #1a120b; outline-offset: 2px; }
+        .download { display: inline-block; background: #8b4513; color: #f8f1e7 !important; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 8px; margin: 4px 0 16px; }
+        .not-this { background: #efe1cc; border-radius: 6px; padding: 16px 20px; }
+        @media (max-width: 600px) {
+            .stats-card { padding: 20px 16px; }
+            .stats-card h1 { font-size: 1.5em; }
+            .stats-card h2 { font-size: 1.3em; margin-top: 32px; }
+            .stats-card p, .stats-card li { font-size: 1em; line-height: 1.65; }
+            .findings { padding: 14px 14px 14px 30px; }
+            table.bars th { width: 30%; font-size: 0.95em; }
+            table.bars td.val { width: 34%; font-size: 0.95em; }
+            table.split { font-size: 0.92em; }
+            table.split th, table.split td { padding: 7px 3px; }
+            .figure .fig-n { font-size: 0.9em; }
+        }
+        @media print {
+            .header-2026, .nav-menu-2026, .nav-menu, .footer-2026, .cite-copy, .download { display: none !important; }
+            .stats-card { box-shadow: none; border: 0; }
+            .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+    <script type="application/ld+json">
+{{ dataset_jsonld | safe }}
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
+
+    <header class="header-2026">
+        <div class="container-2026">
+            <img width="900" height="491" src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo">
+            <p class="subtitle">The Meat-Eater's Digest</p>
+            <p class="update-date">Open Data</p>
+        </div>
+    </header>
+
+    <nav class="nav-menu-2026">
+        <a href="/index.html">Home</a>
+        <a href="/channels.html">Channels</a>
+        <a href="/wiki/">Wiki</a>
+        <a href="/blog/">Blog</a>
+        <a href="/calculator.html">Calculator</a>
+    </nav>
+
+    <main id="main-content" class="stats-page">
+        <article class="stats-card">
+            <h1>{{ copy.h1 }}</h1>
+            <p class="updated">Last updated {{ updated_label }}. Data from {{ period_label }}, n = {{ n }}.</p>
+
+            {% for para in copy.lede %}<p>{{ para }}</p>
+            {% endfor %}
+
+            <h2>Key findings</h2>
+            <ul class="findings">
+                {% for f in copy.key_findings %}<li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2>The numbers</h2>
+            {% for fig in figures %}
+            <section class="figure" id="{{ fig.id }}">
+                <h3>{{ fig.heading }}</h3>
+                <p class="fig-n">n = {{ fig.n }}{% if fig.n_note %} {{ fig.n_note }}{% endif %}. {{ period_label }}.</p>
+                <table class="bars">
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px;">{{ fig.heading }}, n = {{ fig.n }}</caption>
+                    <tbody>
+                    {% for row in fig.rows %}
+                    {% if row.hidden %}
+                    <tr class="hidden-row"><th scope="row">{{ row.label }}</th><td><div class="bar-track"></div></td><td class="val">fewer than {{ floor_n }}, not shown</td></tr>
+                    {% else %}
+                    <tr><th scope="row">{{ row.label }}</th><td><div class="bar-track"><div class="bar" style="width: {{ row.width }}%"></div></div></td><td class="val">{{ row.n }} ({{ row.pct }}%)</td></tr>
+                    {% endif %}
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% if fig.split %}
+                <table class="split">
+                    <thead><tr>{% for h in fig.split.header %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                    {% for r in fig.split.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+                <p class="read">{{ fig.read }}</p>
+            </section>
+            {% endfor %}
+
+            <section class="figure" id="goal-weight">
+                <h3>{{ copy.charts.goal_weight.heading }}</h3>
+                <p class="fig-n">n = {{ goal_weight_n }} people who chose to lose weight and gave a goal weight. {{ period_label }}.</p>
+                <table class="split">
+                    <thead><tr><th scope="col">Group</th><th scope="col">People</th><th scope="col">Median to lose</th><th scope="col">Middle half</th><th scope="col">% of body weight</th></tr></thead>
+                    <tbody>
+                    {% for g in goal_weight %}<tr><td>{{ g.label }}</td><td>{{ g.n }}</td><td>{{ g.median_lb }} lb</td><td>{{ g.p25_lb }} to {{ g.p75_lb }} lb</td><td>{{ g.median_pct }}%</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                <p class="read">{{ copy.charts.goal_weight.read }}</p>
+            </section>
+
+            <h2>How to cite this data</h2>
+            <p>{{ copy.cite_intro }}</p>
+            <div class="cite-box">
+                <code id="cite-text">{{ copy.cite_text }}</code>
+                <button type="button" class="cite-copy" id="cite-copy">Copy citation</button>
+            </div>
+
+            <h2>Download</h2>
+            <p>{{ copy.csv_note }}</p>
+            <a class="download" href="{{ csv_href }}" download>Download the CSV</a>
+
+            <h2>How we got these numbers</h2>
+            {% for para in copy.method %}<p>{{ para }}</p>
+            {% endfor %}
+
+            <h2>What these numbers are not</h2>
+            <p class="not-this">{{ copy.not_this }}</p>
+
+            <p>{{ copy.contact | replace('sarah@carnivoreweekly.com', '<a href="mailto:sarah@carnivoreweekly.com">sarah@carnivoreweekly.com</a>') | safe }}</p>
+            <p>{{ copy.calculator_line | replace('carnivoreweekly.com/calculator.html', '<a href="/calculator.html">carnivoreweekly.com/calculator.html</a>') | safe }}</p>
+        </article>
+    </main>
+
+    <nav class="nav-menu" style="margin-top: 40px;">
+        <a href="/">Home</a>
+        <a href="/channels.html">Channels</a>
+        <a href="/wiki/">Wiki</a>
+        <a href="/blog/">Blog</a>
+        <a href="/calculator.html">Calculator</a>
+        <a href="/about/">About</a>
+    </nav>
+
+    <footer class="footer-2026">
+        <div class="container-2026">
+            <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
+            <p><a href="/the-lab.html">The Lab</a> | <a href="/privacy.html">Privacy</a> | <a href="/about/">About</a> | <a href="/archive.html">Archive</a></p>
+        </div>
+    </footer>
+
+    <script src="/js/mobile-nav.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('cite-copy');
+            var txt = document.getElementById('cite-text');
+            if (!btn || !txt) return;
+            btn.addEventListener('click', function () {
+                var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy citation'; }, 2000); };
+                var fallback = function () {
+                    // Select the text so the reader can copy it by hand if the browser refuses.
+                    var r = document.createRange(); r.selectNodeContents(txt);
+                    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+                    try { if (document.execCommand('copy')) { done(); return; } } catch (e) {}
+                    btn.textContent = 'Text selected, copy it now';
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt.textContent).then(done, fallback);
+                } else {
+                    fallback();
+                }
+                if (typeof gtag === 'function') gtag('event', 'stats_cite_copy');
+            });
+            var dl = document.querySelector('a.download');
+            if (dl) dl.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'stats_csv_download'); });
+        })();
+    </script>
+</body>
+</html>

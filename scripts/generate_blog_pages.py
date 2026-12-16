@@ -571,6 +571,7 @@ def update_sitemap(posts):
         ("https://carnivoreweekly.com/blog/", "public/blog/index.html"),
         ("https://carnivoreweekly.com/privacy.html", "public/privacy.html"),
         ("https://carnivoreweekly.com/the-lab.html", "public/the-lab.html"),
+        ("https://carnivoreweekly.com/data/carnivore-calculator-stats/", "public/data/carnivore-calculator-stats/index.html"),
     ]
 
     # Also scan public/ for any top-level HTML pages not in the list above
