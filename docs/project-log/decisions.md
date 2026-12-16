@@ -2835,3 +2835,10 @@ Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card 
 - Brew, 11:20 via the audit session: "Yes, all three" (includes this fix).
 - Fix: one section list (`cwReportSectionPlan`) decides which sections a reader gets; the stall and tracker headings and every pointer to the tracker are filled from it. `assertReportMatchesPlan` fails the report if a section number, heading or "Report #" disagrees with the plan.
 - Pinned by tests/report-tracker-number.test.mjs (154 assertions, 11 reader types), mutation-tested 5 ways.
+
+## 2026-12-16: Citable-data page, no macro-target table (Claude, pending Brew's page approval)
+- Draft page /data/carnivore-calculator-stats/ (CW calculator, 733 people, May 29 to Dec 15 2026). Counts only, groups under 50 hidden in the SQL and again by the generator.
+- Macro targets dropped: `calculateMacros` in api/calculator-api.js changed five times inside the window (08-10, 08-30, 09-06, 09-10, 10-03; before 08-30 the free screen and the paid report used different math) and goal weight is present on only 359 of 734 rows. A rebuild would be deterministic but would publish numbers most people never saw.
+- Groups hidden: pescatarian, men 35-44, men 65+, women gain, maintain by sex. They are derivable by subtraction from shown totals; accepted because the cells are non-sensitive choice counts, not health data.
+- The staff/test email pattern stays out of this public repo (placeholder in scripts/sql/cw_calculator_stats.sql; real pattern in the private scope note).
+- Licence on the Dataset markup is CC BY 4.0 (needs Brew's OK with the page).

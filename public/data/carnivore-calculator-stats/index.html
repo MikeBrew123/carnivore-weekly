@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- GENERATED from templates/calculator_stats_template.html by
+         scripts/build_calculator_stats_page.py. Do not edit the output file. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnivore Macro Calculator Statistics: Data from 733 People</title>
+    <meta name="description" content="Anonymous data from 733 people who used a free carnivore macro calculator: age, sex, diet, goal and calorie cut chosen. Free to cite with a link to this page.">
+    <link rel="canonical" href="https://carnivoreweekly.com/data/carnivore-calculator-stats/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://carnivoreweekly.com/data/carnivore-calculator-stats/">
+    <meta property="og:title" content="Carnivore Macro Calculator Statistics: Data from 733 People">
+    <meta property="og:description" content="Anonymous data from 733 people who used a free carnivore macro calculator: age, sex, diet, goal and calorie cut chosen. Free to cite with a link to this page.">
+    <meta property="og:image" content="https://carnivoreweekly.com/images/logo.png">
+    <meta property="og:site_name" content="Carnivore Weekly">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Carnivore Macro Calculator Statistics: Data from 733 People">
+    <meta name="twitter:description" content="Anonymous data from 733 people who used a free carnivore macro calculator: age, sex, diet, goal and calorie cut chosen. Free to cite with a link to this page.">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NR4JVKW2JV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NR4JVKW2JV');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/global.css">
+    <style>
+        .stats-page { max-width: 860px; margin: 0 auto 40px; padding: 0 16px; }
+        .stats-card {
+            background: #f8f1e7; color: #1a120b; border: 3px solid #8b4513;
+            border-radius: 14px; padding: 40px; box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+        }
+        .stats-card h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.2em; line-height: 1.2;
+            color: #1a120b; margin: 0 0 8px;
+        }
+        .stats-card .updated { font-size: 0.9em; color: #5a4636; margin: 0 0 24px; }
+        .stats-card h2 {
+            font-family: 'Playfair Display', serif; font-size: 1.6em; color: #2c1810;
+            border-bottom: 2px solid #c49a6c; padding-bottom: 8px; margin: 40px 0 16px;
+        }
+        .stats-card p, .stats-card li { font-family: 'Merriweather', Georgia, serif; font-size: 1.05em; line-height: 1.75; }
+        .stats-card p { margin: 0 0 16px; }
+        .stats-card a { color: #7a3a10; }
+        .findings { background: #efe1cc; border-left: 5px solid #8b4513; border-radius: 6px; padding: 18px 22px 18px 40px; margin: 24px 0; }
+        .findings li { margin-bottom: 10px; }
+        .figure { margin: 0 0 32px; }
+        .figure h3 { font-family: 'Playfair Display', serif; font-size: 1.3em; margin: 0 0 4px; color: #2c1810; }
+        .figure .fig-n { font-size: 0.85em; color: #5a4636; margin: 0 0 12px; }
+        table.bars { width: 100%; border-collapse: collapse; }
+        table.bars th, table.bars td { padding: 6px 0; vertical-align: middle; font-size: 0.95em; text-align: left; }
+        table.bars th { width: 30%; font-weight: 700; padding-right: 10px; }
+        table.bars td.val { width: 26%; text-align: right; white-space: nowrap; padding-left: 10px; font-variant-numeric: tabular-nums; }
+        .bar-track { background: #e6d6bf; border-radius: 4px; height: 22px; }
+        .bar { background: #8b4513; height: 22px; border-radius: 4px; min-width: 2px; }
+        tr.hidden-row th, tr.hidden-row td { color: #6b5a4a; font-style: italic; font-weight: 400; }
+        .figure .read { font-size: 0.95em; margin-top: 10px; }
+        table.split { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 0.92em; }
+        table.split th, table.split td { border-bottom: 1px solid #d8c3a5; padding: 7px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+        table.split th:first-child, table.split td:first-child { text-align: left; }
+        table.split thead th { background: #efe1cc; }
+        .cite-box { background: #fff; border: 2px dashed #8b4513; border-radius: 8px; padding: 18px 20px; margin: 16px 0 8px; }
+        .cite-box code { display: block; font-family: Menlo, Consolas, monospace; font-size: 0.9em; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #1a120b; }
+        .cite-copy { margin-top: 12px; background: #8b4513; color: #f8f1e7; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 0.95em; cursor: pointer; }
+        .cite-copy:focus-visible { outline: 3px solid #1a120b; outline-offset: 2px; }
+        .download { display: inline-block; background: #8b4513; color: #f8f1e7 !important; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 8px; margin: 4px 0 16px; }
+        .not-this { background: #efe1cc; border-radius: 6px; padding: 16px 20px; }
+        @media (max-width: 600px) {
+            .stats-card { padding: 20px 16px; }
+            .stats-card h1 { font-size: 1.5em; }
+            .stats-card h2 { font-size: 1.3em; margin-top: 32px; }
+            .stats-card p, .stats-card li { font-size: 1em; line-height: 1.65; }
+            .findings { padding: 14px 14px 14px 30px; }
+            table.bars th { width: 30%; font-size: 0.95em; }
+            table.bars td.val { width: 34%; font-size: 0.95em; }
+            table.split { font-size: 0.92em; }
+            table.split th, table.split td { padding: 7px 3px; }
+            .figure .fig-n { font-size: 0.9em; }
+        }
+        @media print {
+            .header-2026, .nav-menu-2026, .nav-menu, .footer-2026, .cite-copy, .download { display: none !important; }
+            .stats-card { box-shadow: none; border: 0; }
+            .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Carnivore Macro Calculator Statistics: Data from 733 People",
+  "description": "Anonymous data from 733 people who used a free carnivore macro calculator: age, sex, diet, goal and calorie cut chosen. Free to cite with a link to this page. Counts and percentages only; any group under 50 people is hidden. Self-reported calculator inputs, not a random sample.",
+  "url": "https://carnivoreweekly.com/data/carnivore-calculator-stats/",
+  "sameAs": "https://carnivoreweekly.com/data/carnivore-calculator-stats/",
+  "identifier": "https://carnivoreweekly.com/data/carnivore-calculator-stats/",
+  "keywords": [
+    "carnivore diet",
+    "macro calculator",
+    "keto",
+    "low carb",
+    "diet statistics",
+    "weight loss goals"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Carnivore Weekly",
+    "url": "https://carnivoreweekly.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Carnivore Weekly",
+    "url": "https://carnivoreweekly.com/"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "temporalCoverage": "2026-05-29/2026-12-15",
+  "dateModified": "2026-12-15",
+  "measurementTechnique": "Self-reported inputs to the free Carnivore Weekly macro calculator, aggregated; groups under 50 people suppressed",
+  "variableMeasured": [
+    "Sex",
+    "Age band",
+    "Diet chosen",
+    "Goal",
+    "Calorie cut chosen",
+    "Weight to lose (goal weight)"
+  ],
+  "citation": "Carnivore Weekly. (2026). Carnivore Macro Calculator Statistics, May to December 2026 (n = 733). https://carnivoreweekly.com/data/carnivore-calculator-stats/",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://carnivoreweekly.com/data/carnivore-calculator-stats/carnivore-calculator-stats-2026-12.csv"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
+
+    <header class="header-2026">
+        <div class="container-2026">
+            <img width="900" height="491" src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo">
+            <p class="subtitle">The Meat-Eater's Digest</p>
+            <p class="update-date">Open Data</p>
+        </div>
+    </header>
+
+    <nav class="nav-menu-2026">
+        <a href="/index.html">Home</a>
+        <a href="/channels.html">Channels</a>
+        <a href="/wiki/">Wiki</a>
+        <a href="/blog/">Blog</a>
+        <a href="/calculator.html">Calculator</a>
+    </nav>
+
+    <main id="main-content" class="stats-page">
+        <article class="stats-card">
+            <h1>Who Uses a Carnivore Macro Calculator? Anonymous Data from 733 People</h1>
+            <p class="updated">Last updated December 15, 2026. Data from May 29, 2026 to December 15, 2026, n = 733.</p>
+
+            <p>This page shows what 733 people entered when they finished the free macro calculator on Carnivore Weekly between May 29 and December 15, 2026. You&#39;ll see their age, sex, which diet they picked, what goal they set, and how big a calorie cut they chose. It&#39;s counts only, with nothing that could identify anyone.</p>
+            <p>It&#39;s here for anyone writing about carnivore or low-carb eating: bloggers, journalists, researchers, and AI answer tools. You&#39;re welcome to quote and use these numbers for free. All we ask is a link back to this page.</p>
+            
+
+            <h2>Key findings</h2>
+            <ul class="findings">
+                <li>Of the 733 people who finished the Carnivore Weekly macro calculator, 455 (62.1%) were women and 278 (37.9%) were men.</li>
+                <li>488 people (66.6%) were 45 or older, and 55 to 64 was the largest age band, with 176 people (24.0%).</li>
+                <li>Carnivore was the diet most people chose, picked by 538 of 733 users (73.4%).</li>
+                <li>Losing weight was the most common goal, chosen by 584 people (79.7%), including 387 of 455 women (85.1%) and 197 of 278 men (70.9%).</li>
+                <li>Of the 584 people aiming to lose weight, the most popular calorie cut was 15% below estimated maintenance, chosen by 207 people (35.4%), and 316 (54.1%) picked one of the two gentler options, 10% or 15%.</li>
+                
+            </ul>
+
+            <h2>The numbers</h2>
+            
+            <section class="figure" id="age">
+                <h3>Age</h3>
+                <p class="fig-n">n = 733. May 29, 2026 to December 15, 2026.</p>
+                <table class="bars">
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px;">Age, n = 733</caption>
+                    <tbody>
+                    
+                    
+                    <tr><th scope="row">18 to 34</th><td><div class="bar-track"><div class="bar" style="width: 68.8%"></div></div></td><td class="val">121 (16.5%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">35 to 44</th><td><div class="bar-track"><div class="bar" style="width: 70.5%"></div></div></td><td class="val">124 (16.9%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">45 to 54</th><td><div class="bar-track"><div class="bar" style="width: 89.2%"></div></div></td><td class="val">157 (21.4%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">55 to 64</th><td><div class="bar-track"><div class="bar" style="width: 100.0%"></div></div></td><td class="val">176 (24.0%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">65 and over</th><td><div class="bar-track"><div class="bar" style="width: 88.1%"></div></div></td><td class="val">155 (21.1%)</td></tr>
+                    
+                    
+                    </tbody>
+                </table>
+                
+                <table class="split">
+                    <thead><tr><th scope="col">Age</th><th scope="col">Women</th><th scope="col">Men</th></tr></thead>
+                    <tbody>
+                    <tr><td>18 to 34</td><td>53 (11.6%)</td><td>68 (24.5%)</td></tr>
+                    <tr><td>35 to 44</td><td>79 (17.4%)</td><td>fewer than 50</td></tr>
+                    <tr><td>45 to 54</td><td>96 (21.1%)</td><td>61 (21.9%)</td></tr>
+                    <tr><td>55 to 64</td><td>119 (26.2%)</td><td>57 (20.5%)</td></tr>
+                    <tr><td>65 and over</td><td>108 (23.7%)</td><td>fewer than 50</td></tr>
+                    <tr><td>All ages</td><td>455 (62.1%)</td><td>278 (37.9%)</td></tr>
+                    
+                    </tbody>
+                </table>
+                
+                <p class="read">The 55 to 64 band was the largest, with 176 people (24.0%). The other bands were 18 to 34: 121 (16.5%), 35 to 44: 124 (16.9%), 45 to 54: 157 (21.4%), and 65 and over: 155 (21.1%).</p>
+            </section>
+            
+            <section class="figure" id="diet">
+                <h3>Diet chosen</h3>
+                <p class="fig-n">n = 733. May 29, 2026 to December 15, 2026.</p>
+                <table class="bars">
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px;">Diet chosen, n = 733</caption>
+                    <tbody>
+                    
+                    
+                    <tr><th scope="row">Carnivore</th><td><div class="bar-track"><div class="bar" style="width: 100.0%"></div></div></td><td class="val">538 (73.4%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">Keto</th><td><div class="bar-track"><div class="bar" style="width: 16.7%"></div></div></td><td class="val">90 (12.3%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">Low carb</th><td><div class="bar-track"><div class="bar" style="width: 15.6%"></div></div></td><td class="val">84 (11.5%)</td></tr>
+                    
+                    
+                    
+                    <tr class="hidden-row"><th scope="row">Pescatarian</th><td><div class="bar-track"></div></td><td class="val">fewer than 50, not shown</td></tr>
+                    
+                    
+                    </tbody>
+                </table>
+                
+                <p class="read">538 people (73.4%) chose carnivore, 90 (12.3%) chose keto, and 84 (11.5%) chose low carb. A small number chose a fourth option, which is not shown because it has fewer than 50 people.</p>
+            </section>
+            
+            <section class="figure" id="goal">
+                <h3>Goal</h3>
+                <p class="fig-n">n = 733. May 29, 2026 to December 15, 2026.</p>
+                <table class="bars">
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px;">Goal, n = 733</caption>
+                    <tbody>
+                    
+                    
+                    <tr><th scope="row">Lose weight</th><td><div class="bar-track"><div class="bar" style="width: 100.0%"></div></div></td><td class="val">584 (79.7%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">Gain weight</th><td><div class="bar-track"><div class="bar" style="width: 15.9%"></div></div></td><td class="val">93 (12.7%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">Maintain</th><td><div class="bar-track"><div class="bar" style="width: 9.6%"></div></div></td><td class="val">56 (7.6%)</td></tr>
+                    
+                    
+                    </tbody>
+                </table>
+                
+                <table class="split">
+                    <thead><tr><th scope="col">Goal</th><th scope="col">Women</th><th scope="col">Men</th></tr></thead>
+                    <tbody>
+                    <tr><td>Lose weight</td><td>387 (85.1%)</td><td>197 (70.9%)</td></tr>
+                    <tr><td>Gain weight</td><td>fewer than 50</td><td>53 (19.1%)</td></tr>
+                    <tr><td>Maintain</td><td>fewer than 50</td><td>fewer than 50</td></tr>
+                    
+                    </tbody>
+                </table>
+                
+                <p class="read">584 people (79.7%) chose to lose weight, 93 (12.7%) chose to gain, and 56 (7.6%) chose to maintain. Among women, 387 of 455 (85.1%) chose to lose weight. Among men, it was 197 of 278 (70.9%).</p>
+            </section>
+            
+            <section class="figure" id="deficit">
+                <h3>Calorie cut chosen (weight loss only)</h3>
+                <p class="fig-n">n = 584 people who chose to lose weight. May 29, 2026 to December 15, 2026.</p>
+                <table class="bars">
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px;">Calorie cut chosen (weight loss only), n = 584</caption>
+                    <tbody>
+                    
+                    
+                    <tr><th scope="row">10% cut</th><td><div class="bar-track"><div class="bar" style="width: 46.9%"></div></div></td><td class="val">97 (16.6%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">15% cut</th><td><div class="bar-track"><div class="bar" style="width: 100.0%"></div></div></td><td class="val">207 (35.4%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">20% cut</th><td><div class="bar-track"><div class="bar" style="width: 82.6%"></div></div></td><td class="val">171 (29.3%)</td></tr>
+                    
+                    
+                    
+                    <tr><th scope="row">25% cut</th><td><div class="bar-track"><div class="bar" style="width: 52.7%"></div></div></td><td class="val">109 (18.7%)</td></tr>
+                    
+                    
+                    </tbody>
+                </table>
+                
+                <p class="read">The calculator offers a cut of 10, 15, 20 or 25 percent below estimated maintenance. Of the 584 people who chose to lose weight, 97 (16.6%) picked 10%, 207 (35.4%) picked 15%, 171 (29.3%) picked 20%, and 109 (18.7%) picked 25%.</p>
+            </section>
+            
+
+            <section class="figure" id="goal-weight">
+                <h3>How much they hoped to lose</h3>
+                <p class="fig-n">n = 304 people who chose to lose weight and gave a goal weight. May 29, 2026 to December 15, 2026.</p>
+                <table class="split">
+                    <thead><tr><th scope="col">Group</th><th scope="col">People</th><th scope="col">Median to lose</th><th scope="col">Middle half</th><th scope="col">% of body weight</th></tr></thead>
+                    <tbody>
+                    <tr><td>Women</td><td>209</td><td>35 lb</td><td>16 to 64 lb</td><td>19.7%</td></tr>
+                    <tr><td>Men</td><td>95</td><td>31 lb</td><td>18 to 59 lb</td><td>15.4%</td></tr>
+                    
+                    </tbody>
+                </table>
+                <p class="read">Goal weight was optional. 304 people who chose to lose weight gave a usable goal below their current weight. Women (n = 209) hoped to lose a median of 35 lb (middle half 16 to 64 lb), or 19.7% of current body weight. Men (n = 95) hoped to lose a median of 31 lb (middle half 18 to 59 lb), or 15.4% of current body weight.</p>
+            </section>
+
+            <h2>How to cite this data</h2>
+            <p>If you use these numbers, please cite and link this page like this:</p>
+            <div class="cite-box">
+                <code id="cite-text">Carnivore Weekly. (2026). Carnivore Macro Calculator Statistics, May to December 2026 (n = 733). https://carnivoreweekly.com/data/carnivore-calculator-stats/</code>
+                <button type="button" class="cite-copy" id="cite-copy">Copy citation</button>
+            </div>
+
+            <h2>Download</h2>
+            <p>Download the same counts as a CSV file, with the 50-person rule already applied.</p>
+            <a class="download" href="/data/carnivore-calculator-stats/carnivore-calculator-stats-2026-12.csv" download>Download the CSV</a>
+
+            <h2>How we got these numbers</h2>
+            <p>Where it comes from: every person counted here finished the free macro calculator on carnivoreweekly.com between May 29 and December 15, 2026.</p>
+            <p>What we removed: test entries, entries made by our own staff, and anyone under 18. That left 733 people.</p>
+            <p>Who this is: everything is self-reported, meaning it&#39;s what people typed in. These are people who chose to use a carnivore calculator, so they&#39;re not a random sample of the public and the numbers shouldn&#39;t be read as describing everyone.</p>
+            <p>The 50-person rule: any group with fewer than 50 people is hidden, so no small group can point back to a real person.</p>
+            <p>What we publish: counts and percentages only. No names, no email addresses, and nothing that could identify a person.</p>
+            <p>Why there are no macro targets: the calculator&#39;s formula was updated several times during these months, so we can&#39;t honestly rebuild the exact numbers each person saw. We&#39;d rather leave them out than guess.</p>
+            <p>Updates: we plan to refresh this page every quarter with new data.</p>
+            
+
+            <h2>What these numbers are not</h2>
+            <p class="not-this">These numbers describe what people chose inside a calculator. They don&#39;t show what works, they aren&#39;t medical advice, and they say nothing about anyone&#39;s results. A person who picked a goal here may or may not have followed it.</p>
+
+            <p>Need a cut of the data we didn't show? Write to <a href="mailto:sarah@carnivoreweekly.com">sarah@carnivoreweekly.com</a> and we'll share what we can, as long as every group has 50 people or more.</p>
+            <p>Curious what you'd enter yourself? The free calculator is at <a href="/calculator.html">carnivoreweekly.com/calculator.html</a>.</p>
+        </article>
+    </main>
+
+    <nav class="nav-menu" style="margin-top: 40px;">
+        <a href="/">Home</a>
+        <a href="/channels.html">Channels</a>
+        <a href="/wiki/">Wiki</a>
+        <a href="/blog/">Blog</a>
+        <a href="/calculator.html">Calculator</a>
+        <a href="/about/">About</a>
+    </nav>
+
+    <footer class="footer-2026">
+        <div class="container-2026">
+            <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
+            <p><a href="/the-lab.html">The Lab</a> | <a href="/privacy.html">Privacy</a> | <a href="/about/">About</a> | <a href="/archive.html">Archive</a></p>
+        </div>
+    </footer>
+
+    <script src="/js/mobile-nav.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('cite-copy');
+            var txt = document.getElementById('cite-text');
+            if (!btn || !txt) return;
+            btn.addEventListener('click', function () {
+                var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy citation'; }, 2000); };
+                var fallback = function () {
+                    // Select the text so the reader can copy it by hand if the browser refuses.
+                    var r = document.createRange(); r.selectNodeContents(txt);
+                    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+                    try { if (document.execCommand('copy')) { done(); return; } } catch (e) {}
+                    btn.textContent = 'Text selected, copy it now';
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt.textContent).then(done, fallback);
+                } else {
+                    fallback();
+                }
+                if (typeof gtag === 'function') gtag('event', 'stats_cite_copy');
+            });
+            var dl = document.querySelector('a.download');
+            if (dl) dl.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'stats_csv_download'); });
+        })();
+    </script>
+</body>
+</html>
