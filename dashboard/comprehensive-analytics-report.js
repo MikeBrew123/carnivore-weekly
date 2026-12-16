@@ -342,7 +342,7 @@ async function getSearchTerms() {
   if (response.rows) {
     response.rows.forEach(row => {
       const query = row.dimensionValues[0].value
-      if (query !== '(not set)' && query !== '(not provided)') {
+      if (query && query !== '(not set)' && query !== '(not provided)') {
         terms.push({
           query: query,
           sessions: parseInt(row.metricValues[0].value),
