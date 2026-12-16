@@ -584,10 +584,15 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: './public'
+          # One artifact name per attempt, so a re-run never finds two
+          # "github-pages" artifacts and hard-fails (ISSUE-033).
+          name: github-pages-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   health-check:
     needs: [publish, deploy]
