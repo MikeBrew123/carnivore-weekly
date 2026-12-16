@@ -389,7 +389,7 @@ Attempts:
 If recurs: check run_generator()/run_validator() SITE branches in daily_publish.py. (Commit 0e60030b misnumbers this as ISSUE-031.)
 
 ## ISSUE-033 — GitHub Pages deploy outage (actions path) blocked CW deploys ~2.5h
-🟡 RECURRING — Last: 2026-07-04
+🟡 RECURRING — Last: 2026-12-16 (re-run collision fixed structurally)
 Pattern: All CW deploys 16:44–19:00 UTC failed with "Deployment failed, try again later" (Pages backend; githubstatus stayed green). KD legacy builds recovered ~17:05; actions-path lagged. Today's 3 auto-published posts were 404 until recovery. Self-inflicted complication: rerunning the failed run 5x re-uploaded the artifact each time (upload step lives in the deploy job) → 7 artifacts named github-pages → deploy-pages hard-rejects.
 Attempts:
 - 2026-07-02 — Spaced fresh workflow_dispatch retries (20 min apart) → first retry after backend recovery succeeded; all posts live
@@ -398,6 +398,7 @@ Attempts:
 - 2026-07-05 03:38 UTC — Same "try again later" on the ISSUE-037 fix commit's (ae4702d) deploy run; validate passed, deploy step only. No new commit imminent this time, so triggered a manual fresh `gh workflow run deploy.yml --ref main` → both jobs green first try. No rerun-failed used. Playbook still holds.
 - 2026-12-06 21:48 UTC: Daily Blog Publisher deploy job hit "try again later". Self-healed: the publisher's own commit (18205db2) triggered Validate & Deploy 3 min later, green. Today's post and blog index return 200. No action taken.
 - 2026-12-08 22:21 UTC: deploy for #197 failed at deploy-pages with "Found 0 artifacts" (variant of the same transient). One fresh workflow_dispatch, green, stage block live. No rerun-failed used.
+- 2026-12-14 and 2026-12-16: two more runs poisoned by a manual re-run (attempt 2, "Multiple artifacts named github-pages"). Fresh dispatch fixed 12-16. Structural fix: upload and deploy now use artifact name `github-pages-<run_attempt>` in deploy.yml and daily-publish.yml, so a re-run gets its own artifact and can no longer collide.
 If recurs: retry with FRESH dispatch only (NEVER rerun-failed, not even once — one rerun already accumulates artifacts); verify against live post URL, not run status; escalate to GitHub support if >3h. If no new commit is imminent, trigger `gh workflow run deploy.yml` manually rather than waiting.
 
 ## ISSUE-034 — KD blog index wiped to 1 card by JSON-only feed-grid rebuild
