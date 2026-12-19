@@ -41,6 +41,10 @@ const goalLabels: Record<string, string> = {
   'gain': 'Build Muscle'
 }
 
+// Pescatarian card route: false = CW $29 30-day plan, true = PescoDial 7-day plan.
+// Brew decides (Deck, 2026-12-10).
+const PESCO_TO_PESCODIAL = false
+
 // ── Diet-specific meal configurations ──
 const dietConfig: Record<string, {
   label: string
@@ -52,7 +56,12 @@ const dietConfig: Record<string, {
   // fatLossLastBullet replaces the last bullet for fat-loss readers only. The report's
   // stall section goes to fat-loss readers alone (resolveGoal in calculator-api.js), so
   // only they may be promised it (Brew, 2026-10-31).
-  bridge: { headline: string; subline: string; bullets: string[]; fatLossLastBullet?: string }
+  // outbound: the card sends the reader to a sister site instead of the $29 CW plan.
+  bridge: {
+    headline: string; subline: string; bullets: string[]; fatLossLastBullet?: string
+    label?: string
+    outbound?: { href: string; button: string; footnote: string }
+  }
 }> = {
   'carnivore': {
     label: 'Carnivore',
@@ -70,9 +79,12 @@ const dietConfig: Record<string, {
     troubleshooting: 'Strategies for keto flu and electrolyte balance',
     socialProof: 'keto dieters',
     bridge: {
-      headline: 'Your macros are set.',
-      subline: 'Now stop counting carbs.',
-      bullets: ['30 days of meals that already fit', 'A grocery list each week', 'How to beat keto flu and stalls'],
+      // Draft 1 pattern, Sarah 2026-12-10 (preview for Brew). No keto-flu or electrolyte
+      // promise: that section is held back for readers on medicines.
+      headline: 'Your keto numbers are the easy part.',
+      subline: 'Here\'s what to eat, every day, for 30 days.',
+      bullets: ['Keto meals planned around your goal', 'One grocery list a week', 'What to expect, week by week'],
+      fatLossLastBullet: 'What to do when the scale stops',
     },
   },
   'lowcarb': {
@@ -89,10 +101,23 @@ const dietConfig: Record<string, {
     label: 'Pescatarian',
     troubleshooting: 'Optimizing Omega-3 ratios and mercury safety',
     socialProof: 'pescatarians',
-    bridge: {
-      headline: 'Fish and seafood, planned for you.',
-      subline: 'Set to your numbers.',
-      bullets: ['30 days of seafood meals', 'A grocery list each week', 'What to do when you stall'],
+    // Draft 1 pattern, Sarah 2026-12-10 (preview for Brew). PESCO_TO_PESCODIAL swaps in
+    // the sister-site card (PescoDial $29 7-day plan) if Brew picks that route.
+    bridge: PESCO_TO_PESCODIAL ? {
+      label: 'Your Next 7 Days',
+      headline: 'You eat fish. So does our sister site.',
+      subline: 'PescoDial plans a week of fish and seafood meals, just for you.',
+      bullets: ['A 7-day meal plan with recipes', 'One grocery list for the week', 'A fish plan for your week'],
+      outbound: {
+        href: 'https://www.pescodial.com/calculator/?utm_source=carnivoreweekly&utm_medium=calculator&utm_campaign=pesco_offer_card',
+        button: 'Get My 7-Day Plan at PescoDial',
+        footnote: 'PescoDial is our sister site. $29, one time, no subscription.',
+      },
+    } : {
+      headline: 'Your numbers are the easy part.',
+      subline: 'Here\'s what to eat, fish and all, every day for 30 days.',
+      bullets: ['Fish and seafood meals for your goal', 'One grocery list a week', 'What to expect, week by week'],
+      fatLossLastBullet: 'What to do when the scale stops',
     },
   }
 }
@@ -441,7 +466,7 @@ export default function Step3FreeResults({
         <div style={{ height: '2px', background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.35) 30%, rgba(255,215,0,0.35) 70%, transparent)', marginBottom: '24px', marginTop: '-12px' }} />
 
         <p style={{ ...bodyFont, color: '#f59e0b', fontSize: '13px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 8px 0' }}>
-          Your Next 30 Days
+          {config.bridge.label || 'Your Next 30 Days'}
         </p>
         <h3 style={{ ...goldHeading, fontSize: '22px', fontWeight: '700', margin: '0 0 10px 0', lineHeight: '1.3' }}>
           {config.bridge.headline}
@@ -478,6 +503,17 @@ export default function Step3FreeResults({
               'diet_type': data.diet,
               ...acquisitionGaParams(),
             })
+            const outbound = config.bridge.outbound
+            if (outbound && !alreadyPaid) {
+              window.gtag?.('event', 'calculator_sister_site_click', {
+                'event_category': 'calculator',
+                'destination': 'pescodial',
+                'diet_type': data.diet,
+                ...acquisitionGaParams(),
+              })
+              window.location.assign(outbound.href)
+              return
+            }
             onUpgrade('offer_bridge')
           }}
           style={{
@@ -496,13 +532,13 @@ export default function Step3FreeResults({
             marginBottom: '10px',
           }}
         >
-          {alreadyPaid ? 'Continue to Your Health Profile →' : 'Get My 30-Day Plan for $29'}
+          {alreadyPaid ? 'Continue to Your Health Profile →' : (config.bridge.outbound?.button || 'Get My 30-Day Plan for $29')}
         </button>
         {/* Trust and support lines on the $29 cards: 15px at 0.6 opacity, the same
             colour as each card's body copy (about 5.9:1 here). They were 12px at 0.4
             (about 3.3:1), readable pitch, unreadable reassurance (mobile audit 2026-09-10). */}
         <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.6)', fontSize: '15px', lineHeight: '1.6', margin: 0 }}>
-          {alreadyPaid ? 'Already unlocked — no additional charge.' : "Print it. One time, no subscription. Money back within 30 days if it doesn't help."}
+          {alreadyPaid ? 'Already unlocked — no additional charge.' : (config.bridge.outbound?.footnote || "Print it. One time, no subscription. Money back within 30 days if it doesn't help.")}
         </p>
       </div>
 
