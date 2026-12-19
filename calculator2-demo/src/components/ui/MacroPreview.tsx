@@ -19,6 +19,12 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
     },
   }
 
+  const fatShare = macros.calories > 0 ? Math.round((macros.fat * 9 / macros.calories) * 100) : 0
+  const card = { backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '12px 10px', textAlign: 'center' as const, border: '1px solid #333' }
+  const label = { fontSize: '13px', color: '#a0a0a0', margin: '0 0 4px', fontFamily: "'Merriweather', Georgia, serif" }
+  const value = { fontSize: '24px', fontWeight: 'bold', color: '#ffd700', margin: 0, lineHeight: 1.2, fontFamily: "'Playfair Display', Georgia, serif" }
+  const unit = { fontSize: '12px', color: '#8a8a8a', margin: '2px 0 0', fontFamily: "'Merriweather', Georgia, serif" }
+
   const itemVariants = {
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0 },
@@ -29,53 +35,51 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
       style={{
         backgroundColor: '#1a1a1a',
         borderRadius: '12px',
-        padding: '24px',
+        padding: '18px 14px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
+        gap: '12px',
         border: '1px solid #333',
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)'
       }}
+      className="cw-macro-preview"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#ffd700', textAlign: 'center', marginBottom: '16px', fontSize: '20px', fontWeight: '600' }}>Your Macros Preview</h3>
+      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#ffd700', textAlign: 'center', margin: 0, fontSize: '20px', fontWeight: '600' }}>Your Macros Preview</h3>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>Daily Calories</p>
-          <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif" }}>{macros.calories}</p>
-          <p style={{ fontSize: '12px', color: '#666', marginTop: '4px', fontFamily: "'Merriweather', Georgia, serif" }}>kcal</p>
+      {/* Phase 1 (2026-12-11): two columns at every width. On a phone the old
+          one-column stack was six cards tall and pushed the first $29 button about
+          two screens down. Calories spans the full row; the fat share of calories
+          now sits inside the fat card instead of its own card. */}
+      <div className="grid grid-cols-2 gap-3">
+        <motion.div className="col-span-2" style={{ ...card, padding: '14px 12px' }} variants={itemVariants}>
+          <p style={label}>Daily Calories</p>
+          <p style={{ ...value, fontSize: '30px' }}>{macros.calories}</p>
+          <p style={unit}>kcal a day</p>
         </motion.div>
 
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>Maintenance</p>
-          <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif" }}>{macros.tdee}</p>
-          <p style={{ fontSize: '12px', color: '#666', marginTop: '4px', fontFamily: "'Merriweather', Georgia, serif" }}>TDEE</p>
+        <motion.div style={card} variants={itemVariants}>
+          <p style={label}>Maintenance</p>
+          <p style={value}>{macros.tdee}</p>
+          <p style={unit}>TDEE</p>
         </motion.div>
 
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333', borderLeft: '4px solid #22c55e' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>🥩 Protein</p>
-          <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#22c55e', fontFamily: "'Playfair Display', Georgia, serif" }}>{macros.protein}g</p>
+        <motion.div style={{ ...card, borderLeft: '4px solid #22c55e' }} variants={itemVariants}>
+          <p style={label}>🥩 Protein</p>
+          <p style={{ ...value, color: '#22c55e' }}>{macros.protein}g</p>
         </motion.div>
 
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333', borderLeft: '4px solid #f59e0b' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>🧈 Fat</p>
-          <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b', fontFamily: "'Playfair Display', Georgia, serif" }}>{macros.fat}g</p>
+        <motion.div style={{ ...card, borderLeft: '4px solid #f59e0b' }} variants={itemVariants}>
+          <p style={label}>🧈 Fat</p>
+          <p style={{ ...value, color: '#f59e0b' }}>{macros.fat}g</p>
+          <p style={unit}>{fatShare}% of calories</p>
         </motion.div>
 
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>Carbs</p>
-          <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif" }}>{macros.carbs}g</p>
-        </motion.div>
-
-        <motion.div style={{ backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '16px', textAlign: 'center', border: '1px solid #333' }} variants={itemVariants}>
-          <p style={{ fontSize: '12px', color: '#a0a0a0', marginBottom: '8px', fontFamily: "'Merriweather', Georgia, serif" }}>Macro Split</p>
-          <p style={{ fontSize: '16px', fontWeight: 'bold', color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif" }}>
-            {macros.calories > 0 ? Math.round((macros.fat * 9 / macros.calories) * 100) : 0}%
-          </p>
-          <p style={{ fontSize: '12px', color: '#666', fontFamily: "'Merriweather', Georgia, serif" }}>fat</p>
+        <motion.div style={card} variants={itemVariants}>
+          <p style={label}>Carbs</p>
+          <p style={value}>{macros.carbs}g</p>
         </motion.div>
       </div>
 

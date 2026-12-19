@@ -24,6 +24,12 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import command_center_exec as X  # noqa: E402
 
+# The suite below describes the funnel as it stood before the payment window was
+# retired (Phase 1, 2026-12). Many calls use the real date, so the retirement is
+# switched off here and tested on its own in FunnelRetirement.
+_RETIRED_ON = dict(X.RETIRED_ON)
+X.RETIRED_ON = {}
+
 TODAY = date(2026, 9, 13)
 TODAY_ISO = TODAY.isoformat()
 
@@ -192,6 +198,48 @@ class Funnel(unittest.TestCase):
 
     def test_no_event_data_is_an_error_not_an_empty_funnel(self):
         self.assertIn('error', X.build_funnel({'error': 'GA4 down'}))
+
+
+class FunnelRetirement(unittest.TestCase):
+    """The payment window is gone from the ship date: partial, then dropped."""
+    def setUp(self):
+        self._saved = X.RETIRED_ON
+        X.RETIRED_ON = dict(_RETIRED_ON)
+        self.retired = _RETIRED_ON['calculator_payment_modal_opened']
+
+    def tearDown(self):
+        X.RETIRED_ON = self._saved
+
+    def ev(self):
+        return {'window_days': 28, 'by_event': {
+            'calculator_free_results': {'sessions': 100, 'events': 120, 'daily': []},
+            'calculator_offer_impression': {'sessions': 90, 'events': 95, 'daily': []},
+            'calculator_payment_modal_opened': {'sessions': 4, 'events': 5, 'daily': []},
+            'begin_checkout': {'sessions': 9, 'events': 9, 'daily': []},
+            'purchase': {'sessions': 3, 'events': 3, 'daily': []}}}
+
+    def names(self, f):
+        return {s['name']: s for s in f['stages']}
+
+    def test_before_ship_the_stage_is_measured(self):
+        from datetime import timedelta
+        f = X.build_funnel(self.ev(), today=self.retired - timedelta(days=1))
+        self.assertEqual(self.names(f)['Payment modal opened']['status'], 'measured')
+
+    def test_window_straddling_ship_is_partial_and_not_flagged(self):
+        from datetime import timedelta
+        f = X.build_funnel(self.ev(), today=self.retired + timedelta(days=5))
+        st = self.names(f)
+        self.assertEqual(st['Payment modal opened']['status'], 'partial')
+        self.assertIn('Retired', st['Payment modal opened']['note'])
+        # Checkouts above the shrinking modal count is not an "impossible" stage.
+        self.assertFalse(st['Checkout started']['impossible'])
+
+    def test_window_after_ship_drops_the_stage(self):
+        from datetime import timedelta
+        f = X.build_funnel(self.ev(), today=self.retired + timedelta(days=40))
+        self.assertNotIn('Payment modal opened', self.names(f))
+        self.assertEqual(self.names(f)['Checkout started']['status'], 'measured')
 
 
 class Revenue(unittest.TestCase):
