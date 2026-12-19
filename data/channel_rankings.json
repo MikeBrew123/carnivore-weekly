@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-16",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
@@ -8,58 +8,58 @@
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "Shawn Baker MD",
-      "rank": 2,
-      "appearances": 13,
-      "channel_id": "UC5apkKkeZQXRSDbqSalG8CQ"
-    },
-    {
       "name": "FaceIQ",
-      "rank": 3,
+      "rank": 2,
       "appearances": 3,
       "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
     },
     {
       "name": "Emmathecarnivore",
-      "rank": 4,
+      "rank": 3,
       "appearances": 22,
       "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
-      "name": "Maurice Daher",
-      "rank": 5,
-      "appearances": 4,
-      "channel_id": "UCfTFC21wySyEZcoxtXAqi3w"
-    },
-    {
-      "name": "Meet Carnivore",
-      "rank": 6,
-      "appearances": 25,
-      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
-    },
-    {
       "name": "Ketogenic Woman",
-      "rank": 7,
+      "rank": 4,
       "appearances": 17,
       "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
     },
     {
-      "name": "Jenny Mitich",
+      "name": "Meet Carnivore",
+      "rank": 5,
+      "appearances": 26,
+      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+    },
+    {
+      "name": "Courtney Luna",
+      "rank": 6,
+      "appearances": 8,
+      "channel_id": "UCzgj3pQycdp7SUUbz56wNCw"
+    },
+    {
+      "name": "Karen's Real Keto",
+      "rank": 7,
+      "appearances": 4,
+      "channel_id": "UCJUWZibTx04aVqrfDib5-YQ"
+    },
+    {
+      "name": "Trial By Fork",
       "rank": 8,
-      "appearances": 24,
-      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
-    },
-    {
-      "name": "Body on the Clock",
-      "rank": 9,
       "appearances": 1,
-      "channel_id": "UCHVUk34C85mvvgd1J9bRTRA"
+      "channel_id": "UCRN5WlDaz0FOwmLjT8yzmSg"
     },
     {
-      "name": "No Carb Life",
+      "name": "Dr. Tony Hampton - The Metabolic Health Doc",
+      "rank": 9,
+      "appearances": 21,
+      "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
+    },
+    {
+      "name": "MISSMEAT Carnivore",
       "rank": 10,
-      "appearances": 20,
-      "channel_id": "UCzcoPGdDRiPiWZYV4_EkzPQ"
+      "appearances": 3,
+      "channel_id": "UCIKX1-4yMDWkUR7gaKhxtWQ"
     }
   ]
 }

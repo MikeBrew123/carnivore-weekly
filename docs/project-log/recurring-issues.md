@@ -389,7 +389,7 @@ Attempts:
 If recurs: check run_generator()/run_validator() SITE branches in daily_publish.py. (Commit 0e60030b misnumbers this as ISSUE-031.)
 
 ## ISSUE-033 — GitHub Pages deploy outage (actions path) blocked CW deploys ~2.5h
-🟡 RECURRING — Last: 2026-07-04
+🟡 RECURRING — Last: 2026-12-16 (re-run collision fixed structurally)
 Pattern: All CW deploys 16:44–19:00 UTC failed with "Deployment failed, try again later" (Pages backend; githubstatus stayed green). KD legacy builds recovered ~17:05; actions-path lagged. Today's 3 auto-published posts were 404 until recovery. Self-inflicted complication: rerunning the failed run 5x re-uploaded the artifact each time (upload step lives in the deploy job) → 7 artifacts named github-pages → deploy-pages hard-rejects.
 Attempts:
 - 2026-07-02 — Spaced fresh workflow_dispatch retries (20 min apart) → first retry after backend recovery succeeded; all posts live
@@ -398,6 +398,7 @@ Attempts:
 - 2026-07-05 03:38 UTC — Same "try again later" on the ISSUE-037 fix commit's (ae4702d) deploy run; validate passed, deploy step only. No new commit imminent this time, so triggered a manual fresh `gh workflow run deploy.yml --ref main` → both jobs green first try. No rerun-failed used. Playbook still holds.
 - 2026-12-06 21:48 UTC: Daily Blog Publisher deploy job hit "try again later". Self-healed: the publisher's own commit (18205db2) triggered Validate & Deploy 3 min later, green. Today's post and blog index return 200. No action taken.
 - 2026-12-08 22:21 UTC: deploy for #197 failed at deploy-pages with "Found 0 artifacts" (variant of the same transient). One fresh workflow_dispatch, green, stage block live. No rerun-failed used.
+- 2026-12-14 and 2026-12-16: two more runs poisoned by a manual re-run (attempt 2, "Multiple artifacts named github-pages"). Fresh dispatch fixed 12-16. Structural fix: upload and deploy now use artifact name `github-pages-<run_attempt>` in deploy.yml and daily-publish.yml, so a re-run gets its own artifact and can no longer collide.
 If recurs: retry with FRESH dispatch only (NEVER rerun-failed, not even once — one rerun already accumulates artifacts); verify against live post URL, not run status; escalate to GitHub support if >3h. If no new commit is imminent, trigger `gh workflow run deploy.yml` manually rather than waiting.
 
 ## ISSUE-034 — KD blog index wiped to 1 card by JSON-only feed-grid rebuild
@@ -1072,6 +1073,7 @@ If recurs: walk the card as a buyer (scan, land, finish calculator, check the St
 Pattern: every headless scheduled Claude run on the Mini (all projects, ~75 runs) exited at start with "Failed to authenticate: OAuth token revoked" from 2026-12-04 03:00 to 2026-12-06 ~23:00 PT. No GH issue, no heartbeat PROBLEM: the transcripts were the only trace. Missed CW Sun 12-06 gen, KD + PD Sat 12-05 gen (KD/PD 0 ready for 12-08/12-11).
 Attempts:
 - 2026-12-07 — found by weekly ops (grep "OAuth token revoked" in ~/.claude/projects/*/*.jsonl). Auth working again by 12-07 03:00; cause of revoke and of recovery unknown. Bead carnivore-weekly-8gp.
+- 2026-12-14 — no recurrence 12-07..12-14. Knock-on found: KD weekly newsletter skipped 12-13 (weekly_newsletter.py skips KD when no KD post published in 7 days). KD/PD queues refilled by 12-12 gen.
 If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); re-login on the Mini is Brew-only. Add a heartbeat check that counts auth-failure transcripts in the last 24h.
 ## ISSUE-113 — Writer inbox reach-outs sat unseen (digest email is silently filtered)
 **Status:** 🟢 FIXED 2026-12-04
