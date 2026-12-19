@@ -4,6 +4,7 @@ import CalculatorApp from './components/calculator/CalculatorApp'
 import AssessmentSuccess from './components/AssessmentSuccess'
 import { useFormStore } from './stores/formStore'
 import { captureAcquisitionSource } from './lib/acquisitionSource'
+import { captureLandingCoupon } from './lib/checkoutCoupon'
 
 // How long a persisted "payment success" state is honored on a fresh visit.
 // Long enough to finish the health profile after paying, short enough that a
@@ -31,6 +32,9 @@ export default function App() {
         // Recovery-source attribution: remember `src` for this tab before anything
         // else reads the URL, so the Stripe round trip cannot lose it.
         const acquisition = captureAcquisitionSource()
+        // Phase 1: a ?coupon= code (day-7 email, Etsy card, gift page) is kept for this
+        // tab so the direct checkout can send it; there is no payment window to read it.
+        captureLandingCoupon()
         if (payment === 'resume' && acquisition) {
           // Its own line on the dashboard: arrivals from the recovery email.
           ;(window as any).gtag?.('event', 'calculator_recovery_landing', {
