@@ -1,31 +1,45 @@
 {
-  "date": "2026-12-13",
-  "subject_line": "Your vitamins might be breaking your streak",
-  "opening": "<p style='margin:0;'>Hey, quick one before you scroll past this week. We've got something that stopped a few of our readers cold when they read it, plus a question about feeling flat on carnivore that Sarah answers in a way you probably haven't heard before. Grab your coffee. This one's worth the five minutes.</p>",
+  "date": "2026-12-20",
+  "subject_line": "Your scale is lying. Your jeans aren't.",
+  "opening": "<p style='margin:0;'>Hey, it's Chloe. We've got a big one this week for anyone who's been staring at a number that won't budge and wondering if carnivore is even working. Spoiler: it probably is. Keep reading.</p>",
   "hero": {
-    "slug": "2026-12-13-feeling-flat-on-keto-after-50",
-    "title": "Feeling Flat and Too Serious on Keto After 50",
+    "slug": "2026-12-19-scale-stuck-clothes-looser-carnivore",
+    "title": "Scale Stuck but Clothes Looser on Carnivore?",
     "writer": "Sarah",
-    "teaser": "You're not sad. You're not anxious. You're just... quieter. A little more serious than you used to be, and you're not sure when that happened. It's one of the most common things Sarah hears from women a month or two into low carb, and almost nobody talks about it. The reason behind it matters, and so does knowing whether it's something to wait out or something to actually do something about.",
-    "cta": "Read before the week gets away from you"
+    "teaser": "You're two months into carnivore, your jeans are noticeably looser, and the scale hasn't moved in three weeks. So which one is telling you the truth? Sarah breaks down exactly what's happening in your body when these two signals disagree, and why most people track the wrong thing entirely. The answer changes how you'll measure your next 30 days. You'll want to read this before you do anything drastic.",
+    "cta": "Read before you quit"
   },
   "supporting": [
     {
-      "slug": "2026-12-10-hidden-carbs-in-vitamins-after-50",
-      "title": "Hidden Carbs in Your Vitamins: What to Check After 50",
-      "teaser": "Sarah found something on the supplement label that most clean eaters completely miss, and it might explain a stall you've been blaming on your meals."
+      "slug": "2026-12-18-carnivore-macros-petite-woman-over-55",
+      "title": "Carnivore Macros for a Petite Woman Over 55",
+      "teaser": "Marcus has a specific protein target for women 5'2\" and over 55, and it's probably not what any generic carnivore guide told you."
     },
     {
-      "slug": "2026-12-11-carnivore-christmas-dinner-family-traditions",
-      "title": "Christmas Dinner on Carnivore: Keep Mom's Traditions",
-      "teaser": "Chloe makes the case that the most important thing on the holiday table isn't what you think, and it makes staying on track a lot less awkward."
+      "slug": "2026-12-17-starting-carnivore-at-70",
+      "title": "Starting Carnivore at 70: What to Do Differently",
+      "teaser": "Sarah says starting at 70 is absolutely possible, but there's one first-month mistake that makes it much harder than it needs to be."
     },
     {
-      "slug": "2026-12-09-pork-belly-carnivore-weight-loss",
-      "title": "Pork Belly on Carnivore: How Much Fits Weight Loss",
-      "teaser": "Marcus runs the numbers on carnivore's most satisfying cut and the answer depends on one thing most people aren't tracking."
+      "slug": "2026-12-16-leaving-weight-watchers-for-carnivore",
+      "title": "Leaving Weight Watchers for Carnivore After 55",
+      "teaser": "Chloe talked to women who spent decades counting points, and what they said about the switch will probably surprise you."
     }
   ],
-  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Flip your vitamin bottles over today.</strong> Pick up every supplement on your counter and read the \"other ingredients\" section, not just the nutrition label. Sarah's post on hidden carbs explains exactly what words to look for. It takes three minutes and community members report being genuinely surprised by what they find.</p>",
-  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something Marcus has been testing for months, a simple shift in how you time your first meal that changes how the rest of the day feels. You won't want to miss it.</p>"
+  "community_pulse": [
+    {
+      "question": "I don't like beef tallow or suet and they make me feel sick. Can I just use butter instead, or is that not really carnivore?",
+      "answer": "Butter is dairy, so it's not strictly carnivore by the strictest definition, but many people find it works beautifully and causes no issues at all. If you tolerate it well and it helps you stay on the diet, most experienced carnivores would say go for it. The goal is eating well and feeling good, not following rules that make you miserable."
+    },
+    {
+      "question": "Has anyone lost weight on carnivore without exercising at all? I know movement matters, but I'm not able to right now.",
+      "answer": "Many community members report meaningful fat loss on carnivore without any formal exercise, especially in the early months. The diet itself does a lot of the heavy lifting by keeping insulin low and hunger manageable. Movement is great when you can add it, but it's not a requirement to see real results."
+    },
+    {
+      "question": "Someone in my circle stopped carnivore after eight months and I'm second-guessing myself. How do you know when it's not working versus when you just need to adjust something?",
+      "answer": "This is such a common fork in the road, and it's worth pausing before deciding it's the diet versus deciding something needs tweaking. Many people who stop find the issue was something specific, like food quality, electrolytes, or macros, not the approach itself. If your clothes are fitting better and your energy is good, that's real data worth weighing before you make any big changes."
+    }
+  ],
+  "try_this_week": "<p style='margin:0;'><strong style='color:#1C1210;'>Take a tape measure reading today.</strong> Measure your waist at the belly button, your hips at the widest point, and one thigh. Write it down with today's date. If the scale stays flat this week, you'll have something honest to compare it against, and community members consistently say measurements tell a truer story than the number on the floor.</p>",
+  "looking_ahead": "<p style='font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#1C1210;line-height:1.6;'>Next week we're getting into something nobody talks about openly: what happens to your digestion in month three, and why it catches so many people off guard right when they think they've figured everything out.</p>"
 }

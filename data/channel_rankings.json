@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-20",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
       "rank": 1,
-      "appearances": 28,
+      "appearances": 29,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "FaceIQ",
+      "name": "Max German",
       "rank": 2,
-      "appearances": 3,
-      "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
+      "appearances": 4,
+      "channel_id": "UCsOkHWfiPFN3Pt7f9DwMSww"
     },
     {
-      "name": "Emmathecarnivore",
+      "name": "Carnivore Revolution",
       "rank": 3,
-      "appearances": 22,
-      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
-    },
-    {
-      "name": "Ketogenic Woman",
-      "rank": 4,
-      "appearances": 17,
-      "channel_id": "UCFunJX1wNIoqrfb-1CSa9aw"
+      "appearances": 12,
+      "channel_id": "UCHlFeDkt3w0DXhrItDtS2_g"
     },
     {
       "name": "Meet Carnivore",
-      "rank": 5,
+      "rank": 4,
       "appearances": 26,
       "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
     },
     {
-      "name": "Courtney Luna",
-      "rank": 6,
-      "appearances": 8,
-      "channel_id": "UCzgj3pQycdp7SUUbz56wNCw"
+      "name": "Emmathecarnivore",
+      "rank": 5,
+      "appearances": 23,
+      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
-      "name": "Karen's Real Keto",
-      "rank": 7,
-      "appearances": 4,
-      "channel_id": "UCJUWZibTx04aVqrfDib5-YQ"
+      "name": "Kent Carnivore",
+      "rank": 6,
+      "appearances": 7,
+      "channel_id": "UCqMGNjQC0qxqzW5CuzQ5-iQ"
     },
     {
       "name": "Trial By Fork",
-      "rank": 8,
-      "appearances": 1,
+      "rank": 7,
+      "appearances": 2,
       "channel_id": "UCRN5WlDaz0FOwmLjT8yzmSg"
     },
     {
       "name": "Dr. Tony Hampton - The Metabolic Health Doc",
-      "rank": 9,
-      "appearances": 21,
+      "rank": 8,
+      "appearances": 22,
       "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
     },
     {
-      "name": "MISSMEAT Carnivore",
+      "name": "Max German Biology",
+      "rank": 9,
+      "appearances": 1,
+      "channel_id": "UC6JbDefiztrfqhZgAoEAomg"
+    },
+    {
+      "name": "Vegetable Police",
       "rank": 10,
       "appearances": 3,
-      "channel_id": "UCIKX1-4yMDWkUR7gaKhxtWQ"
+      "channel_id": "UCFuLNktnqqBEF_9ZcmjC_bw"
     }
   ]
 }
