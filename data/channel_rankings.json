@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-23",
   "leaderboard": [
     {
       "name": "HomeSteadHow",
       "rank": 1,
-      "appearances": 29,
+      "appearances": 30,
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
     },
     {
-      "name": "Max German",
+      "name": "Carnivore Revolution",
       "rank": 2,
+      "appearances": 13,
+      "channel_id": "UCHlFeDkt3w0DXhrItDtS2_g"
+    },
+    {
+      "name": "FaceIQ",
+      "rank": 3,
+      "appearances": 4,
+      "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
+    },
+    {
+      "name": "Max German Biology",
+      "rank": 4,
+      "appearances": 2,
+      "channel_id": "UC6JbDefiztrfqhZgAoEAomg"
+    },
+    {
+      "name": "Max German",
+      "rank": 5,
       "appearances": 4,
       "channel_id": "UCsOkHWfiPFN3Pt7f9DwMSww"
     },
     {
-      "name": "Carnivore Revolution",
-      "rank": 3,
-      "appearances": 12,
-      "channel_id": "UCHlFeDkt3w0DXhrItDtS2_g"
+      "name": "Kurly Kangaroo",
+      "rank": 6,
+      "appearances": 1,
+      "channel_id": "UC72EkcwZobG4nDx7ghqQyPQ"
     },
     {
-      "name": "Meet Carnivore",
-      "rank": 4,
-      "appearances": 26,
-      "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA"
+      "name": "Receitas para diab\u00e9ticos",
+      "rank": 7,
+      "appearances": 8,
+      "channel_id": "UCdUqcTMKMNLuHoCqFy13K1g"
     },
     {
       "name": "Emmathecarnivore",
-      "rank": 5,
+      "rank": 8,
       "appearances": 23,
       "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     },
     {
-      "name": "Kent Carnivore",
-      "rank": 6,
-      "appearances": 7,
-      "channel_id": "UCqMGNjQC0qxqzW5CuzQ5-iQ"
-    },
-    {
-      "name": "Trial By Fork",
-      "rank": 7,
-      "appearances": 2,
-      "channel_id": "UCRN5WlDaz0FOwmLjT8yzmSg"
-    },
-    {
-      "name": "Dr. Tony Hampton - The Metabolic Health Doc",
-      "rank": 8,
-      "appearances": 22,
-      "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ"
-    },
-    {
-      "name": "Max German Biology",
+      "name": "Maurice Daher, CNS",
       "rank": 9,
-      "appearances": 1,
-      "channel_id": "UC6JbDefiztrfqhZgAoEAomg"
+      "appearances": 6,
+      "channel_id": "UCfTFC21wySyEZcoxtXAqi3w"
     },
     {
-      "name": "Vegetable Police",
+      "name": "Mitch Weiss, OGC, Healthy Aging",
       "rank": 10,
-      "appearances": 3,
-      "channel_id": "UCFuLNktnqqBEF_9ZcmjC_bw"
+      "appearances": 4,
+      "channel_id": "UCoLOzrRmjuhKDwYFB_BiK1A"
     }
   ]
 }

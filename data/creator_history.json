@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-23",
   "creators": {
     "UCzcoPGdDRiPiWZYV4_EkzPQ": {
       "appearances": 20,
@@ -76,8 +76,8 @@
       "thumbnail_url": "https://yt3.ggpht.com/ytc/AIdro_lxgELUP3IpgPtvuz8d519R0qMyTCreFSLFzUuVC7fpAw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCNpz0ec0jWJlFO7ptYdlAJw": {
-      "appearances": 24,
-      "last_counted": "2026-12-13",
+      "appearances": 25,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "-PNOe460L2Y",
         "09IwwXzA95w",
@@ -104,26 +104,27 @@
         "d6nRZsf6EsA",
         "e0gXBK_wuIE",
         "h3BB9zbIeQg",
+        "hCDQNwBJNec",
         "nUB5zcFsyOQ",
         "ugOzGOAuIWw",
         "vQUjN7FKNRE",
         "xtumVEz1y4Y",
         "ytPxzzXkCyk"
       ],
-      "total_videos": 30,
+      "total_videos": 31,
       "name": "Jenny Mitich",
       "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "WMix4A81AoE",
-          "title": "The BEST and WORST Foods to Eat on the Carnivore Diet",
-          "view_count": 5383,
-          "published_at": "2026-12-10T20:00:02Z"
+          "video_id": "hCDQNwBJNec",
+          "title": "Which Version of the Carnivore Diet Is Right for You? All 4 Versions Explained",
+          "view_count": 7940,
+          "published_at": "2026-12-20T20:00:04Z"
         }
       ],
-      "engagement_score": 7823,
+      "engagement_score": 10870,
       "thumbnail_url": "https://yt3.ggpht.com/t2OGZJoeotZQTK5Y1KxG0Lw4AaNxG2GIEdwIN0mb57Q5uPdHiiqL27NDZQttGovlBbfh7Fik9_4=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCWwbEBlCbXN2Z3Y3c9Y_FoA": {
@@ -162,8 +163,8 @@
       "thumbnail_url": "https://yt3.ggpht.com/YtMLl-Uii2Eopgmn85d1zydF_VHw2HByiyL4cKY6QPZkyjQU39O7wzNZwsI0phYr80qMi6PkRg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCHXjZagCrWdnkkx1rlpuqVg": {
-      "appearances": 29,
-      "last_counted": "2026-12-20",
+      "appearances": 30,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "1N9vvZ8sXXk",
         "3waYJ9ROqpc",
@@ -189,6 +190,7 @@
         "YAH7ufO-eBQ",
         "YjGeMk75NBM",
         "Yq8Mev9P9co",
+        "ZPHpaKbZaWM",
         "ZZ97LEEw3xA",
         "_hdvX4h8ioY",
         "_k7SM8IYVwQ",
@@ -212,20 +214,26 @@
         "zQJ4TWfDaW4",
         "zZB6nwdZt1M"
       ],
-      "total_videos": 46,
+      "total_videos": 47,
       "name": "HomeSteadHow",
       "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "fcKk9RwAzmI",
           "title": "Tough Meat Is the Best Meat (If You Cook It Like This)",
-          "view_count": 174399,
+          "view_count": 218192,
           "published_at": "2026-12-17T15:00:25Z"
+        },
+        {
+          "video_id": "ZPHpaKbZaWM",
+          "title": "If You Eat Ground Beef, You Need to Try THIS",
+          "view_count": 47543,
+          "published_at": "2026-12-22T14:55:10Z"
         }
       ],
-      "engagement_score": 209279,
+      "engagement_score": 317775,
       "thumbnail_url": "https://yt3.ggpht.com/hvQLOMbWz-eWJvLVMLEmNMlsWgSV8nHkGrRWlm2i8V0iAB14kD36gplPctXjsv7NvoSJdDF6uqY=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC1ev_bT3u-m6b6BoN39h1Ow": {
@@ -290,22 +298,16 @@
       "name": "Tatiana Timofeyev",
       "channel_id": "UCiw2MH8alOMFFz6Gyll68BQ",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
-        {
-          "video_id": "4exUOmUclVI",
-          "title": "Stop Buying Steaks Until You See This!",
-          "view_count": 3866,
-          "published_at": "2026-12-14T21:00:03Z"
-        },
         {
           "video_id": "q-WU31IHGLA",
           "title": "This is What Carnivore Eating Really Looks Like",
-          "view_count": 2507,
+          "view_count": 4658,
           "published_at": "2026-12-18T21:00:06Z"
         }
       ],
-      "engagement_score": 9353,
+      "engagement_score": 6418,
       "thumbnail_url": "https://yt3.ggpht.com/xnT5_NX7vJ79yMzatEU_P8jkSDiKalz5m43j6VIive2ZBxm-GOcTi5K2GldXB1oxr93eZrSJFg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC3ymdZTdzHvpDEFhEXqQqpQ": {
@@ -340,46 +342,41 @@
       "name": "Dr. Tony Hampton - The Metabolic Health Doc",
       "channel_id": "UC3ymdZTdzHvpDEFhEXqQqpQ",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
-        {
-          "video_id": "SJhJPAvnWUc",
-          "title": "Low Ketones on Carnivore? Watch This Before You Worry",
-          "view_count": 9275,
-          "published_at": "2026-12-14T13:16:05Z"
-        },
         {
           "video_id": "UqvmAzaquX4",
           "title": "The Carnivore Diet Side Effect That SCARES Women",
-          "view_count": 4582,
+          "view_count": 4861,
           "published_at": "2026-12-17T13:00:38Z"
         }
       ],
-      "engagement_score": 25237,
+      "engagement_score": 9071,
       "thumbnail_url": "https://yt3.ggpht.com/UkyK-myXSUDGqITxWZk7uKobyFj3ak7oy8J65vBkrOq0ZsODSN46EMFEw63pUIfMN7FcZGdq=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCIO1xKFtrqOC4-rZg1pFxiw": {
-      "appearances": 3,
-      "last_counted": "2026-12-13",
+      "appearances": 4,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "AhphcurpWQ4",
+        "DfekxmjJ5Vg",
         "MYzJfglpq5Q",
         "XPa0DpKjnTM"
       ],
-      "total_videos": 3,
+      "total_videos": 4,
       "name": "FaceIQ",
       "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "MYzJfglpq5Q",
-          "title": "Your Sugar Cravings Are Telling You to Quit Keto + Carnivore",
-          "view_count": 53482,
-          "published_at": "2026-12-12T12:30:37Z"
+          "video_id": "DfekxmjJ5Vg",
+          "title": "Reacting to My Old Carnivore Self (I Was So Wrong)",
+          "view_count": 89942,
+          "published_at": "2026-12-21T11:13:50Z"
         }
       ],
-      "engagement_score": 76192,
+      "engagement_score": 126222,
       "thumbnail_url": "https://yt3.ggpht.com/6gvX1phjRqXFfsDvcoQD71vBGRr-jRplvS9GnxY5dWcKHSk1nSYo914Y_hjvDJeCw8Hu6wjR=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCBT6FNxVkQFgudbJXomqveA": {
@@ -398,16 +395,16 @@
       "name": "Laura Spath",
       "channel_id": "UCBT6FNxVkQFgudbJXomqveA",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "WZjYgHhmFIo",
           "title": "Biggest Mistakes we Made on a Carnivore Diet ",
-          "view_count": 8917,
+          "view_count": 13014,
           "published_at": "2026-12-18T15:59:09Z"
         }
       ],
-      "engagement_score": 14067,
+      "engagement_score": 19514,
       "thumbnail_url": "https://yt3.ggpht.com/s3OfpbWMSCziykG_Is-1U9xUQ4Nf9Hr18z7E4-QyJUQ3Ep1-PwQBOqfM2YRAh-LvK0xJVoRd4jo=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCGLAPJjQh7ege-N08u_GZrg": {
@@ -460,8 +457,8 @@
       "thumbnail_url": "https://yt3.ggpht.com/yXFnFJ4L_Dq79PA9doDZYaOAc0Tn42IQwrOyg3-MBrRm_7l_q7C6P108a0hGB6UPv_mVyFM-=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCYyYDEO8jSlpnJ2omzHXlGA": {
-      "appearances": 26,
-      "last_counted": "2026-12-16",
+      "appearances": 27,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "-6Nq1sKQyks",
         "0-2b1ywByUQ",
@@ -488,32 +485,27 @@
         "g68NszGHsZU",
         "kJXcyD5haLI",
         "lybnjrZEcVA",
+        "mWv4vAtMF1E",
         "nKamDw9AWSY",
         "nvZmJUWM_nw",
         "qfuNCXqFpW8",
         "v7aXmZG5444",
         "zhBnUizal3g"
       ],
-      "total_videos": 30,
+      "total_videos": 31,
       "name": "Meet Carnivore",
       "channel_id": "UCYyYDEO8jSlpnJ2omzHXlGA",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "IwxacxRMh98",
-          "title": "These Carnivore Pizza Bites Are PERFECT",
-          "view_count": 19545,
-          "published_at": "2026-12-15T21:42:24Z"
-        },
-        {
-          "video_id": "EJUMOcb3nu0",
-          "title": "The Carnivore Chorizo &amp; Egg Skillet ANYONE Can Make",
-          "view_count": 5358,
-          "published_at": "2026-12-13T21:30:31Z"
+          "video_id": "mWv4vAtMF1E",
+          "title": "I&#39;m Obsessed With These Carnivore Nuggets",
+          "view_count": 7785,
+          "published_at": "2026-12-19T21:15:03Z"
         }
       ],
-      "engagement_score": 38443,
+      "engagement_score": 13205,
       "thumbnail_url": "https://yt3.ggpht.com/7vuW7esAITL-tjhKwmGu3ESi7y91S5dAnptZn7jwwbKeVdNgMVH8ZUbQmq7Nhy-0oA6X2KSNNQ=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCXSU6RrQk5er2YeFCjN4OHw": {
@@ -678,27 +670,28 @@
       "thumbnail_url": "https://yt3.ggpht.com/-kQvzWH3aZwrVpswAuYNYfxKR5x5wjO3mCtJy2Jtk74ISTOBqP2oIanOFEVBODQ_Dw5qixzWLg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCoLOzrRmjuhKDwYFB_BiK1A": {
-      "appearances": 3,
-      "last_counted": "2026-12-13",
+      "appearances": 4,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "7CweUxwrt14",
         "TZcsIzo5lPc",
-        "WolxSgZX-E4"
+        "WolxSgZX-E4",
+        "gQ25b-u1nuo"
       ],
-      "total_videos": 3,
+      "total_videos": 4,
       "name": "Mitch Weiss, OGC, Healthy Aging",
       "channel_id": "UCoLOzrRmjuhKDwYFB_BiK1A",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "7CweUxwrt14",
-          "title": "How I do CARNIVORE? Efficient and Simple day-to-day Routine",
-          "view_count": 5999,
-          "published_at": "2026-12-11T19:45:05Z"
+          "video_id": "gQ25b-u1nuo",
+          "title": "Butter Toasted Cheddar Chaffles! AMAZING CARNIVORE TREAT!",
+          "view_count": 22843,
+          "published_at": "2026-12-16T19:45:14Z"
         }
       ],
-      "engagement_score": 9029,
+      "engagement_score": 31213,
       "thumbnail_url": "https://yt3.ggpht.com/7GFW50clAwsnfcdPZkc7lcGUSW6AP3Nbg4qMDYVLrO_lRSUNFMK0mDmgkmM-zj0BJyy0lrrUGg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCVxyFso2QQ5-W6WhynYKENw": {
@@ -778,27 +771,28 @@
       "thumbnail_url": "https://yt3.ggpht.com/hstJLiMKp0T-3RxqfzINEkgkbsjQfjzKkG4mIlf_5CKBeIEn6HecrZ492RIXQvmGaOZsskG1bpA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCvXwXe_sxwtlMvyCGWFIghQ": {
-      "appearances": 3,
-      "last_counted": "2026-10-11",
+      "appearances": 4,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "9Atmev_vIN0",
         "oRE1QgxLpvc",
+        "qfbV5tDkibA",
         "r6aLPsft0HI"
       ],
-      "total_videos": 3,
+      "total_videos": 4,
       "name": "Eat Like It's 1965",
       "channel_id": "UCvXwXe_sxwtlMvyCGWFIghQ",
       "first_seen": "2026-07-26",
-      "last_seen": "2026-10-11",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "r6aLPsft0HI",
-          "title": "6 Years on Carnivore \u2014 THIS is the meal I still crave and eat EVERY WEEK",
-          "view_count": 106175,
-          "published_at": "2026-10-06T23:00:10Z"
+          "video_id": "qfbV5tDkibA",
+          "title": "I Eat Out ALL THE TIME on Carnivore ( AND Here&#39;s How I Order )",
+          "view_count": 11233,
+          "published_at": "2026-12-20T16:30:39Z"
         }
       ],
-      "engagement_score": 140025,
+      "engagement_score": 17623,
       "thumbnail_url": "https://yt3.ggpht.com/ODNXy1Cv3M0JTee-79tS-URVYLrtaWJNUkxZfxJomK16OB95ZtyHYWdkdD9_2uJ9eH-R11QYIw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCk4Mk7vArjSYBa1VKv9-chA": {
@@ -1207,16 +1201,16 @@
       "name": "Kent Carnivore",
       "channel_id": "UCqMGNjQC0qxqzW5CuzQ5-iQ",
       "first_seen": "2026-07-29",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "jQclmPzGN5E",
           "title": "How To Quit The Dentist Forever",
-          "view_count": 17970,
+          "view_count": 19245,
           "published_at": "2026-12-17T18:46:17Z"
         }
       ],
-      "engagement_score": 27840,
+      "engagement_score": 29735,
       "thumbnail_url": "https://yt3.ggpht.com/YDORJZOv8TaprnDN5X5i-HR-yTA4dTIEWkMmCiUUPLAK24U2UQSZwB0CjE9fGl152qXxX1it-Q=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCcaWKkWjPre0HyNwVZW5kLA": {
@@ -1651,16 +1645,16 @@
       "name": "Emmathecarnivore",
       "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q",
       "first_seen": "2026-08-02",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "oQihziyMqBs",
           "title": "EASY Carnivore Sugar Cookies That Taste REAL",
-          "view_count": 20735,
+          "view_count": 23883,
           "published_at": "2026-12-16T19:06:14Z"
         }
       ],
-      "engagement_score": 31325,
+      "engagement_score": 35873,
       "thumbnail_url": "https://yt3.ggpht.com/wl8SMs4C4WTP--aekF7Yzb7GeeleYx33pOmiap5hRdaOGkgsRjRLef5Hdd6ICuZxNMV0I4DZ8A=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCIma2WOQs1Mz2AuOt6wRSUw": {
@@ -1760,28 +1754,29 @@
       "thumbnail_url": "https://yt3.ggpht.com/ZGnSc5LwPfxT4mipPw_vtcHqpRsjHBHpF6fU9nSRn8K3FYBPTEXjh-SvQzJ3fL_NCbpf0KbL-Q=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC3vywUwv6B-JB4jmdhZnX7A": {
-      "appearances": 4,
-      "last_counted": "2026-10-25",
+      "appearances": 5,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "7BKMdAPS8mY",
         "G6HfwDCxtSI",
         "ZRTlvL_LnPc",
-        "ekpm677X4pM"
+        "ekpm677X4pM",
+        "fNV2-jQwEXs"
       ],
-      "total_videos": 4,
-      "name": "Coach Carnivore Cam ",
+      "total_videos": 5,
+      "name": "Coach Carnivore Cam",
       "channel_id": "UC3vywUwv6B-JB4jmdhZnX7A",
       "first_seen": "2026-08-02",
-      "last_seen": "2026-10-28",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "ekpm677X4pM",
-          "title": "Proper Carnivore Bacon Cheeseburger Pie",
-          "view_count": 132473,
-          "published_at": "2026-10-21T18:36:30Z"
+          "video_id": "fNV2-jQwEXs",
+          "title": "I Can&#39;t Believe This Gooey Grilled Cheese Is Healthy",
+          "view_count": 8038,
+          "published_at": "2026-12-21T18:30:20Z"
         }
       ],
-      "engagement_score": 161473,
+      "engagement_score": 11408,
       "thumbnail_url": "https://yt3.ggpht.com/R3uQ-Hi7QLA6Wb0teF9S-kJMxczquN6i7Xtyn-Pqrz7PAX75tNzNA7o2MxMLip02HAOlv9_x3OY=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCyNR1ODI2Sr8guBSsP4vRRg": {
@@ -1871,9 +1866,10 @@
       "thumbnail_url": "https://yt3.ggpht.com/dYQQmTpJ1da8unj-fvty4woJeRJ6Ds2SL-iIkmGaxk_VoXyxbA6Q2yg6KNc9QmlhFWBptunOlzs=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCl6fmp49U7zd-8ozbvzLQKg": {
-      "appearances": 7,
-      "last_counted": "2026-10-11",
+      "appearances": 8,
+      "last_counted": "2026-12-23",
       "video_ids": [
+        "07bRFTwgrbg",
         "8b1IZp9NSEU",
         "IfDtKL2NR1A",
         "KCsCWdYXqa0",
@@ -1883,26 +1879,20 @@
         "oSjSILGREuQ",
         "s_0iFbMSN-I"
       ],
-      "total_videos": 8,
+      "total_videos": 9,
       "name": "Ben Guiles",
       "channel_id": "UCl6fmp49U7zd-8ozbvzLQKg",
       "first_seen": "2026-08-02",
-      "last_seen": "2026-10-11",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "OPceiwRAtgY",
-          "title": "One Cook = Carnivore + Regular Diet Family",
-          "view_count": 8914,
-          "published_at": "2026-10-05T19:05:00Z"
-        },
-        {
-          "video_id": "8b1IZp9NSEU",
-          "title": "Viral Costco Ribeye w/ NO SKILLS",
-          "view_count": 5711,
-          "published_at": "2026-10-07T17:00:04Z"
+          "video_id": "07bRFTwgrbg",
+          "title": "When I Quit Carnivore. This Happened...",
+          "view_count": 5341,
+          "published_at": "2026-12-22T21:04:50Z"
         }
       ],
-      "engagement_score": 18145,
+      "engagement_score": 9881,
       "thumbnail_url": "https://yt3.ggpht.com/HSnm2By2UzcwG18cenjebdS_WGqSDfuRZUlxIsHf-DilB_yxlghs1p25WiJnmaP-wDNWdvpEvg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCzgj3pQycdp7SUUbz56wNCw": {
@@ -2313,8 +2303,8 @@
       "thumbnail_url": "https://yt3.ggpht.com/TwaqJpjhhMZZtySoEptnfXywsZa2OPRqrwp1-t5QYzkrZsKIPnrL1y6S2gAqLNjI7qO2Ccclsvg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCdUqcTMKMNLuHoCqFy13K1g": {
-      "appearances": 7,
-      "last_counted": "2026-12-20",
+      "appearances": 8,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "LeXW-plXHTs",
         "StHTrV01hkk",
@@ -2323,22 +2313,29 @@
         "cKbtwNKhuLg",
         "fzNGLq2p3hM",
         "jt5x7_EaqkI",
+        "nTko8h2inrQ",
         "wsok6ELnwtM"
       ],
-      "total_videos": 8,
+      "total_videos": 9,
       "name": "Receitas para diab\u00e9ticos",
       "channel_id": "UCdUqcTMKMNLuHoCqFy13K1g",
       "first_seen": "2026-08-09",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
+        {
+          "video_id": "nTko8h2inrQ",
+          "title": "Doce para DIAB\u00c9TICOS de Natal zero carboidrato ",
+          "view_count": 12765,
+          "published_at": "2026-12-20T23:21:16Z"
+        },
         {
           "video_id": "StHTrV01hkk",
           "title": "Bolo de frango para DIAB\u00c9TICOS de liquidificador zero carboidrato",
-          "view_count": 10042,
+          "view_count": 12733,
           "published_at": "2026-12-17T21:15:05Z"
         }
       ],
-      "engagement_score": 14902,
+      "engagement_score": 36528,
       "thumbnail_url": "https://yt3.ggpht.com/g4-ZqtZ4OOCkWsI-1IMrtYP3wcHF1NPIi6R5IO_p8cgtkTjyI5iN9tJf84RKeRhL1EKKS8p-Mw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC-FvxtGu0YyHyGUCkh_wyXg": {
@@ -2874,9 +2871,11 @@
       "thumbnail_url": "https://yt3.ggpht.com/__JLxp3Fv-pEBbp6pplQFEp22AjCNDgPolyt1DVldLgl07wEcPnYdf3w2rdKsFI47MmOeDdaOH4=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCLoe46vokIWT50lOoqcr5kg": {
-      "appearances": 13,
-      "last_counted": "2026-11-29",
+      "appearances": 14,
+      "last_counted": "2026-12-23",
       "video_ids": [
+        "5AMcE9LK3gE",
+        "BpBNeCOLd3I",
         "JLA8Veg4ez8",
         "Q5EqZ7Kuiyw",
         "SBFokxnLCec",
@@ -2895,20 +2894,26 @@
         "tsLBQQKLhoc",
         "zIxJSeGGHYE"
       ],
-      "total_videos": 17,
+      "total_videos": 19,
       "name": "Carnivore Teacher Alpha",
       "channel_id": "UCLoe46vokIWT50lOoqcr5kg",
       "first_seen": "2026-08-23",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "tsLBQQKLhoc",
-          "title": "Herbivore, Omnivore, Carnivore: What Are Humans REALLY?",
-          "view_count": 7012,
-          "published_at": "2026-11-25T10:00:11Z"
+          "video_id": "BpBNeCOLd3I",
+          "title": "Can Carnivore Improve Your Eyesight?",
+          "view_count": 2818,
+          "published_at": "2026-12-21T10:00:05Z"
+        },
+        {
+          "video_id": "5AMcE9LK3gE",
+          "title": "The Carnivore Teacher Audiobook | Chapter 14/ Answering Critics and Staying Rooted in Truth",
+          "view_count": 258,
+          "published_at": "2026-12-16T16:55:18Z"
         }
       ],
-      "engagement_score": 11802,
+      "engagement_score": 6116,
       "thumbnail_url": "https://yt3.ggpht.com/WlyRV26Yk_CyV4O1oqswbrdQdUmCD9959riMZvGtk2LNZPq5_VVw7jHVXc0hqoWgudQVZI5y6g=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCZAh5nHd9y6PvlOaIxhaEYw": {
@@ -3186,16 +3191,16 @@
       "name": "Max German",
       "channel_id": "UCsOkHWfiPFN3Pt7f9DwMSww",
       "first_seen": "2026-08-30",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "O56B6TaJZwY",
-          "title": "It&#39;s Boring, But It DOUBLES Your Carnivore Fat Loss in 14 Days",
-          "view_count": 48772,
+          "title": "On Carnivore, Belly Fat Hates This Morning Habit (Start Today)",
+          "view_count": 56077,
           "published_at": "2026-12-17T22:54:30Z"
         }
       ],
-      "engagement_score": 66662,
+      "engagement_score": 76197,
       "thumbnail_url": "https://yt3.ggpht.com/KJE5FL5oD6qeXqtiHFc5yd8JY6WyXPf7-QjEdIYtpyy8BmF6lj1kc1xo342WvRG6mUJAjxchWw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCMq43NX1Te_znYtVCWaMTwA": {
@@ -3813,37 +3818,32 @@
       "thumbnail_url": "https://yt3.ggpht.com/M2CeiGqrDWl2loCfqsYXHaWjkT2q-iK2iqjJvEdfs2qJ-5oa0_E8gIqLnvdRk4Ayqqb3MHkdzA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UChcy7rhUz4vMMCOlR_aLBYg": {
-      "appearances": 5,
-      "last_counted": "2026-12-13",
+      "appearances": 6,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "-e7bDVguKwY",
         "BnNe5vBku5s",
         "JvxU9xOUnSw",
         "VLHupNUe5-0",
+        "XW1djTGm6Ug",
         "lx8gPnTZMDs",
         "sdcIKLwQ3MA",
         "wAyofz9DqAo"
       ],
-      "total_videos": 7,
+      "total_videos": 8,
       "name": "Why Carnivore? Explained",
       "channel_id": "UChcy7rhUz4vMMCOlR_aLBYg",
       "first_seen": "2026-09-09",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "-e7bDVguKwY",
-          "title": "They Said Eating Only Meat Was Never Tested. That&#39;s Not True. ",
-          "view_count": 501,
-          "published_at": "2026-12-09T19:27:49Z"
-        },
-        {
-          "video_id": "lx8gPnTZMDs",
-          "title": "How Could You Be a Carnivore Without Your Teeth?",
-          "view_count": 451,
-          "published_at": "2026-12-11T23:19:45Z"
+          "video_id": "XW1djTGm6Ug",
+          "title": "Is All Processed Food Bad? My Carnivore Perspective at 73 | On the Way Home",
+          "view_count": 815,
+          "published_at": "2026-12-21T21:28:32Z"
         }
       ],
-      "engagement_score": 1092,
+      "engagement_score": 955,
       "thumbnail_url": "https://yt3.ggpht.com/UZ1FuwefEBCOMVwNjAq9Q9O9-YT2GeBHVJxh2aVRqk0WZ55E4wA1rOwz2fHWAiO9Pef7usskFJY=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCPRMFRx1YmENux3iBcfj74Q": {
@@ -3916,8 +3916,8 @@
       "thumbnail_url": "https://yt3.ggpht.com/RiJgBhfVmnvq0Ve4rSVkJuREIzCtbHEGHCM4U4xDPrXTywE1D8SWUL84hfEAr-7e7ey75oAn=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCHlFeDkt3w0DXhrItDtS2_g": {
-      "appearances": 12,
-      "last_counted": "2026-12-20",
+      "appearances": 13,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "4SN5rrN0WSc",
         "AYvgIgI-F7E",
@@ -3925,6 +3925,7 @@
         "Nu0pZEKaGyA",
         "PpWETKXOqmo",
         "SDppYTzvCRY",
+        "YRjUvk5zLD0",
         "_L_qtqVTmiQ",
         "fMkr7VrONl0",
         "fXcWo_7WGOk",
@@ -3932,26 +3933,26 @@
         "l4EhOdsGWSk",
         "s8fCBQnhsEM"
       ],
-      "total_videos": 12,
+      "total_videos": 13,
       "name": "Carnivore Revolution",
       "channel_id": "UCHlFeDkt3w0DXhrItDtS2_g",
       "first_seen": "2026-09-13",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "4SN5rrN0WSc",
           "title": "You\u2019re Cooking Ground Beef Wrong (5 Better Ways)",
-          "view_count": 27838,
+          "view_count": 249578,
           "published_at": "2026-12-19T14:00:15Z"
         },
         {
-          "video_id": "_L_qtqVTmiQ",
-          "title": "Why Everyone Is Quitting Carnivore (And Why I Haven&#39;t in 5 Years)",
-          "view_count": 6018,
-          "published_at": "2026-12-13T17:00:37Z"
+          "video_id": "YRjUvk5zLD0",
+          "title": "This One Carnivore Meal Makes My Entire Week Easier",
+          "view_count": 5228,
+          "published_at": "2026-12-19T02:01:40Z"
         }
       ],
-      "engagement_score": 52466,
+      "engagement_score": 302266,
       "thumbnail_url": "https://yt3.ggpht.com/FVt0ftdtV8whHXr2kFg_6U3Q4cN-5NA0PwVQav_nA2O4bxfNb7AU3z3OApDdOEYasamDpYu0=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCktIqxkfSQTlGHnYVY_rk_Q": {
@@ -4289,30 +4290,31 @@
       "thumbnail_url": "https://yt3.ggpht.com/I4ROsTRVuefHD6ZvA7Kb_UUOWbtB9jovvX4xzRaYd55-HtICtDC_k6EACSkSQjJW67GPgzFO5g=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCfTFC21wySyEZcoxtXAqi3w": {
-      "appearances": 5,
-      "last_counted": "2026-12-16",
+      "appearances": 6,
+      "last_counted": "2026-12-23",
       "video_ids": [
         "4LAzkXAnsXA",
         "FWzcMv7_AhA",
         "TgRxMYsSd44",
         "b5fGexdx3L0",
+        "b6KLXPQyd3k",
         "zVKohQZpMeA"
       ],
-      "total_videos": 5,
-      "name": "Maurice Daher",
+      "total_videos": 6,
+      "name": "Maurice Daher, CNS",
       "channel_id": "UCfTFC21wySyEZcoxtXAqi3w",
       "first_seen": "2026-09-20",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
-          "video_id": "b5fGexdx3L0",
-          "title": "After 11 Years on Carnivore, I\u2019d Keep These 4",
-          "view_count": 5226,
-          "published_at": "2026-12-13T13:30:11Z"
+          "video_id": "b6KLXPQyd3k",
+          "title": "After 11 Years on Carnivore, Here\u2019s What It Really Costs",
+          "view_count": 24096,
+          "published_at": "2026-12-20T13:30:10Z"
         }
       ],
-      "engagement_score": 7486,
-      "thumbnail_url": "https://yt3.ggpht.com/Ri5WeNN1QcSFZFTUwEFGBwZUoquTQmsiz5agHxmIXXwlZJ2A9hO6L0cjeOMRcTtwwh2MTP7-=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_score": 31216,
+      "thumbnail_url": "https://yt3.ggpht.com/DX7GHj-61tO3MnQXTSD1ztSmxGMSNYEG5STwnzAIgnOX1ifHRJ0C8iDexgiHmeIEpudR9SBD-w=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCdhV2E2vYOTGZCrxSRYMw-A": {
       "appearances": 1,
@@ -5208,16 +5210,16 @@
       "name": "Your Friendly Neighborhood Carnivore",
       "channel_id": "UCSG1-5r7qwW8HtJhfH24Q3g",
       "first_seen": "2026-10-07",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "aiCTjgJBWUM",
           "title": "Piggie Chow! \ud83d\udc37 High Protein, Low Carb Puppy Chow | Carnivore-Friendly Muddy Buddies",
-          "view_count": 348,
+          "view_count": 623,
           "published_at": "2026-12-18T21:30:29Z"
         }
       ],
-      "engagement_score": 908,
+      "engagement_score": 1403,
       "thumbnail_url": "https://yt3.ggpht.com/WfaNhfT5x101Y5a7yZvE_iDrivT5tI8tyqQxDlIfx9v8XvWSpHpi3ejtLnMFrnLJNrpyWTSpLw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCFhNbA9fi404qpEjSC5aFbA": {
@@ -5386,16 +5388,16 @@
       "name": "Vegetable Police",
       "channel_id": "UCFuLNktnqqBEF_9ZcmjC_bw",
       "first_seen": "2026-10-11",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "xL8HsyhVPrU",
           "title": "Why Low Carb Omnivore MELTS FAT and Builds Muscle",
-          "view_count": 12080,
+          "view_count": 16839,
           "published_at": "2026-12-18T14:33:09Z"
         }
       ],
-      "engagement_score": 19200,
+      "engagement_score": 25219,
       "thumbnail_url": "https://yt3.ggpht.com/ytc/AIdro_neHgN9mzpjh2APtrmghx5HL_UKhBYUJnM_Wu9TKHg1Df8=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCacg8HOfIUfFSUl2qk5m1sA": {
@@ -6640,16 +6642,16 @@
       "name": "Receitas para diab\u00e9ticos.",
       "channel_id": "UCLyGXkwFX26Oaa5dQEOvMsQ",
       "first_seen": "2026-11-08",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "2DNAlnSFl4M",
           "title": "Bolo de cenoura para DIAB\u00c9TICOS zero carboidrato ",
-          "view_count": 12167,
+          "view_count": 15877,
           "published_at": "2026-12-17T22:40:33Z"
         }
       ],
-      "engagement_score": 17007,
+      "engagement_score": 21697,
       "thumbnail_url": "https://yt3.ggpht.com/zCk63yS-3P5z1Abr1YZR6F_YM-obZtYE1X5s_A57GxWbNHUO_qmalFPNSJF3louXrhYibEz-Qg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCztP6TLoLbYMQGSZvbAqiww": {
@@ -8721,25 +8723,32 @@
       "thumbnail_url": "https://yt3.ggpht.com/-flsQjvxbZ6zfwgUKCqwrS76l1ebc1E6GxmJ4wRv1IunIeybBKQDrWckMUPfKXBazbDc5lknSg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC6JbDefiztrfqhZgAoEAomg": {
-      "appearances": 1,
-      "last_counted": "2026-12-20",
+      "appearances": 2,
+      "last_counted": "2026-12-23",
       "video_ids": [
-        "iVoJwpamd1M"
+        "iVoJwpamd1M",
+        "pyIrVsmePok"
       ],
-      "total_videos": 1,
+      "total_videos": 2,
       "name": "Max German Biology",
       "channel_id": "UC6JbDefiztrfqhZgAoEAomg",
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
+        {
+          "video_id": "pyIrVsmePok",
+          "title": "Why Are So Many Carnivores Adding Fermented Vegetables?",
+          "view_count": 45641,
+          "published_at": "2026-12-21T12:00:08Z"
+        },
         {
           "video_id": "iVoJwpamd1M",
           "title": "If You Have Low Energy On Carnivore, You Need To See THIS!",
-          "view_count": 16088,
+          "view_count": 26888,
           "published_at": "2026-12-18T21:16:48Z"
         }
       ],
-      "engagement_score": 19848,
+      "engagement_score": 94809,
       "thumbnail_url": "https://yt3.ggpht.com/wuZdg8hlG36Q3XpCSE3CwiAgoVnz59bePQMw0aWbUzMfGotmPwBoL2S3r_GOjhEo06jipie3=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCzWh1dxLlGtYtVqQWyw4w_Q": {
@@ -8752,16 +8761,16 @@
       "name": "Eat more Lose more",
       "channel_id": "UCzWh1dxLlGtYtVqQWyw4w_Q",
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "QHLTaPj5ap8",
           "title": "Zero Carb Diet Plan | Lose upto 10 Kgs Weight Fast with Healthy Dinner Options | Eat more Lose more ",
-          "view_count": 13713,
+          "view_count": 19926,
           "published_at": "2026-12-18T13:30:20Z"
         }
       ],
-      "engagement_score": 15363,
+      "engagement_score": 21856,
       "thumbnail_url": "https://yt3.ggpht.com/ytc/AIdro_kBHcUkIlZdanuFpm5Q4WCz1sAxeGTmJOZ2TTi2vkPSbg=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCjWZJ-AGUcWOhV0RO1gCvag": {
@@ -8862,16 +8871,16 @@
       "name": "Maddire Memory Maker",
       "channel_id": "UCgcaP1AQ0HlLfyGrmhOKiig",
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "Am7WykalOo8",
           "title": "My husband and I are doing a Carnivore Diet to heal our guts! Real &amp; honest experience",
-          "view_count": 32,
+          "view_count": 42,
           "published_at": "2026-12-17T22:00:14Z"
         }
       ],
-      "engagement_score": 62,
+      "engagement_score": 102,
       "thumbnail_url": "https://yt3.ggpht.com/JDlKdG9G3KvKORAc9TrVR85_wX9xNfQ1-vQSJQX-xKB7ExCVoYYv6QvbyCb0z9UyvqDTUtWriPM=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCTrIH214EgMSoUEYxOZ3S_g": {
@@ -8906,16 +8915,16 @@
       "name": "WildFactBook",
       "channel_id": "UCKCSOyMYHVdA92mXJQ3K3Qw",
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "O6pgwsEQmzE",
           "title": "Why Pandas Only Eat Bamboo? Shocking Panda Facts",
-          "view_count": 6,
+          "view_count": 8,
           "published_at": "2026-12-18T16:07:35Z"
         }
       ],
-      "engagement_score": 46,
+      "engagement_score": 48,
       "thumbnail_url": "https://yt3.ggpht.com/MVbxwdPtd2aZsue5mil2LAzygypPl2ScwXC16k0zY_Yhxsbx4Ppf7gM0vOG3sdZju7qlbmz3=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCU0PvA-6Cs_oE6ys14GrEDQ": {
@@ -8925,19 +8934,19 @@
         "1RleDkrnxw4"
       ],
       "total_videos": 1,
-      "name": "MedBoard Pro",
+      "name": "MedBoard Pro | ABIM & USMLE Board Review",
       "channel_id": "UCU0PvA-6Cs_oE6ys14GrEDQ",
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-23",
       "top_videos": [
         {
           "video_id": "1RleDkrnxw4",
           "title": "Carnivore Diet for Weight Loss: Does It Burn More Fat? | Metabolic Myths Ep 5",
-          "view_count": 6,
+          "view_count": 9,
           "published_at": "2026-12-18T15:10:17Z"
         }
       ],
-      "engagement_score": 66,
+      "engagement_score": 69,
       "thumbnail_url": "https://yt3.ggpht.com/3_z6dX_wFeBoLxpZxQmxMpRIYUR5tugrCl7vJzqxxCqnphT9-qKdcS1UhREZ0H3FAHXq6H-Ouw=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCfT9QuHxE8A7vphkpKNa3BA": {
@@ -8961,6 +8970,138 @@
       ],
       "engagement_score": 4,
       "thumbnail_url": "https://yt3.ggpht.com/gCeBJvjuSVw0Jq-Lj-EBJf0In_FCT11JgTEMieoKIQud1tQ-c0HRAXLvowLGaV10ZeuHD__WFKs=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UC72EkcwZobG4nDx7ghqQyPQ": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "HcwFl45RzyE"
+      ],
+      "total_videos": 1,
+      "name": "Kurly Kangaroo",
+      "channel_id": "UC72EkcwZobG4nDx7ghqQyPQ",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "HcwFl45RzyE",
+          "title": "I am paralyzed, I weigh 400+ pounds, I\u2019m on day 20 of Carnivore",
+          "view_count": 27071,
+          "published_at": "2026-12-19T22:21:26Z"
+        }
+      ],
+      "engagement_score": 50291,
+      "thumbnail_url": "https://yt3.ggpht.com/ytc/AIdro_kedlxAby9tBfPJkXZ8EQhn6bmlgHTDhb0RGpWJWrn_Xk7rZowkOmPXdaOCOCTpsF7fXg=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCh0Qh7aBUsoGo9WDfLjvxjg": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "zl4Bij3Ewbg"
+      ],
+      "total_videos": 1,
+      "name": "The Fat Dad",
+      "channel_id": "UCh0Qh7aBUsoGo9WDfLjvxjg",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "zl4Bij3Ewbg",
+          "title": "I Lost Over 3 Stone Eating Only Meat and Eggs",
+          "view_count": 32,
+          "published_at": "2026-12-21T07:00:29Z"
+        }
+      ],
+      "engagement_score": 62,
+      "thumbnail_url": "https://yt3.ggpht.com/tYxll54EZY4C5bBvoKQdR0VLRo4UmphXGU273dAv17Z4fM36b4Lx07Mfnp_chVYE3g8k7gPMVg=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCHPnfVlvBk2P3Uisv9O5Snw": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "8A2zuNusCw0"
+      ],
+      "total_videos": 1,
+      "name": "Real Fitness Rondo",
+      "channel_id": "UCHPnfVlvBk2P3Uisv9O5Snw",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "8A2zuNusCw0",
+          "title": "Did we evolve to be carnivores? ",
+          "view_count": 24,
+          "published_at": "2026-12-19T16:43:15Z"
+        }
+      ],
+      "engagement_score": 194,
+      "thumbnail_url": "https://yt3.ggpht.com/4awE4y2MvFswmJ2PvFdWgBn0wfrSq2mh_2bbGN04NQrrnACqKUmlTCtEvuQOxyC9biLSDDLHN24=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCsWORmJ3SmlUIsPCBXIvSqA": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "zq4kj6lTOVg"
+      ],
+      "total_videos": 1,
+      "name": "WhatIf Man",
+      "channel_id": "UCsWORmJ3SmlUIsPCBXIvSqA",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "zq4kj6lTOVg",
+          "title": "I Ate Only Meat for 30 Days\u2026 Then My Doctor Called",
+          "view_count": 9,
+          "published_at": "2026-12-20T16:33:12Z"
+        }
+      ],
+      "engagement_score": 9,
+      "thumbnail_url": "https://yt3.ggpht.com/lp4aogLbX5U34eXkHiigWsn5jVRUYInvWmO0zN2Em7PyXU59a52ZM1ezx1h5ZFPgTAvxQqJVSQ=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UC63ZL3tSUvcpDFHRClm9iCw": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "8ie1BI-eOs0"
+      ],
+      "total_videos": 1,
+      "name": "Human Limit",
+      "channel_id": "UC63ZL3tSUvcpDFHRClm9iCw",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "8ie1BI-eOs0",
+          "title": "What Happens If You Eat ONLY Steak for 365 Days? | Human Limit",
+          "view_count": 1,
+          "published_at": "2026-12-20T20:45:09Z"
+        }
+      ],
+      "engagement_score": 1,
+      "thumbnail_url": "https://yt3.ggpht.com/qWrHda8yU8PHTyqNxV__nhkhs111dFG08uqcGTnZqIoz_IXSZzlfyiPBRMOfqZOaKCPqmO3ZFw=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCrVECREbRNQjsVNQV2nSz-w": {
+      "appearances": 1,
+      "last_counted": "2026-12-23",
+      "video_ids": [
+        "8DlPXeFTVG8"
+      ],
+      "total_videos": 1,
+      "name": "Last Man Walking",
+      "channel_id": "UCrVECREbRNQjsVNQV2nSz-w",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "top_videos": [
+        {
+          "video_id": "8DlPXeFTVG8",
+          "title": "Your Gut Bacteria When You Eat Only Meat",
+          "view_count": 1,
+          "published_at": "2026-12-21T20:17:56Z"
+        }
+      ],
+      "engagement_score": 1,
+      "thumbnail_url": "https://yt3.ggpht.com/ytc/AIdro_lDSJSDjAUAtuef0JTtAFXzaAujtvgNy8NZpTO3bv855fKQsLRkeAc5pd5228DEub_8fA=s800-c-k-c0x00ffffff-no-rj"
     }
   }
 }
