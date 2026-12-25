@@ -1,7 +1,7 @@
 {
   "note": "Redirect rules. GitHub Pages ignores .htaccess so these are served as HTML meta-refresh files in public/.",
   "created": "2026-02-12",
-  "updated": "2026-11-02",
+  "updated": "2026-12-25",
   "redirects": [
     {
       "from": "blog/wiki.html",
@@ -341,6 +341,12 @@
       "to": "/calculator.html",
       "added": "2026-11-02",
       "reason": "Old removal still drawing Google recrawls as a 404 (GSC Not found report 2026-11-02, Brew approved cleanup). Landing page removed 2026-05-30; kept on CW so the KD deep-link test is not disturbed."
+    },
+    {
+      "from": "blog/insulin-resistance-morning-glucose.html",
+      "to": "/blog/2025-12-20-insulin-resistance-morning-glucose.html",
+      "added": "2026-12-25",
+      "reason": "Undated URL still drawing Google recrawls as a 404 (GSC Not found report 2026-11-02, Brew approved cleanup). Held out of PR 161 until the 2026-11-13 read was saved."
     }
   ]
 }
