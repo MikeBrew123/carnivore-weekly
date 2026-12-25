@@ -146,6 +146,55 @@ except (OSError, ValueError):
     problems.append(f'subscriber-backup: no backup file in {_bakdir} — the list '
                     f'has no backup at all')
 
+# 5c. Repeat drip bounces (Brew 2026-12-11, deck 8a8de32b: "drop it, but track it").
+#     A reader with 3+ bounces and nothing delivered in 14 days is noted. Two or
+#     more at ONE email domain is a pattern worth a template diff, so it alerts.
+#     Domains and counts only: this repo and its logs are public.
+def bounce_domains(events):
+    """{domain: readers} for readers with 3+ bounced and 0 delivered events."""
+    seen = {}
+    for ev in events:
+        counts = seen.setdefault((ev.get('email') or '').lower(), {'bounced': 0, 'delivered': 0})
+        if ev.get('event_type') in counts:
+            counts[ev['event_type']] += 1
+    domains = {}
+    for email, c in seen.items():
+        if '@' in email and c['bounced'] >= 3 and c['delivered'] == 0:
+            domain = email.rsplit('@', 1)[1]
+            domains[domain] = domains.get(domain, 0) + 1
+    return domains
+
+
+def recent_drip_events():
+    """Bounced and delivered drip events from the last 14 days, all pages."""
+    with open(SECRETS_PATH) as f:
+        sb = json.load(f)['supabase']
+    since = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(NOW - 14 * DAYS))
+    rows, page = [], 1000
+    while True:
+        req = urllib.request.Request(
+            f"{sb['url']}/rest/v1/drip_events?select=email,event_type"
+            f"&event_type=in.(bounced,delivered)&created_at=gte.{since}"
+            f"&order=id&limit={page}&offset={len(rows)}",
+            headers={'apikey': sb['service_role_key'],
+                     'Authorization': f"Bearer {sb['service_role_key']}",
+                     'User-Agent': 'cw-heartbeat/1.0'})
+        batch = json.load(urllib.request.urlopen(req, timeout=30))
+        rows += batch
+        if len(batch) < page:
+            return rows
+
+
+try:
+    _domains = bounce_domains(recent_drip_events())
+    notes.append(f'repeat drip bounces: {sum(_domains.values())} reader(s)')
+    for _d, _n in sorted(_domains.items()):
+        if _n >= 2:
+            problems.append(f'drip bounces: {_n} readers at {_d} bounced 3+ times with nothing '
+                            f'delivered in 14 days. Compare the drip template with the newsletter')
+except Exception as e:
+    problems.append(f'drip bounce check: could not read drip_events ({type(e).__name__})')
+
 # 6. Unbounded log growth
 cv = os.path.join(LOGS, 'commit_validation.log')
 if os.path.exists(cv) and os.path.getsize(cv) > 20 * 1024 * 1024:
