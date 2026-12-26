@@ -168,6 +168,8 @@ reports/etsy-snapshots/
 reports/coach-launch-send-ledger*.jsonl
 # Same rule for the CW -> PescoDial invite (scripts/send_pd_invite.py).
 reports/pd-invite-send-ledger*.jsonl
+# And the January 2027 emails (scripts/send_new_year.py).
+reports/new-year-2027-send-ledger*
 
 # Subscriber list backups — full dumps of newsletter_subscribers + drip_subscribers.
 # The SCRIPT (scripts/backup_subscribers.py) is committed; the subscriber DATA never is.
