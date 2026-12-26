@@ -14348,7 +14348,13 @@
           "url": "https://doi.org/10.1080/09637480701625697",
           "supports": "Digestive symptoms from inulin-type fructans rise as the daily dose goes up."
         }
-      ]
+      ],
+      "review": {
+        "passed": true,
+        "date": "2026-12-26",
+        "edited": false,
+        "notes": "clean: KD fiber stance and 20-30 g net carbs match house claims, one safety line, red-flag section kept, links verified"
+      }
     },
     {
       "slug": "2027-01-01-back-on-keto-january-7-day-plan",
@@ -14375,7 +14381,13 @@
       "seo": {
         "meta_description": "Cooked for everyone all December? A 7-day keto restart: recalculate macros, handle leftovers, get salt right, and judge progress on the 4-week average."
       },
-      "site": "kd"
+      "site": "kd",
+      "review": {
+        "passed": true,
+        "date": "2026-12-26",
+        "edited": false,
+        "notes": "clean: protein, sodium 3-5 g, fat 1:1, water drop and pace all match house claims, one safety line, links verified"
+      }
     },
     {
       "site": "pd",
