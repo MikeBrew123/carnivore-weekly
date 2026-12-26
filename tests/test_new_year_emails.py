@@ -35,8 +35,14 @@ class Resp:
         return self._b
 
 
-def run(day, tmp, readers=READERS, replies=None, argv=("--send",)):
+def run(day, tmp, readers=READERS, replies=None, argv=("--send",),
+        offer=(READERS[0],), code=None):
     calls = []
+
+    def offer_audience(s, audience):
+        if isinstance(offer, Exception):
+            raise offer
+        return set(offer)
 
     def post(url, headers=None, json=None, timeout=None):
         calls.append((json["to"][0], json["subject"], headers.get("Idempotency-Key"), json))
@@ -51,6 +57,8 @@ def run(day, tmp, readers=READERS, replies=None, argv=("--send",)):
          mock.patch.object(ny.time, "sleep", lambda s: None), \
          mock.patch.object(ny.send_newsletter, "load_secrets", lambda: {"resend": {"key": "k"}}), \
          mock.patch.object(ny.send_newsletter, "get_subscribers", lambda s, site: list(readers)), \
+         mock.patch.object(ny, "offer_audience", offer_audience), \
+         mock.patch.object(ny, "code_problem", lambda: code), \
          mock.patch.object(ny.requests, "post", post):
         return ny.main(list(argv)), calls
 
@@ -64,6 +72,27 @@ def main():
         subject, body = ny.load_email(n)
         check(f"email {n}: subject, unsubscribe slot, no em dash",
               bool(subject) and body.count('href="{{unsubscribe_url}}"') == 1 and "\u2014" not in body)
+    osub, obody = ny.load_email(3, offer=True)
+    check("offer version: code in text and link, price, deadline, unsubscribe, no em dash",
+          "with code DINNER50" in obody and "coupon=DINNER50&amp;" in obody and "US$14.50" in obody
+          and "Monday, January 11, Pacific" in obody and obody.count('href="{{unsubscribe_url}}"') == 1
+          and "\u2014" not in obody and date(2027, 1, 11).weekday() == 0)
+
+    base = dict(created_at="2026-10-01T00:00:00", diet_type="carnivore", goal="lose",
+                free_results_viewed_at="2026-10-01T00:00:00", paid_at=None, payment_status="pending")
+    names = ["yes", "keto", "gain", "early", "buyer", "buyer2", "quiet", "midway", "noresults", "notlisted"]
+    addr = {k: f"{k}@example.com" for k in names}
+    rows = [dict(base, email=addr[k]) for k in names]
+    rows[0]["email"] = "Yes@Example.com"
+    rows[1]["diet_type"] = "keto"
+    rows[2]["goal"] = "gain"
+    rows.append(dict(base, email=addr["early"], created_at="2026-08-01T00:00:00"))
+    rows.append(dict(base, email=addr["buyer"], created_at="2026-09-20T00:00:00", paid_at="2026-09-20T00:00:00"))
+    rows[8]["free_results_viewed_at"] = None
+    got = ny.pick_offer(rows, [{"email": addr["buyer2"], "payment_status": "completed"}],
+                        set(addr.values()) - {addr["quiet"]}, set(addr.values()) - {addr["midway"]},
+                        [v for k, v in addr.items() if k != "notlisted"])
+    check("offer goes only to the matching non-buyer", got == {addr["yes"]})
     check("reply-to is not a personal address", ny.REPLY_TO == "sarah@carnivoreweekly.com")
     check("ledger is gitignored",
           os.system(f"git -C {ROOT} check-ignore -q reports/new-year-2027-send-ledger.jsonl") == 0)
@@ -96,6 +125,26 @@ def main():
               and retry[0][2] == calls[4][2])
         rc, calls = run(date(2027, 1, 14), t, replies=lambda i: ny.requests.ConnectionError() if i == 1 else Resp())
         check("a dropped connection is retried with the same key", rc == 0 and calls[0][2] == calls[1][2])
+
+    with tempfile.TemporaryDirectory() as d:
+        t = Path(d)
+        jan6 = date(2027, 1, 6)
+        check("a dead code holds Jan 6", run(jan6, t, code="400") == (1, []))
+        check("an empty or oversized offer list holds Jan 6",
+              run(jan6, t, offer=()) == (1, []) and run(jan6, t, offer=READERS[:201]) == (1, []))
+        try:
+            run(jan6, t, offer=ValueError("lookup failed"))
+            check("a failed lookup sends nothing", False)
+        except ValueError:
+            check("a failed lookup sends nothing", not (t / "l.jsonl").exists())
+        rc, calls = run(jan6, t, offer=READERS[:7])
+        got = {c[0] for c in calls if c[1] == osub}
+        rest = {c[0] for c in calls if c[1] == ny.load_email(3)[0]}
+        check("Jan 6 splits: each reader gets exactly one version",
+              rc == 0 and len(calls) == 300 and got == set(READERS[:7]) and rest == set(READERS[7:]))
+        check("a reader who changes group is not mailed again", run(jan6, t, offer=READERS[5:20]) == (0, []))
+        rc, calls = run(date(2027, 1, 14), t, code="400")
+        check("other dates ignore the offer", rc == 0 and osub not in {c[1] for c in calls})
 
     with tempfile.TemporaryDirectory() as d:
         t = Path(d)
