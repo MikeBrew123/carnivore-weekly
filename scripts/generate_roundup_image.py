@@ -28,6 +28,8 @@ SECRETS_FILE = BASE_DIR / "secrets" / "api-keys.json"
 
 PROMPT_MODEL = "claude-haiku-4-5-20251001"
 IMAGE_MODEL = "google/nano-banana-pro"
+# Replicate answers 403 "error code: 1010" to Python's default name (2026-12-27).
+USER_AGENT = "article-images/1.0"
 ANALYZED_CONTENT = BASE_DIR / "data" / "analyzed_content.json"
 IMAGES_DIR = BASE_DIR / "public" / "images"
 
@@ -119,6 +121,7 @@ def generate_image_replicate(api_token, prompt):
         data=payload,
         headers={
             "Authorization": f"Bearer {api_token}",
+            "User-Agent": USER_AGENT,
             "Content-Type": "application/json",
             "Prefer": "wait",
         },
@@ -139,7 +142,7 @@ def generate_image_replicate(api_token, prompt):
         poll_url = prediction["urls"]["get"]
         req = urllib.request.Request(
             poll_url,
-            headers={"Authorization": f"Bearer {api_token}"},
+            headers={"Authorization": f"Bearer {api_token}", "User-Agent": USER_AGENT},
         )
         with urllib.request.urlopen(req, timeout=30) as resp:
             prediction = json.loads(resp.read())
