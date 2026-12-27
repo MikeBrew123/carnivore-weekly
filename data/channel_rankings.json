@@ -1,65 +1,65 @@
 {
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-27",
   "leaderboard": [
     {
-      "name": "HomeSteadHow",
-      "rank": 1,
-      "appearances": 30,
-      "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
-    },
-    {
-      "name": "Carnivore Revolution",
-      "rank": 2,
-      "appearances": 13,
-      "channel_id": "UCHlFeDkt3w0DXhrItDtS2_g"
-    },
-    {
       "name": "FaceIQ",
-      "rank": 3,
+      "rank": 1,
       "appearances": 4,
       "channel_id": "UCIO1xKFtrqOC4-rZg1pFxiw"
     },
     {
+      "name": "HomeSteadHow",
+      "rank": 2,
+      "appearances": 31,
+      "channel_id": "UCHXjZagCrWdnkkx1rlpuqVg"
+    },
+    {
       "name": "Max German Biology",
-      "rank": 4,
+      "rank": 3,
       "appearances": 2,
       "channel_id": "UC6JbDefiztrfqhZgAoEAomg"
     },
     {
-      "name": "Max German",
+      "name": "Ben Guiles",
+      "rank": 4,
+      "appearances": 9,
+      "channel_id": "UCl6fmp49U7zd-8ozbvzLQKg"
+    },
+    {
+      "name": "Dr. Mindy Pelz",
       "rank": 5,
-      "appearances": 4,
-      "channel_id": "UCsOkHWfiPFN3Pt7f9DwMSww"
-    },
-    {
-      "name": "Kurly Kangaroo",
-      "rank": 6,
       "appearances": 1,
-      "channel_id": "UC72EkcwZobG4nDx7ghqQyPQ"
+      "channel_id": "UC4cNjUPc2gQKucX3hLUayYQ"
     },
     {
-      "name": "Receitas para diab\u00e9ticos",
-      "rank": 7,
-      "appearances": 8,
-      "channel_id": "UCdUqcTMKMNLuHoCqFy13K1g"
-    },
-    {
-      "name": "Emmathecarnivore",
-      "rank": 8,
-      "appearances": 23,
-      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
+      "name": "Jenny Mitich",
+      "rank": 6,
+      "appearances": 26,
+      "channel_id": "UCNpz0ec0jWJlFO7ptYdlAJw"
     },
     {
       "name": "Maurice Daher, CNS",
-      "rank": 9,
+      "rank": 7,
       "appearances": 6,
       "channel_id": "UCfTFC21wySyEZcoxtXAqi3w"
     },
     {
-      "name": "Mitch Weiss, OGC, Healthy Aging",
+      "name": "No Carb Life",
+      "rank": 8,
+      "appearances": 21,
+      "channel_id": "UCzcoPGdDRiPiWZYV4_EkzPQ"
+    },
+    {
+      "name": "Carnivore Teacher Alpha",
+      "rank": 9,
+      "appearances": 15,
+      "channel_id": "UCLoe46vokIWT50lOoqcr5kg"
+    },
+    {
+      "name": "Emmathecarnivore",
       "rank": 10,
-      "appearances": 4,
-      "channel_id": "UCoLOzrRmjuhKDwYFB_BiK1A"
+      "appearances": 24,
+      "channel_id": "UCbd6oeyqTJnjf0lvjXv2w1Q"
     }
   ]
 }
