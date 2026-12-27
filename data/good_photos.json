@@ -1,0 +1,205 @@
+{
+  "_comment": "Photos we own that a person or Claude has looked at, one by one, at full size and judged good and real. scripts/generate_post_images.py uses these before it pays for a new one. Only add a photo after looking at it. 'cw' photos may also be used on KetoDial (the file is copied over); 'kd' ones stay on KetoDial.",
+  "rest_days": 120,
+  "photos": [
+    {
+      "path": "/images/blog/2026-01-09-family-integration.jpg",
+      "site": "cw",
+      "shows": "sliced medium-rare beef steak on a white restaurant plate, bread basket and red wine behind"
+    },
+    {
+      "path": "/images/blog/2026-04-18-youre-basically-carnivore-already.jpg",
+      "site": "cw",
+      "shows": "small grilled steak and two fried eggs for breakfast, black coffee, toast on a side plate"
+    },
+    {
+      "path": "/images/blog/2026-02-08-restaurant-survival-guide.jpg",
+      "site": "cw",
+      "shows": "grilled chicken breast with butter at a restaurant table, menu standing behind"
+    },
+    {
+      "path": "/images/blog/2026-02-23-carnivore-plateau-stall.jpg",
+      "site": "cw",
+      "shows": "raw ribeye steak and raw chicken breast side by side on a cutting board"
+    },
+    {
+      "path": "/images/blog/2026-04-10-costco-whole-loin-bulk-buying-carnivore.jpg",
+      "site": "cw",
+      "shows": "whole raw beef loin being cut into steaks, with vacuum-sealed steaks for the freezer"
+    },
+    {
+      "path": "/images/blog/2026-05-28-eggs-dairy-long-term-carnivore-anchor.jpg",
+      "site": "cw",
+      "shows": "raw eggs cracked into a bowl, egg shells, egg carton and a wedge of hard cheese"
+    },
+    {
+      "path": "/images/roundup-2026-04-19.jpg",
+      "site": "cw",
+      "shows": "ribeye steak sizzling in a cast iron pan on a gas stove, takeout box behind"
+    },
+    {
+      "path": "/images/roundup-2026-06-01.jpg",
+      "site": "cw",
+      "shows": "two burger patties and four fried eggs in a cast iron pan"
+    },
+    {
+      "path": "/images/roundup-2026-07-12.jpg",
+      "site": "cw",
+      "shows": "folded cheese-coloured omelet with butter and strips of steak"
+    },
+    {
+      "path": "/images/roundup-2026-07-28.jpg",
+      "site": "cw",
+      "shows": "flatbread or pie with a meat and egg crust, cheesy ground beef filling, one slice lifted"
+    },
+    {
+      "path": "/images/roundup-2026-08-26.jpg",
+      "site": "cw",
+      "shows": "three eggs frying in a pan on a gas stove, seared steak resting on a board"
+    },
+    {
+      "path": "/images/butter-block-1200w.jpg",
+      "site": "cw",
+      "shows": "block of yellow butter on dark slate with a butter knife"
+    },
+    {
+      "path": "/images/ground-beef-1200w.jpg",
+      "site": "cw",
+      "shows": "three raw ground beef patties with coarse salt"
+    },
+    {
+      "path": "/images/roundup-2026-05-16.jpg",
+      "site": "cw",
+      "shows": "seared steak resting on a board in a farmhouse kitchen, cast iron pan and a glass of water"
+    },
+    {
+      "path": "/images/roundup-2026-05-31.jpg",
+      "site": "cw",
+      "shows": "four fried eggs on a plate and two burger patties in a pan, glass of water"
+    },
+    {
+      "path": "/images/roundup-2026-06-12.jpg",
+      "site": "cw",
+      "shows": "steak with pickle slices, jar of salt and pepper, glass of water"
+    },
+    {
+      "path": "/images/roundup-2026-06-13.jpg",
+      "site": "cw",
+      "shows": "half-eaten steak with a jar of small pickles"
+    },
+    {
+      "path": "/images/roundup-2026-07-05.jpg",
+      "site": "cw",
+      "shows": "two raw ribeyes in cast iron pans, melted butter and raw liver in butcher paper"
+    },
+    {
+      "path": "/images/roundup-2026-07-09.jpg",
+      "site": "cw",
+      "shows": "plain omelet cooking in a cast iron pan, jar of tallow and beaten egg beside it"
+    },
+    {
+      "path": "/images/roundup-2026-07-27.jpg",
+      "site": "cw",
+      "shows": "cheese pizza on a chicken or egg crust, one slice cut"
+    },
+    {
+      "path": "/images/roundup-2026-08-04.jpg",
+      "site": "cw",
+      "shows": "raw ribeye, raw liver and marrow bones on a board by a cast iron pan"
+    },
+    {
+      "path": "/images/roundup-2026-08-24.jpg",
+      "site": "cw",
+      "shows": "raw steak, bowl of brown eggs and a wedge of hard cheese on a board"
+    },
+    {
+      "path": "/images/roundup-2026-10-07.jpg",
+      "site": "cw",
+      "shows": "empty cast iron pan after cooking, cooked steak on a plate, bowl of salt"
+    },
+    {
+      "path": "/images/roundup-2026-10-14.jpg",
+      "site": "cw",
+      "shows": "ground beef browning in a cast iron pan, carton of eggs and raw bacon"
+    },
+    {
+      "path": "/images/roundup-2026-11-01.jpg",
+      "site": "cw",
+      "shows": "one thick seared steak on a white plate, glass of water and a dish of salt"
+    },
+    {
+      "path": "/images/bone-broth-1200w.jpg",
+      "site": "cw",
+      "shows": "steaming white mug of bone broth"
+    },
+    {
+      "path": "/images/blog/dirty-keto-vs-clean-keto.jpg",
+      "site": "kd",
+      "shows": "burger in a bun next to a bunless burger patty with green beans"
+    },
+    {
+      "path": "/images/blog/keto-date-night.jpg",
+      "site": "kd",
+      "shows": "small restaurant dish being served at a busy dinner table with bread and wine"
+    },
+    {
+      "path": "/images/blog/keto-flu-community.jpg",
+      "site": "kd",
+      "shows": "tired woman asleep under a blanket"
+    },
+    {
+      "path": "/images/blog/keto-grocery-list.jpg",
+      "site": "kd",
+      "shows": "grocery store cooler shelves of bottled drinks and packaged food"
+    },
+    {
+      "path": "/images/blog/keto-grocery-run.jpg",
+      "site": "kd",
+      "shows": "shopping cart in a warehouse store aisle"
+    },
+    {
+      "path": "/images/blog/keto-potato-bean-swaps.jpg",
+      "site": "kd",
+      "shows": "pan-seared salmon with roasted broccoli"
+    },
+    {
+      "path": "/images/blog/keto-protein-foods.jpg",
+      "site": "kd",
+      "shows": "grilled chicken breasts with lemon, grilled squash and raw peppers"
+    },
+    {
+      "path": "/images/blog/keto-social-pressure.jpg",
+      "site": "kd",
+      "shows": "long dinner table set with candles for a party"
+    },
+    {
+      "path": "/images/blog/keto-women-cycle.jpg",
+      "site": "kd",
+      "shows": "woman doing sit-ups on an exercise mat"
+    },
+    {
+      "path": "/images/blog/2026-12-28-brisket-point-or-flat-weight-loss-carnivore.jpg",
+      "site": "cw",
+      "shows": "cooked beef brisket flat being sliced on a cutting board",
+      "source": "https://www.pexels.com/photo/27101483/ (Pexels License, free, no credit needed)"
+    },
+    {
+      "path": "/images/blog/2027-01-05-pork-shoulder-carnivore-for-two.jpg",
+      "site": "cw",
+      "shows": "steaming pulled pork shoulder on a wooden board",
+      "source": "https://www.pexels.com/photo/36850055/ (Pexels License, free, no credit needed)"
+    },
+    {
+      "path": "/images/blog/2027-01-06-kidney-stones-on-carnivore-after-50.jpg",
+      "site": "cw",
+      "shows": "person pouring a glass of water from a carafe",
+      "source": "https://www.pexels.com/photo/6032817/ (Pexels License, free, no credit needed)"
+    },
+    {
+      "path": "/images/blog/low-carb-tortillas-added-fiber.jpg",
+      "site": "kd",
+      "shows": "stack of fresh tortillas on a cloth",
+      "source": "https://www.pexels.com/photo/41215292/ (Pexels License, free, no credit needed)"
+    }
+  ]
+}
