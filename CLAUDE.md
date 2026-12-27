@@ -150,6 +150,7 @@ End ("wrap up" / "end session", in addition to the root protocol): file remainin
 - Amazon book links wrap only the title. Affiliate links use https://.
 - Always absolute paths in Python scripts. Don't touch the `content_validator.py` double-slash regex (`[^:]` before `//`).
 - New validators run against the full codebase. Pre-commit checks that link targets exist on disk.
+- **Look in the media log before making, buying or downloading any picture or clip (Brew, 2026-12-27).** `python3 scripts/media_log.py find pork chop` searches everything we own (site photos, shop pictures, stock clips) from any of our Macs. Make a new one only when nothing there fits. The Mini logs new files every night, so save them in the usual folders and never keep a separate list.
 - **Image spend: $1.00/day shared CW+KD cap (Brew, 2026-08-08).** Enforcer `scripts/image_budget.py` fails closed (`--status` to check). Any new script calling a paid image API MUST gate on it and add the model's real unit cost to `config/image-budget.json` first. `generate_post_images.py` is forward-looking and capped at 10/run; backlog sweeps need `--slug` or `--include-backlog`.
 
 ---
