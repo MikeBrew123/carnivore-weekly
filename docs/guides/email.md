@@ -34,7 +34,7 @@ These bind every session, scheduled run and workflow.
   personal inbox.** All inbound mail to that domain is swept by the
   `writer-inbox-daily-check` scheduled task, which is the one funnel that guarantees
   nothing anyone says goes unseen. A personal inbox sits outside it.
-- **Never `iambrew@gmail.com` as a reply-to on any subscriber send.** It appears in
+- **Never Brew's personal inbox as a reply-to on any subscriber send.** It appears in
   the codebase only as a test recipient in `send_newsletter.py`, never as a reply-to.
 - **The reply-to address is not the same as the from address, and it is not uniform
   across KetoDial.** Four different reply-to addresses are in use. Do not generalise

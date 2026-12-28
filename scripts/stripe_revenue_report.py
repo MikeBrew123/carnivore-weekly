@@ -113,7 +113,8 @@ def get_all(key, path, params=None):
     return out
 
 
-OWNER_EMAILS = {"iambrew@gmail.com", "hello@carnivoreweekly.com", "mike@carnivoreweekly.com"}
+OWNER_PREFIX = "iambrew@"  # the owner's own address, in part: this repo is public
+OWNER_EMAILS = {"hello@carnivoreweekly.com", "mike@carnivoreweekly.com"}
 
 
 def session_index(key):
@@ -139,7 +140,7 @@ def session_index(key):
                  or "").strip().lower()
         index[pi] = {
             "product": product,
-            "owner_purchase": email in OWNER_EMAILS,
+            "owner_purchase": email in OWNER_EMAILS or email.startswith(OWNER_PREFIX),
         }
     return index
 

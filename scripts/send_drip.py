@@ -20,7 +20,7 @@ Usage:
     python3 scripts/send_drip.py --site kd           # Send pending KD drip emails
     python3 scripts/send_drip.py --dry-run           # Show what would be sent
     python3 scripts/send_drip.py --test              # Print day 1 info, never sends
-    python3 scripts/send_drip.py --site kd --preview-to iambrew@gmail.com
+    python3 scripts/send_drip.py --site kd --preview-to ketodial@carnivoreweekly.com
                                                      # Send EVERY day's email to one
                                                      # address for copy review (uses
                                                      # fallback promo, no minting)
@@ -54,7 +54,7 @@ import log_redaction  # noqa: E402
 from log_redaction import redact  # noqa: E402
 from subscriber_hygiene import is_undeliverable_fixture  # noqa: E402
 
-TEST_EMAIL = "iambrew@gmail.com"
+TEST_EMAIL = "support@carnivoreweekly.com"
 WEBHOOK_URL = os.environ.get("RESEND_WEBHOOK_URL", "")
 FINAL_DAY = 28  # Graduate to the weekly newsletter after this day's email
 

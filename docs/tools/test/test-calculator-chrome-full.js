@@ -3,7 +3,7 @@
 /**
  * Full Calculator Test with Chrome
  * Tests: Form submission, payment, email delivery, print functionality
- * Email: iambrew@gmail.com
+ * Email: qa-checkout-probe@carnivoreweekly.com
  */
 
 const playwright = require('playwright');
@@ -27,7 +27,7 @@ async function runChromeTest() {
   try {
     console.log(`${colors.cyan}════════════════════════════════════════════${colors.reset}`);
     console.log(`${colors.cyan}  CALCULATOR TEST - CHROME BROWSER${colors.reset}`);
-    console.log(`${colors.cyan}  Email: iambrew@gmail.com${colors.reset}`);
+    console.log(`${colors.cyan}  Email: qa-checkout-probe@carnivoreweekly.com${colors.reset}`);
     console.log(`${colors.cyan}════════════════════════════════════════════${colors.reset}\n`);
 
     // Launch Chrome browser
@@ -93,7 +93,7 @@ async function runChromeTest() {
     console.log(`${colors.green}✓${colors.reset} Dietary restrictions filled`);
 
     // Email - USER'S EMAIL
-    const testEmail = 'iambrew@gmail.com';
+    const testEmail = 'qa-checkout-probe@carnivoreweekly.com';
     await page.fill('input[name="email"]', testEmail);
     await page.fill('input[name="firstName"]', 'brew');
     await page.fill('input[name="lastName"]', 'test');

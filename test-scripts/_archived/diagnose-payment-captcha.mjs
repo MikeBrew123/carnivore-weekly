@@ -28,7 +28,7 @@ if (!fs.existsSync(screenshotDir)) {
     await page.screenshot({ path: `${screenshotDir}/03-step2-complete.png` });
 
     console.log('Step 4: Entering email and selecting bundle...');
-    await page.locator('input[type="email"]').fill('iambrew@gmail.com');
+    await page.locator('input[type="email"]').fill('qa-checkout-probe@carnivoreweekly.com');
     await page.locator('input[type="radio"][value="bundle"]').click();
     await page.waitForTimeout(1000);
     await page.screenshot({ path: `${screenshotDir}/04-bundle-selected.png` });

@@ -210,7 +210,8 @@ async function fetchGA4() {
 }
 
 // --------------- Test / internal account filtering ---------------
-const EXCLUDED_EMAILS = ['iambrew@gmail.com', 'mbrew@telus.net']
+// Brew's own addresses, in part: this repo is public.
+const OWNER_PREFIXES = ['iambrew@', 'iambrew+', 'mbrew@telus']
 const EXCLUDED_DOMAINS = ['@test.ketodial.com', '@example.com', '@test123.com', '@test.com']
 // Placeholder local-parts people type into live forms while testing them.
 const EXCLUDED_LOCALPARTS = ['mctestface']
@@ -218,10 +219,8 @@ const EXCLUDED_LOCALPARTS = ['mctestface']
 function isTestEmail(email) {
   if (!email) return false
   const lower = email.toLowerCase()
-  if (EXCLUDED_EMAILS.includes(lower)) return true
-  // Brew's own plus-addressed test accounts (iambrew+funneltest0720@ etc.).
   // Never filter on '+' alone — real readers use plus-addressing.
-  if (lower.startsWith('iambrew+')) return true
+  if (OWNER_PREFIXES.some(p => lower.startsWith(p))) return true
   if (EXCLUDED_LOCALPARTS.some(l => lower.split('@')[0].includes(l))) return true
   return EXCLUDED_DOMAINS.some(d => lower.includes(d))
 }
@@ -892,7 +891,7 @@ function generateHTML(ga4, sb) {
   <div id="health">${healthSection}</div>
 
   <div style="margin-top:32px;padding:16px 20px;background:#16213e;border-radius:10px;border:1px solid #1f3460;font-size:0.8rem;color:#666;text-align:center">
-    Test accounts (@test.ketodial.com, iambrew+*) and internal accounts (iambrew@gmail.com) are excluded from all counts.
+    Test accounts (@test.ketodial.com, iambrew+*) and internal accounts are excluded from all counts.
   </div>
 
 </div>

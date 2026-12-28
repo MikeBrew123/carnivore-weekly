@@ -139,8 +139,8 @@ NOW_STR = datetime.now().strftime('%Y-%m-%d %H:%M')
 # Internal / test accounts filtered out of people-level data.
 # NOTE: never filter on '+' alone — real readers use plus-addressing
 # (see memory feedback-plus-addressing-not-junk).
-TEST_EMAIL_MARKERS = ('iambrew@gmail.com', 'iambrew+', '@test.ketodial.com', '@example.com',
-                      'mbrew@telus.net', 'shoptest@', 'qa+hermes@', 'm@e.com',
+TEST_EMAIL_MARKERS = ('iambrew@', 'iambrew+', '@test.ketodial.com', '@example.com',
+                      'mbrew@telus', 'shoptest@', 'qa+hermes@', 'm@e.',
                       'brew+calctest@', 'mctestface', '@test123.com', '@test.com',
                       'qa-checkout-probe@')
 
@@ -154,7 +154,7 @@ OWN_SENDER_MARKERS = ('newsletter@carnivoreweekly.com', 'ketodial@carnivoreweekl
 # Server-side equivalents for supa_count()/PostgREST, since those counts never
 # pass through is_test_email(). '+' must be %2B in the URL or PostgREST reads a
 # space. CALC variant keeps email-less rows (started-but-no-email is real data).
-CALC_TEST_FILTER = ('or=(email.is.null,and(email.neq.iambrew@gmail.com,'
+CALC_TEST_FILTER = ('or=(email.is.null,and(email.not.ilike.iambrew@*,'
                     'email.not.ilike.iambrew%2B*,email.not.ilike.*@test.ketodial.com,'
                     'email.not.ilike.*@example.com))')
 def _test_email_filter():
@@ -285,6 +285,8 @@ def load_secrets():
 
 
 SECRETS = load_secrets()
+# Where the daily email goes: a private setting, because this repo is public.
+OWNER_ALERT_EMAIL = SECRETS.get('owner_alert_email') or 'support@carnivoreweekly.com'
 
 
 def get_service_role_key():
@@ -4144,7 +4146,7 @@ def email_report(data, html, nas_ok=False):
         'https://api.resend.com/emails',
         headers={'Authorization': f'Bearer {resend_key}', 'Content-Type': 'application/json'},
         json={'from': 'Command Center <newsletter@carnivoreweekly.com>',
-              'to': ['iambrew@gmail.com'],
+              'to': [OWNER_ALERT_EMAIL],
               'subject': (f'{ex.get("status_icon", "🎛️")} Command Center — '
                           f'{data["meta"]["generated_date"]}'
                           + (f' · {ex["status_label"]}' if ex.get('status_label') else '')
@@ -4154,7 +4156,8 @@ def email_report(data, html, nas_ok=False):
                                'content': base64.b64encode(html.encode()).decode()}]},
         timeout=30)
     resp.raise_for_status()
-    print(f'  Emailed to iambrew@gmail.com (id {resp.json().get("id", "?")})')
+    where = 'the owner' if SECRETS.get('owner_alert_email') else 'support@ (owner_alert_email is not set)'
+    print(f'  Emailed to {where} (id {resp.json().get("id", "?")})')
 
 
 def main():

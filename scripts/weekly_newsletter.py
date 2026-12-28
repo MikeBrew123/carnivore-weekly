@@ -10,7 +10,7 @@ Usage:
     python3 scripts/weekly_newsletter.py --site cw           # CW only
     python3 scripts/weekly_newsletter.py --site kd           # KD only
     python3 scripts/weekly_newsletter.py --generate-only     # Generate, don't send
-    python3 scripts/weekly_newsletter.py --test              # Send to iambrew@gmail.com only
+    python3 scripts/weekly_newsletter.py --test              # Send to the test inboxes only
     python3 scripts/weekly_newsletter.py --dry-run           # Show what would happen
 """
 
@@ -972,7 +972,7 @@ def main():
     parser.add_argument("--generate-only", action="store_true",
                         help="Generate content and HTML only, don't send")
     parser.add_argument("--test", action="store_true",
-                        help="Send only to iambrew@gmail.com")
+                        help="Send only to the test inboxes")
     parser.add_argument("--dry-run", action="store_true",
                         help="Show what would happen without doing it")
     parser.add_argument("--date", help="Override date (YYYY-MM-DD)", default=None)

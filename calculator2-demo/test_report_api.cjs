@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   });
 
   console.log('\n✅ TESTING REPORT GENERATION API\n');
-  console.log('Email: iambrew@gmail.com\n');
+  console.log('Email: qa-checkout-probe@carnivoreweekly.com\n');
 
   try {
     // Navigate to calculator
@@ -116,7 +116,7 @@ const { chromium } = require('playwright');
 
     const emailInput = page.locator('input[type="email"]').first();
     if (await emailInput.isVisible()) {
-      await emailInput.fill('iambrew@gmail.com');
+      await emailInput.fill('qa-checkout-probe@carnivoreweekly.com');
       console.log('✓ Email entered');
     }
 
