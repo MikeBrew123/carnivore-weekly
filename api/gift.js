@@ -401,7 +401,7 @@ async function alertUndelivered(env, row, detail) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` },
       body: JSON.stringify({
         from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-        to: ['iambrew@gmail.com'],
+        to: [env.OWNER_ALERT_EMAIL || 'support@carnivoreweekly.com'],
         subject: `🚨 PAID BUT UNDELIVERED: ${row.site.toUpperCase()} gift card for ${row.buyer_email}`,
         html: `<p>Gift ${esc(row.code)} (Stripe ${esc(row.stripe_session_id)}) is paid and saved, but the card email failed. Stripe will retry. Card page: ${esc(cardUrl(row))}</p><pre>${esc(detail)}</pre>`,
       }),

@@ -220,7 +220,7 @@ async function alertCanary(env, ctx, detail) {
       },
       body: JSON.stringify({
         from: 'Canary <canary@carnivoreweekly.com>',
-        to: ['iambrew@gmail.com'],
+        to: [ownerAlertAddress(env)],
         subject: `CANARY [${detail.verdict}] ${detail.placement} - ${detail.ip} ${detail.asn_org ? '(' + detail.asn_org + ')' : ''}`.trim(),
         html:
           `<div style="font-family:system-ui,sans-serif;max-width:640px">` +
@@ -285,6 +285,12 @@ function canaryTripped(request, url, env, ctx) {
 }
 
 // ===== UTILITY FUNCTIONS =====
+
+// Where the owner's alerts go: the OWNER_ALERT_EMAIL secret, never written in this public
+// file (Brew, 2026-12-28). Unset, they land in the support inbox.
+function ownerAlertAddress(env) {
+  return env.OWNER_ALERT_EMAIL || 'support@carnivoreweekly.com';
+}
 
 function generateUUID() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
@@ -2040,7 +2046,7 @@ async function handleReportInit(request, env, ctx) {
           headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             subject: `🚨 Paid report failed to persist — session ${session.id}`,
             html: `<p>A paid calculator report was generated but could NOT be saved to calculator_reports (retried once).</p><p>Session: ${session.id}<br>Email: ${session.email}<br>Error: ${saveErrorText}</p><p>The customer received the report in-browser/email but their access link will not work. Re-run report init for this session or insert the row manually.</p>`,
           }),
@@ -7811,7 +7817,7 @@ async function handleCoachWaitlist(request, env) {
           },
           body: JSON.stringify({
             from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             subject: `Coach waitlist signup: ${cleanEmail}`,
             html: `<p>New Carnivore Coach founding-cohort reservation: <strong>${cleanEmail}</strong> (source: ${source || 'coach-page'})</p>`,
           }),
@@ -8005,7 +8011,7 @@ async function handleFeedback(request, env) {
             },
             body: JSON.stringify({
               from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-              to: ['iambrew@gmail.com'],
+              to: [ownerAlertAddress(env)],
               ...(email ? { reply_to: email } : {}),
               subject: `New site feedback (${FEEDBACK_SITE_LABELS[site]})`,
               html: `
@@ -8978,7 +8984,7 @@ async function handleRefundRequest(request, env) {
           },
           body: JSON.stringify({
             from: productConfig.from,
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             reply_to: email.trim(),
             subject: `Refund request (${rating}/5): ${reason_category.replace(/_/g, ' ')}`,
             html: `
@@ -9102,7 +9108,7 @@ ${product.upsell}
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.RESEND_API_KEY}` },
         body: JSON.stringify({
           from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-          to: ['iambrew@gmail.com'],
+          to: [ownerAlertAddress(env)],
           subject: `🚨 PAID BUT UNDELIVERED: ${shopSlug} for ${buyerEmail}`,
           html: `<p>Stripe checkout ${obj.id} completed (${(obj.amount_total || 0) / 100} ${(obj.currency || '').toUpperCase()}) but the delivery email failed:</p><pre>${sendError.slice(0, 300)}</pre><p>Send the PDF manually to ${buyerEmail}.</p>`,
         }),

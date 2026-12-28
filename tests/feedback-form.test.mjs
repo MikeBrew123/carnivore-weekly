@@ -30,6 +30,7 @@ const handleFeedback = new Function(`
   ${labelsLine[0]}
   ${extract('function isPlausibleEmail(')}
   ${extract('function escapeHTML(')}
+  ${extract('function ownerAlertAddress(')}
   function createErrorResponse(code, message, statusCode = 400) {
     return new Response(JSON.stringify({ code, message }), { status: statusCode });
   }
@@ -50,6 +51,12 @@ let r = await post({ request_text: note, email: 'reader@example.com' });
 assert.equal(r.status, 200);
 assert.equal(r.row.site, 'cw', 'CW modal sends no site, row must be cw');
 assert.match(r.mail.subject, /Carnivore Weekly/);
+// Owner alerts follow the private setting; without it they land in the support inbox.
+assert.deepEqual(r.mail.to, ['support@carnivoreweekly.com']);
+env.OWNER_ALERT_EMAIL = 'owner@example.com';
+r = await post({ request_text: note, email: 'reader@example.com' });
+assert.deepEqual(r.mail.to, ['owner@example.com']);
+delete env.OWNER_ALERT_EMAIL;
 
 r = await post({ request_text: note, email: 'reader@example.com', site: 'kd' });
 assert.equal(r.row.site, 'kd');

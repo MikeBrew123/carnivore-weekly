@@ -8,7 +8,7 @@ GitHub-side automations (workflows, pin-queue commits, publish freshness) are
 checked by the automation-staleness job in .github/workflows/weekly-health-check.yml.
 
 Run: cron, Mondays 10:45 UTC (after the 10:30 scoreboard pass).
-Alerts: emails iambrew@gmail.com via Resend ONLY when something is stale/dead
+Alerts: emails owner_alert_email (secrets/api-keys.json, else support@) via Resend ONLY when something is stale/dead
 (the receipts-flow lesson: a log line nobody reads is not an alert).
 Always appends one summary line to logs/heartbeat.log.
 """
@@ -173,12 +173,13 @@ if os.path.exists(cv) and os.path.getsize(cv) > 20 * 1024 * 1024:
 def send_alert(body):
     try:
         with open(SECRETS_PATH) as f:
-            key = json.load(f)['resend']['key']
+            secrets = json.load(f)
+        key = secrets['resend']['key']
         req = urllib.request.Request(
             'https://api.resend.com/emails',
             data=json.dumps({
                 'from': 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-                'to': ['iambrew@gmail.com'],
+                'to': [secrets.get('owner_alert_email') or 'support@carnivoreweekly.com'],
                 'subject': f'⚠️ Mac automation heartbeat: {len(problems)} problem(s)',
                 'text': body,
             }).encode(),

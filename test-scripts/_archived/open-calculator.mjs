@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
   console.log('2. Click "Continue to Next Step"');
   console.log('3. Fill out Step 2 (any values)');
   console.log('4. Click "See Your Results"');
-  console.log('5. On Step 3, enter email: iambrew@gmail.com');
+  console.log('5. On Step 3, enter email: qa-checkout-probe@carnivoreweekly.com');
   console.log('6. Select "$9.99 Complete Protocol Bundle"');
   console.log('7. Enter coupon code: TEST99');
   console.log('8. Click "Apply" to see discount');

@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   
   try {
     console.log('\n🎯 END-TO-END CALCULATOR TEST\n');
-    console.log('Target: iambrew@gmail.com\n');
+    console.log('Target: qa-checkout-probe@carnivoreweekly.com\n');
 
     await page.goto('http://localhost:8000/calculator.html', { waitUntil: 'networkidle' });
 
@@ -84,7 +84,7 @@ const { chromium } = require('playwright');
     console.log('='.repeat(60));
     console.log('\n📧 EMAIL TEST:');
     console.log('  When you complete the premium form with email:');
-    console.log('  📨 iambrew@gmail.com');
+    console.log('  📨 qa-checkout-probe@carnivoreweekly.com');
     console.log('  You should receive a report with:');
     console.log('    • Your personalized macro protocol');
     console.log('    • 30-day meal plan');

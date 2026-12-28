@@ -53,7 +53,7 @@ def test_real_addresses_are_never_blocked():
     print("\nreal addresses survive the guard")
     # Every one of these is a shape that has appeared on the real list, plus
     # near-misses chosen to catch a substring match written too loosely.
-    for addr in ["iambrew@gmail.com", "iambrew+coachtest@gmail.com",
+    for addr in ["reader@carnivoreweekly.com", "reader+coachtest@carnivoreweekly.com",
                  "someone@a-real-peer-site.com", "someone@an-isp.net",
                  "someone@an-isp.com.au", "x@example.com.au",
                  "x@notexample.com", "test@gmail.com",

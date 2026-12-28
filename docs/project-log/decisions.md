@@ -134,7 +134,7 @@
 - **Sell direct on-site, keep Etsy as discovery.** Site margin ~97% vs Etsy ~90%, and buyer emails land in our funnel. CW carnivore products / KD keto products, never crossed.
 - **Fulfillment = email the PDF; the thank-you email carries ONE soft upsell personalized to the purchase.** Delivery tracked via existing Resend webhook; paid-but-undelivered alerts immediately.
 - **All selling prices in USD** (calculator parity), stated once per page in fine print (Canadian business → ambiguity risk under Competition Act).
-- **Customer replies never go to iambrew@gmail.com.** Branded addresses only (newsletter@/sarah@ etc.), now that Resend receiving is enabled. System notifications to Brew's Gmail are fine.
+- **Customer replies never go to Brew's personal inbox.** Branded addresses only (newsletter@/sarah@ etc.), now that Resend receiving is enabled. System notifications to Brew's Gmail are fine.
 - **KD stays on free Resend plan** (1 domain); KD uses CW-domain addresses until KD revenue justifies $20/mo Pro.
 - **Tracker spreadsheet bead closed as superseded** — July 4 roadmap kill-list forbids generic trackers; High-Protein Food List is the sanctioned next SKU.
 
@@ -1376,7 +1376,7 @@ Safety changes the offer, not the ability to buy.
 and no context, which is why the email could not know about the gate. Reading the row fixes both at once.
 An integration test sends deliberately wrong client macros and asserts the stored ones are used.
 
-**Also fixed while in this function:** `reply_to` was `iambrew@gmail.com`. CLAUDE.md is explicit that
+**Also fixed while in this function:** `reply_to` was Brew's personal inbox. CLAUDE.md is explicit that
 KetoDial replies go to `ketodial@carnivoreweekly.com`. Now pinned by an assertion.
 
 ### Mutations — six, all detected

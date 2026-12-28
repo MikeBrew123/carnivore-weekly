@@ -64,7 +64,7 @@ async function testReportGeneration() {
         dairy_tolerance: 'full',
         previous_diets: 'Keto',
         carnivore_experience: 'months',
-        email: 'iambrew@gmail.com',
+        email: 'qa-checkout-probe@carnivoreweekly.com',
         first_name: 'Test',
         last_name: 'User'
       }

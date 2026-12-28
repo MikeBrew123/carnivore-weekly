@@ -143,7 +143,7 @@ const { chromium } = require('playwright');
     console.log('  ✓ Session persistence active');
     console.log('  ✓ RLS policies deployed');
     console.log('\n📧 Ready to test full premium flow:');
-    console.log('  Email: iambrew@gmail.com');
+    console.log('  Email: qa-checkout-probe@carnivoreweekly.com');
     console.log('  You will receive personalized report with:');
     console.log('    • Macro protocol');
     console.log('    • 30-day meal plan');
