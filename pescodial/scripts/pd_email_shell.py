@@ -116,7 +116,9 @@ def intro_section(h1, paragraphs, signoff="Sarah", greeting=None):
 
 
 def question_section(question, answer, link=None, link_label="Read the full answer", utm=None):
+    """answer is plain text; a blank line in it starts a new paragraph."""
     btn = pill(link_label, with_utm(link, utm)) if link else ""
+    answer_html = "<br><br>\n            ".join(e(p.strip()) for p in answer.split("\n\n") if p.strip())
     return f"""  <!-- QUESTION OF THE WEEK -->
   <tr>
     <td class="px" style="padding:28px 32px 0;">
@@ -126,7 +128,7 @@ def question_section(question, answer, link=None, link_label="Read the full answ
         <tr>
           <td class="bg-paper t-ink" bgcolor="{PAPER}" style="background:{PAPER};border:2px solid {OLIVE};border-radius:12px;padding:18px 20px;font-family:{SERIF};font-size:19px;line-height:29px;mso-line-height-rule:exactly;color:{INK};">
             <strong class="t-olive" style="font-family:{SANS};font-size:14px;color:{OLIVE};text-transform:uppercase;letter-spacing:1px;">Quick answer</strong><br>
-            {e(answer)}
+            {answer_html}
           </td>
         </tr>
       </table>
