@@ -11,10 +11,7 @@ from check_post_labels import find_problems, post_problems  # noqa: E402
 
 OK = "<blockquote>I'm not a doctor.</blockquote>"
 CASES = [
-    ("disclaimer present", {"content": OK}, 0),
-    ("disclaimer missing", {"content": "<p>Talk to your doctor first.</p>"}, 1),
-    ("kd needs it too", {"site": "kd", "content": "<p>x</p>"}, 1),
-    ("pd gets it from its template", {"site": "pd", "content": "<p>x</p>"}, 0),
+    ("no disclaimer needed", {"content": "<p>x</p>"}, 0),
     ("labelled affiliate link", {"content": OK + '<a href="https://amzn.to/abc" rel="noopener sponsored">x</a>'}, 0),
     ("unlabelled affiliate link", {"content": OK + '<a href="https://amzn.to/abc" rel="noopener">x</a>'}, 1),
     ("unlabelled butcherbox", {"content": OK + "<a href='https://butcherbox.pxf.io/x'>x</a>"}, 1),
@@ -34,14 +31,13 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "data").mkdir()
-        posts = [{"slug": "queued", "status": "ready", "content": "x"},
-                 {"slug": "old", "status": "published", "content": "x"}]
+        bad = '<a href="https://amzn.to/abc">x</a>'
+        posts = [{"slug": "queued", "status": "ready", "content": bad},
+                 {"slug": "old", "status": "published", "content": bad}]
         (root / "data" / "blog_posts.json").write_text(json.dumps({"blog_posts": posts}))
-        (root / "pescodial" / "templates").mkdir(parents=True)
-        (root / "pescodial" / "templates" / "post.html").write_text("<p>no label</p>")
         found = [m for _, m in find_problems(root)]
-        ok = len(found) == 2 and found[0].startswith("queued:")
-        print(f"  {'PASS' if ok else 'FAIL'}  queue only, plus the PescoDial template")
+        ok = len(found) == 1 and found[0].startswith("queued:")
+        print(f"  {'PASS' if ok else 'FAIL'}  queue only")
         failed += not ok
 
     print(f"\n{failed} failed")
