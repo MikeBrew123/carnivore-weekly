@@ -1,6 +1,7 @@
 name: PescoDial Weekly Newsletter
 
-# Brew, 2026-10-17: weekly on Sunday morning, first live issue 2026-11-08.
+# Brew, 2026-10-17: weekly, first live issue 2026-11-08.
+# Brew, 2026-12-28: moved from Sunday to Monday so it doesn't land with the CW and KD sends.
 # Plan: docs/project-log/pd-newsletter-launch-plan-2026-10-17.md
 # Separate from weekly-update.yml on purpose: a PescoDial failure can never touch
 # the CW or KD sends. Any check failure skips the issue and opens an alert issue;
@@ -8,8 +9,8 @@ name: PescoDial Weekly Newsletter
 
 on:
   schedule:
-    # Sunday 14:00 UTC = 7am PDT / 6am PST
-    - cron: '0 14 * * 0'
+    # Monday 14:00 UTC = 7am PDT / 6am PST
+    - cron: '0 14 * * 1'
   workflow_dispatch:
     inputs:
       date:
