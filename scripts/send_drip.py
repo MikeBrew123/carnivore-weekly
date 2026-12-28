@@ -445,6 +445,28 @@ def supabase_insert(secrets, table, data):
     return resp
 
 
+def join_weekly_list(secrets, email):
+    """True when the reader is on this site's weekly list after the call.
+
+    409 means a row is already there (unique on email + site). That row is left
+    exactly as it is, so an unsubscribed reader is never switched back on.
+    """
+    try:
+        resp = supabase_insert(secrets, "newsletter_subscribers", {
+            "email": email,
+            "site": CFG["newsletter_site"],
+            "status": "active",
+            "signup_source": "direct",
+        })
+    except requests.RequestException as e:
+        print(f"  weekly list insert error: {redact(e)[:120]}")
+        return False
+    if resp is None or resp.status_code in (200, 201, 204, 409):
+        return True
+    print(f"  weekly list insert refused: HTTP {resp.status_code} {redact(resp.text)[:120]}")
+    return False
+
+
 # ===== Day-5 style personalised-interaction eligibility (Brew, 2026-09-12) =====
 # An email whose entire payoff is a calculation from the reader's calculator answers
 # should not be sent to somebody we cannot calculate for. They would get an invitation
@@ -1045,14 +1067,15 @@ def main():
             if args.dry_run:
                 print(f"  Would graduate {sub_ref}: mark drip completed and add to {CFG['name']} weekly")
                 continue
+            # Join the weekly list FIRST, and only then call the drip finished.
+            # A refused insert used to be ignored, so the reader was marked
+            # completed and never joined the weekly list (audit 2026-09-06).
+            if not join_weekly_list(secrets, sub["email"]):
+                failed.append((sub_ref, next_day, "weekly list insert refused"))
+                print(f"  ❌ {sub_ref}: not added to the weekly list, drip left open for tomorrow")
+                continue
             supabase_update(secrets, "drip_subscribers", sub["id"], {
                 "completed": True,
-            })
-            supabase_insert(secrets, "newsletter_subscribers", {
-                "email": sub["email"],
-                "site": CFG["newsletter_site"],
-                "status": "active",
-                "signup_source": "direct",
             })
             graduated += 1
             print(f"  🎓 {sub_ref} — completed drip, added to {CFG['name']} weekly")
