@@ -1098,10 +1098,11 @@ If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); r
 **If recurs:** space the reads (a fixed 250 ms gap), or keep a local done-list so done listings are not re-read. Never retry a write.
 
 ## ISSUE-116 — PescoDial weekly newsletter fails on truncated model JSON
-🔴 OPEN — Last: 2026-12-27
+🟡 FIX IN, WATCHING — Last: 2026-12-27. First live run with the fix: Sun 2027-01-03
 Pattern: `scripts/pd_newsletter.py` parse_json raises JSONDecodeError "Unterminated string" (char 7904 on 12-20, 7752 on 12-27); model output likely cut off at max_tokens=4096. Job goes red, GH #223, that week's PD issue is never sent and nothing retries it.
 Attempts:
 - 2026-12-21 — Filed bead `csi` (P2), no code change.
 - 2026-12-28 — Recurred 12-27, same error. Bead raised to P1; still no fix.
-If recurs: raise max_tokens and retry once on bad JSON (or ask for shorter sections); resending a missed issue is Brew's call.
+- 2026-12-28 — max_tokens 4096 -> 16000, one fresh try on invalid JSON, and the log now prints stop_reason and output_tokens. Real draft run (no send) used 3,679 tokens, close to the old limit.
+If recurs: read stop_reason in the run log. `end_turn` means bad JSON, not a cut-off. Resending a missed issue is Brew's call.
 

@@ -39,6 +39,9 @@ import pd_publish_check  # noqa: E402
 
 LAUNCH_DATE = "2026-11-08"
 MODEL = "claude-sonnet-5-5"
+# Thinking counts against this too. 4096 cut two issues off mid-sentence
+# (2026-12-20 and 12-27, ISSUE-116). A finished issue uses far less.
+MAX_TOKENS = 16000
 
 SYSTEM_PROMPT = """You are Sarah, PescoDial's health coach, writing the PescoDial weekly guide email.
 Readers are pescatarians, mostly women aged 45 to 70, who used the free PescoDial calculator.
@@ -110,8 +113,9 @@ def call_model(system, user):
         secrets = json.loads((ROOT / "secrets" / "api-keys.json").read_text())
         key = secrets.get("anthropic", {}).get("key") or secrets.get("anthropic", {}).get("api_key")
     msg = anthropic.Anthropic(api_key=key).messages.create(
-        model=MODEL, max_tokens=4096, system=system,
+        model=MODEL, max_tokens=MAX_TOKENS, system=system,
         messages=[{"role": "user", "content": user}])
+    print(f"Model reply: stop_reason={msg.stop_reason}, output_tokens={msg.usage.output_tokens}")
     # Newer models may return a thinking block before the text.
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
@@ -121,6 +125,15 @@ def parse_json(text):
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
     return json.loads(text)
+
+
+def ask_for_issue(model, user):
+    """Ask for the issue JSON; one fresh try if the reply is cut off or not valid JSON."""
+    try:
+        return parse_json(model(SYSTEM_PROMPT, user))
+    except json.JSONDecodeError as e:
+        print(f"Draft was not valid JSON ({e}). Asking once more.")
+        return parse_json(model(SYSTEM_PROMPT, user))
 
 
 def draft_issue(day, post, url, issues, model=None, fetch=None):
@@ -134,13 +147,13 @@ def draft_issue(day, post, url, issues, model=None, fetch=None):
             f"Example issue (match its shape and voice, not its content):\n{json.dumps(example, indent=2)}\n\n"
             f"Recipes and tips already used (do not repeat):\n{json.dumps(recent)}\n\n"
             f"This week's guide: {post.get('title')}\nURL: {url}\n\nGuide text:\n{guide_text(post)}")
-    issue = parse_json(model(SYSTEM_PROMPT, user))
+    issue = ask_for_issue(model, user)
     issue["date"] = display
     problems = checks.check_issue(issue, checks.render(issue), fetch=fetch)
     if problems:
         fix = (user + "\n\nYour previous draft failed these checks. Return a corrected JSON issue:\n"
                + "\n".join(f"- {p}" for p in problems) + f"\n\nPrevious draft:\n{json.dumps(issue)}")
-        issue = parse_json(model(SYSTEM_PROMPT, fix))
+        issue = ask_for_issue(model, fix)
         issue["date"] = display
         problems = checks.check_issue(issue, checks.render(issue), fetch=fetch)
     return issue, problems

@@ -191,6 +191,17 @@ def test_sunday_job():
         issue, found = pd_newsletter.draft_issue("2026-11-15", post, url, [], model=lambda s, u: next(seq), fetch=LIVE)
         check("F. one repair pass can fix a draft", not found and issue["date"] == "November 15, 2026", found)
 
+        cut = iter([good[:len(good) // 2], good])
+        issue, found = pd_newsletter.draft_issue("2026-11-15", post, url, [], model=lambda s, u: next(cut), fetch=LIVE)
+        check("G. a cut-off reply is asked for once more", not found and issue["title"] == ISSUE1["title"], found)
+        tries = []
+        try:
+            pd_newsletter.draft_issue("2026-11-15", post, url, [], fetch=LIVE,
+                                      model=lambda s, u: tries.append(1) or good[:len(good) // 2])
+            check("G. two cut-off replies stop the job", False, "no error raised")
+        except json.JSONDecodeError:
+            check("G. two cut-off replies stop the job", len(tries) == 2, tries)
+
         with tempfile.TemporaryDirectory() as d:
             saved_dir, saved_draft, saved_pick = checks.ISSUE_DIR, pd_newsletter.draft_issue, pd_newsletter.pick_guide
             checks.ISSUE_DIR = Path(d)
