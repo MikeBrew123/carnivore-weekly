@@ -1,0 +1,41 @@
+{
+  "subject": "An easy way to start, or start again, in January",
+  "title": "PescoDial weekly guide",
+  "preheader": "A small first step, a cozy trout dinner, and a way to have week one planned for you.",
+  "date": "December 28, 2026",
+  "intro": {
+    "h1": "Getting ready for a fresh start",
+    "greeting": "Hi there,",
+    "paragraphs": [
+      "This is the quiet week between the holidays and the new year. The leftovers are nearly gone, and January is close enough to think about.",
+      "Most people who have run our calculator as pescatarians said they want to lose weight. If that's your goal too, a good way to get ready is to make a few small choices now: one meal to change, two fish dinners to try, and a short shopping list.",
+      "If you're brand new, you don't need to know everything first. If you ate this way before and the holidays got in the way, you don't need to make up for anything. Just pick your next meal.",
+      "Below is a simple way to begin on your own. And if deciding what to eat is the part that wears you out, our full plan can do that part for you. It turns your numbers into a 7-day meal plan and a grocery list, so your first week in January is already decided. You'll find the details and the price near the end."
+    ],
+    "signoff": "Sarah"
+  },
+  "question": {
+    "question": "What's the easiest way to start, or start again, in January?",
+    "answer": "Swap one meal, not all of them. Changing everything on Monday is a lot to keep up by Friday.\n\nFor the first three days, pick the meal where meat is easiest to replace. For most people that's lunch. A turkey sandwich becomes a tuna or salmon salad sandwich. Canned fish is already cooked and keeps in the pantry, so it takes no skill.\n\nOn days 4 to 7, add two fish dinners. Salmon and trout are good first picks because they stay moist even if you cook them a minute too long. Try to make at least one of the two a fatty fish like these. On other nights, eat what you normally eat, minus the meat. Pasta with beans and greens counts, and so does a veggie omelette.\n\nIn week two, work on shopping. Choose your two or three fish dinners before you go, write the list and stick to it. Keep some frozen fish on hand for tired nights. If a party or family dinner comes up, fill your plate with the sides. One evening doesn't undo two weeks.\n\nThis is not for everyone. Talk to your doctor first if you have high blood pressure, kidney or heart problems, diabetes, are pregnant, or take medicine.",
+    "link": "https://www.pescodial.com/guides/how-to-start-pescatarian-diet-after-50/",
+    "link_label": "Read the full two-week guide"
+  },
+  "recipe": {
+    "title": "Skillet trout with warm lentils and carrots",
+    "meta": "25 minutes · Serves 2",
+    "method": "Warm 1 tablespoon of olive oil in a large frying pan over medium heat. Add 2 thinly sliced carrots and half a chopped onion. Cook for about 8 minutes, until they soften. Stir in a drained and rinsed can of lentils, a splash of water and a teaspoon of Dijon mustard. Warm it through, then spoon it onto two plates. Wipe out the pan and add another tablespoon of oil. Season 2 trout fillets with black pepper and lay them in skin side down. Cook for about 4 minutes, until the skin is crisp. Turn them and cook for 2 to 3 minutes more, until the fish flakes easily with a fork. Set the trout on the lentils and finish with plenty of lemon and some chopped parsley."
+  },
+  "tip": {
+    "title": "Set up one fish shelf",
+    "text": "Clear one small shelf in your cupboard and give it one job: backup dinners. Stock it with two or three cans of salmon, sardines or light tuna, a few cans of beans or lentils, and a bag of brown rice or whole-grain pasta. Then add a bag of individually wrapped fish portions to the freezer. When the fridge looks empty, dinner is still in the house."
+  },
+  "calculator": {
+    "heading": "Want your first week already decided?",
+    "text": "Start with the free calculator. It takes about two minutes and gives you daily calories, protein, fat, carbs, fiber and fish meals a week, in the eating style you choose. For some people, that's enough. If you'd rather not plan the meals yourself, the full plan is built on those numbers: a 7-day meal plan, grocery list, five easy recipes, a weekly fish plan, an eating-out guide and questions to take to your doctor. It leaves out foods you say you won't eat or are allergic to. It's $29 USD, one time, with a full refund within 30 days if it isn't useful. See your free numbers first, then decide.",
+    "button": "Get my free numbers"
+  },
+  "reply": {
+    "lead": "Hit reply and tell me:",
+    "question": "What's one meal you'd like to make easier in the new year?"
+  }
+}
