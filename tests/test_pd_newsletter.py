@@ -194,6 +194,19 @@ def test_sunday_job():
         cut = iter([good[:len(good) // 2], good])
         issue, found = pd_newsletter.draft_issue("2026-11-15", post, url, [], model=lambda s, u: next(cut), fetch=LIVE)
         check("G. a cut-off reply is asked for once more", not found and issue["title"] == ISSUE1["title"], found)
+        long = copy.deepcopy(ISSUE1)
+        long["question"]["answer"] = "Fish is a good dinner. " * 120
+        short = copy.deepcopy(ISSUE1)
+        short["question"]["answer"] = "Yes, it is.\n\nFish is a good dinner."
+        asked, replies = [], iter([json.dumps(long), json.dumps(short)])
+        issue, found = pd_newsletter.draft_issue("2026-11-15", post, url, [], fetch=LIVE,
+                                                 model=lambda s, u: asked.append(u) or next(replies))
+        check("H. an over-long answer goes through the repair pass",
+              len(asked) == 2 and "cut it to 1500" in asked[1] and issue["question"]["answer"].startswith("Yes"), asked[1:])
+        _, found = pd_newsletter.draft_issue("2026-11-15", post, url, [], fetch=LIVE, model=lambda s, u: json.dumps(long))
+        check("H. length alone never skips an issue", not any("answer is" in p for p in found), found)
+        html = checks.render(short)
+        check("H. answer paragraphs are separated in the email", "Yes, it is.<br><br>" in html)
         tries = []
         try:
             pd_newsletter.draft_issue("2026-11-15", post, url, [], fetch=LIVE,
