@@ -1,10 +1,10 @@
 """
-Two checks on posts that have not gone live yet (content minder, 2026-08-08):
+Posts that have not gone live yet: every affiliate link is labelled
+rel="sponsored" (content minder, 2026-08-08). A markdown link cannot carry a
+label, so it fails too.
 
-  1. The health disclaimer is in the article body (CW and KD). PescoDial adds its
-     own in pescodial/templates/post.html, so that template is checked instead.
-  2. Every affiliate link is labelled rel="sponsored". A markdown link cannot
-     carry a label, so it fails too.
+No disclaimer requirement here on purpose (Brew, 2026-12-28): each site has
+its own disclaimer, and articles only carry one where it fits.
 
 Forward looking on purpose: published posts are left alone. Run by
 validate_before_commit.py (Gate 13).
@@ -15,7 +15,6 @@ import re
 from pathlib import Path
 
 QUEUED = ("ready", "draft", "scheduled")
-DISCLAIMER = re.compile(r"not\s+a\s+doctor|not\s+medical\s+advice", re.I)
 AFFILIATE = re.compile(
     r"https?://(?:www\.)?(?:amzn\.to/|amazon\.[a-z.]+/[^\s\"')]*tag=|"
     r"butcherbox\.pxf\.io|elementallabs\.refr\.cc)[^\s\"')]*",
@@ -30,8 +29,6 @@ def post_problems(post):
     """Plain-English problems with one queued post. Empty list means fine."""
     content = post.get("content", "") or ""
     problems = []
-    if post.get("site", "cw") != "pd" and not DISCLAIMER.search(content):
-        problems.append("no health disclaimer (\"I'm not a doctor\" / \"not medical advice\")")
     for tag in ANCHOR.findall(content):
         if AFFILIATE.search(tag) and not SPONSORED.search(tag):
             problems.append(f'affiliate link without rel="sponsored": {AFFILIATE.search(tag).group(0)}')
@@ -52,7 +49,4 @@ def find_problems(project_root):
             continue
         for problem in post_problems(post):
             found.append(("data/blog_posts.json", f"{post.get('slug', '(no slug)')}: {problem}"))
-    pd_template = root / "pescodial" / "templates" / "post.html"
-    if pd_template.exists() and not DISCLAIMER.search(pd_template.read_text(encoding="utf-8")):
-        found.append(("pescodial/templates/post.html", "the PescoDial post template lost its health disclaimer"))
     return found

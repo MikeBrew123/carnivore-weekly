@@ -1052,7 +1052,7 @@ def run_validation(staged_only: bool = False, verbose: bool = False) -> Validati
             'stronger live page. Pull page-level GSC for both URLs first.'
         )
 
-    # Gate 13: a post cannot ship without its health disclaimer, or with an
+    # Gate 13: a post cannot ship with an
     # affiliate link not labelled rel="sponsored" (content minder 2026-08-08).
     # Queue only. A checker that cannot load is CRITICAL, same as Gate 11.
     try:
@@ -1062,14 +1062,14 @@ def run_validation(staged_only: bool = False, verbose: bool = False) -> Validati
     except Exception as e:
         results.add_critical(
             'scripts/check_post_labels.py', 1,
-            f'Disclaimer and sponsored-link guard could not run: {e}',
+            f'Sponsored-link guard could not run: {e}',
             'Fix the checker. Queued posts are unchecked until it runs.'
         )
         label_gaps = []
     for where, message in label_gaps:
         results.add_critical(
             where, 1, message,
-            "Add the author's usual 'Not a doctor' blockquote, and rel=\"sponsored\" on affiliate links."
+            'Add rel="sponsored" to affiliate links.'
         )
 
     return results
