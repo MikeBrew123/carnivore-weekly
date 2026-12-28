@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PescoDial weekly newsletter: Sunday job (Brew, 2026-10-17).
+"""PescoDial weekly newsletter: Monday job (Brew, 2026-10-17; Sunday until 2026-12-28).
 
 Launch plan: docs/project-log/pd-newsletter-launch-plan-2026-10-17.md.
   * Nothing happens before LAUNCH_DATE (first live issue, Sun 2026-11-08).
@@ -12,7 +12,7 @@ Launch plan: docs/project-log/pd-newsletter-launch-plan-2026-10-17.md.
   * Sending goes through send_newsletter.py --site pd, which re-runs every check.
 
 Usage:
-    python3 scripts/pd_newsletter.py                       # today's issue (Sunday job)
+    python3 scripts/pd_newsletter.py                       # today's issue (Monday job)
     python3 scripts/pd_newsletter.py --date 2026-11-15 --generate-only
     python3 scripts/pd_newsletter.py --date 2026-11-15 --test
 """
