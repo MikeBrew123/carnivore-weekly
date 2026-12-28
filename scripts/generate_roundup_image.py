@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate a weekly roundup hero image via Replicate (Flux 1.1 Pro).
+Generate a weekly roundup hero image via Replicate (nano-banana-pro).
 
 Reads the weekly summary, uses Claude to write a cinematic photo prompt,
 calls Replicate to generate the image, saves to public/images/roundup-YYYY-MM-DD.webp.
@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from image_budget import BudgetBlocked, ImageBudget  # noqa: E402
+from photo_check import CHECK_MODEL, look_at_photo  # noqa: E402
 
 BASE_DIR = Path(__file__).parent.parent
 SECRETS_FILE = BASE_DIR / "secrets" / "api-keys.json"
@@ -40,8 +41,11 @@ BRAND_SUFFIX = (
 
 
 def load_secrets():
-    secrets = json.loads(SECRETS_FILE.read_text())
-    # Env var overrides secrets file
+    # The scheduled site refresh has no secrets file, only environment variables.
+    # Reading the file unguarded crashed there, so no roundup picture was made.
+    secrets = json.loads(SECRETS_FILE.read_text()) if SECRETS_FILE.exists() else {}
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        secrets.setdefault("anthropic", {})["key"] = os.environ["ANTHROPIC_API_KEY"]
     env_token = os.environ.get("REPLICATE_API_TOKEN", "")
     if env_token:
         secrets.setdefault("replicate", {})["api_token"] = env_token
@@ -70,6 +74,10 @@ Rules:
 - If the week is about science/health: think close-up ingredients, a simple meal, organ meats
 - Only default to a hero steak shot if the week genuinely has no other dominant theme
 - Be specific and visual — one concrete scene, not a list of foods
+- Keep it simple: ordinary cooked food on a plate, board or table. No appliances or gadgets
+  (dehydrators, grinders, air fryers), they come out looking fake
+- If the week's subject is jerky or another dried or ground food, show a familiar hot meal
+  instead (steak, eggs, roast), because dried and raw ground food looks wrong in pictures
 - No text in the image, no people
 
 Weekly summary:
@@ -151,9 +159,9 @@ def generate_image_replicate(api_token, prompt):
     raise TimeoutError("Replicate prediction timed out")
 
 
-def download_image(url, dest_path):
+def download_image(url):
     with urllib.request.urlopen(url, timeout=60) as resp:
-        dest_path.write_bytes(resp.read())
+        return resp.read()
 
 
 FALLBACK_IMAGE = "/images/lifestyle-cooking-1200w.webp"
@@ -229,11 +237,25 @@ def main():
     image_url = generate_image_replicate(replicate_token, prompt)
     print(f"   Generated: {image_url}", file=sys.stderr)
 
-    download_image(image_url, dest)
     budget.record(
         site="cw", post="weekly-roundup",
         image=f"/images/roundup-{date_str}.jpg", model=IMAGE_MODEL,
     )
+    picture = download_image(image_url)
+
+    # Same look every article picture gets. A fake-looking one never goes on the homepage.
+    ok, why = budget.check(CHECK_MODEL)
+    if not ok:
+        print(f"   Not used, cannot afford to look at it: {why}", file=sys.stderr)
+        print(FALLBACK_IMAGE)
+        return
+    budget.record(site="cw", post="weekly-roundup", image="", model=CHECK_MODEL, note="picture check")
+    good, why = look_at_photo(anthropic_key, picture, "")
+    if not good:
+        print(f"   Thrown away: {why}", file=sys.stderr)
+        print(FALLBACK_IMAGE)
+        return
+    dest.write_bytes(picture)
     print(
         f"   Saved: {dest}  (${budget.spent_today:.4f} of ${budget.cap:.2f} today)",
         file=sys.stderr,
