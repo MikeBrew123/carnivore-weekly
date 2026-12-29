@@ -10,6 +10,9 @@ import Step1PhysicalStats from './steps/Step1PhysicalStats'
 import Step2FitnessDiet from './steps/Step2FitnessDiet'
 import Step3FreeResults from './steps/Step3FreeResults'
 import Step4HealthProfile from './steps/Step4HealthProfile'
+import TurnedAwayScreen from './TurnedAwayScreen'
+// @ts-ignore — shared plain-JS module, same rules as the server
+import { checklistStop, checklistAnswered, CHECKLIST_COPY } from '../../../../api/health-checklist.js'
 
 declare global {
   interface Window {
@@ -167,6 +170,7 @@ export default function CalculatorApp({
   const [showPaymentModal, setShowPaymentModal] = useState(false)
   const [isGenerating, setIsGenerating] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [turnedAway, setTurnedAway] = useState<{ groups: string[]; ticked: string[] } | null>(null)
   const [email, setEmail] = useState('')
   const [reportHtml, setReportHtml] = useState<string | null>(null)
   // Error shown on the payment-success screen if resuming the session fails —
@@ -509,7 +513,28 @@ export default function CalculatorApp({
     scrollToAnchor('health-profile-start')
   }
 
+  const scrollToChecklist = () => requestAnimationFrame(() =>
+    document.getElementById('health-checklist')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+
+  const askChecklist = () => {
+    setErrors({ healthChecklist: CHECKLIST_COPY.required })
+    scrollToChecklist()
+  }
+
+  const showTurnedAway = (stop: { groups: string[]; ticked: string[] }) => {
+    setErrors({})
+    setIsGenerating(false)
+    setTurnedAway(stop)
+    trackCalculatorEvent('calculator_health_stop_shown') // never which box: that is health data
+    scrollToAnchor('health-profile-start')
+  }
+
   const handleStep4Submit = async () => {
+    // Before anything else is asked of them: is this someone we turn away?
+    const stop = checklistStop(formData)
+    if (stop.groups.length) return showTurnedAway(stop)
+    if (!checklistAnswered(formData)) return askChecklist()
+
     // An unresolved contradiction between the goal radio and the motivations
     // checklist stops here. This is the customer-facing gate: the same rule runs
     // server side at /create-checkout and again at report generation, so this is a
@@ -617,6 +642,14 @@ export default function CalculatorApp({
               ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           })
           return
+        }
+
+        if (reportError.code === 'HEALTH_CHECKLIST_STOP') {
+          return showTurnedAway(reportError.details || checklistStop(formData))
+        }
+        if (reportError.code === 'HEALTH_CHECKLIST_REQUIRED') {
+          setIsGenerating(false)
+          return askChecklist()
         }
 
         // The two eligibility refusals are permanent for this session's answers:
@@ -1189,6 +1222,17 @@ export default function CalculatorApp({
           />
         )
       case 4:
+        if (isPremium && turnedAway) {
+          return (
+            <><div id="health-profile-start" style={{ position: 'relative', top: '-16px' }} /><TurnedAwayScreen
+              stop={turnedAway}
+              onGoBack={() => {
+                setTurnedAway(null)
+                scrollToChecklist()
+              }}
+            /></>
+          )
+        }
         return isPremium ? (
           <><div id="health-profile-start" style={{ position: 'relative', top: '-16px' }} /><Step4HealthProfile
             data={dataAsFormData}
