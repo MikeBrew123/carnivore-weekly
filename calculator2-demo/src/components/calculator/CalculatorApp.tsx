@@ -171,6 +171,7 @@ export default function CalculatorApp({
   const [isGenerating, setIsGenerating] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [turnedAway, setTurnedAway] = useState<{ groups: string[]; ticked: string[] } | null>(null)
+  const [refunded, setRefunded] = useState(false)
   const [email, setEmail] = useState('')
   const [reportHtml, setReportHtml] = useState<string | null>(null)
   // Error shown on the payment-success screen if resuming the session fails —
@@ -529,6 +530,41 @@ export default function CalculatorApp({
     scrollToAnchor('health-profile-start')
   }
 
+  const showRefunded = () => {
+    setIsGenerating(false)
+    setRefunded(true)
+    scrollToAnchor('health-profile-start')
+  }
+
+  // "Please refund me" (Brew, 2026-12-29). The answers are saved first because the server
+  // refunds on what is saved on the order, never on what this page says.
+  const handleRefund = async (): Promise<string | null> => {
+    const post = (path: string, body: unknown) => fetch(`${API_BASE}/api/v1/calculator/${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    })
+    const codeOf = async (res: Response) => (await res.json().catch(() => ({} as any))).code
+    try {
+      const saved = await post('step/4', { assessment_id: stripeSessionId, data: formData })
+      if (!saved.ok) {
+        const code = await codeOf(saved)
+        if (code === 'ANSWERS_LOCKED') return CHECKLIST_COPY.refundReportMade
+        if (code !== 'ORDER_REFUNDED') return CHECKLIST_COPY.refundFailed
+      }
+      const res = await post('refund', { assessment_id: stripeSessionId })
+      if (!res.ok) {
+        const code = await codeOf(res)
+        return code === 'NOTHING_TO_REFUND' ? CHECKLIST_COPY.giftNote
+          : code === 'REPORT_ALREADY_MADE' ? CHECKLIST_COPY.refundReportMade
+          : CHECKLIST_COPY.refundFailed
+      }
+      trackCalculatorEvent('calculator_health_stop_refunded')
+      showRefunded()
+      return null
+    } catch {
+      return CHECKLIST_COPY.refundFailed
+    }
+  }
+
   const handleStep4Submit = async () => {
     // Before anything else is asked of them: is this someone we turn away?
     const stop = checklistStop(formData)
@@ -587,6 +623,7 @@ export default function CalculatorApp({
 
       if (!response.ok) {
         const errorData = await response.json()
+        if (errorData.code === 'ORDER_REFUNDED') return showRefunded()
         throw new Error(`Step 4 submission failed: ${errorData.message || response.status}`)
       }
 
@@ -647,6 +684,7 @@ export default function CalculatorApp({
         if (reportError.code === 'HEALTH_CHECKLIST_STOP') {
           return showTurnedAway(reportError.details || checklistStop(formData))
         }
+        if (reportError.code === 'ORDER_REFUNDED') return showRefunded()
         if (reportError.code === 'HEALTH_CHECKLIST_REQUIRED') {
           setIsGenerating(false)
           return askChecklist()
@@ -1222,10 +1260,12 @@ export default function CalculatorApp({
           />
         )
       case 4:
-        if (isPremium && turnedAway) {
+        if (isPremium && (refunded || turnedAway)) {
           return (
             <><div id="health-profile-start" style={{ position: 'relative', top: '-16px' }} /><TurnedAwayScreen
               stop={turnedAway}
+              refunded={refunded}
+              onRefund={handleRefund}
               onGoBack={() => {
                 setTurnedAway(null)
                 scrollToChecklist()

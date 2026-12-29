@@ -34,16 +34,20 @@ export const CHECKLIST_COPY = {
     { value: CHECKLIST_NONE, label: 'None of these' },
   ],
   required: 'Please answer this one before we build your plan.',
-  backButton: 'Mis-clicked? Go back',
-  // Refunds are sent by a person, on request (Brew, 2026-12-29: "Leave refunds out").
-  // The email carries no health information. Copy by Sarah, 2026-12-29.
-  refundNote: `You'll get your full payment back. Just write to ${CHECKLIST_CONTACT_EMAIL} from the email address ` +
-    "you used to buy, so we can find your order. Once we've sent the refund, it can take 5 to 10 business days to " +
-    'show on your card.',
-  giftNote: `If your report was a gift or you used a free code, write to ${CHECKLIST_CONTACT_EMAIL} and we'll help you from there.`,
-  emailButton: 'Email us',
-  emailSubject: 'Refund for my report',
-  emailBody: "Hi, I'd like a refund for the report I bought. I'm writing from the email address I used to buy it.",
+  // Brew's two buttons, 2026-12-29. The refund is automatic: nobody we turn away has to
+  // email us for their money. An address appears only if the refund itself cannot go through.
+  refundButton: 'Please refund me',
+  backButton: 'I checked the wrong box',
+  refundNote: "You'll get your full payment back on the card you used.",
+  refundWorking: 'Processing your refund...',
+  refundedHeading: 'Your refund is on its way',
+  refundedBody: 'It can take 5 to 10 business days to show up.',
+  refundFailed: "Your refund didn't go through that time. Please press the button again. If it still won't work, " +
+    `write to us at ${CHECKLIST_CONTACT_EMAIL} and we'll sort it out with you.`,
+  refundReportMade: "Your report has already been made, so we can't refund it from this screen. Write to us at " +
+    `${CHECKLIST_CONTACT_EMAIL} and we'll help you from there.`,
+  giftNote: "This order was a gift or used a free code, so there's no card payment to send back. If you have " +
+    `any questions, write to us at ${CHECKLIST_CONTACT_EMAIL} and we'll help.`,
 };
 
 /** Tick or untick one box. "None of these" clears the others, and the reverse. */

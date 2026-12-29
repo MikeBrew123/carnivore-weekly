@@ -32,10 +32,11 @@ const check = (name, ok, detail = '') => {
 };
 
 const ID = '00000000-0000-4000-8000-00000000beef';
-const ENV = { SUPABASE_URL: 'https://supabase.test', SUPABASE_SERVICE_ROLE_KEY: 'k', ANTHROPIC_API_KEY: 'k' };
+const ENV = { SUPABASE_URL: 'https://supabase.test', SUPABASE_SERVICE_ROLE_KEY: 'k', ANTHROPIC_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk_test_pretend' };
+let refunds = 0, refundFails = 0;
 const PROSE = 'Your daily numbers are listed below. Take these figures to your doctor before you start.';
 const freshOrder = () => ({
-  id: ID, email: 'buyer@example.com', first_name: 'Pat', payment_status: 'completed', diet_type: 'carnivore',
+  id: ID, email: 'buyer@example.com', first_name: 'Pat', payment_status: 'completed', diet_type: 'carnivore', stripe_session_id: 'cs_test_pretend',
   form_data: { sex: 'female', age: 58, heightFeet: 5, heightInches: 4, weight: 186, goalWeight: 150, goal: 'lose', deficit: 20,
     lifestyle: 'light', exercise: '1-2', diet: 'carnivore', email: 'buyer@example.com', firstName: 'Pat' },
 });
@@ -44,6 +45,11 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opts = {}) => {
   const u = String(url);
   if (u.includes('anthropic')) return new Response(JSON.stringify({ content: [{ text: PROSE }] }));
+  if (u.includes('stripe.com/v1/checkout/sessions/')) return new Response(JSON.stringify({ client_reference_id: ID, payment_status: 'paid', payment_intent: 'pi_pretend' }));
+  if (u.endsWith('stripe.com/v1/refunds')) {
+    if (refundFails > 0) { refundFails--; return new Response('{"error":{"code":"api_error"}}', { status: 500 }); }
+    refunds++; return new Response(JSON.stringify({ status: 'succeeded', amount: 2900 }));
+  }
   if (u.includes('cw_assessment_sessions')) {
     if (opts.method === 'PATCH') Object.assign(order, JSON.parse(opts.body));
     return new Response(JSON.stringify([order]));
@@ -85,6 +91,7 @@ async function buyer(size, name) {
 
 async function run(size, name) {
   log(`\n${name} (${size.width}px)`);
+  refunds = 0;
   const b = await buyer(size, name);
   const { page, box } = b;
 
@@ -110,9 +117,7 @@ async function run(size, name) {
     const text = await page.locator('#turned-away').innerText();
     check(`${g}: the approved note shows`, checklistStopCopy({ groups: [g] }).paragraphs.every(p => text.includes(p)));
     check(`${g}: says how to get the money back`, text.includes(CHECKLIST_COPY.refundNote));
-    const href = decodeURIComponent(await page.getAttribute('#turned-away-email', 'href'));
-    check(`${g}: the email button is addressed and carries no health answer`,
-      href.startsWith('mailto:support@carnivoreweekly.com?') && !/pregnan|anorex|bulimi|jardiance|pill/i.test(href), href);
+    check(`${g}: exactly Brew's two buttons`, JSON.stringify(await page.locator('#turned-away button').allInnerTexts()) === '["Please refund me","I checked the wrong box"]');
     check(`${g}: no sideways scrolling`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await b.shot(`2-stop-${g}`);
     await page.click('#turned-away-back');
@@ -122,7 +127,7 @@ async function run(size, name) {
     check(`${g}: every other answer is still there`,
       await page.inputValue('#medications') === 'Lisinopril' && await page.inputValue('#allergies') === 'shellfish' && await page.inputValue('#lastName') === 'Testbuyer');
   }
-  check('no report was asked for while turned away', b.inits() === 0);
+  check('no report was asked for while turned away, and mis-clicks refunded nothing', b.inits() === 0 && refunds === 0);
 
   await box('none').click();
   await page.fill('#medications', 'Jardiance');
@@ -147,6 +152,22 @@ async function run(size, name) {
   check('analytics never hears which box', !b.outside.some(x => /eating_disorder|sglt2|jardiance|pregnant/i.test(x)));
   check('no page errors', b.pageErrors.length === 0, b.pageErrors.join(' | '));
   await b.ctx.close();
+
+  // The same screen, for someone it is right about.
+  refunds = 0; refundFails = 1;
+  const t = await buyer(size, name);
+  await t.box('pregnant').click();
+  await t.page.click('#health-checklist-continue');
+  await t.page.click('#turned-away-refund');
+  await t.page.getByRole('alert').waitFor({ timeout: 5000 });
+  check('if the refund fails they are told so, and can press again', refunds === 0 && (await t.page.locator('#turned-away').innerText()).includes(CHECKLIST_COPY.refundFailed));
+  await t.page.click('#turned-away-refund');
+  await t.page.getByText(CHECKLIST_COPY.refundedHeading).waitFor({ timeout: 5000 });
+  check('one tap refunds, once, with no email needed', refunds === 1 && order.payment_status === 'refunded');
+  check('after the refund there is nothing left to press', await t.page.locator('#turned-away button').count() === 0);
+  await t.shot('4-refunded');
+  check('refund: no page errors, no report', t.pageErrors.length === 0 && t.inits() === 0, t.pageErrors.join(' | '));
+  await t.ctx.close();
 }
 
 try {

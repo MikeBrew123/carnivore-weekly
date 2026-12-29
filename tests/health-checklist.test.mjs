@@ -92,9 +92,8 @@ const all = JSON.stringify([CHECKLIST_COPY, ...[['pregnant'], ['eating_disorder'
 check('F. never says they were not charged', !/not been charged|haven't been charged/i.test(all));
 check('F. never lists eating disorder behaviours', !/laxative|purg|vomit(ing)? after|throw(ing)? up|starv/i.test(all));
 check('F. no em dash', !all.includes('\u2014'));
-check('F. promises no automatic refund', !/process refund|on its way/i.test(all));
-check('F. the ready-made email carries no health information',
-  !/pregnan|breast|anorex|bulimi|jardiance|pill|medic|health/i.test(CHECKLIST_COPY.emailSubject + CHECKLIST_COPY.emailBody));
+check('F. the two buttons are the ones Brew asked for', CHECKLIST_COPY.refundButton === 'Please refund me' && CHECKLIST_COPY.backButton === 'I checked the wrong box');
+check('F. nobody is told to email us for the refund up front', !/write|email/i.test(CHECKLIST_COPY.refundNote));
 
 console.log(`health-checklist: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

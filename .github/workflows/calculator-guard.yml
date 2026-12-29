@@ -26,6 +26,7 @@ on:
       - 'api/health-checklist.js'
       - 'tests/calorie-guidance.test.mjs'
       - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
       - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
@@ -120,6 +121,7 @@ on:
       - 'api/health-checklist.js'
       - 'tests/calorie-guidance.test.mjs'
       - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
       - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
@@ -408,6 +410,8 @@ jobs:
         run: node tests/calorie-guidance.test.mjs
       - name: Health checklist, server side
         run: node tests/health-checklist.test.mjs
+      - name: Turned-away refund, right buyer, full amount, once
+        run: node tests/checklist-refund.test.mjs
       - name: PescoDial report
         run: node tests/pd-report.test.mjs
       # Which brand a paid-report email goes out under: CW stays CW, a PescoDial
