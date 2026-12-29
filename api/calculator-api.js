@@ -4930,7 +4930,9 @@ async function callClaudeAPI(apiKey, systemPrompt, userPrompt, maxTokens) {
     }
 
     const result = await response.json();
-    return result.content[0].text;
+    // The prompts forbid em dashes; the model still slips one in now and then. Empty
+    // table cells (a dash alone between pipes) are left as they are.
+    return String(result.content[0].text).replace(/([^\s|])[ \t]*\u2014[ \t]*(?=[^\s|])/g, '$1, ');
   } catch (error) {
     // SECURITY: Catch and sanitize errors to prevent credential exposure
     console.error('Claude API call failed');

@@ -22,11 +22,11 @@ const FORM = {
   goals: ['weightloss'], medications: '', conditions: [], symptoms: [],
 };
 const ENV = { SUPABASE_URL: 'https://supabase.test', SUPABASE_SERVICE_ROLE_KEY: 'k', ANTHROPIC_API_KEY: 'k' };
-const PROSE = 'Your daily numbers are listed below. Take these figures to your doctor before you start.';
+const PROSE = 'Your daily numbers \u2014 all of them \u2014 are listed below. Take these figures to your doctor before you start.';
 
 async function init(answers, diet = 'Carnivore') {
   const real = globalThis.fetch, log = [console.log, console.warn];
-  let model = 0, saved = 0;
+  let model = 0, saved = 0, html = '';
   console.log = console.warn = () => {};
   globalThis.fetch = async (url, opts = {}) => {
     const u = String(url);
@@ -35,7 +35,7 @@ async function init(answers, diet = 'Carnivore') {
       return new Response(JSON.stringify([{ id: '00000000-0000-4000-8000-00000000c0de', email: 'buyer@example.com',
         payment_status: 'completed', diet_type: diet, form_data: { ...FORM, ...answers } }]));
     }
-    if (u.includes('calculator_reports') && opts.method === 'POST') saved++;
+    if (u.includes('calculator_reports') && opts.method === 'POST') { saved++; html = JSON.parse(opts.body).report_html || opts.body; }
     return new Response('[]', { status: 200 });
   };
   try {
@@ -43,7 +43,7 @@ async function init(answers, diet = 'Carnivore') {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ session_id: '00000000-0000-4000-8000-00000000c0de' }),
     }), ENV, { waitUntil() {} });
-    return { status: res.status, body: await res.json(), model, saved };
+    return { status: res.status, body: await res.json(), model, saved, html };
   } finally { globalThis.fetch = real; [console.log, console.warn] = log; }
 }
 
@@ -75,6 +75,10 @@ for (const [name, a] of [
   const r = await init({ ...NONE, ...a });
   check(`C. ${name}: gets a report`, r.status === 200 && r.body.status === 'generated', `${r.status} ${r.body.code || r.body.status}`);
 }
+
+const written = await init(NONE);
+check('C. a long dash from the writer never reaches the reader', /numbers, all of them, are listed/.test(written.html) && !/numbers\s*\u2014/.test(written.html),
+  written.html.match(/Your daily numbers.{0,40}/)?.[0]);
 
 check('D. PescoDial is never asked', checklistAnswered({ diet_type: 'pesco-keto' }) &&
   checklistStop({ diet_type: 'pesco-keto', medications: 'jardiance' }).groups.length === 0);
