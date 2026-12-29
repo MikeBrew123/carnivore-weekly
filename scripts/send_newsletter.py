@@ -12,7 +12,7 @@ Usage:
     python3 scripts/send_newsletter.py --date 2026-06-01  # CW, specific date
     python3 scripts/send_newsletter.py --site kd          # KetoDial newsletter
     python3 scripts/send_newsletter.py --site pd --date 2026-11-08  # PescoDial issue (JSON)
-    python3 scripts/send_newsletter.py --test             # Send test to iambrew@gmail.com only
+    python3 scripts/send_newsletter.py --test             # Send test to TEST_EMAILS only
     python3 scripts/send_newsletter.py --dry-run          # Show what would be sent, don't send
 """
 
@@ -89,7 +89,7 @@ SITES = {
     },
 }
 
-TEST_EMAILS = ["iambrew@gmail.com", "assistantbrew@gmail.com"]
+TEST_EMAILS = ["support@carnivoreweekly.com","ketodial@carnivoreweekly.com"]
 
 
 def who(email):

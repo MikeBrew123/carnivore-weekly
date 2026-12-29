@@ -34,7 +34,7 @@ These bind every session, scheduled run and workflow.
   personal inbox.** All inbound mail to that domain is swept by the
   `writer-inbox-daily-check` scheduled task, which is the one funnel that guarantees
   nothing anyone says goes unseen. A personal inbox sits outside it.
-- **Never `iambrew@gmail.com` as a reply-to on any subscriber send.** It appears in
+- **Never Brew's personal inbox as a reply-to on any subscriber send.** It appears in
   the codebase only as a test recipient in `send_newsletter.py`, never as a reply-to.
 - **The reply-to address is not the same as the from address, and it is not uniform
   across KetoDial.** Four different reply-to addresses are in use. Do not generalise
@@ -99,7 +99,7 @@ from the from address**, and KetoDial does not use one reply-to across its paths
 | CW newsletter | `newsletter@carnivoreweekly.com` | `newsletter@carnivoreweekly.com` | `scripts/send_newsletter.py` `SITES["cw"]` |
 | KD newsletter | `ketodial@ketodial.com` | **`newsletter@carnivoreweekly.com`** | `scripts/send_newsletter.py` `SITES["kd"]` |
 | KD Coach newsletter | `coach@carnivoreweekly.com` | **`newsletter@carnivoreweekly.com`** | `scripts/send_newsletter.py` `SITES["kd_coach"]` |
-| PD newsletter (weekly, Sunday, from 2026-11-08) | `PescoDial <sarah@pescodial.com>` | **`pescodial@carnivoreweekly.com`** | `scripts/send_newsletter.py` `SITES["pd"]`; issues are JSON in `data/newsletters/pd/`, drafted and sent by `scripts/pd_newsletter.py` via `.github/workflows/pd-newsletter.yml`, checks in `scripts/pd_newsletter_checks.py`. A failing check skips the issue and opens an alert issue. `<date>.sent.json` blocks a second live send. Plan: `docs/project-log/pd-newsletter-launch-plan-2026-10-17.md` |
+| PD newsletter (weekly, Monday since 2026-12-28) | `PescoDial <sarah@pescodial.com>` | **`pescodial@carnivoreweekly.com`** | `scripts/send_newsletter.py` `SITES["pd"]`; issues are JSON in `data/newsletters/pd/`, drafted and sent by `scripts/pd_newsletter.py` via `.github/workflows/pd-newsletter.yml`, checks in `scripts/pd_newsletter_checks.py`. A failing check skips the issue and opens an alert issue. `<date>.sent.json` blocks a second live send. Plan: `docs/project-log/pd-newsletter-launch-plan-2026-10-17.md` |
 | Coach launch | `Sarah at Carnivore Weekly <newsletter@carnivoreweekly.com>` | **`sarah@carnivoreweekly.com`** | `scripts/send_coach_launch.py` `FROM` / `REPLY_TO` |
 
 Three things this table is here to stop you assuming:

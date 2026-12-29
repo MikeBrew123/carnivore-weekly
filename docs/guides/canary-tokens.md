@@ -25,7 +25,7 @@ The key is read from the `Authorization` header, `X-Api-Key`, or the `key`,
 `api_key` and `token` query params. Request bodies are deliberately not read:
 consuming the stream would break every downstream handler.
 
-A tripped canary emails `iambrew@gmail.com` through Resend with the IP, country,
+A tripped canary emails `support@carnivoreweekly.com` through Resend with the IP, country,
 ASN, user agent, method, full URL and timestamp, then answers a plain
 `401 Unauthorized` — exactly what the real API tells any unauthorised caller, so
 a prober learns nothing and has no reason to think they were seen.

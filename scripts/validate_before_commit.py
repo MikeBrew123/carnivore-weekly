@@ -1052,6 +1052,26 @@ def run_validation(staged_only: bool = False, verbose: bool = False) -> Validati
             'stronger live page. Pull page-level GSC for both URLs first.'
         )
 
+    # Gate 13: a post cannot ship with an
+    # affiliate link not labelled rel="sponsored" (content minder 2026-08-08).
+    # Queue only. A checker that cannot load is CRITICAL, same as Gate 11.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_post_labels import find_problems as label_problems
+        label_gaps = label_problems(project_root) if blog_json.exists() else []
+    except Exception as e:
+        results.add_critical(
+            'scripts/check_post_labels.py', 1,
+            f'Sponsored-link guard could not run: {e}',
+            'Fix the checker. Queued posts are unchecked until it runs.'
+        )
+        label_gaps = []
+    for where, message in label_gaps:
+        results.add_critical(
+            where, 1, message,
+            'Add rel="sponsored" to affiliate links.'
+        )
+
     return results
 
 

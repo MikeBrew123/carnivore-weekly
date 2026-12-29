@@ -57,7 +57,7 @@ async function testProgressAnimation() {
     await page.fill('textarea[name="previous_diets"]', 'Keto');
     await page.fill('textarea[name="what_worked"]', 'High fat');
     await page.click('#carnivore-months');
-    await page.fill('input[name="email"]', 'iambrew@gmail.com');
+    await page.fill('input[name="email"]', 'qa-checkout-probe@carnivoreweekly.com');
     await page.fill('input[name="firstName"]', 'test');
     await page.fill('input[name="lastName"]', 'user');
 

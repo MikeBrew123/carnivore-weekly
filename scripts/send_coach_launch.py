@@ -34,7 +34,7 @@ LEDGER = ROOT / "reports" / "coach-launch-send-ledger.jsonl"
 SUBJECT = "Nobody was expecting to hear from him on Sunday"
 FROM = "Sarah at Carnivore Weekly <newsletter@carnivoreweekly.com>"
 REPLY_TO = "sarah@carnivoreweekly.com"
-TEST_EMAILS = ["iambrew@gmail.com"]
+TEST_EMAILS = ["support@carnivoreweekly.com"]
 
 
 def secrets():

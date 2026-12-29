@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PescoDial weekly newsletter: Sunday job (Brew, 2026-10-17).
+"""PescoDial weekly newsletter: Monday job (Brew, 2026-10-17; Sunday until 2026-12-28).
 
 Launch plan: docs/project-log/pd-newsletter-launch-plan-2026-10-17.md.
   * Nothing happens before LAUNCH_DATE (first live issue, Sun 2026-11-08).
@@ -12,7 +12,7 @@ Launch plan: docs/project-log/pd-newsletter-launch-plan-2026-10-17.md.
   * Sending goes through send_newsletter.py --site pd, which re-runs every check.
 
 Usage:
-    python3 scripts/pd_newsletter.py                       # today's issue (Sunday job)
+    python3 scripts/pd_newsletter.py                       # today's issue (Monday job)
     python3 scripts/pd_newsletter.py --date 2026-11-15 --generate-only
     python3 scripts/pd_newsletter.py --date 2026-11-15 --test
 """
@@ -39,6 +39,13 @@ import pd_publish_check  # noqa: E402
 
 LAUNCH_DATE = "2026-11-08"
 MODEL = "claude-sonnet-5-5"
+# Thinking counts against this too. 4096 cut two issues off mid-sentence
+# (2026-12-20 and 12-27, ISSUE-116). A finished issue uses far less.
+MAX_TOKENS = 16000
+# Each issue copies the last one, so the answer crept from 680 to 4,400 characters
+# in six weeks. Brew, 2026-12-28: about 1,500, in short paragraphs.
+ANSWER_TARGET = 1500
+ANSWER_MAX = 1800
 
 SYSTEM_PROMPT = """You are Sarah, PescoDial's health coach, writing the PescoDial weekly guide email.
 Readers are pescatarians, mostly women aged 45 to 70, who used the free PescoDial calculator.
@@ -51,6 +58,11 @@ calculator{heading, text, button}, reply{lead, question}).
 Rules, all mandatory:
 - The question of the week answers the guide you are given, using ONLY facts in that guide.
   question.link is that guide's URL, exactly as given.
+- question.answer is a short summary, not the whole guide: 1,000 to 1,500 characters in total,
+  even if the example issue's answer is longer. Split it into 3 to 5 short paragraphs with a
+  blank line (\\n\\n) between them. Answer the question in the first paragraph, then give only the
+  two or three most useful facts. The link takes readers to the rest. If the guide has a
+  talk-to-your-doctor caution, keep it, in one or two sentences, as the last paragraph.
 - The only links allowed are the guide URL given to you. No other URLs anywhere, not even as text.
 - General information only. No doses, no supplement or electrolyte amounts, no medicine advice,
   no new clinical guidance. Anything about medicines goes to their doctor or pharmacist.
@@ -110,8 +122,9 @@ def call_model(system, user):
         secrets = json.loads((ROOT / "secrets" / "api-keys.json").read_text())
         key = secrets.get("anthropic", {}).get("key") or secrets.get("anthropic", {}).get("api_key")
     msg = anthropic.Anthropic(api_key=key).messages.create(
-        model=MODEL, max_tokens=4096, system=system,
+        model=MODEL, max_tokens=MAX_TOKENS, system=system,
         messages=[{"role": "user", "content": user}])
+    print(f"Model reply: stop_reason={msg.stop_reason}, output_tokens={msg.usage.output_tokens}")
     # Newer models may return a thinking block before the text.
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
@@ -121,6 +134,26 @@ def parse_json(text):
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
     return json.loads(text)
+
+
+def ask_for_issue(model, user):
+    """Ask for the issue JSON; one fresh try if the reply is cut off or not valid JSON."""
+    try:
+        return parse_json(model(SYSTEM_PROMPT, user))
+    except json.JSONDecodeError as e:
+        print(f"Draft was not valid JSON ({e}). Asking once more.")
+        return parse_json(model(SYSTEM_PROMPT, user))
+
+
+def length_problems(issue):
+    """Reasons to use the repair pass. Never a reason to skip an issue."""
+    answer = (issue.get("question") or {}).get("answer") or ""
+    out = []
+    if len(answer) > ANSWER_MAX:
+        out.append(f"question.answer is {len(answer)} characters; cut it to {ANSWER_TARGET} or fewer")
+    if len(answer) > 900 and "\n\n" not in answer:
+        out.append("question.answer is one long block; split it into short paragraphs with a blank line between them")
+    return out
 
 
 def draft_issue(day, post, url, issues, model=None, fetch=None):
@@ -134,15 +167,18 @@ def draft_issue(day, post, url, issues, model=None, fetch=None):
             f"Example issue (match its shape and voice, not its content):\n{json.dumps(example, indent=2)}\n\n"
             f"Recipes and tips already used (do not repeat):\n{json.dumps(recent)}\n\n"
             f"This week's guide: {post.get('title')}\nURL: {url}\n\nGuide text:\n{guide_text(post)}")
-    issue = parse_json(model(SYSTEM_PROMPT, user))
+    issue = ask_for_issue(model, user)
     issue["date"] = display
     problems = checks.check_issue(issue, checks.render(issue), fetch=fetch)
-    if problems:
+    asks = problems + length_problems(issue)
+    if asks:
         fix = (user + "\n\nYour previous draft failed these checks. Return a corrected JSON issue:\n"
-               + "\n".join(f"- {p}" for p in problems) + f"\n\nPrevious draft:\n{json.dumps(issue)}")
-        issue = parse_json(model(SYSTEM_PROMPT, fix))
+               + "\n".join(f"- {p}" for p in asks) + f"\n\nPrevious draft:\n{json.dumps(issue)}")
+        issue = ask_for_issue(model, fix)
         issue["date"] = display
         problems = checks.check_issue(issue, checks.render(issue), fetch=fetch)
+        for p in length_problems(issue):
+            print(f"Still long after the repair, sending anyway: {p}")
     return issue, problems
 
 
