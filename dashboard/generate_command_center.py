@@ -699,6 +699,24 @@ def iso_days_ago(n):
     return (TODAY - timedelta(days=n)).isoformat()
 
 
+def drip_stall_limit_days(site, active):
+    """Days of silence before a drip counts as stalled.
+
+    A big list always has someone due, so 2 days is a stall. A small list can
+    all sit inside one scheduled gap (PD day 14 -> 21), so there the limit is
+    the longest gap in that site's sequence + 1 day.
+    """
+    ddir = os.path.join(PROJECT_ROOT, 'data', 'drip-emails', site)
+    if not os.path.isdir(ddir):  # CW's sequence sits at the top level
+        ddir = os.path.dirname(ddir)
+    if (active or 0) < 10 and os.path.isdir(ddir):
+        days = sorted(int(n[4:-5]) for n in os.listdir(ddir)
+                      if re.fullmatch(r'day-\d+\.html', n))
+        if len(days) > 1:
+            return max(2, max(b - a for a, b in zip(days, days[1:])) + 1)
+    return 2
+
+
 def fetch_funnels():
     d7, d8, d14, d30 = iso_days_ago(7), iso_days_ago(8), iso_days_ago(14), iso_days_ago(30)
     out = {}
@@ -768,6 +786,8 @@ def fetch_funnels():
             ) if ls else None
         except Exception:
             out[f'drip_{site}']['stalled_days'] = None
+        out[f'drip_{site}']['stall_limit_days'] = drip_stall_limit_days(
+            site, out[f'drip_{site}']['active'])
 
     # Newsletter per site
     for site in ['cw', 'kd', 'pd']:
@@ -1148,7 +1168,7 @@ def compute_repeat_bouncers(rows, is_fixture):
     reader. Reports counts and domains only, never addresses.
     """
     out = {}
-    for site in ('cw', 'kd'):
+    for site in ('cw', 'kd', 'pd'):
         per = {}
         for r in rows:
             em = (r.get('email') or '').strip().lower()
@@ -1585,7 +1605,7 @@ def build_insights(d):
 
     # Where readers actually are. Drives the USD-pricing and affiliate-shipping calls,
     # and separates real audience from crawler traffic inflating the totals.
-    for site, label in [('cw', 'Carnivore Weekly'), ('kd', 'KetoDial')]:
+    for site, label in [('cw', 'Carnivore Weekly'), ('kd', 'KetoDial'), ('pd', 'PescoDial')]:
         t = d['traffic'].get(site)
         if not t or t.get('error'):
             continue
@@ -1666,18 +1686,7 @@ def build_insights(d):
             try:
                 last = datetime.fromisoformat(drip['last_send'].replace('Z', '+00:00'))
                 hours = (datetime.now(timezone.utc) - last).total_seconds() / 3600
-                # A big list always has someone due, so 48h of silence is a stall.
-                # A small list can all sit inside one scheduled gap (PD day 14 -> 21),
-                # so there the limit is the longest gap in that site's sequence + 1 day.
-                limit = 48
-                ddir = os.path.join(PROJECT_ROOT, 'data', 'drip-emails', dsite)
-                if not os.path.isdir(ddir):  # CW's sequence sits at the top level
-                    ddir = os.path.dirname(ddir)
-                if drip['active'] < 10 and os.path.isdir(ddir):
-                    days = sorted(int(n[4:-5]) for n in os.listdir(ddir)
-                                  if re.fullmatch(r'day-\d+\.html', n))
-                    if len(days) > 1:
-                        limit = max(48, (max(b - a for a, b in zip(days, days[1:])) + 1) * 24)
+                limit = 24 * drip_stall_limit_days(dsite, drip['active'])
                 if hours > limit:
                     why = drip.get('blocked_reason')
                     add('alert', f'{dlabel} drip pipeline looks stalled — {drip["active"]} active '
@@ -1924,7 +1933,7 @@ def model_narrative(data, model=NARRATIVE_MODEL):
             "so either do it or drop it'). If a repeated suggestion was clearly never acted on "
             "twice, say that once and let it go.\n"
             "4. Standing facts he already knows (Bing rivals Google on CW, China crawler "
-            "inflation, revenue far below the $1k pace, KD is tiny) get at most a clause, and "
+            "inflation, revenue far below the $1k pace, KD and PD are tiny) get at most a clause, and "
             "only if today's point depends on them. Never re-explain them.\n"
             "5. If a previous review said 'watch X this week', today is the day to close that "
             "loop: report what X did.\n"
@@ -1932,7 +1941,8 @@ def model_narrative(data, model=NARRATIVE_MODEL):
 
     prompt = (
         "You are writing the morning plain-English review for Brew, the solo operator of "
-        "Carnivore Weekly (CW) and KetoDial (KD). He hates fluff and wants to know what's "
+        "Carnivore Weekly (CW), KetoDial (KD) and PescoDial (PD, very new and tiny: quote counts, "
+        "not percentages). He hates fluff and wants to know what's "
         "actually happening and what to look out for. Business context: goal is $1k/month NET "
         "profit; CW calculator audience baseline is ~66% aged 45+, ~53% female, ~84% weight loss."
         f"{history_block}\n"
@@ -3062,13 +3072,14 @@ def _voice_mix_table(label, m):
 def voice_html(d):
     v = d.get('voice') or {}
     head = ('<h2>What people are telling us<span class="h2sub">calculator answers &middot; '
-            'email check-in answers &middot; both sites</span></h2>')
+            'email check-in answers &middot; all three sites</span></h2>')
     if v.get('error') or not v.get('cw'):
         return (f'<section class="card voice" id="voice">{head}<p class="na-msg">'
                 f'Answer data unavailable — not zero answers.</p></section>')
     blocks = ''
     for site, name, accent in (('cw', 'Carnivore Weekly', 'var(--cw)'),
-                               ('kd', 'KetoDial', 'var(--kd)')):
+                               ('kd', 'KetoDial', 'var(--kd)'),
+                               ('pd', 'PescoDial', 'var(--pd)')):
         s = v.get(site) or {}
         tr = s.get('trends') or {}
         trend_rows = [[esc(w['label']), _voice_trend_cell(w), _voice_trend_cell(m)]
@@ -3102,6 +3113,19 @@ def voice_html(d):
         gw_html = (f'<p class="small gw-line"><b>Goal weight:</b> given by {g.get("given_30d", 0)} of '
                    f'{g.get("asked_30d", 0)} lose/gain readers since recording began '
                    f'({esc(g.get("recording_since", ""))}, rolling 30 days) &middot; {mm}</p>')
+        checkins = f'''<h4 class="vsub">Email check-in answers <span class="muted small">(one person counted once per email, however many boxes they tick)</span></h4>
+{q_html}'''
+        if site == 'pd':
+            blocks += f'''<div class="voice-site site-pd">
+<h3><span class="rule" style="background:{accent}"></span>{name}</h3>
+<p class="muted small">Calculator answers are not stored for PescoDial, so only email check-ins appear here.</p>
+<div class="vcharts">
+<div><span class="k">People answering email check-ins per week</span>{_voice_bars(s.get("weekly") or [], "poll_respondents", accent)}</div>
+</div>
+{table(["", "Last 7 days vs prior 7", "Last 30 days vs prior 30"], trend_rows)}
+{checkins}
+</div>'''
+            continue
         blocks += f'''<div class="voice-site site-{site}">
 <h3><span class="rule" style="background:{accent}"></span>{name}</h3>
 <div class="vcharts">
@@ -3112,8 +3136,7 @@ def voice_html(d):
 <h4 class="vsub">Calculator answers <span class="muted small">(completed calculators, last 30 days vs the 30 before)</span></h4>
 {gw_html}
 <div class="vmixes">{mix or '<p class="muted small">No completed calculators in 60 days.</p>'}</div>
-<h4 class="vsub">Email check-in answers <span class="muted small">(one person counted once per email, however many boxes they tick)</span></h4>
-{q_html}
+{checkins}
 </div>'''
     hidden = v.get('hidden_test_answers') or 0
     return (f'<section class="card voice" id="voice">{head}{blocks}'
