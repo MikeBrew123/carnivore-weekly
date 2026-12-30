@@ -17,6 +17,9 @@ from jinja2 import Environment, FileSystemLoader
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_newsletter as gn  # noqa: E402
+import weekly_newsletter as wn  # noqa: E402
+from content_review import check_text  # noqa: E402
+from cw_sweet_guard import check_newsletter_content  # noqa: E402
 
 FAILED = []
 
@@ -71,6 +74,23 @@ def main():
         (tmp / "data/newsletter_affiliates.json").unlink()
         (tmp / "data").rmdir()
         tmp.rmdir()
+
+    # Approved wording for one dated issue (data/newsletter_pinned.json).
+    ai = {"subject_line": "ai", "hero": {"slug": "ai"}, "supporting": [], "community_pulse": ["ai"]}
+    for day, pin in json.loads((ROOT / "data/newsletter_pinned.json").read_text()).items():
+        wn.TODAY = day
+        got = wn.apply_pinned(dict(ai))
+        check(f"E. {day}: approved wording replaces the generated fields",
+              all(got[k] == v for k, v in pin.items() if k != "supporting"))
+        check(f"E. {day}: community questions stay generated", got["community_pulse"] == ["ai"])
+        check(f"E. {day}: a story that is not live is dropped", all(
+            (ROOT / "public/blog" / f"{x['slug']}.html").exists() for x in got["supporting"]))
+        check(f"E. {day}: lead story is live", (ROOT / "public/blog" / f"{pin['hero']['slug']}.html").exists())
+        text = json.dumps(pin, ensure_ascii=False)
+        check(f"E. {day}: house style, no weekday, no sweets", not wn.WEEKDAY_RE.search(text)
+              and not check_newsletter_content(pin) and not check_text(text, day, "cw"))
+    wn.TODAY = "2020-01-01"
+    check("E. other dates are untouched", wn.apply_pinned(dict(ai)) == ai)
 
     print(f"\n{'FAILED: ' + str(len(FAILED)) if FAILED else 'ALL PASS'}")
     sys.exit(1 if FAILED else 0)

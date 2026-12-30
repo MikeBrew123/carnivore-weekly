@@ -498,6 +498,16 @@ CRITICAL RULES:
     return content
 
 
+def apply_pinned(content):
+    """Approved wording for one dated issue replaces the generated fields."""
+    path = PROJECT_ROOT / "data" / "newsletter_pinned.json"
+    pinned = json.loads(path.read_text()).get(TODAY, {}) if path.exists() else {}
+    live = lambda x: (PROJECT_ROOT / "public" / "blog" / f"{x['slug']}.html").exists()
+    if "supporting" in pinned:
+        pinned["supporting"] = [x for x in pinned["supporting"] if live(x)]
+    return {**content, **pinned}
+
+
 def render_cw_newsletter():
     """Render CW newsletter HTML using existing generate_newsletter.py."""
     script = PROJECT_ROOT / "scripts" / "generate_newsletter.py"
@@ -1020,6 +1030,7 @@ def main():
                           "hero pick, then rerun.")
                     results["cw"] = "blocked_sweet_guard"
                 else:
+                    content = apply_pinned(content)
                     content_path = PROJECT_ROOT / "data" / "newsletter_content.json"
                     content_path.write_text(json.dumps(content, indent=2, ensure_ascii=False), encoding="utf-8")
                     print(f"  Saved {content_path}")
