@@ -23,7 +23,7 @@ _STRICT = (r"strict carnivore|zero[- ]carb|lion diet|plant[- ]free|no plants|mea
            r"what not to eat|foods? to (?:avoid|skip|cut|drop)")
 _MEAT = (r"meats?|beef|steaks?|ribeye|sirloin|brisket|ribs?|roast(?: beef)?|chuck|pork|bacon|ham|sausages?|chicken|"
          r"turkey|duck|poultry|lamb|mutton|veal|venison|bison|patt(?:y|ies)|burgers?|meatballs?|jerky|salami|"
-         r"pepperoni|prosciutto|deli|liver|kidneys?|organ|wings?|drumsticks?|thighs?|broth|stew|soup|mince")
+         r"pepperoni|prosciutto|deli|pemmican|carnivore bars?|carnivore protein bars?|meat bars?|liver|kidneys?|organ|wings?|drumsticks?|thighs?|broth|stew|soup|mince")
 _HARMLESS = re.compile(r"\b(?:no|without|skip(?:ping)?(?: the)?)\s+\w+|\b(?:coffee beans?|sugar[- ]free|peppercorns?|"
                        r"black pepper|salt and pepper)\b")
 

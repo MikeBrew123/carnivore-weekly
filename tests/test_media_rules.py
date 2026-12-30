@@ -81,3 +81,8 @@ def test_strict_pieces_get_no_vegetables():
     assert rules.plants_showing(item("steak with carrots", plants=["carrots"]))
     assert not rules.plants_showing(item("seared steak with salt and pepper"))
     assert rules.kind_of("carrots and potato on the plate") == "wrong spot"
+
+
+def test_a_meat_bar_is_not_for_pescodial():
+    e = {"v": 2, "shows": "A carnivore protein bar and a cup of coffee on a table", "foods": ["carnivore protein bar"]}
+    assert "pd" not in rules.sites(e)
