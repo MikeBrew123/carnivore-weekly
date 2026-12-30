@@ -139,6 +139,23 @@ def frame(f, out, size):
     return False
 
 
+def sha_of(f):
+    h = hashlib.sha1()
+    with open(f, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()[:16]
+
+
+def replaced(e, size, sha):
+    """Is this a different file from the one described? Same name and even same size do not prove it is not."""
+    return e.get("stamp") != size or bool(e.get("sha")) and e["sha"] != sha
+
+
+def drop_thumb(key):
+    (THUMBS / (hashlib.md5(key.encode()).hexdigest()[:16] + ".jpg")).unlink(missing_ok=True)
+
+
 def thumb(key, f):
     THUMBS.mkdir(parents=True, exist_ok=True)
     out = THUMBS / (hashlib.md5(key.encode()).hexdigest()[:16] + ".jpg")
@@ -351,8 +368,16 @@ def update(limit=None, minutes=MINUTES):
     for key, kind, site, f, shown in rows:
         e = old.get(key)
         # a picture replaced under the same name gets looked at again
-        stamp = f"{f.stat().st_size}"
-        fresh = e is None or e.get("stamp") != stamp
+        stamp, sha = f"{f.stat().st_size}", sha_of(f)
+        fresh = e is None or replaced(e, stamp, sha)
+        # A small picture left from an earlier file of the same name must never stand in for this one. Entries from
+        # before we kept the file's fingerprint cannot prove theirs is current, so it is made again.
+        if fresh or "sha" not in e:
+            drop_thumb(key)
+            if e:
+                e.pop("hash", None)
+                if not thumb(key, f):
+                    print(f"no small picture for {key}", flush=True)
         mine = [r for r in rejected if rules.same_item({"kind": kind, "site": site, "path": shown}, r)]
         # a rejection means the description is checked first, with what the checker saw as a lead
         recheck = not fresh and len(mine) > e.get("rechecked", 0)
@@ -362,14 +387,12 @@ def update(limit=None, minutes=MINUTES):
                 if e:
                     media.append(e)
                 continue
-            if fresh and e:
-                (THUMBS / (hashlib.md5(key.encode()).hexdigest()[:16] + ".jpg")).unlink(missing_ok=True)
             pic = thumb(key, f)
             try:
                 if pic is None:
                     raise RuntimeError("no picture could be made from it")
                 if fresh:
-                    e = {"key": key, "kind": kind, "site": site, "path": shown, "stamp": stamp,
+                    e = {"key": key, "kind": kind, "site": site, "path": shown, "stamp": stamp, "sha": sha,
                          "thumb": pic.name, "logged": date.today().isoformat()}
                 describe(e, key, site, f, " / ".join(r["shows"] or r["why"] for r in mine))
                 e["rechecked"] = len(mine)
@@ -379,6 +402,7 @@ def update(limit=None, minutes=MINUTES):
                 failed += 1
                 if fresh:
                     continue
+        e["sha"] = sha
         if "hash" not in e and f.suffix != ".mp4" and (pic := thumb(key, f)):
             e["hash"] = fingerprint(pic)
         e["used"] = where_used(kind, site, shown, posts, licences, pages)
