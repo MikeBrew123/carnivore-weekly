@@ -1058,6 +1058,18 @@ export default function CalculatorApp({
 
                   printWindow.document.write(htmlWithButton)
                   printWindow.document.close()
+
+                  // Note the first "Save as PDF" press for our own reporting. No health data.
+                  printWindow.document.querySelectorAll('.save-pdf-button').forEach((button) => {
+                    button.addEventListener('click', () => {
+                      fetch('https://carnivore-report-api-production.iambrew.workers.dev/api/v1/calculator/report-pdf-click', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ session_id: stripeSessionId }),
+                        keepalive: true,
+                      }).catch(() => {})
+                    })
+                  })
                 }
               }}
               style={{
