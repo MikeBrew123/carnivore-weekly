@@ -50,6 +50,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from image_budget import BudgetBlocked, ImageBudget, today_str  # noqa: E402
 from photo_check import CHECK_MODEL, ask_claude, look_at_photo  # noqa: E402
+import media_log  # noqa: E402
 
 BASE_DIR = Path(__file__).parent.parent
 
@@ -190,6 +191,30 @@ def web_file(path, site):
     return root / str(path).lstrip("/")
 
 
+_FACTS = None
+
+
+def library_facts():
+    """What the media library knows (rejected, used too much, which site). Asked once per run."""
+    global _FACTS
+    if _FACTS is None:
+        try:
+            _FACTS = media_log.picker_facts()
+        except Exception as e:  # the library is a help, never a reason to stop publishing
+            print(f"  Media library not reachable: {e}")
+            _FACTS = {}
+    return _FACTS
+
+
+def note_rejection(item, site, slug, why, picture=None):
+    """Keep what the photo check threw away, so it can be learned from and not used again."""
+    try:
+        media_log.reject(item, f"{site} article {slug}", why, "photo check", path=media_log.PHOTO_REJECTS,
+                         size=len(picture) if picture else None)
+    except Exception as e:
+        print(f"  Could not record the rejection: {e}")
+
+
 def rested_photos(posts, site, today, taken=()):
     """Good photos this site may use today, longest-rested first."""
     try:
@@ -215,10 +240,18 @@ def rested_photos(posts, site, today, taken=()):
         name = Path(photo["path"]).name
         dated = re.search(r"roundup-(\d{4}-\d{2}-\d{2})", name)
         used = max(last_used.get(name, ""), dated.group(1) if dated and site == "cw" else "")
-        if name in taken or used > cutoff or not web_file(photo["path"], photo["site"]).exists():
+        file = web_file(photo["path"], photo["site"])
+        if name in taken or used > cutoff or not file.exists():
             continue
-        ready.append((used, photo))
-    return [photo for _, photo in sorted(ready, key=lambda r: (r[0], r[1]["path"]))]
+        row = {"kind": "blog", "site": photo["site"], "path": photo["path"], "stamp": str(file.stat().st_size)}
+        known = library_facts().get((photo["site"], photo["path"]), {})
+        if any(r["kind"] == "always bad" and media_log.rules.same_item(row, r) for r in media_log.rejections()):
+            continue
+        if known.get("bad") or known.get("over") or (known.get("v") == 2 and site not in known.get("sites", [])):
+            continue
+        ready.append((known.get("uses", 0), used, photo))
+    # least used first, then longest rested
+    return [photo for *_, photo in sorted(ready, key=lambda r: (r[0], r[1], r[2]["path"]))]
 
 
 def pick_our_photo(api_key, post, photos, strict=True):
@@ -334,6 +367,7 @@ def make_new_photo(api_key, token, budget, post, site, dest):
             return True
         fault = why
         print(f"  Thrown away: {why}")
+        note_rejection(f"thrown away: {dest.name}", site, post["slug"], why, picture)
     return False
 
 
@@ -361,6 +395,7 @@ def recheck_queue(api_key, budget, posts, site, images_dir, dry_run):
         print(f"  {'keep   ' if good else 'replace'} {own.name}: {why}")
         if not good:
             dropped.add(post["slug"])
+            note_rejection(post["image"], site, post["slug"], why, own.read_bytes())
     return dropped
 
 

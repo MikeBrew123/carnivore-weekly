@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from image_budget import BudgetBlocked, ImageBudget  # noqa: E402
 from photo_check import CHECK_MODEL, look_at_photo  # noqa: E402
+import media_log  # noqa: E402
 
 BASE_DIR = Path(__file__).parent.parent
 SECRETS_FILE = BASE_DIR / "secrets" / "api-keys.json"
@@ -253,6 +254,11 @@ def main():
     good, why = look_at_photo(anthropic_key, picture, "")
     if not good:
         print(f"   Thrown away: {why}", file=sys.stderr)
+        try:
+            media_log.reject(f"thrown away: {dest.name}", "cw homepage roundup", why, "photo check",
+                             path=media_log.PHOTO_REJECTS, size=len(picture))
+        except Exception as e:
+            print(f"   Could not record the rejection: {e}", file=sys.stderr)
         print(FALLBACK_IMAGE)
         return
     dest.write_bytes(picture)
