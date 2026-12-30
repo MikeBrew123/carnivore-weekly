@@ -3,10 +3,11 @@
 
     media_log.py find pork chop        what do we already have? (works from any of our Macs)
     media_log.py update [--limit N]    log anything new (Mini only: a local model looks at it, free)
-    media_log.py page                  rebuild the searchable page on the private share (Mini only)
+    media_log.py page                  rebuild the searchable page (Mini only)
 
 The log lives on the Mini (~/CWYouTube-staging/data/media-log.json): website photos (CW, KD), shop
-pictures, stock clips and stock photos. Runs nightly there (com.cwyt.medialog). Where a photo is used is
+pictures, stock clips and stock photos. Runs nightly there (com.cwyt.medialog).
+The page: https://minibrew.tail4bb545.ts.net:8448/pages/media/ (our own devices only). Where a photo is used is
 worked out from blog_posts.json and licenses.csv each time, never typed in.
 """
 import base64
@@ -27,7 +28,6 @@ if not (REPO / "data" / "blog_posts.json").exists():
 STUDIO = Path.home() / "CWYouTube-staging"
 FULL_LOG = STUDIO / "data" / "media-log.json"
 THUMBS = STUDIO / "data" / "media-thumbs"
-PAGE_DIR_FILE = STUDIO / "data" / "media-page-token"
 MODEL = "gemma4:26b-a4b-it-q4_K_M"
 PICS = {".jpg", ".jpeg", ".png", ".webp"}
 SKIP = re.compile(r"(-(400|480|800|960|1600)w?$)|logo|icon|pixel|favicon|texture|(^|-)og-", re.I)
@@ -263,19 +263,8 @@ def page():
         data.append({"i": e["thumb"], "d": e["shows"], "x": (" ".join([e["shows"], *e["foods"], e["path"]])).lower(),
                      "l": e["look"], "t": e["text"], "h": e["people"], "p": len(e["plants"]), "f": len(e["foods"]),
                      "s": e["site"], "g": f"{names[e['site']]} {e['kind']}".strip(), "u": len(e["used"]), "o": link})
-    token = PAGE_DIR_FILE.read_text().strip()
-    out = STUDIO / "data" / "media-page.html"
-    out.write_text(PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
-    keep = [e["thumb"] for e in load(FULL_LOG)]
-    listing = STUDIO / "data" / "media-page.files"
-    listing.write_text("\n".join(keep))
-    dest = f"/volume2/docker/dropbox/files/{token}"
-    # flat on purpose: the share serves one folder deep, a subfolder is a 404
-    pack = f"tar cf - -C '{THUMBS}' -T '{listing}' | ssh bobloblaw-nas 'mkdir -p {dest} && tar xf - -C {dest}'"
-    for cmd in (pack, f"ssh bobloblaw-nas 'cat > {dest}/index.html' < '{out}'"):
-        r = subprocess.run(["/bin/bash", "-o", "pipefail", "-c", cmd], capture_output=True, text=True, timeout=300)
-        if r.returncode:
-            sys.exit(f"page not updated: {r.stderr[-300:]}")
+    # served straight from the Mini by the review page (review.py), which finds the thumbnails itself
+    (STUDIO / "data" / "media-page.html").write_text(PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     print(f"page updated: {len(data)} items")
 
 
