@@ -130,12 +130,9 @@ export default function Step4HealthProfile({
           Tell us more about you
         </h2>
         <p style={{ color: '#666666' }}>
-          {/* Sarah, 2026-09-09. The line this replaces promised that the finished
-              protocol would be sent to this address. Nothing performs that: the report
-              opens on screen, and the only email of it is the one the reader asks for
-              by pressing the button. */}
+          {/* Since 2026-10-20 report/init emails the finished plan automatically. */}
           We emailed your return link to <strong style={{ color: '#d4a574' }}>{data.email}</strong>.
-          {' '}Nothing else is sent there unless you press Email My Report.
+          {' '}We'll also email your finished plan there.
         </p>
       </div>
 
