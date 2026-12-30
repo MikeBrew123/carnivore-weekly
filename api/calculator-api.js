@@ -2424,12 +2424,59 @@ async function handleEmailReport(request, env) {
 
     const emailResult = await emailResponse.json();
     console.log('[Email Report] Email sent successfully, ID:', emailResult.id);
+    await noteReportButton(env, session_id, report, 'email_pressed_at');
 
     return createSuccessResponse({ message: 'Email sent successfully', email_id: emailResult.id });
   } catch (error) {
     console.error('[Email Report] Error:', error);
     return createErrorResponse('EMAIL_ERROR', error.message, 500);
   }
+}
+
+/**
+ * Internal reporting only: the first time a buyer pressed "Email me" or "Save as PDF",
+ * kept as a timestamp on their own report row. Nothing goes to GA4. A missing value
+ * means "not recorded", never "no". A failure here must never reach the buyer.
+ */
+async function noteReportButton(env, sessionId, report, key) {
+  if (report.report_json?.[key]) return;
+  try {
+    await fetch(`${env.SUPABASE_URL}/rest/v1/calculator_reports?session_id=eq.${encodeURIComponent(sessionId)}`, {
+      method: 'PATCH',
+      headers: {
+        'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+        'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({ report_json: { ...(report.report_json || {}), [key]: new Date().toISOString() } }),
+    });
+  } catch (e) {
+    console.error('[noteReportButton] update failed:', key, e && e.message);
+  }
+}
+
+/**
+ * POST /api/v1/calculator/report-pdf-click  { session_id }
+ * Answers 200 whether or not the report exists, so it says nothing about a session id.
+ */
+async function handleReportPdfClick(request, env) {
+  try {
+    const { session_id } = await parseJsonBody(request);
+    if (/^[0-9a-f-]{36}$/i.test(String(session_id || ''))) {
+      const res = await fetch(`${env.SUPABASE_URL}/rest/v1/calculator_reports?session_id=eq.${session_id}&select=report_json`, {
+        headers: {
+          'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+          'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        },
+      });
+      const [report] = res.ok ? await res.json() : [];
+      if (report) await noteReportButton(env, session_id, report, 'pdf_pressed_at');
+    }
+  } catch (e) {
+    console.error('[report-pdf-click]', e && e.message);
+  }
+  return createSuccessResponse({ ok: true });
 }
 
 /**
@@ -10575,6 +10622,10 @@ export default {
 
     if (path === '/api/v1/calculator/email-report' && method === 'POST') {
       return await handleEmailReport(request, env);
+    }
+
+    if (path === '/api/v1/calculator/report-pdf-click' && method === 'POST') {
+      return sendWithCors(await handleReportPdfClick(request, env));
     }
 
     const contentMatch = path.match(/^\/api\/v1\/calculator\/report\/([a-f0-9]{64})\/content$/i);
