@@ -48,9 +48,9 @@ PICS = {".jpg", ".jpeg", ".png", ".webp"}
 SKIP = re.compile(r"(-(400|480|800|960|1600)w?$)|logo|icon|pixel|favicon|texture|(^|-)og-", re.I)
 STOP = set("the and for with your you what how why when that this from are not carnivore diet keto week day "
            "after most does can its into than have about just more people".split())
-ASK = ("This {what} belongs to {who}. Brown crumbles are cooked ground beef, never granola, cereal or chocolate, and a "
-       "small round browned piece is a steak or a patty, never a pastry. Look hard before naming a meat: salmon or fish "
-       "cakes look like beef patties, and a tied raw roast is meat, not a knife on a board. {hint}Describe it for a "
+ASK = ("This {what} belongs to {who}. Name only foods you can actually see, and never assume a meat is there because "
+       "of the website. Small irregular brown crumbles that are clearly meat are cooked ground beef. Salmon can look like "
+       "beef, so look hard. {hint}Describe it for a "
        "searchable library. JSON with keys: shows (max 18 words, the exact foods and setting{motion}), foods (list), "
        "non_carnivore_food (list of vegetables, fruit, bread, pasta or potatoes on show; leave out salt, herbs, coffee, "
        "water and house plants; may be empty), high_carb_food (list of bread, pasta, rice, potatoes, sweets, sugary "
