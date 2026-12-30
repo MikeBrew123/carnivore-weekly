@@ -14,6 +14,13 @@ _PLANT = (r"vegetables?|veggies|salad|greens|lettuce|tomato(?:es)?|onions?|brocc
           r"cucumbers?|zucchini|cauliflower|mushrooms?|bell peppers?|chil(?:i|li)(?:es)?|peppers|cabbage|kale|sprouts?|"
           r"peas|olives?(?! oil)|fruit|lemons?|limes?|berr(?:y|ies)|strawberr(?:y|ies)|blueberr(?:y|ies)|"
           r"raspberr(?:y|ies)|nuts?|almonds?|walnuts?|pecans?|peanuts?|seeds|chocolate|coconut|guacamole|pumpkin|squash")
+# Brew 2026-12-30: vegetables beside the meat are fine on general CW topics ("people are use to seeing images of
+# Veg"), and wrong only when the piece is about strict carnivore. So these never cost a picture its CW tag.
+_VEG = (r"vegetables?|veggies|salad|greens|lettuce|tomato(?:es)?|onions?|broccoli|asparagus|spinach|carrots?|avocados?|"
+        r"cucumbers?|zucchini|cauliflower|mushrooms?|potato(?:es)?|fries|bell peppers?|chil(?:i|li)(?:es)?|peppers|"
+        r"cabbage|kale|sprouts?|peas|olives?|pumpkin|squash|green beans?|parsley|garlic|rosemary|thyme|herbs?")
+_STRICT = (r"strict carnivore|zero[- ]carb|lion diet|plant[- ]free|no plants|meat only|only meat|elimination|"
+           r"what not to eat|foods? to (?:avoid|skip|cut|drop)")
 _MEAT = (r"meats?|beef|steaks?|ribeye|sirloin|brisket|ribs?|roast(?: beef)?|chuck|pork|bacon|ham|sausages?|chicken|"
          r"turkey|duck|poultry|lamb|mutton|veal|venison|bison|patt(?:y|ies)|burgers?|meatballs?|jerky|salami|"
          r"pepperoni|prosciutto|deli|liver|kidneys?|organ|wings?|drumsticks?|thighs?|broth|stew|soup|mince")
@@ -31,7 +38,10 @@ def sites(e):
         return []
     text = _HARMLESS.sub(" ", " ".join([e.get("shows", ""), *e.get("foods", [])]).lower())
     carbs = bool(e.get("carbs")) or _has(_CARB, text)
-    cw = not carbs and not e.get("plants") and not _has(_PLANT, text)
+    # CW: vegetables may show; bread, grains, sweets and fruit still may not
+    other = [str(x).lower() for x in [*e.get("plants", []), *e.get("carbs", [])] if not _has(_VEG, str(x).lower())]
+    rest = re.sub(rf"\b(?:{_VEG})\b", " ", text)
+    cw = not other and not _has(_CARB, rest) and not _has(_PLANT, rest)
     kd = not carbs
     # PescoDial: no meat or poultry at all; fish, eggs and dairy are fine
     fishy = _HARMLESS.sub(" ", re.sub(r"\b(?:fish|salmon|tuna|cod|crab|shrimp|seafood)\s+(?:steaks?|patt(?:y|ies)|burgers?|"
@@ -45,6 +55,17 @@ def sites(e):
     if e.get("text") and e.get("kind") in ("site", "shop", "ad artwork", "Facebook picture"):
         ok = [s for s in ok if s == e.get("site")]
     return ok
+
+
+def plants_showing(e):
+    """What a strict carnivore piece must not show: listed by the model, or named in the description."""
+    text = _HARMLESS.sub(" ", " ".join([e.get("shows", ""), *e.get("foods", [])]).lower())
+    return bool(e.get("plants")) or bool(e.get("carbs")) or _has(_PLANT, text) or _has(_CARB, text)
+
+
+def strict_topic(text):
+    """Is this piece about strict carnivore, where no vegetable may show?"""
+    return _has(_STRICT, str(text).lower())
 
 
 def protected(e):
@@ -101,7 +122,7 @@ THEMES = [
     ("Wrong person for our viewer", r"young|slim|fitness body|45|smil|laugh",
      "People shown are 45 to 70, and nobody smiles over a symptom or doctor line.", "cw-short-produce skill, step 3"),
     ("Food that is off the diet", r"vegetable|salad|potato|bread|fruit|lemon|lime|not carnivore",
-     "Check the background for plants and bread.", "cw-short-produce skill, step 3 and generate_post_images.py scene rules"),
+     "Bread never; no vegetables when the piece is about strict carnivore.", "cw-short-produce skill, step 3 and generate_post_images.py scene rules"),
     ("Garbled writing or numbers", r"garbled|gibberish|nonsense|mirrored|unreadable|flipped",
      "No scales, dials, calendars or labels in a shot.", "cw-short-produce skill and generate_post_images.py scene rules"),
     ("Looks AI made or fake", r"ai[- ]?(made|looking|generated)|fake|plastic|extra fingers",

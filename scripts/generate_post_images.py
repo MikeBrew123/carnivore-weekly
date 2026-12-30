@@ -298,6 +298,10 @@ def use_our_photo(photo, site):
 def try_our_photos(api_key, budget, post, posts, site, today, taken, strict=True):
     """Image path from our own photos, or None. BudgetBlocked if the ledger fails."""
     photos = rested_photos(posts, site, today, taken)
+    if media_log.rules.strict_topic(f"{post.get('title', '')} {post.get('excerpt', '')}"):
+        # a strict carnivore piece gets no vegetables, whatever we are otherwise allowed to show
+        photos = [p for p in photos
+                  if not media_log.rules.plants_showing(library_facts().get((p["site"], p["path"]), p))]
     if not photos:
         return None
     ok, why = budget.check(CHECK_MODEL)

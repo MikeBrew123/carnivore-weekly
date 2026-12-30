@@ -19,7 +19,9 @@ def test_site_tags():
     assert rules.sites(item("fish patty in a pan")) == ["cw", "kd", "pd"]
     assert rules.sites(item("fried eggs and bacon", meat=["bacon"])) == ["cw", "kd"]
     assert rules.sites(item("seared ribeye steak")) == ["cw", "kd"]
-    assert rules.sites(item("salmon steak with asparagus", plants=["asparagus"])) == ["kd", "pd"]
+    assert rules.sites(item("salmon steak with asparagus", plants=["asparagus"])) == ["cw", "kd", "pd"]
+    assert rules.sites(item("patty with potatoes and carrots", plants=["potatoes", "carrots"], carbs=["potatoes"],
+                            meat=["beef patty"])) == ["cw"]
     assert rules.sites(item("eggs on toast", carbs=["toast"])) == ["pd"]
     assert rules.sites(item("steak, salt and pepper, no vegetables")) == ["cw", "kd"]
     assert rules.sites(item("seared ribeye", v=1)) == []
@@ -72,3 +74,10 @@ def test_replaced_picture_gets_a_new_small_picture():
     assert not media_log.replaced(e, "100", "aaa")
     assert media_log.replaced(e, "100", "bbb") and media_log.replaced(e, "101", "aaa")
     assert not media_log.replaced({"stamp": "100"}, "100", "bbb")
+
+
+def test_strict_pieces_get_no_vegetables():
+    assert rules.strict_topic("The Lion Diet, week one") and not rules.strict_topic("Grass fed or grocery store beef")
+    assert rules.plants_showing(item("steak with carrots", plants=["carrots"]))
+    assert not rules.plants_showing(item("seared steak with salt and pepper"))
+    assert rules.kind_of("carrots and potato on the plate") == "wrong spot"
