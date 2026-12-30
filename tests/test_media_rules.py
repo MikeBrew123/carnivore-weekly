@@ -64,3 +64,11 @@ def test_rejections_counts_and_cleanup(tmp_path, monkeypatch):
     old = {"kind": "blog", "site": "cw", "path": "/images/blog/a.jpg", "stamp": "5"}
     row = {"item": "/images/blog/a.jpg", "for": "cw article a", "size": 9}
     assert not rules.same_item(old, row) and rules.same_item(dict(old, stamp="9"), row)
+
+
+def test_replaced_picture_gets_a_new_small_picture():
+    # 2026-12-30: a thumbnail of raw supermarket beef stayed on a file since replaced by a cooked patty
+    e = {"stamp": "100", "sha": "aaa"}
+    assert not media_log.replaced(e, "100", "aaa")
+    assert media_log.replaced(e, "100", "bbb") and media_log.replaced(e, "101", "aaa")
+    assert not media_log.replaced({"stamp": "100"}, "100", "bbb")
