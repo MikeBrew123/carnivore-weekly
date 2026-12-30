@@ -86,3 +86,8 @@ def test_strict_pieces_get_no_vegetables():
 def test_a_meat_bar_is_not_for_pescodial():
     e = {"v": 2, "shows": "A carnivore protein bar and a cup of coffee on a table", "foods": ["carnivore protein bar"]}
     assert "pd" not in rules.sites(e)
+
+
+def test_dairy_listed_as_a_plant_keeps_the_carnivore_tag():
+    e = {"v": 2, "shows": "Raw eggs in a bowl with cheese on a table", "foods": ["eggs", "cheese"], "plants": ["cheese"]}
+    assert "cw" in rules.sites(e)

@@ -40,6 +40,8 @@ def sites(e):
     carbs = bool(e.get("carbs")) or _has(_CARB, text)
     # CW: vegetables may show; bread, grains, sweets and fruit still may not
     other = [str(x).lower() for x in [*e.get("plants", []), *e.get("carbs", [])] if not _has(_VEG, str(x).lower())]
+    # the model sometimes lists cheese or eggs as not carnivore: they are animal foods
+    other = [x for x in other if not re.fullmatch(r"(?:\w+ )?(?:cheese|eggs?|butter|cream|salt|water|coffee)", x)]
     rest = re.sub(rf"\b(?:{_VEG})\b", " ", text)
     cw = not other and not _has(_CARB, rest) and not _has(_PLANT, rest)
     kd = not carbs
