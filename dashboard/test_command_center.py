@@ -19,7 +19,7 @@ a rule that was violated by the previous version of the page:
 import os
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import command_center_exec as X  # noqa: E402
@@ -1072,6 +1072,22 @@ class RecoveryAttribution(unittest.TestCase):
                            stripe_recovery={'charges': 0, 'gross': 0})
         self.assertEqual(f['recovery']['landings'], 0)
         self.assertEqual(f['purchase_crosscheck']['stripe_charges'], 3)
+
+class PescoDialInComparisons(unittest.TestCase):
+    """Brew 2026-12-30: PD sits beside CW and KD wherever they are compared."""
+
+    def test_week_on_week_includes_pd_with_counts(self):
+        day = lambda i, n: {'date': (date(2026, 12, 16) + timedelta(days=i)).isoformat(),
+                            'sessions': n, 'users': n}
+        d = {'traffic': {'pd': {'daily': [day(i, 1 if i < 7 else 3) for i in range(14)]}}}
+        row = next(c for c in X.build_changes(d, date(2026, 12, 30))['wow']
+                   if c['label'].startswith('PD'))
+        self.assertEqual((row['prev'], row['cur'], row['pct']), (7, 21, None))
+
+    def test_small_list_inside_a_drip_gap_is_not_a_stall(self):
+        d = {'funnels': {'drip_pd': {'active': 2, 'stalled_days': 6.7, 'stall_limit_days': 8}}}
+        self.assertEqual(X.build_needs_attention(d, {}, date(2026, 12, 30)), [])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

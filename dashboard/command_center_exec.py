@@ -498,7 +498,7 @@ def build_changes(d, today):
     y = d.get('yesterday') or {}
     ry = (d.get('revenue') or {}).get('yesterday') or {}
 
-    for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
+    for site, lbl in (('cw', 'CW'), ('kd', 'KD'), ('pd', 'PD')):
         ct = clean_traffic((d.get('traffic') or {}).get(site), today_iso)
         if ct:
             if ct['dod']:
@@ -542,7 +542,8 @@ def build_changes(d, today):
     for key, lbl in (('calc_sessions_cw', 'CW calculator starts'),
                      ('calc_sessions_kd', 'KD calculator starts'),
                      ('newsletter_signups_cw', 'CW newsletter signups'),
-                     ('newsletter_signups_kd', 'KD newsletter signups')):
+                     ('newsletter_signups_kd', 'KD newsletter signups'),
+                     ('newsletter_signups_pd', 'PD newsletter signups')):
         if key in y:
             levels.append({'label': lbl, 'value': y[key]})
     return {'dod': [x for x in dod if x], 'wow': [x for x in wow if x],
@@ -560,7 +561,7 @@ def build_dont_overreact(d, changes, funnel, today_iso, limit=3):
     inline warning in the What Changed cards.
     """
     structural, thin = [], []
-    for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
+    for site, lbl in (('cw', 'CW'), ('kd', 'KD'), ('pd', 'PD')):
         ct = clean_traffic((d.get('traffic') or {}).get(site), today_iso)
         if not ct:
             continue
@@ -611,7 +612,7 @@ def build_needs_attention(d, changes, today):
                 'Its numbers below are missing, not zero.')
 
     q = d.get('queues') or {}
-    for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
+    for site, lbl in (('cw', 'CW'), ('kd', 'KD'), ('pd', 'PD')):
         s = q.get(site) or {}
         runway = s.get('runway_days')
         if s.get('ready') == 0:
@@ -620,7 +621,7 @@ def build_needs_attention(d, changes, today):
             add('amber', f'{lbl} blog queue holds {s["ready"]} post(s), about {runway} publishing '
                          f'day(s) left at the current cadence.')
 
-    for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
+    for site, lbl in (('cw', 'CW'), ('kd', 'KD'), ('pd', 'PD')):
         eng = (d.get('email_engagement') or {}).get(site) or {}
         att = eng.get('attempts', 0)
         # Brew 2026-12-11: one reader bouncing every email is dropped, not
@@ -651,9 +652,9 @@ def build_needs_attention(d, changes, today):
         if (eng.get('delivery_rate_pct') or 100) < 95:
             add('amber', f'{lbl} delivery rate is {eng["delivery_rate_pct"]}% of {att} attempts.')
 
-    for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
+    for site, lbl in (('cw', 'CW'), ('kd', 'KD'), ('pd', 'PD')):
         drip = (d.get('funnels') or {}).get(f'drip_{site}') or {}
-        if drip.get('active', 0) > 0 and drip.get('stalled_days') is not None and drip['stalled_days'] > 2:
+        if drip.get('active', 0) > 0 and drip.get('stalled_days') is not None and drip['stalled_days'] > drip.get('stall_limit_days', 2):
             why = drip.get('blocked_reason')
             add('red', f'{lbl} drip has {drip["active"]} active subscribers and no send in '
                        f'{drip["stalled_days"]:.1f} days. '
@@ -1169,9 +1170,12 @@ def build_executive(d, changes, funnel, revenue, attention, today_iso):
                      f'auto-suppressed{"; two or more is a real problem" if n_c > 1 else ""}.')
         brief.append(line)
 
-    if kd:
-        brief.append(f'KD remains small: {kd["clean_7d"]} cleaned-trend sessions this week '
-                     f'({kd["clean_prev_7d"]} last week).')
+    small = [f'{lbl} {s["clean_7d"]} ({s["clean_prev_7d"]} last week)'
+             for lbl, s in (('KD', kd), ('PD', clean_traffic(
+                 (d.get('traffic') or {}).get('pd'), today_iso))) if s]
+    if small:
+        brief.append('Cleaned-trend sessions this week on the small sites: '
+                     + ', '.join(small) + '.')
 
     if not attention:
         actions.append('Nothing needs intervention today.')
@@ -1291,7 +1295,7 @@ def build_voice(calc_rows, survey_rows, view_rows, questions, options, today):
     qmap = {q['id']: q for q in questions or []}
     omap = {o['id']: o for o in options or []}
     out = {}
-    for site in ('cw', 'kd'):
+    for site in ('cw', 'kd', 'pd'):
         calc = [dict(r, _d=_d(r.get('created_at')), age_band=_age_band(r.get('age')))
                 for r in calc_rows or [] if r.get('site') == site]
         surv = [dict(r, _d=_d(r.get('submitted_at'))) for r in survey_rows or []
@@ -1329,6 +1333,10 @@ def build_voice(calc_rows, survey_rows, view_rows, questions, options, today):
                 delta('Check-in respondents', respondents(s0), respondents(s1)),
                 delta('Check-in page views', len(v0), len(v1)),
             ]
+
+        if site == 'pd':  # no stored calculator answers: never show them as zero
+            trends = {k: [t for t in v if t and t['label'].startswith('Check-in')]
+                      for k, v in trends.items()}
 
         c30, s30, _ = period(30, 0)
         c60, s60, _ = period(30, 30)
