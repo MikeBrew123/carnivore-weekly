@@ -10,7 +10,10 @@ age group and mood where a person shows. A full pass is about 2.5 hours; nightly
 newly rejected items, plus anything still on the old description (90 minutes a night at most).
 
 ## Site tags
-CW: no plants or bread-type food on show. KetoDial: low carb (its own recipe pictures count). PescoDial: no meat
+CW: vegetables beside the meat are fine (Brew, 2026-12-30); bread, grains, sweets and fruit are not. A piece
+about strict carnivore (zero carb, lion diet, plant-free, what not to eat) gets no plants at all: `find --strict`,
+and `generate_post_images.py` does this from the title. Vegetables alone never make a picture "always bad" or put
+it on the replace list. KetoDial: low carb (its own recipe pictures count). PescoDial: no meat
 or poultry. Artwork with writing on it stays with its own site. Unsure means no tag. Tags come from the description
 by plain rules, so changing a rule needs no new look.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The one log of every picture and clip we own. LOOK HERE BEFORE MAKING A NEW ONE.
 
-    media_log.py find pork chop [--site cw|kd|pd] [--all]   what do we already have? (from any of our Macs)
+    media_log.py find pork chop [--site cw|kd|pd] [--strict] [--all]   what do we already have? (from any of our Macs)
     media_log.py check <pexels link, number or file>         is it blocked? ask before downloading or remaking
     media_log.py reject <item> --for WHERE --why REASON      put a picture rejection on record
     media_log.py cleanup [--hold]      what the rules would delete or replace (--hold: only with Brew's yes)
@@ -435,7 +435,8 @@ def picker_facts():
         except ValueError:
             return {}
     else:
-        rows = [{k: e.get(k) for k in ("site", "path", "v", "bad", "over", "uses", "sites", "stamp")} for e in load(FULL_LOG)]
+        rows = [{k: e.get(k) for k in ("site", "path", "v", "bad", "over", "uses", "sites", "stamp", "plants", "carbs", "foods", "shows")}
+                for e in load(FULL_LOG)]
     return {(e["site"], e["path"]): e for e in rows}
 
 
@@ -483,11 +484,12 @@ def cleanup(hold):
                 print("held:", e["path"])
 
 
-def find(terms, site="", everything_=False):
+def find(terms, site="", everything_=False, strict=False):
     if not FULL_LOG.exists():
         r = subprocess.run(["ssh", "-o", "ConnectTimeout=8", "mini", "python3", "Developer/carnivore-weekly/scripts/media_log.py",
                             "find", *[re.sub(r"[^A-Za-z0-9-]", "", t) for t in terms], *(["--site", site] if site else []),
-                            *(["--all"] if everything_ else [])], text=True, capture_output=True)
+                            *(["--all"] if everything_ else []), *(["--strict"] if strict else [])],
+                           text=True, capture_output=True)
         if r.returncode == 0:
             print(r.stdout, end="")
             return
@@ -495,7 +497,7 @@ def find(terms, site="", everything_=False):
     want = words(" ".join(terms))
     hits, hidden = [], 0
     for e in load(FULL_LOG):
-        if site and site not in e.get("sites", []):
+        if site and site not in e.get("sites", []) or strict and rules.plants_showing(e):
             continue
         n = len(want & (words(e["shows"]) | words(" ".join(e["foods"])) | words(re.sub(r"[-_/.]", " ", e["path"]))))
         if n and not everything_ and (e.get("bad") or e.get("over")):
@@ -580,11 +582,11 @@ def main():
     a = sys.argv[1:]
     cmd = a.pop(0) if a else ""
     if cmd == "find":
-        site, everything_ = opt(a, "--site", ""), "--all" in a
-        a = [t for t in a if t != "--all"]
+        site, everything_, strict = opt(a, "--site", ""), "--all" in a, "--strict" in a
+        a = [t for t in a if t not in ("--all", "--strict")]
         if not a or site not in ("", "cw", "kd", "pd"):
             sys.exit(__doc__)
-        find(a, site, everything_)
+        find(a, site, everything_, strict)
     elif cmd == "check" and len(a) == 1:
         if not FULL_LOG.exists():
             sys.exit(subprocess.run(["ssh", "-o", "ConnectTimeout=8", "mini", "python3",
