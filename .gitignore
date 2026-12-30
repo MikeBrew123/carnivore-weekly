@@ -70,6 +70,7 @@ data/*.csv
 !data/wiki-keywords.json
 !data/newsletter_content.json
 !data/newsletter_affiliates.json
+!data/newsletter_pinned.json
 !data/scoreboard.json
 # Persistent creator roster for the channels page — must be committed or
 # appearance counts reset to zero on every fresh checkout

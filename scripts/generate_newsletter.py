@@ -226,6 +226,7 @@ def generate_newsletter(date_str=None):
     editorial_sections = {
         "subject_line": content.get("subject_line", "This Week in Carnivore"),
         "opening": content.get("opening", ""),
+        "preview_line": content.get("preview_line", ""),
         "try_this_week": content.get("try_this_week", ""),
         "looking_ahead": content.get("looking_ahead", ""),
     }
