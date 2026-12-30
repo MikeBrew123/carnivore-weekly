@@ -1,0 +1,40 @@
+{
+  "subject": "8 easy fish dinners for tired weeknights",
+  "title": "PescoDial weekly guide",
+  "preheader": "Plus a crunchy blackened catfish dinner, and a $10 tool that ends fish guessing.",
+  "date": "December 6, 2026",
+  "intro": {
+    "h1": "Eight fish dinners for the nights you're too tired to cook",
+    "greeting": "Hi there,",
+    "paragraphs": [
+      "Happy Sunday. This week we're talking about dinner.",
+      "You know the moment. It's 5 o'clock, you're tired, and there's a bag of frozen cod in the freezer and no plan. I cook for one most nights now, and the dinners that actually get made on a Tuesday have five ingredients and one pan.",
+      "Below are the key facts from our dinner guide, a quick catfish recipe, and a kitchen tool that takes the worry out of cooking fish."
+    ],
+    "signoff": "Sarah"
+  },
+  "question": {
+    "question": "How do I get a pescatarian dinner on the table on a busy weeknight?",
+    "answer": "Think in a pattern, not in recipes. Every dinner in the guide has three parts. First, a palm-sized piece of fish or shellfish. The American Heart Association counts a serving as 3 ounces cooked, or about three quarters of a cup of flaked fish, and recommends 2 servings of fish a week, especially fatty fish. Second, a vegetable that cooks in the same time, like green beans, broccoli, zucchini, spinach or cherry tomatoes. Third, flavor from acid and herbs instead of salt. Think lemon, garlic, dill, paprika and black pepper. Fish is done at 145 F in the thickest part, or when the flesh is no longer see-through and flakes easily with a fork. Shrimp and scallops are done when they turn pearly and opaque. Every fish in the guide is on the FDA and EPA Best Choices list, the lowest-mercury group. The eight dinners are sheet-pan salmon with green beans, cod baked in tomatoes and garlic, shrimp and broccoli stir-fry, pan-seared trout with potatoes, fish tacos with pollock or tilapia, seared scallops with garlic spinach, blackened catfish with slaw, and lemon-dill haddock in foil. The fish alone gives about 16 to 22 grams of protein per 3 ounces cooked. Shrimp is about 20 grams, salmon and cod about 19, and scallops about 17. The guide doesn't tell you how much protein you need, because that depends on you. The PescoDial calculator gives you a starting point from your age, height and weight. Now, the salt. Most plain fish is low in sodium. A 3-ounce piece of cooked Atlantic salmon has about 50 mg. Scallops are higher, about 570 mg per 3 ounces, so they need no added salt. The sauce is where dinner quietly turns salty. One tablespoon of regular soy sauce has about 880 mg. A tablespoon of bottled teriyaki sauce has about 690 mg. Two teaspoons of dry taco seasoning mix has about 410 mg. The Dietary Guidelines advise less than 2,300 mg for the whole day. So the guide's recipes use reduced-sodium soy sauce, measured and not poured, and spice blends you mix at home with no salt. Frozen fish is fine, and on a weeknight it's often better, because it waits for you. Thaw it overnight in the fridge, or sealed in a bag in cold water if you're in a hurry. Read the bag, too. Some frozen shrimp is treated to hold moisture. Cooked shrimp with those additives has about 800 mg of sodium per 3 ounces, against about 95 mg for plain cooked shrimp. Compare the sodium line on two brands. Most nights, skip the breaded kind. Cook double and lunch is done. Leftovers keep in the fridge for 3 to 4 days. A few medicine notes. If you take blood-pressure medicine, the salt in sauces and seasoning blends is the part to ask about. If you take a blood thinner such as warfarin, spinach and other leafy greens carry vitamin K, and the amount you eat each day matters. If you take diabetes medicine, changing the rice, potatoes or tortillas on your plate can change how your blood sugar runs. If you take a statin, the same applies. Ask your doctor or pharmacist before you change anything. Talk with your doctor first if you have high blood pressure, kidney or heart problems, diabetes, are pregnant, or take medicine. Fish and shellfish like shrimp are both on the FDA's list of major food allergens, as two separate allergens. If you're allergic to either, skip those dinners. Get care if you have hives, itching, a tingling mouth, stomach cramps or vomiting soon after eating seafood, even if it passes. Swelling of the lips, tongue or throat, trouble breathing, or feeling faint after eating seafood is an emergency, so call 911 or your local emergency number. The bottom line is simple. Fish, a vegetable that cooks alongside it, and lemon instead of salt. Pick three dinners, keep frozen fish on hand, and cook double.",
+    "link": "https://www.pescodial.com/guides/pescatarian-dinner-ideas/",
+    "link_label": "Read the full dinner guide"
+  },
+  "recipe": {
+    "title": "Blackened catfish with crunchy slaw",
+    "meta": "20 minutes · Serves 2",
+    "method": "In a small bowl, mix 1 teaspoon of paprika, 1/2 teaspoon each of garlic powder, onion powder and dried thyme, a few grinds of black pepper and a small pinch of cayenne. There's no salt in this blend. Pat 2 catfish fillets dry and rub the spice mix over both sides. In a large bowl, toss 3 cups of shredded cabbage with 1 tablespoon of vinegar and 1 teaspoon of olive oil. Set the slaw aside. Heat 1 tablespoon of olive oil in a skillet over medium-high heat. Add the fillets and cook about 4 minutes on each side, until the outside is dark and the fish flakes with a fork. It's done at 145 F in the thickest part. Serve the catfish on top of the slaw with lemon wedges. Taste before you reach for salt. The spice and the lemon usually do the job. If you cook two extra fillets, the leftovers make a good brown rice bowl for lunch."
+  },
+  "tip": {
+    "title": "Buy an instant-read thermometer",
+    "text": "A cheap instant-read thermometer takes the guessing out of fish. Slide it into the thickest part of the fillet. Fish is done at 145 F. No more cutting into a fillet to check, and no more dry, overcooked dinners. It's also handy for leftovers and chicken-free weeknights alike, and it lives happily in a kitchen drawer."
+  },
+  "calculator": {
+    "heading": "See how a fish dinner fits your day",
+    "text": "The free PescoDial calculator gives you daily calorie and protein targets from your age, height and weight, so you can match a 3-ounce serving of fish to your own numbers. If you'd like the planning done for you, there's also a 7-day plan built from your answers, $29 USD, one time. No pressure either way.",
+    "button": "See my numbers"
+  },
+  "reply": {
+    "lead": "Hit reply and tell me:",
+    "question": "What's your go-to fish dinner when you're too tired to think?"
+  }
+}

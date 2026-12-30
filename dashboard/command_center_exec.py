@@ -216,6 +216,13 @@ FUNNEL_SPEC = [
 # shown as 'partial' and kept out of the rates and the biggest-leak call.
 INSTRUMENTED_SINCE = {'calculator_step1_engaged': date(2026, 10, 2)}
 
+# Events that stopped firing. Phase 1 (2026-12-11) removed the $29 payment window:
+# the buttons go straight to Stripe, so calculator_payment_modal_opened ends on the
+# ship date. A window that straddles the date is 'partial' (kept out of the rates and
+# the biggest-leak call); once the window starts after it, the stage is dropped.
+# Set to the date the Phase 1 PR merges.
+RETIRED_ON = {'calculator_payment_modal_opened': date(2026, 12, 19)}
+
 # CTA paths into the payment modal. They are shown as CONTRIBUTORS, never as a
 # sequential stage: a session can reach the modal through any of them, so they
 # overlap, and summing them would double-count. The 2026-09-13 run made this
@@ -326,7 +333,20 @@ def build_funnel(events, window_days=28, stripe_purchases=None, recovery=None,
     by = events.get('by_event', {})
     window_start = (today or date.today()) - timedelta(days=window_days)
     stages, prev_n, first_n = [], None, None
+    today_d = today or date.today()
     for name, ev, status, note in FUNNEL_SPEC:
+        retired = RETIRED_ON.get(ev)
+        if retired and retired <= today_d:
+            if retired <= window_start:
+                continue
+            rec = by.get(ev) or {}
+            stages.append({'name': name, 'status': 'partial', 'sessions': rec.get('sessions'),
+                           'events': rec.get('events'), 'from_prev_pct': None, 'from_start_pct': None,
+                           'impossible': False, 'repeat_ratio': None,
+                           'note': (f'Retired {retired.isoformat()} (the $29 buttons now go straight '
+                                    f'to Stripe), so this counts only the days before. Dropped from '
+                                    f'the funnel on {(retired + timedelta(days=window_days)).isoformat()}.')})
+            continue
         since = INSTRUMENTED_SINCE.get(ev)
         if since and since > window_start and by.get(ev) is not None:
             rec = by[ev]
@@ -603,6 +623,14 @@ def build_needs_attention(d, changes, today):
     for site, lbl in (('cw', 'CW'), ('kd', 'KD')):
         eng = (d.get('email_engagement') or {}).get(site) or {}
         att = eng.get('attempts', 0)
+        # Brew 2026-12-11: one reader bouncing every email is dropped, not
+        # chased; two or more on the same provider means look at the template.
+        rb = (eng.get('repeat_bouncers') or {}).get('domains') or {}
+        for dom, n in sorted(rb.items()):
+            if n >= 2:
+                add('amber', f'{lbl}: {n} readers at {dom} had every email bounce for 2 weeks '
+                             f'and none arrive.',
+                    'Same provider more than once points at the email template, not the readers.')
         if att < MIN_SAMPLE['email']:
             continue
         if (eng.get('bounce_rate_pct') or 0) >= 5:
@@ -902,6 +930,8 @@ def build_experiments(specs, events, today, min_impressions=100):
 
         den = 0 if not_open else since(spec.get('denominator_event'))
         num = 0 if not_open else since(spec.get('numerator_event'))
+        if den is not None and num is None:
+            num = 0     # box seen, never clicked: GA4 has no rows for an event that never fired
         checkouts = 0 if not_open else since(spec.get('checkout_event') or 'begin_checkout')
         purchases = 0 if not_open else since(spec.get('outcome_event') or 'purchase')
         floor = spec.get('min_sample', min_impressions)

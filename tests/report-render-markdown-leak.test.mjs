@@ -545,7 +545,10 @@ for (const p of PERSONAS) {
     /varies|vary|some people/i.test(outlook), '');
   check('-', 'the canonical outlook promises nothing',
     !PROMISES.some(re => re.test(outlook)), '');
-  check('-', 'the canonical outlook points at the tracker', /Report #12/.test(outlook), '');
+  // The tracker's number moves with the reader's sections, so the helper carries the
+  // placeholder and the report fills it (tests/report-tracker-number.test.mjs pins it).
+  check('-', 'the canonical outlook points at the tracker',
+    /Report #\{\{trackerReportNumber\}\}/.test(outlook), '');
   // Same density rule as Report #11: one paragraph per labelled row.
   check('-', 'the canonical outlook separates its rows into blocks',
     outlook.split('\n\n').filter(Boolean).length >= 4,

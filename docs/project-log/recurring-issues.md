@@ -25,11 +25,12 @@ Attempts:
 If recurs: audit the bento query in generate.py for a missing `site == 'cw'` filter on recently-published posts; the leak likely happens only in the daily_publish→generate path, not the weekly refresh path.
 
 ## ISSUE-055 — New static page fails CI canonical validator (local pre-commit doesn't check canonicals)
-🟢 FIXED — Last: 2026-07-19
+🟡 RECURRING — Last: 2026-12-13
 Pattern: `validate_before_commit.py` passes locally but `deploy.yml` fails on `validate_canonicals.py` — CI requires `<link rel="canonical">` on EVERY public/*.html page, including noindex utility pages. Hit journey-checkin.html on first deploy.
 Attempts:
 - 2026-07-19 — Added self-referencing canonical tag → deploy green
-If recurs: new pages need canonical + meta description + skip-nav from day one; consider adding canonical check to validate_before_commit.py so local matches CI.
+- 2026-12-13 — XR-19 German page at de/blog/ failed "Non-blog page has /blog/ canonical" and blocked main's deploy. classify_page now treats <lang>/blog/*.html as blog; validate_canonicals.py run locally before re-merge.
+If recurs: new pages need canonical + meta description + skip-nav from day one; ADD canonical check to validate_before_commit.py so local matches CI.
 
 ## ISSUE-054 — Writer memory load fails on NULL Supabase columns
 🟢 FIXED — Last: 2026-07-19
@@ -99,7 +100,7 @@ If recurs: confirm `daily_publish.py` still invokes `generate_blog_pages.py`. We
 Pattern: Meta-refresh stubs created to "fix" 404s. GitHub Pages can't do 301s. GSC sees meta-refresh as un-indexable redirect; orphan scan re-adds stubs to sitemap.
 Attempts:
 - 2026-05 — Deleted stubs; patched `generate_blog_pages.py` to skip meta-refresh files in orphan discovery.
-If recurs: someone added a new meta-refresh stub. Don't. Update the source link instead.
+If recurs: expected for removed URLs. CLAUDE.md (2026-09-07) requires a stub for every removed post and overrides the older "don't add stubs" advice. Only act if a stub is in the sitemap.
 
 ---
 
@@ -266,6 +267,7 @@ Prevention: Same validator gate as ISSUE-019.
 Pattern: 10 real 404s found via GSC URL Inspection API on pages with actual search impressions. Root cause: a batch of Feb 2026 posts had their dates changed to 2026-02-08 (from 02-10, 02-12, 02-13, etc.), creating dead URLs Google had already indexed. Two deleted posts (`acne-purge`, `carnivore-didnt-fix-everything-content`) and one no-date slug also 404ing. Initial sitemap-only scan found 0 errors — the 404s only surfaced when scanning pages with Google impressions via search analytics API.
 Attempts:
 - 2026-06-10 — First scan (sitemap URLs only): found 0 actual 404s, misdiagnosed as indexing-only issue. Second scan (search analytics pages with impressions): found 10 real 404s. Created meta-refresh redirects for all 10: 7 date-renamed posts → correct 02-08 URLs, 1 no-date slug → dated version, 2 deleted posts → /blog/. Also created 14 preventive redirects for old slug patterns. Fixed broken `/calculator/` link in 404.html. Updated `redirects.json` with all 27 mappings. Resubmitted sitemap to GSC.
+- 2026-11-02 — GSC Not found showed 12 URLs, four from the 08-24 unpublish (f0e31058) with no stubs. Added 11 stubs (PR #161); insulin-resistance-morning-glucose held to 11-14 for the 11-13 read. Gate 12 now blocks a commit when an unpublished CW post or redirects.json entry has no stub.
 Prevention: Pre-commit validator exempts redirect stubs. `redirects.json` tracks all mappings. **Key lesson:** always scan pages with impressions (search analytics API), not just sitemap URLs — the 404s are URLs Google crawled BEFORE they were renamed/deleted, and those old URLs aren't in the current sitemap.
 
 ---
@@ -306,6 +308,17 @@ Attempts:
 Prevention: Before pushing any submodule changes, verify `.gitmodules` exists and contains the entry: `git config -f .gitmodules --list`. Pre-push hook should check that any mode-160000 index entries have matching `.gitmodules` entries.
 Verification: https://github.com/MikeBrew123/carnivore-weekly/actions/runs/27481584297 (green)
 If recurs: Run `git ls-files --stage | grep 160000` to find all submodule entries, then verify each has a `.gitmodules` mapping.
+
+---
+
+## ISSUE-110 — Daily Publisher red: KD submodule push rejected (parent gitlink behind KD main)
+🟢 FIXED — 2026-11-21
+
+Pattern: a PR merged straight into the KD repo (MikeBrew123/ketodial #13, 2026-11-14) moved its `main` to `fbf492f`, but nobody bumped the parent's `ketodial/public` gitlink (still `3a7b52a`). `daily-publish.yml` checks out the stale gitlink, commits the day's KD posts on top, and `git push origin HEAD:main` is rejected non-fast-forward. Runs failed 11-17 to 11-20; KD posts dated 11-17 and 11-20 sat in "ready" unpublished.
+Attempts:
+- 2026-11-21 — KD weekly content task found it. Bumped the parent gitlink to `fbf492f` (a pure fast-forward). Next scheduled run should publish both held posts.
+Prevention: any PR merged directly in the KD repo needs a matching parent commit bumping `ketodial/public`. Tell: `git ls-tree HEAD ketodial/public` vs `git -C ketodial/public rev-parse origin/main`.
+If recurs: have the workflow fetch `origin/main` in the submodule and rebase its publish commit onto it before pushing.
 
 ---
 
@@ -376,13 +389,16 @@ Attempts:
 If recurs: check run_generator()/run_validator() SITE branches in daily_publish.py. (Commit 0e60030b misnumbers this as ISSUE-031.)
 
 ## ISSUE-033 — GitHub Pages deploy outage (actions path) blocked CW deploys ~2.5h
-🟡 RECURRING — Last: 2026-07-04
+🟡 RECURRING — Last: 2026-12-16 (re-run collision fixed structurally)
 Pattern: All CW deploys 16:44–19:00 UTC failed with "Deployment failed, try again later" (Pages backend; githubstatus stayed green). KD legacy builds recovered ~17:05; actions-path lagged. Today's 3 auto-published posts were 404 until recovery. Self-inflicted complication: rerunning the failed run 5x re-uploaded the artifact each time (upload step lives in the deploy job) → 7 artifacts named github-pages → deploy-pages hard-rejects.
 Attempts:
 - 2026-07-02 — Spaced fresh workflow_dispatch retries (20 min apart) → first retry after backend recovery succeeded; all posts live
 - 2026-07-04 — Single transient "try again later" at 22:08 UTC (githubstatus green). One rerun-failed → artifact count 2 → hard reject, exactly as documented. Fresh workflow_dispatch minutes later → success first try. Playbook holds; even ONE rerun-failed poisons the run.
 - 2026-07-05 03:12 UTC — Transient failure on the "sprint day 4" commit's deploy run. No manual action taken: two commits pushed minutes later (beads sync, weekly ops review) each auto-triggered their own fresh dispatch, both succeeded. Verified only 1 github-pages artifact on the failed run (no contamination) and live site returns 200. Cheapest possible recovery — a new commit arriving shortly after supersedes the failure for free.
 - 2026-07-05 03:38 UTC — Same "try again later" on the ISSUE-037 fix commit's (ae4702d) deploy run; validate passed, deploy step only. No new commit imminent this time, so triggered a manual fresh `gh workflow run deploy.yml --ref main` → both jobs green first try. No rerun-failed used. Playbook still holds.
+- 2026-12-06 21:48 UTC: Daily Blog Publisher deploy job hit "try again later". Self-healed: the publisher's own commit (18205db2) triggered Validate & Deploy 3 min later, green. Today's post and blog index return 200. No action taken.
+- 2026-12-08 22:21 UTC: deploy for #197 failed at deploy-pages with "Found 0 artifacts" (variant of the same transient). One fresh workflow_dispatch, green, stage block live. No rerun-failed used.
+- 2026-12-14 and 2026-12-16: two more runs poisoned by a manual re-run (attempt 2, "Multiple artifacts named github-pages"). Fresh dispatch fixed 12-16. Structural fix: upload and deploy now use artifact name `github-pages-<run_attempt>` in deploy.yml and daily-publish.yml, so a re-run gets its own artifact and can no longer collide.
 If recurs: retry with FRESH dispatch only (NEVER rerun-failed, not even once — one rerun already accumulates artifacts); verify against live post URL, not run status; escalate to GitHub support if >3h. If no new commit is imminent, trigger `gh workflow run deploy.yml` manually rather than waiting.
 
 ## ISSUE-034 — KD blog index wiped to 1 card by JSON-only feed-grid rebuild
@@ -449,7 +465,7 @@ If recurs: stop cleaning up after the fact — add endpoint-level guard (reject 
 Pattern: Sunday 07-05 weekly-update.yml ran `weekly_newsletter.py`, which aborted the send because `send_newsletter.py`'s link validator found broken blog links — but the abort message (stdout, not stderr) didn't match `weekly_newsletter.py`'s log keyword filter, so CI showed only a blank "Error sending cw:" with no reason. Nobody saw why it failed. Newsletter only runs on the Sunday cron leg, so it silently stayed broken until 07-09. Two root causes: (1) `get_recent_cw_posts()` had no `site` filter, so a `site:"kd"` post leaked into the CW candidate pool — same class of bug as [[ISSUE-038]] but in a different script; (2) Claude hallucinated a real post's slug with the wrong date (`07-08` instead of `07-07`), and the slug resolver passed unknown full-date slugs through untouched. (A third "same-day rendering gap" theory logged earlier on 07-09 was a misdiagnosis — `daily_publish.py` does render CW pages daily; the unrendered post was simply the KD leak from cause 1.)
 Attempts:
 - 2026-07-09 — added `p.get("site","cw")=="cw"` filter to `get_recent_cw_posts()`; expanded the CI log keyword filter to surface `ABORT`/`broken`/`404`/`⚠` lines instead of swallowing them; manually corrected the bad slug in `newsletter_content.json`; ran `generate_blog_pages.py --site cw` to render the backlog; re-validated 0 broken links; sent live to 37 active CW subscribers.
-- 2026-07-09 — Brew reported receiving the send 4x. Root cause: 4 rows in `newsletter_subscribers` were Gmail plus-address variants of his own inbox (`iambrew@gmail.com`, `+day4verify`, `+day4verify2`, `+qa-step1`) left over from 07-05 QA testing — same class as [[ISSUE-040]]. Not a duplicate-send bug; each row is a legitimate distinct send target that Gmail collapses to one inbox. Unsubscribed all 4 plus 2 more QA rows (`qa+hermes@carnivoreweekly.com`, `source-test@example.com`, `formtest-july1@example.com`) and 1 in `drip_subscribers`. Real active CW count: 37 → 31.
+- 2026-07-09 — Brew reported receiving the send 4x. Root cause: 4 rows in `newsletter_subscribers` were Gmail plus-address variants of his own inbox (Brew's personal inbox, `+day4verify`, `+day4verify2`, `+qa-step1`) left over from 07-05 QA testing — same class as [[ISSUE-040]]. Not a duplicate-send bug; each row is a legitimate distinct send target that Gmail collapses to one inbox. Unsubscribed all 4 plus 2 more QA rows (`qa+hermes@carnivoreweekly.com`, `source-test@example.com`, `formtest-july1@example.com`) and 1 in `drip_subscribers`. Real active CW count: 37 → 31.
 - 2026-07-09 (Fable audit) — found the 07-09 send also stacked on the drip: the signup worker (`api/calculator-api.js handleSubscribe`) adds CW signups to BOTH `newsletter_subscribers` and `drip_subscribers` immediately, while `send_drip.py` graduation (day 28) assumes newsletter starts then — so 23 of 31 recipients were mid-drip and got a weekly on top of drip emails. Fixed at send time: `send_newsletter.py get_subscribers('cw')` now suppresses anyone with an incomplete, non-unsubscribed drip row (verified live: 31 → 8). Also hardened the slug resolver in `weekly_newsletter.py`: resolves only against published CW posts, retries unknown slugs with the date prefix stripped (auto-corrects the 07-05 hallucination class), and drops unresolvable supporting items with a logged warning instead of letting them 404-abort the send. Verified via monkeypatched content-gen test: wrong-date slug auto-corrected, KD and invented slugs dropped, hero resolved.
 If recurs: the underlying pattern (site-unfiltered reads of blog_posts.json) has now bitten 2 scripts (content_analyzer_optimized.py roundup, weekly_newsletter.py). Next occurrence should get a shared helper (e.g. `get_posts(site, days)` in a common module) instead of a third copy-pasted fix. Separately, per ISSUE-040's unimplemented suggestion: QA testing keeps re-polluting subscriber tables — block junk domains (example.com etc.) and specific reserved QA tags (`+qa-`, `+day\dverify`, `qa+hermes@`) at the signup endpoints. Do NOT block `+` generally — real subscribers legitimately use plus-addressing (Brew does too) and a blanket rule would reject them.
 
@@ -832,7 +848,7 @@ Attempts:
 If recurs: add the command as a case in the test file first, then fix the rule it hits.
 
 ## ISSUE-080 — Apify monthly free credit exhausted, blog-gen loses its trend source
-🟡 OPEN (2026-09-12)
+🟡 RECURRING (last 2026-11-11)
 Pattern: `fetch_reddit_trends.py` printed `HTTP Error 403: Forbidden` for all 4 subreddits and
 wrote 0 posts. Looks exactly like ISSUE-014 (Reddit blocking scrapes) but is not: the 403 comes
 from `api.apify.com`, not reddit.com. Body: `{"type":"platform-feature-disabled","message":
@@ -845,6 +861,23 @@ Attempts:
   Recovered the last good KD pull (2026-09-05, 37 threads) from git `790aa313` and re-ranked
   topics off it instead. 20 of those threads were still inside the 14-day freshness window and
   only 2 had ever been comment-mined, so the batch shipped on real reader signal, not WebSearch.
+- 2026-10-25: recurred in the CW weekly batch. `fetch_reddit_comments.py` 403'd on 5 new threads;
+  `/v2/users/me/limits` shows monthlyUsageUsd 11.98 against maxMonthlyUsageUsd 5. Trend snapshot
+  (2026-10-14) was still inside the 14-day window, so the batch shipped on it plus GSC movers,
+  without comment mining. No plan change (Brew's call).
+- 2026-10-31: recurred in the KD weekly batch, still 11.98 vs 5. Snapshot (newest thread 10-14) now
+  outside the 14-day window, so topics came from WebSearch (fallback, reported) and comment mining was
+  skipped. Resets with the monthly cycle; no plan change.
+- 2026-11-01: recurred in the CW weekly batch, still 11.98 vs 5; cycle ends 2026-11-13. Snapshot 18 days
+  old, 0 fresh threads, so topics came from GSC query movers (fallback, reported) and comment mining was skipped.
+- 2026-11-07: recurred in the KD weekly batch, still 11.99 vs 5. Snapshot 24 days old, so topics came from
+  WebSearch (fallback, reported); sources were not Reddit threads, so comment mining was skipped.
+- 2026-11-11: recurred in the CW weekly batch, still 11.99 vs 5; cycle ends 2026-11-13. Snapshot 28 days
+  old, so topics came from GSC movers (2) plus WebSearch sources dated 11-05 to 11-10 (7); no comment mining.
+- 2026-11-14: cycle reset (0.50 vs 5). KD batch: trends pull worked (24 threads, both sites), but
+  `fetch_reddit_comments.py` returned 0 comments for 2 brand-new threads (1 day old) with exit 0 and
+  quota fine. Not the billing wall. Posts written without comments, no retry (spend). Unexplained: check
+  the comment actor's output on the next run before assuming quota.
 If recurs: check `/v2/users/me/limits` -> `current.monthlyUsageUsd` against `plan.maxMonthlyUsageUsd`
 BEFORE blaming the actor or the token. A 403 with all subreddits failing identically and an instant
 return is a billing wall; a hang is ISSUE-075. Recovery: `git log --diff-filter=AM -- data/reddit-trends-<site>.json`,
@@ -852,7 +885,7 @@ return is a billing wall; a hang is ISSUE-075. Recovery: `git log --diff-filter=
 script fall back to the last pull by itself and label it, instead of writing an empty file.
 
 ## ISSUE-082 — Etsy write hook blocked cat/grep/git on a script it only named
-🟢 FIXED (2026-09-11)
+🟡 RECURRING (2026-11-03)
 Pattern: the hook counted every `*.mjs` mention as a run, so `cat etsy/etsy-guard.mjs`, `git add`,
 `grep -n`, `sed -n`, `wc` on any non-allowlisted etsy script were blocked as writes.
 Attempts:
@@ -862,6 +895,7 @@ Attempts:
   and, with subshells/substitution present, nothing anywhere runs code. git -c/--exec/bisect and
   rg --pre count as runs. Perl failure = every mention counts. HTTP rules 1-7 untouched.
   Tests: 88. Mutation: 7 breakages plus the pre-fix hook each fail named assertions.
+- 2026-11-03: long read-only compound command (grep/sed/ls/git log with quoted vault paths and `| cut`) naming add-calculator-insert-batch.mjs was blocked as a write. Exact trigger not isolated, no test case added yet. Same command split up, using Read for the scripts, passed.
 If recurs: add the command as a case in the test file, then decide read vs write by whether it can run the file.
 
 ## ISSUE-083 — Bead ID grepped from CLI output hit the wrong issue, overwriting a P0
@@ -959,8 +993,116 @@ If recurs: read the "PD publish failed", "PescoDial deploy or guide liveness fai
 **If recurs / rule:** never put a raw `isoformat()` with an offset in a URL; use `Z` or `urllib.parse.quote`. For Etsy on the Mini, read `~/Library/Logs/aihub/etsy-snapshot-daily.log` first.
 
 ## ISSUE-104 — Mini pre-commit hook fails on "Failed to flush bd changes"
-**Status:** 🟡 WORKAROUND (2026-10-13)
+**Status:** 🟡 RECURRING (2026-10-14)
 **Pattern:** The Mini checkout's `.git/hooks/pre-commit` (beads-generated, copied from the laptop) runs `bd sync --flush-only` whenever `bd` is on PATH and `.beads/` exists. The Mini has `bd` in `~/.local/bin` but no `.beads/beads.db`, so the flush fails and blocks every commit. Scheduled runs without `~/.local/bin` on PATH hit the hook's own "bd not found, skip" branch and pass, which is why it only shows up sometimes. Second gap: the secret and PII scanner paths in that hook are hardcoded to `/Users/mbrew/...`, so on the Mini both scanners silently skip.
 **Attempts:**
 - 2026-10-13 — content-editor run: ran `scripts/check-secrets.sh` and `scripts/check-pii.sh` by hand (both clean), then committed with `~/.local/bin` dropped from PATH. Hook not changed.
+- 2026-10-14 — weekly-blog-content-generation scheduled run hit it again on the batch commit. Same workaround (scanners clean by hand, PATH without `~/.local/bin`), pushed as 92d6b225. Scheduled tasks will keep hitting this until the hook fix is decided.
+- 2026-10-17 — kd-blog-content-generation run hit it on the KD batch commit. Same workaround (scanners clean, PATH without `~/.local/bin`), pushed as 3bc8a534.
+- 2026-10-17 — weekly PD guide run hit it on the PD batch commit. Same workaround (scanners clean, PATH without `~/.local/bin`), pushed as 3587f53e. Also: `sync_blog_posts_to_supabase.py` reads `secrets/api-keys.json` relative to the repo root, so it fails in a worktree; symlinked the main checkout's `secrets/` for the run, then removed the link.
+- 2026-10-17 — content-editor queue review hit it again. Same workaround (scanners clean, PATH without `~/.local/bin`), pushed as d44c6314. Fourth hit in a week; the hook fix decision is overdue.
+- 2026-10-19 — weekly-operator-review hit it on the ops-log commit. Same workaround (scanners clean, PATH without `~/.local/bin`). Also means no session on the Mini can `bd create`; beads for this run went into weekly-ops-log.md instead.
+- 2026-10-20 — persona-claim-fix run (queue #1) hit it in a worktree on the content commit. Same workaround (scanners clean, PATH without `~/.local/bin`), merged as PR #142.
+- 2026-10-26 — weekly-operator-review: `bd` on the Mini now reported "LEGACY DATABASE DETECTED" (a `beads.db` exists since ~10-24). Ran `bd migrate --update-repo-id`; `bd` works again (fresh, empty issue list, Mini-local). The pre-commit hook then passed on this run's commit (89133c2e) with `~/.local/bin` on PATH, no workaround. Likely resolved; watch the next scheduled commit.
 **If recurs / rule:** proper fix needs a decision: either `bd init` on the Mini or make the hook skip when no `beads.db` exists, and switch the scanner paths to `$(git rev-parse --show-toplevel)`. Until then, run both scanners by hand before using the PATH workaround. Never `--no-verify`.
+
+## ISSUE-105 — Paid calculator report never emailed unless buyer taps "Email me"
+**Status:** 🟢 FIXED (pending deploy) | **Found:** 2026-10-20
+**Pattern:** `report/init` built and saved the report but sent no email. The only send was the results-page "Email me" button. A $29 buyer on 2026-10-17 finished Step 4, never tapped it, and had nothing in their inbox for 3 days.
+**Attempts:**
+- 2026-10-20: resent manually via `email-report`. `handleReportInit` now mails the report once after it is built (shared `sendReportEmail`, `ctx.waitUntil`). Retries hit `already_generated` and send nothing. Pinned by `tests/report-init-auto-email.test.mjs` (mutation-tested), wired into both calculator workflows. Applies to PescoDial too (same endpoint).
+**If recurs:** check Resend for "Your Personalized Carnivore Protocol" to the buyer, then worker logs for `[handleReportInit] report email`.
+
+## ISSUE-106 — Headless scheduled task exits while a background job is still running (KD batch lost)
+**Status:** 🔴 OPEN (2026-10-26)
+**Pattern:** `~/bin/claude-task.sh` runs `claude -p` once per fire. On 2026-10-24 04:30 the kd-blog-content-generation run handed image generation to a background job and ended its turn with "I'll pick back up once it finishes rather than poll for it". In `-p` mode there is no next turn, so the process exited: no posts written, nothing committed, log 125 bytes. KD queue reached 0 ready and the week of 10-27 publishes nothing (no catch-up run per the KD cadence rule in CLAUDE.md).
+**Attempts:**
+- 2026-10-26 — found by the weekly ops review (`kd-blog-content-generation-20261024-0430.log`). No fix applied; bead filed P2. The 10-25 CW run was unaffected.
+- 2026-11-02 — 10-31 KD run completed normally (log 3.3 KB, 2 posts queued through 11-06). Not recurred, but no fix applied to the task prompt or `claude-task.sh`; bead `4g3` stays open.
+**If recurs / rule:** headless task prompts must say to run image generation in the foreground and wait, never background it; or `claude-task.sh` must detect a transcript ending in a background hand-off and re-invoke with `--continue`. Fast check for any task: a `~/Library/Logs/aihub/tasks/<task>-<date>.log` under 1 KB means the run did nothing.
+
+---
+
+## ISSUE-107 — Redirect stub at a path the deploy sweep hard-codes fails the deploy
+🟢 FIXED — Last: 2026-11-02
+
+Pattern: `full-validation-sweep.py` has hard-coded page lists that skip missing files. A new stub at a listed path (`public/blog.html`) gets checked as a real page, fails on analytics and description, and blocks every deploy. `validate_before_commit.py` passes, so PR checks stay green.
+Attempts:
+- 2026-11-02 — #161 merged green, deploy failed at validate. #162 repointed the entry to `public/blog/index.html`, deploy green, 11 redirects verified live.
+Prevention: before merging new pages or stubs, run `check_baselines.py`, `full-validation-sweep.py` and `validate_canonicals.py` locally. PR checks do not run deploy.yml's validators.
+If recurs: read the failed deploy log first, then fix the list entry. Do not add analytics to a stub.
+
+---
+
+## ISSUE-108 — Sunday staleness job alarms on the retired Pinterest queue
+🔴 OPEN — Last: 2026-11-15
+
+Pattern: `weekly-health-check.yml` (automation-staleness step, ~line 457) flags `ketodial/marketing/pinterest-pin-queue.json` when its last commit is >4 days old. Pinterest was retired 2026-09-29, so the file never changes again and every Sunday opens a "⚠️ Automation staleness" issue (#78, #79, #88, #106, #141, #151, #158, #168) that someone closes by hand. A permanent false alarm trains everyone to ignore a real one.
+Attempts:
+- 2026-11-09 — weekly ops review closed #168 and filed bead `8zg` (P3). No workflow change made.
+- 2026-11-16 — ninth false alarm (#174), closed by the weekly ops review. Still no workflow change; bead `8zg` open.
+If recurs: delete the PIN_LAST block from the staleness step (and the pin rows in `scoreboard_truth_pass.py` if still wanted gone). Do not just raise the threshold.
+
+---
+
+## ISSUE-109 — Homebrew auto-upgrade repoints python3 to a new minor with empty site-packages (Mini jobs fail on import)
+🟡 MITIGATED — Last: 2026-11-23
+
+Pattern: Mini jobs call bare `/opt/homebrew/bin/python3` (`~/bin/py-job.sh`, `command-center.sh`, subscriber-backup, deck-explainer, sayulita-*, trip-dash, mls-inbox, market-prices). On 2026-11-15 10:54 a Homebrew upgrade of `yt-dlp` installed `python@3.15` and relinked `python3` to it. 3.15 has no pip packages (3.14 has 133), so the 11-16 truth pass and command-center runs died with `ModuleNotFoundError: No module named 'requests'`. The heartbeat did not flag either. Mini auto-updates are on by Brew's choice (deck `e19b0d27`).
+Attempts:
+- 2026-11-16 — weekly ops review re-ran the truth pass with `/opt/homebrew/bin/python3.14` (clean). No system change made; bead P1 filed, deck decision `5703b9b1` posted.
+- 2026-11-23 — found mitigated: `python3` relinked to python@3.14 at 11-16 14:05 and python@3.14 brew-pinned; truth pass + command-center ran clean. Wrappers still call bare `python3` and python@3.15 is still installed; bead `4at` lowered to P2.
+If recurs: check `ls -la /opt/homebrew/bin/python3` first. Fix by pinning job wrappers and plists to an explicit `python3.X` (or a project venv), never bare `python3`; do not just pip-install into the new minor, the next minor bump breaks it again.
+
+## ISSUE-110 — GA4 conversions silently wrong on all three sites (purchase, signup, email channel)
+🟢 FIXED — Last: 2026-11-23
+Pattern: tracking broke with no error anywhere. (1) CW `purchase` stopped 09-08: commit 2c81d437 (09-09 late-return restore) set the store premium before CalculatorApp mounted, so the isPremium flip that fired `purchase` never happened (5 sales, 0 events). The webhook's server-side Measurement Protocol purchase was fire-and-forget and was cancelled when the Worker returned: it never landed once in 2026. (2) KD `kd_payment_complete` fired on any `?success=true` URL, unverified (gifts, other devices, fake ids): 12 events vs 1 sale. (3) The CW calculator email gate, source of 306/323 signups, sent no GA4 event. (4) CW drip check-in, one-tap and blog links had no UTMs, so ~1,100 email clicks landed as Direct. (5) PD free calculator never wrote calculator_sessions_v2.
+Attempts:
+- 2026-11-23 — purchase effect keyed on the Stripe return; webhook MP awaited (4s timeout) with transaction_id = assessment UUID to match the browser; `generate_lead` on subscribe 200; KD sale counted only after /purchase confirms paid, not gift, fresh (<6h); `add_email_utm` in send_drip.py (CW only, skips tagged links and other hosts); PD posts /calculator/session with source 'pd'. Tests: tests/ga4-purchase-signup.test.mjs, tests/kd-purchase-count.test.mjs, tests/kd-sale-facts.test.mjs, tests/test_drip_email_utm.py, pd-calculator-e2e S-checks.
+If recurs: compare GA4 event counts against Stripe charges and newsletter_subscribers weekly. Never fire a conversion before the server confirms it, never leave a Worker fetch un-awaited, and check GA4 "last seen" dates for key events after any calculator change.
+
+## ISSUE-111 — Etsy coupon cards never redeemed (0 of 21 cards in 90 days)
+🟢 FIXED in code 2026-11-23 (ships with the PR; cards not yet uploaded)
+Pattern: both cards printed a bare URL (not clickable) and asked the buyer to carry a code to checkout. CW: ?coupon= was prefilled in the payment modal but never applied unless the buyer pressed a small Apply button, and ETSY50 typed on Stripe's own page is rejected (it is a coupon, not a promotion code). KD: the URL landed on a redirect stub that dropped the query string, the site never mentioned the code, and ETSY25 only worked if typed into Stripe's "Add promotion code" box, bundle only. Codes themselves were valid all along.
+Attempts:
+- 2026-11-23 — cards rebuilt with QR + clickable link; CW modal auto-applies ETSY* codes from the URL (WEEK1/GRAD day-7 codes unchanged); KD carries ?promo= to /checkout and the worker pre-applies ETSY25 via discounts[promotion_code]. Tests: etsy-coupon-autoapply, kd-etsy-promo, kd-etsy-promo-worker.
+If recurs: walk the card as a buyer (scan, land, finish calculator, check the Stripe total) before blaming the offer. Also: etsy-write-first-guard blocks `cd <path containing "etsy"> && node x.mjs` even for non-Etsy tests; run tests by absolute path or avoid "etsy" in worktree names.
+
+## ISSUE-112 — Mini scheduled Claude tasks fail silently on "OAuth token revoked"
+🔴 OPEN — Last: 2026-12-07
+Pattern: every headless scheduled Claude run on the Mini (all projects, ~75 runs) exited at start with "Failed to authenticate: OAuth token revoked" from 2026-12-04 03:00 to 2026-12-06 ~23:00 PT. No GH issue, no heartbeat PROBLEM: the transcripts were the only trace. Missed CW Sun 12-06 gen, KD + PD Sat 12-05 gen (KD/PD 0 ready for 12-08/12-11).
+Attempts:
+- 2026-12-07 — found by weekly ops (grep "OAuth token revoked" in ~/.claude/projects/*/*.jsonl). Auth working again by 12-07 03:00; cause of revoke and of recovery unknown. Bead carnivore-weekly-8gp.
+- 2026-12-14 — no recurrence 12-07..12-14. Knock-on found: KD weekly newsletter skipped 12-13 (weekly_newsletter.py skips KD when no KD post published in 7 days). KD/PD queues refilled by 12-12 gen.
+If recurs: check transcripts first (`grep -l "OAuth token revoked"` by mtime); re-login on the Mini is Brew-only. Add a heartbeat check that counts auth-failure transcripts in the last 24h.
+## ISSUE-113 — Writer inbox reach-outs sat unseen (digest email is silently filtered)
+**Status:** 🟢 FIXED 2026-12-04
+**Pattern:** The daily writer inbox check (Mini, 08:10) ran every day and found a CW feedback-form reader on 2026-12-01, but its only signal was the digest email from newsletter@carnivoreweekly.com. A Gmail filter skips the inbox for that sender, so no notification; the reader waited 4 days until the morning brief surfaced it.
+**Attempts:**
+- 2026-12-04: added step 9 to the task (Mini `~/.claude/scheduled-tasks/writer-inbox-daily-check/SKILL.md`, MacBook copy synced): one Telegram push via `~/bin/notify.sh` for anything new, reminders at 2, 5, then every 7 days. Subject template em dash changed to a colon. Test push sent OK.
+**If recurs:** check `tasks/writer-inbox-daily-check-*.log` on the Mini for 'push sent'; then notify.sh / hermes send.
+
+## ISSUE-114 — Main checkout drifted 220 commits behind, decisions left uncommitted
+**Status:** 🟢 FIXED 2026-12-10
+**Pattern:** Sessions worked in worktrees and merged PRs but never pulled main here; others wrote decisions and issue notes straight into the main folder's log files and never committed them. Sessions starting here read stale rules and could not see those decisions.
+**Attempts:**
+- 2026-12-10: notes saved (PR #198, conflicts kept both sides, ISSUE-105 dup renumbered 113); main fast-forwarded. Added SessionStart `scripts/hooks/checkout-drift-guard.sh` (auto fast-forward, UNSAVED NOTES warning) + CLAUDE.md rule. 9 tests, mutation-checked.
+**If recurs:** run the guard by hand (`bash scripts/hooks/checkout-drift-guard.sh`); if it is silent while drift exists, check the hook is still in `.claude/settings.json`.
+
+## ISSUE-115 — Etsy 429 on the weekly card-swap scan
+**Status:** 🟢 FIXED 2026-12-13
+**Pattern:** `etsy/swap-card-queue.mjs` read the files of every listing in the queue (38) before swapping any. Etsy answered 429 partway through, and the run died before touching anything.
+**Attempts:**
+- 2026-12-10: rate-limited twice. Retried the next day by hand (todo agent), which worked.
+- 2026-12-13: 429 at queue item ~10. Fix: the scan stops once it has `--count` listings, and reads retry a 429 up to 4 times (Retry-After, else 2/4/8/16 s). Writes are never retried.
+**If recurs:** space the reads (a fixed 250 ms gap), or keep a local done-list so done listings are not re-read. Never retry a write.
+
+## ISSUE-116 — PescoDial weekly newsletter fails on truncated model JSON
+🟡 FIX IN, WATCHING — Last: 2026-12-27. First live run with the fix: Sun 2027-01-03
+Pattern: `scripts/pd_newsletter.py` parse_json raises JSONDecodeError "Unterminated string" (char 7904 on 12-20, 7752 on 12-27); model output likely cut off at max_tokens=4096. Job goes red, GH #223, that week's PD issue is never sent and nothing retries it.
+Attempts:
+- 2026-12-21 — Filed bead `csi` (P2), no code change.
+- 2026-12-28 — Recurred 12-27, same error. Bead raised to P1; still no fix.
+- 2026-12-28 — max_tokens 4096 -> 16000, one fresh try on invalid JSON, and the log now prints stop_reason and output_tokens. Real draft run (no send) used 3,679 tokens, close to the old limit.
+If recurs: read stop_reason in the run log. `end_turn` means bad JSON, not a cut-off. Resending a missed issue is Brew's call.
+

@@ -11,9 +11,16 @@ Usage:
     python3 scripts/send_newsletter.py                    # CW, latest newsletter
     python3 scripts/send_newsletter.py --date 2026-06-01  # CW, specific date
     python3 scripts/send_newsletter.py --site kd          # KetoDial newsletter
-    python3 scripts/send_newsletter.py --test             # Send test to iambrew@gmail.com only
+    python3 scripts/send_newsletter.py --site pd --date 2026-11-08  # PescoDial issue (JSON)
+    python3 scripts/send_newsletter.py --test             # Send test to TEST_EMAILS only
     python3 scripts/send_newsletter.py --dry-run          # Show what would be sent, don't send
 """
+
+if __name__ == "__main__":
+    # First, before anything can print: no subscriber address reaches the
+    # public Actions log (scripts/log_redaction.py).
+    import log_redaction
+    log_redaction.install()
 
 import argparse
 import json
@@ -32,8 +39,11 @@ SECRETS_PATH = PROJECT_ROOT / "secrets" / "api-keys.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import send_guard  # noqa: E402
 import resend_quota  # noqa: E402
+import log_redaction  # noqa: E402
+from log_redaction import redact  # noqa: E402
 from subscriber_hygiene import filter_mailable  # noqa: E402
 import unsubscribe_link  # noqa: E402
+import pd_newsletter_checks  # noqa: E402
 
 # email (lowercased) -> newsletter_subscribers.id, filled by get_subscribers().
 # Only used to name the subscriber in a Resend quota refusal record.
@@ -64,9 +74,27 @@ SITES = {
         "newsletter_dir": PROJECT_ROOT / "ketodial" / "coach-app" / "emails",
         "content_json": None,
     },
+    # PescoDial (Brew, 2026-10-17). Issues are JSON (data/newsletters/pd/<date>.json)
+    # rendered through Brew's design in pescodial/scripts/pd_email_shell.py.
+    # Same sender and reply-to as the PD drip: pescodial.com has no inbound mail,
+    # so replies land on the @carnivoreweekly.com catch-all the writer-inbox sweep reads.
+    "pd": {
+        "name": "PescoDial",
+        "from_email": "sarah@pescodial.com",
+        "from_name": "PescoDial",
+        "reply_to": "pescodial@carnivoreweekly.com",
+        "newsletter_dir": PROJECT_ROOT / "data" / "newsletters" / "pd",
+        "content_json": None,
+        "issue_json": True,
+    },
 }
 
-TEST_EMAILS = ["iambrew@gmail.com", "assistantbrew@gmail.com"]
+TEST_EMAILS = ["support@carnivoreweekly.com","ketodial@carnivoreweekly.com"]
+
+
+def who(email):
+    """How a run log names a subscriber: row-id reference, never the address."""
+    return log_redaction.ref(SUBSCRIBER_IDS.get((email or "").lower()), email)
 
 
 def load_secrets():
@@ -129,7 +157,8 @@ def get_subscribers(secrets, site):
     # The drip lookup is deliberately NOT filtered by site: both sequences mail
     # from carnivoreweekly.com, so being mid-drip anywhere is enough to hold the
     # weekly back. kd_coach has no drip and is not suppressed.
-    if site in ("cw", "kd"):
+    # PD joined this rule at launch (Brew, 2026-10-17).
+    if site in ("cw", "kd", "pd"):
         drip_resp = requests.get(
             f"{url}/rest/v1/drip_subscribers",
             headers={
@@ -221,7 +250,7 @@ def send_via_resend(resend_key, from_email, from_name, reply_to, to_emails, subj
         # Choke point (scripts/send_guard.py). The dry-run path returns long
         # before this loop, so in a live run this changes nothing. It is here
         # so a future edit that reorders main() cannot mail anyone in a dry run.
-        if not send_guard.allow(f"send \"{subject}\" to {email}"):
+        if not send_guard.allow(f"send \"{subject}\" to {who(email)}"):
             results.append((email, "blocked", "dry-run"))
             continue
         personalized = personalize_html(html, email, site, unsub_secret)
@@ -269,7 +298,7 @@ def send_via_resend(resend_key, from_email, from_name, reply_to, to_emails, subj
                 if resend_quota.quota_error_name(429, resend_quota.response_body(resp)):
                     break
                 backoff = RESEND_SLEEP * (2 ** attempt) + 1.0
-                print(f"  429 rate limited on {email}, retrying in {backoff:.1f}s")
+                print(f"  429 rate limited on {who(email)}, retrying in {backoff:.1f}s")
                 time.sleep(backoff)
                 continue
             break
@@ -297,7 +326,7 @@ def send_via_resend(resend_key, from_email, from_name, reply_to, to_emails, subj
 
 def main():
     parser = argparse.ArgumentParser(description="Send newsletter via Resend")
-    parser.add_argument("--site", choices=["cw", "kd", "kd_coach"], default="cw", help="Which site (default: cw)")
+    parser.add_argument("--site", choices=["cw", "kd", "kd_coach", "pd"], default="cw", help="Which site (default: cw)")
     parser.add_argument("--date", help="Specific newsletter date (YYYY-MM-DD)")
     parser.add_argument("--test", action="store_true", help="Send only to test email")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be sent")
@@ -307,14 +336,35 @@ def main():
     site = SITES[args.site]
     secrets = None
 
-    html, date_slug = load_newsletter_html(site, args.date)
-    subject = load_subject(site)
+    if site.get("issue_json"):
+        # PescoDial: the issue must name its date, so a re-run can never pick
+        # up a different week's file by accident.
+        if not args.date:
+            print("Error: --site pd needs --date YYYY-MM-DD (the issue file's date)")
+            sys.exit(1)
+        issue, html, subject = pd_newsletter_checks.load_issue(site["newsletter_dir"], args.date)
+        date_slug = args.date
+        if not args.test and not args.dry_run and pd_newsletter_checks.already_sent(site["newsletter_dir"], args.date):
+            print(f"ABORTING: the {args.date} PescoDial issue was already sent live. Not sending twice.")
+            sys.exit(1)
+        problems = pd_newsletter_checks.check_issue(issue, html)
+        if problems:
+            print(f"  ⚠️  {len(problems)} PescoDial check(s) failed:")
+            for pr in problems:
+                print(f"     {pr}")
+            if not args.test:
+                print("  ABORTING: a PescoDial issue that fails a check is skipped, never sent.")
+                sys.exit(1)
+            print("  (continuing in test mode so Brew can see it)")
+    else:
+        html, date_slug = load_newsletter_html(site, args.date)
+        subject = load_subject(site)
 
     if args.dry_run:
         to_emails = TEST_EMAILS
     elif args.test:
         to_emails = TEST_EMAILS
-        print(f"TEST MODE: sending to {', '.join(TEST_EMAILS)}")
+        print(f"TEST MODE: sending to the {len(TEST_EMAILS)} test inboxes only")
     else:
         secrets = load_secrets()
         to_emails = get_subscribers(secrets, args.site)
@@ -322,7 +372,7 @@ def main():
 
     print(f"\n{'=' * 60}")
     print(f"  Site:    {site['name']}")
-    print(f"  From:    {site['from_name']} <{site['from_email']}>")
+    print(f"  From:    {site['from_name']} ({site['from_email'].rsplit('@', 1)[-1]})")
     print(f"  Subject: {subject}")
     print(f"  To:      {len(to_emails)} recipient(s)")
     print(f"  HTML:    {len(html):,} bytes")
@@ -343,7 +393,7 @@ def main():
     if args.dry_run:
         print("DRY RUN — no emails sent")
         for email in to_emails:
-            print(f"  Would send to: {email}")
+            print(f"  Would send to: {who(email)}")
         return
 
     if not secrets:
@@ -367,7 +417,10 @@ def main():
     print(f"\nResults: {sent} sent, {failed} failed")
     for email, status, detail in results:
         icon = "✅" if status == "sent" else "❌"
-        print(f"  {icon} {email} — {detail[:60]}")
+        print(f"  {icon} {who(email)} — {redact(detail)[:60]}")
+
+    if site.get("issue_json") and not args.test and sent:
+        pd_newsletter_checks.mark_sent(site["newsletter_dir"], args.date, sent=sent, failed=failed)
 
     if failed:
         pct = failed * 100 // max(len(results), 1)
@@ -378,7 +431,7 @@ def main():
         print("=" * 62)
         for email, status, detail in results:
             if status == "failed":
-                print(f"  MISSED: {email} — {detail[:70]}")
+                print(f"  MISSED: {who(email)} — {redact(detail)[:70]}")
         sys.exit(1)
 
 

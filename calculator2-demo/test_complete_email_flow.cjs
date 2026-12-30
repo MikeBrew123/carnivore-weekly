@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   const page = await browser.newPage();
 
   console.log('\n✅ TESTING COMPLETE EMAIL FLOW - FORM TO FINAL REPORT\n');
-  console.log('Email: iambrew@gmail.com\n');
+  console.log('Email: qa-checkout-probe@carnivoreweekly.com\n');
 
   try {
     // Navigate to calculator
@@ -94,8 +94,8 @@ const { chromium } = require('playwright');
 
     const emailInput = page.locator('input[type="email"]').first();
     if (await emailInput.isVisible()) {
-      await emailInput.fill('iambrew@gmail.com');
-      console.log('✓ Email: iambrew@gmail.com');
+      await emailInput.fill('qa-checkout-probe@carnivoreweekly.com');
+      console.log('✓ Email: qa-checkout-probe@carnivoreweekly.com');
     }
 
     const firstNameInput = page.locator('input[placeholder="e.g., John"], input[placeholder*="First"]').first();
@@ -207,7 +207,7 @@ const { chromium } = require('playwright');
     console.log('\n' + '='.repeat(60));
     console.log('✅ REPORT GENERATION TEST COMPLETE');
     console.log('='.repeat(60));
-    console.log('\n✉️  Email submitted: iambrew@gmail.com');
+    console.log('\n✉️  Email submitted: qa-checkout-probe@carnivoreweekly.com');
     console.log('Check your email for the personalized carnivore protocol report');
 
   } catch (error) {

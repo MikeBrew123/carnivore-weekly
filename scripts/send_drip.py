@@ -5,7 +5,7 @@ Daily drip email sender for the 30-day starter sequences.
 Runs one site per invocation (CW by default, KetoDial with --site kd).
 Queries drip_subscribers for anyone on that site not completed/unsubscribed,
 sends the next day's email via Resend, bumps the counter.
-Both sequences are sparse past day 7 (days 10, 14, 21, 28); days with no
+Both sequences are sparse past day 7 (CW: days 10, 14, 17, 21, 28; KD: 10, 14, 21, 28); days with no
 day-N.html advance the counter silently without sending.
 
 CW: only carnivore-diet signups enter (keto/low-carb are deflected to the KD
@@ -20,11 +20,17 @@ Usage:
     python3 scripts/send_drip.py --site kd           # Send pending KD drip emails
     python3 scripts/send_drip.py --dry-run           # Show what would be sent
     python3 scripts/send_drip.py --test              # Print day 1 info, never sends
-    python3 scripts/send_drip.py --site kd --preview-to iambrew@gmail.com
+    python3 scripts/send_drip.py --site kd --preview-to ketodial@carnivoreweekly.com
                                                      # Send EVERY day's email to one
                                                      # address for copy review (uses
                                                      # fallback promo, no minting)
 """
+
+if __name__ == "__main__":
+    # First, before anything can print: no subscriber address reaches the
+    # public Actions log (scripts/log_redaction.py).
+    import log_redaction
+    log_redaction.install()
 
 import argparse
 import json
@@ -44,9 +50,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import send_guard  # noqa: E402
 import unsubscribe_link  # noqa: E402
 import resend_quota  # noqa: E402
+import log_redaction  # noqa: E402
+from log_redaction import redact  # noqa: E402
 from subscriber_hygiene import is_undeliverable_fixture  # noqa: E402
 
-TEST_EMAIL = "iambrew@gmail.com"
+TEST_EMAIL = "support@carnivoreweekly.com"
 WEBHOOK_URL = os.environ.get("RESEND_WEBHOOK_URL", "")
 FINAL_DAY = 28  # Graduate to the weekly newsletter after this day's email
 
@@ -63,7 +71,11 @@ STRIPE_VERSION = "2024-06-20"  # newer account-default versions changed the prom
 DRIP_COUPON_ID = "52fYA51M"    # 50% off — same Stripe coupon behind DRIP50/ETSY50
 PROMO_EXPIRY_HOURS = 48
 PROMO_FALLBACK_CODE = "DRIP50"
-PROMO_DAYS = {7: "WEEK1", 28: "GRAD"}
+# Day 28 removed 2026-11-23 (Brew): 362 GRAD codes minted in 90 days, 0 ever used.
+# The day-28 slot now points to the sister sites instead (no code, no Stripe
+# object). Day 7 is unchanged and still mints WEEK1 codes. Existing GRAD codes
+# in Stripe are left alone and simply expire.
+PROMO_DAYS = {7: "WEEK1"}
 PROMO_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O/1/I/L lookalikes
 
 # Per-site promo copy. "real" may claim the 48h window because Stripe enforces
@@ -77,11 +89,9 @@ PROMO_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O/1/I/L lookalik
 BUYER_BLOCK = {
     "cw": {
         7: '<p style="margin:0 0 16px 0">You already have the Complete Carnivore Protocol, so the part most people are still deciding about this week is settled for you. My one suggestion: open it to week one, pull that shopping list, and do a single grocery run against it instead of reading the whole thing end to end. The plan works best one week at a time, and week one is the only week you need right now.</p>',
-        28: '<p style="margin:0 0 16px 0">You finished the month and you already have the Complete Carnivore Protocol, so month two doesn\'t need to be invented from scratch. Go back to your plan and run it again with what you know now: the meals you actually looked forward to move to the front, the ones you only tolerated come out, and the shopping list gets shorter every time you repeat it. Most of the drift I see in month two is a decision problem rather than a discipline problem, and you already own the fix for that. Keep the plan on the fridge for another four weeks and let it do the deciding.</p>',
     },
     "kd": {
         7: '<p style="margin:0 0 16px 0">You\'ve already got your report, which means you\'re past the guessing that most of week one gets spent on. Use it narrowly this week: pick the next few days of meals, build one shopping list from them, and leave the rest of the report alone until you need it. A report you cook from beats a report you read once, every time.</p>',
-        28: '<p style="margin:0 0 16px 0">Twenty-eight days done, and you\'re walking into month two with your own numbers already in hand instead of somebody\'s generic plan. Here\'s what I\'d do: open your report again and read it as a graduate this time, because the parts that felt like homework in week one tend to look obvious now. Rebuild one week of meals from the ones you know you\'ll actually eat, and let that week repeat. You\'ve already done the hardest month, and you\'ve still got the plan that got you through it.</p>',
     },
 }
 
@@ -91,7 +101,6 @@ BUYER_PREHEADER = {
     "cw": {},
     "kd": {
         7: "Your week-1 recap, and what to do with the report you have",
-        28: "You finished the month. Here is what month two looks like.",
     },
 }
 
@@ -117,19 +126,11 @@ PROMO_COPY = {
             "real": "Your code {code} was made just for you: it works once, and it stops working 48 hours after this email went out. That's a real window Stripe enforces, not a marketing countdown, so if life gets in the way and it lapses, no hard feelings, the plan's still here at $29 whenever you're ready.",
             "fallback": "This is my one-week milestone reward, and $14.50 is the best price I'll ever put on it. Your code {code} has no countdown clock. It's here when you're ready.",
         },
-        28: {
-            "real": "It's $29, but you finished all 30 days, so I made you a graduation code: {code} brings it down to $14.50. It's yours alone, it works once, and it expires 48 hours after this email went out. That's a real window, not pressure, so if the timing's wrong, let it go and know the plan's still here at full price whenever you want it.",
-            "fallback": "It's $29, but the code {code} brings it down to $14.50, the same deal I gave you at the one-week mark. There's no countdown clock on this one. It's here whenever you're ready.",
-        },
     },
     "kd": {
         7: {
             "real": "Your code {code} was made just for you. It works once, on any report in the calculator, and it stops working 48 hours after this email went out. That's a real window Stripe enforces, not a countdown gimmick. If it lapses, no stress, the reports are still there at full price whenever you want them.",
             "fallback": "This is my one-week reward for you: code {code} takes half off any report in the calculator. No countdown clock on this one. It's here when you're ready.",
-        },
-        28: {
-            "real": "You finished the month, so I made you a graduation code: {code} takes half off any report in the calculator. It's yours alone, it works once, and it expires 48 hours after this email went out. That's a real deadline, not pressure. If the timing's wrong, let it go and grab the reports at full price whenever it suits you.",
-            "fallback": "Code {code} takes half off any report in the calculator, the same deal I gave you at the one-week mark. There's no countdown on this one. It's here whenever you're ready.",
         },
     },
 }
@@ -221,7 +222,7 @@ def mint_promo_code(stripe_key, day, email):
     import secrets as pysecrets
     # Choke point: minting creates a real Stripe object, so a dry run must not.
     # Returning None puts the caller on its existing no-expiry fallback copy.
-    if not send_guard.allow(f"mint a day-{day} Stripe promo code for {email}"):
+    if not send_guard.allow(f"mint a day-{day} Stripe promo code for {log_redaction.ref(email=email)}"):
         return None
     prefix = PROMO_DAYS[day]
     for attempt in range(2):
@@ -246,9 +247,9 @@ def mint_promo_code(stripe_key, day, email):
             # livemode check: a test-mode key would mint codes live checkout rejects
             if resp.status_code == 200 and body.get("livemode") and body.get("active"):
                 return code
-            print(f"  ⚠️  promo mint attempt {attempt + 1} failed: {str(body.get('error', body))[:120]}")
+            print(f"  ⚠️  promo mint attempt {attempt + 1} failed: {redact(str(body.get('error', body)))[:120]}")
         except Exception as e:
-            print(f"  ⚠️  promo mint attempt {attempt + 1} error: {e}")
+            print(f"  ⚠️  promo mint attempt {attempt + 1} error: {redact(e)}")
     return None
 
 
@@ -279,7 +280,7 @@ def fetch_buyer_emails(secrets):
         print(f"  buyers on file: {len(emails)} (offer suppressed for these)")
         return emails
     except Exception as e:
-        print(f"  ⚠️  buyer lookup FAILED ({e}) — offers will be suppressed this run")
+        print(f"  ⚠️  buyer lookup FAILED ({redact(e)}) — offers will be suppressed this run")
         return None
 
 
@@ -408,7 +409,7 @@ def supabase_query(secrets, table, params):
 def supabase_update(secrets, table, row_id, data):
     # Choke point: a dry run must never reach the database, whatever branch
     # called this. See scripts/send_guard.py for why.
-    if not send_guard.allow(f"update {table} row {row_id} with {data}"):
+    if not send_guard.allow(f"update {table} row {row_id} with {redact(data)}"):
         return
     sb = secrets["supabase"]
     key = sb["service_role_key"]
@@ -427,7 +428,7 @@ def supabase_update(secrets, table, row_id, data):
 
 def supabase_insert(secrets, table, data):
     # Choke point, same reason as supabase_update above.
-    if not send_guard.allow(f"insert into {table}: {data}"):
+    if not send_guard.allow(f"insert into {table}: {redact(data)}"):
         return None
     sb = secrets["supabase"]
     key = sb["service_role_key"]
@@ -442,6 +443,28 @@ def supabase_insert(secrets, table, data):
         json=data,
     )
     return resp
+
+
+def join_weekly_list(secrets, email):
+    """True when the reader is on this site's weekly list after the call.
+
+    409 means a row is already there (unique on email + site). That row is left
+    exactly as it is, so an unsubscribed reader is never switched back on.
+    """
+    try:
+        resp = supabase_insert(secrets, "newsletter_subscribers", {
+            "email": email,
+            "site": CFG["newsletter_site"],
+            "status": "active",
+            "signup_source": "direct",
+        })
+    except requests.RequestException as e:
+        print(f"  weekly list insert error: {redact(e)[:120]}")
+        return False
+    if resp is None or resp.status_code in (200, 201, 204, 409):
+        return True
+    print(f"  weekly list insert refused: HTTP {resp.status_code} {redact(resp.text)[:120]}")
+    return False
 
 
 # ===== Day-5 style personalised-interaction eligibility (Brew, 2026-09-12) =====
@@ -487,7 +510,7 @@ def personalised_days(secrets):
     except Exception as e:
         # Fail OPEN: if we cannot tell, send. Silently skipping a real subscriber
         # because a lookup failed is the worse error by a wide margin.
-        print(f"  ⚠️  could not read personalised days ({e}); sending normally")
+        print(f"  ⚠️  could not read personalised days ({redact(e)}); sending normally")
         return set()
 
 
@@ -513,7 +536,7 @@ def calculator_context_for(secrets, email):
         })
         return rows[0] if rows else None
     except Exception as e:
-        print(f"  ⚠️  calculator lookup failed ({e}); treating as eligible")
+        print(f"  ⚠️  calculator lookup failed ({redact(e)}); treating as eligible")
         return {"_lookup_failed": True}
 
 
@@ -622,9 +645,38 @@ def unsub_url(email):
     return unsubscribe_link.unsubscribe_url(email, SITE, UNSUB_SECRET)
 
 
-def personalize(html, email, checkin_token=None):
+CW_HREF_RE = re.compile(r'href="(https://carnivoreweekly\.com/[^"#]*)(#[^"]*)?"')
+
+
+def add_email_utm(html, day):
+    """Tag untagged carnivoreweekly.com links so GA4 files the visit under Email.
+
+    Until 2026-11-23 only the offer links carried UTMs; check-in, one-tap and blog
+    links arrived untagged and GA4 counted them as Direct (about 1,100 clicks vs
+    141 Email sessions over 90 days). CW drip only: KD and PD drips are left
+    exactly as they were (XR-11 is reading the KD sender). Links that already
+    carry utm_source keep their own tags, and other hosts (ketodial.com for
+    XR-12, affiliates, Etsy) are never touched. Runs before the unsubscribe merge
+    tag is filled, so the signed unsubscribe link is never tagged.
+    """
+    if SITE != "cw" or not day:
+        return html
+    tag = f"utm_source=drip&amp;utm_medium=email&amp;utm_campaign=day{int(day)}"
+
+    def _tag(m):
+        url, frag = m.group(1), m.group(2) or ""
+        if "utm_source=" in url:
+            return m.group(0)
+        sep = "&amp;" if "?" in url else "?"
+        return f'href="{url}{sep}{tag}{frag}"'
+
+    return CW_HREF_RE.sub(_tag, html)
+
+
+def personalize(html, email, checkin_token=None, day=None):
     """Substitute merge tags. {$unsubscribe} was previously sent literally (dead link)."""
     unsub = unsub_url(email)
+    html = add_email_utm(html, day)
     return add_checkin_token(html.replace("{$unsubscribe}", unsub), checkin_token)
 
 
@@ -634,7 +686,7 @@ RESEND_MAX_RETRIES = 4
 
 def send_email(resend_key, to, subject, html, tags=None, log=True, from_email=None):
     # Choke point: no Resend call in a dry run, from any caller.
-    if not send_guard.allow(f'send "{subject}" to {to}'):
+    if not send_guard.allow(f'send "{subject}" to {log_redaction.ref(email=to)}'):
         return False, "blocked by dry-run"
     payload = {
         "from": from_email or CFG["from_email"],
@@ -669,7 +721,7 @@ def send_email(resend_key, to, subject, html, tags=None, log=True, from_email=No
             if resend_quota.quota_error_name(429, resend_quota.response_body(resp)):
                 break
             backoff = RESEND_SLEEP * (2 ** attempt) + 1.0
-            print(f"  429 rate limited on {to}, retrying in {backoff:.1f}s")
+            print(f"  429 rate limited on {log_redaction.ref(email=to)}, retrying in {backoff:.1f}s")
             time.sleep(backoff)
             continue
         break
@@ -754,6 +806,11 @@ def established_list_cap(pending, now=None):
         if ts <= cutoff:
             established += 1
     return int(established * 1.25) + 5
+
+
+def who(sub):
+    """How a run log names a subscriber: row-id reference, never the address."""
+    return log_redaction.ref(sub.get("id"), sub.get("email"))
 
 
 class DedupeCheckFailed(Exception):
@@ -842,13 +899,13 @@ def preview_all(resend_key, to):
     if not days:
         print(f"No templates found in {CFG['drip_dir']}")
         sys.exit(1)
-    print(f"📬 Preview: sending {len(days)} {CFG['name']} drip emails to {to}\n")
+    print(f"📬 Preview: sending {len(days)} {CFG['name']} drip emails to the preview address\n")
     for day in days:
         subject, html = load_drip_email(day)
         html = apply_promo(html, day, to, stripe_key="", buyers=set())  # preview: render the OFFER variant
         ok, detail = send_email(resend_key, to, f"[PREVIEW d{day}] {subject}",
-                                personalize(html, to), log=False)
-        print(f"  {'✅' if ok else '❌'} day {day}: {subject}" + ("" if ok else f" — {str(detail)[:80]}"))
+                                personalize(html, to, day=day), log=False)
+        print(f"  {'✅' if ok else '❌'} day {day}: {subject}" + ("" if ok else f" — {redact(detail)[:80]}"))
 
 
 def main():
@@ -885,7 +942,7 @@ def main():
         if not html:
             print(f"Error: day-1.html not found in {CFG['drip_dir']}")
             sys.exit(1)
-        print(f"🧪 TEST MODE ({SITE}) — would send to {TEST_EMAIL}: {subject}")
+        print(f"🧪 TEST MODE ({SITE}) — would send to the test inbox: {subject}")
         print(f"   HTML size: {len(html):,} bytes")
         print(f"   ⚠️  No email sent. Use normal run to send.")
         return
@@ -946,7 +1003,7 @@ def main():
     if blocked:
         pending = [s for s in pending if not is_undeliverable_fixture(s.get("email"))]
         for sub in blocked:
-            print(f"  🚫 {sub.get('email')} — test fixture address, never mailed live")
+            print(f"  🚫 {who(sub)} — test fixture address, never mailed live")
 
     if not pending:
         print(f"No pending {SITE} drip subscribers")
@@ -985,6 +1042,7 @@ def main():
     buyers = fetch_buyer_emails(secrets)
     for sub in pending:
         next_day = sub["current_day"] + 1
+        sub_ref = who(sub)  # what the log names them by; never the address
         # 48h buffer before day-1 (Brew, 2026-08-30): KD signup triggers an
         # instant plan email, so day-1 landing on the next cron run meant two
         # emails in under 24h. KD ONLY for now — CW sends nothing at signup
@@ -996,7 +1054,7 @@ def main():
             try:
                 sub_at = datetime.fromisoformat(sub["subscribed_at"].replace("Z", "+00:00"))
                 if datetime.now(timezone.utc) - sub_at < timedelta(hours=48):
-                    print(f"  ⏳ {sub['email']}: subscribed {sub['subscribed_at'][:16]}, day-1 waits for the 48h buffer")
+                    print(f"  ⏳ {sub_ref}: subscribed {sub['subscribed_at'][:16]}, day-1 waits for the 48h buffer")
                     skipped_new += 1
                     continue
             except ValueError:
@@ -1007,19 +1065,20 @@ def main():
             # against anyone sitting on the final day really did mark them
             # completed and really did insert them into the weekly list.
             if args.dry_run:
-                print(f"  Would graduate {sub['email']}: mark drip completed and add to {CFG['name']} weekly")
+                print(f"  Would graduate {sub_ref}: mark drip completed and add to {CFG['name']} weekly")
+                continue
+            # Join the weekly list FIRST, and only then call the drip finished.
+            # A refused insert used to be ignored, so the reader was marked
+            # completed and never joined the weekly list (audit 2026-09-06).
+            if not join_weekly_list(secrets, sub["email"]):
+                failed.append((sub_ref, next_day, "weekly list insert refused"))
+                print(f"  ❌ {sub_ref}: not added to the weekly list, drip left open for tomorrow")
                 continue
             supabase_update(secrets, "drip_subscribers", sub["id"], {
                 "completed": True,
             })
-            supabase_insert(secrets, "newsletter_subscribers", {
-                "email": sub["email"],
-                "site": CFG["newsletter_site"],
-                "status": "active",
-                "signup_source": "direct",
-            })
             graduated += 1
-            print(f"  🎓 {sub['email']} — completed drip, added to {CFG['name']} weekly")
+            print(f"  🎓 {sub_ref} — completed drip, added to {CFG['name']} weekly")
             continue
 
         cw_intro = use_cw_intro(sub, next_day)
@@ -1027,12 +1086,12 @@ def main():
         if not html:
             # Sparse sequence: no email defined for this day — advance silently
             if args.dry_run:
-                print(f"  Would advance {sub['email']} to day {next_day} (quiet day, no email)")
+                print(f"  Would advance {sub_ref} to day {next_day} (quiet day, no email)")
                 continue
             supabase_update(secrets, "drip_subscribers", sub["id"], {
                 "current_day": next_day,
             })
-            print(f"  💤 {sub['email']} — day {next_day} is a quiet day, advanced without sending")
+            print(f"  💤 {sub_ref} — day {next_day} is a quiet day, advanced without sending")
             continue
 
         # Eligibility for a personalised day. Checked here, after the template exists
@@ -1041,14 +1100,14 @@ def main():
             eligible, skip_reason = day5_eligibility(secrets, sub["email"])
             if not eligible:
                 if args.dry_run:
-                    print(f"  Would SKIP day {next_day} for {sub['email']}: {skip_reason}")
+                    print(f"  Would SKIP day {next_day} for {sub_ref}: {skip_reason}")
                     continue
                 log_skip(secrets, sub["email"], next_day, skip_reason, subject)
                 supabase_update(secrets, "drip_subscribers", sub["id"], {
                     "current_day": next_day,
                 })
                 skipped_ineligible += 1
-                print(f"  ⏭️  {sub['email']} — day {next_day} skipped ({skip_reason}), advanced without sending")
+                print(f"  ⏭️  {sub_ref} — day {next_day} skipped ({skip_reason}), advanced without sending")
                 continue
 
         # Decided before the dry-run print on purpose: a dry run that shows the
@@ -1062,7 +1121,7 @@ def main():
             mark = "  [BUYER: offer suppressed]" if is_buyer else ""
             if cw_intro:
                 mark += "  [CW intro: from Carnivore Weekly]"
-            print(f"  Would send day {next_day} to {sub['email']}: {subject_out}{mark}")
+            print(f"  Would send day {next_day} to {sub_ref}: {subject_out}{mark}")
             continue
 
         # Dedup: skip if already sent today (prevents double-sends from re-runs).
@@ -1070,11 +1129,11 @@ def main():
         try:
             if already_sent_today(secrets, sub["id"]):
                 skipped_dup += 1
-                print(f"  ⏭️  {sub['email']} — already sent today, skipping")
+                print(f"  ⏭️  {sub_ref} — already sent today, skipping")
                 continue
         except DedupeCheckFailed as e:
-            dedupe_failed.append((sub["email"], next_day, str(e)[:90]))
-            print(f"  🛑 {sub['email']} — could not confirm day {next_day} was not already sent today ({e}); SKIPPED, retries tomorrow")
+            dedupe_failed.append((sub_ref, next_day, redact(e)[:90]))
+            print(f"  🛑 {sub_ref} — could not confirm day {next_day} was not already sent today ({redact(e)}); SKIPPED, retries tomorrow")
             continue
 
         tags = [
@@ -1087,7 +1146,7 @@ def main():
         html_merged = apply_promo(html, next_day, sub["email"], stripe_key, buyers)
         ok, detail = send_email(
             resend_key, sub["email"], subject_out,
-            personalize(html_merged, sub["email"], sub.get("checkin_token")),
+            personalize(html_merged, sub["email"], sub.get("checkin_token"), day=next_day),
             tags=tags,
             from_email=CW_INTRO_FROM if cw_intro else None,
         )
@@ -1097,7 +1156,7 @@ def main():
                 "last_sent_at": now,
             })
             sent += 1
-            print(f"  ✅ Day {next_day} → {sub['email']}: {subject}")
+            print(f"  ✅ Day {next_day} → {sub_ref}: {subject}")
         else:
             if isinstance(detail, resend_quota.QuotaRefused):
                 # Resend quota alarm (deck 920ebe5a): durable record + alarm.
@@ -1110,8 +1169,8 @@ def main():
                     notes="current_day not advanced: the next daily drip run tries this day again on its own. Hand-send only if that run also fails.",
                 )
                 quota_refused += 1
-            failed.append((sub["email"], next_day, str(detail)[:90]))
-            print(f"  ❌ Day {next_day} → {sub['email']}: {str(detail)[:80]}")
+            failed.append((sub_ref, next_day, redact(detail)[:90]))
+            print(f"  ❌ Day {next_day} → {sub_ref}: {redact(detail)[:80]}")
 
     summary = f"\nDone: {sent} sent, {graduated} graduated to weekly"
     if failed:
@@ -1136,8 +1195,8 @@ def main():
         print("  they were not mailed (fail closed). current_day was not")
         print("  advanced; the next daily run sends them this same email.")
         print("=" * 62)
-        for email, day, detail in dedupe_failed:
-            print(f"  SKIPPED: day {day} -> {email} — {detail[:70]}")
+        for ref, day, detail in dedupe_failed:
+            print(f"  SKIPPED: day {day} -> {ref} — {detail[:70]}")
         print(f"::error title=Drip dedupe check failed::{len(dedupe_failed)} {SITE} reader(s) skipped today because the already-sent check failed")
 
     if failed:
@@ -1147,8 +1206,8 @@ def main():
         print("  current_day was not advanced, so these retry on the next run,")
         print("  but each subscriber's sequence slips by a day.")
         print("=" * 62)
-        for email, day, detail in failed:
-            print(f"  MISSED: day {day} -> {email} — {detail[:70]}")
+        for ref, day, detail in failed:
+            print(f"  MISSED: day {day} -> {ref} — {detail[:70]}")
 
     if failed or dedupe_failed:
         # Non-zero so the workflow's drip-failure alert opens a GitHub issue.

@@ -57,6 +57,19 @@ import {
   needsKidneyAck,
   KIDNEY_ACK_VERSION,
 } from './medical-context.js';
+import {
+  buildMedicineWarningBox,
+  buildMealPlanNumberNote,
+  twoNumbers,
+  BINGE_SUPPORT_LINE,
+  HEALTHY_START_LINE,
+} from './medicine-warning.js';
+import {
+  checklistStop,
+  checklistAnswered,
+  checklistStopCopy,
+  CHECKLIST_COPY,
+} from './health-checklist.js';
 import { resolveGoal, detectGoalConflict } from './goal-semantics.js';
 import { buildPescoWeek, buildPescoDishWeek, groceryFromWeek, groceryNamesFromWeek } from './pd-meal-plan.js';
 import { PD_FOODS } from './pd-foods.js';
@@ -220,7 +233,7 @@ async function alertCanary(env, ctx, detail) {
       },
       body: JSON.stringify({
         from: 'Canary <canary@carnivoreweekly.com>',
-        to: ['iambrew@gmail.com'],
+        to: [ownerAlertAddress(env)],
         subject: `CANARY [${detail.verdict}] ${detail.placement} - ${detail.ip} ${detail.asn_org ? '(' + detail.asn_org + ')' : ''}`.trim(),
         html:
           `<div style="font-family:system-ui,sans-serif;max-width:640px">` +
@@ -285,6 +298,12 @@ function canaryTripped(request, url, env, ctx) {
 }
 
 // ===== UTILITY FUNCTIONS =====
+
+// Where the owner's alerts go: the OWNER_ALERT_EMAIL secret, never written in this public
+// file (Brew, 2026-12-28). Unset, they land in the support inbox.
+function ownerAlertAddress(env) {
+  return env.OWNER_ALERT_EMAIL || 'support@carnivoreweekly.com';
+}
 
 function generateUUID() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
@@ -713,6 +732,8 @@ async function validatePromotionCode(upperCode, env) {
 
 // ===== ROUTE HANDLERS =====
 
+const PD_DIET_TYPES = ['pesco-mediterranean', 'pesco-keto', 'pesco-lowcarb', 'pesco-carnivore'];
+
 /**
  * POST /api/v1/calculator/session
  */
@@ -741,6 +762,11 @@ async function handleCreateSession(request, env) {
           // which also let the Stripe webhook's email-fallback match the row and
           // mark it paid — the cause of revenue under-counting in the v2 funnel.
           ...(body.email ? { email: correctEmailTypo(body.email).email } : {}),
+          // PescoDial's free calculator saves its run here too (2026-11-23); before,
+          // nothing PD wrote a row, so PD had no first-touch attribution. Allowlisted:
+          // anything else keeps the column default ('cw'), so CW rows are unchanged.
+          ...(body.source === 'pd' ? { source: 'pd' } : {}),
+          ...(body.source === 'pd' && PD_DIET_TYPES.includes(body.diet_type) ? { diet_type: body.diet_type } : {}),
         };
       }
     } catch (_) { /* no body is fine */ }
@@ -1606,6 +1632,10 @@ async function handleStep4Submission(request, env) {
     const session = sessions[0];
     console.log('[handleStep4Submission] Session found, payment_status:', session.payment_status);
 
+    if (session.payment_status === 'refunded') {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
+    }
+
     // Verify payment was completed
     if (session.payment_status !== 'completed' && session.payment_status !== 'success') {
       console.error('[handleStep4Submission] Payment not completed, status:', session.payment_status);
@@ -1660,12 +1690,14 @@ async function handleStep4Submission(request, env) {
 
     // Note: lastName is stored in form_data JSONB, not as separate column
 
-    // Update session with Step 4 data
+    // Update session with Step 4 data. Only while the order is still paid: this write sets
+    // payment_status, so without the filter a second tab could re-open a refunded order.
     const updateResponse = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${assessment_id}`,
+      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${assessment_id}&payment_status=in.(completed,success)`,
       {
         method: 'PATCH',
         headers: {
+          'Prefer': 'return=representation',
           'Content-Type': 'application/json',
           'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
           'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
@@ -1679,6 +1711,10 @@ async function handleStep4Submission(request, env) {
       console.error('[handleStep4Submission] DB update failed:', error);
       return createErrorResponse('DB_UPDATE_FAILED', 'Failed to save step 4 data', 500);
     }
+    const savedRows = await updateResponse.json().catch(() => null);
+    if (Array.isArray(savedRows) && savedRows.length === 0) {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
+    }
 
     console.log('[handleStep4Submission] Step 4 data saved successfully');
 
@@ -1691,6 +1727,126 @@ async function handleStep4Submission(request, env) {
   } catch (err) {
     console.error('handleStep4Submission error:', err);
     return createErrorResponse('INTERNAL_ERROR', String(err), 500);
+  }
+}
+
+/**
+ * POST /api/v1/calculator/refund   { assessment_id }
+ *
+ * "Please refund me" on the turned-away screen (Brew, 2026-12-29: a reader we turn away
+ * for a medical reason must not have to email us for their money). Returns the whole
+ * payment to the card it came from, only when ALL of these hold:
+ *   - the order is paid and the answers SAVED on it are ones we turn away (checklistStop);
+ *   - no report has been made for it;
+ *   - the Stripe checkout on the order names this same order.
+ * The request carries no amount and no card: both are Stripe's own. Pressing twice is
+ * safe, Stripe will not refund a charge that is already refunded.
+ */
+async function handleChecklistRefund(request, env) {
+  const headers = {
+    'Content-Type': 'application/json',
+    'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+    'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+  };
+  const failed = () => createErrorResponse('REFUND_FAILED', CHECKLIST_COPY.refundFailed, 502);
+  try {
+    const { assessment_id: id } = await parseJsonBody(request);
+    if (!id || !UUID_RE.test(id)) return createErrorResponse('INVALID_SESSION_ID', 'Invalid order id', 400);
+    if (!checkRateLimit(`checklist-refund:${id}`, 10)) return createErrorResponse('RATE_LIMITED', CHECKLIST_COPY.refundFailed, 429);
+
+    const orderResponse = await fetch(`${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${id}`, { headers });
+    if (!orderResponse.ok) return failed();
+    const order = (await orderResponse.json())?.[0];
+    if (!order) return createErrorResponse('SESSION_NOT_FOUND', 'Order not found', 404);
+    if (order.payment_status === 'refunded') return createSuccessResponse({ success: true, status: 'already_refunded' });
+    if (!['completed', 'success'].includes(order.payment_status)) {
+      return createErrorResponse('PAYMENT_REQUIRED', 'This order has not been paid for.', 402);
+    }
+    if (!checklistStop({ ...(order.form_data || {}), diet_type: order.diet_type }).groups.length) {
+      return createErrorResponse('REFUND_NOT_AVAILABLE', 'This order cannot be refunded here.', 403);
+    }
+
+    // Fails closed: if we cannot tell whether a report exists, no money moves.
+    const reportResponse = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/calculator_reports?session_id=eq.${id}&select=id&limit=1`, { headers });
+    const reports = reportResponse.ok ? await reportResponse.json().catch(() => null) : null;
+    if (!Array.isArray(reports)) return failed();
+    if (reports.length) return createErrorResponse('REPORT_ALREADY_MADE', CHECKLIST_COPY.refundReportMade, 409);
+
+    // Gifts, free codes and 100%-off checkouts took no card payment from this reader.
+    const noCharge = () => createErrorResponse('NOTHING_TO_REFUND', CHECKLIST_COPY.giftNote, 409);
+    if (!order.stripe_session_id || String(order.stripe_payment_intent_id || '').startsWith('gift_')) return noCharge();
+
+    const stripeAuth = { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` };
+    const checkoutResponse = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(order.stripe_session_id)}`, { headers: stripeAuth });
+    if (!checkoutResponse.ok) {
+      console.error('[handleChecklistRefund] Stripe checkout lookup failed:', checkoutResponse.status);
+      return failed();
+    }
+    const checkout = await checkoutResponse.json();
+    if (checkout.client_reference_id !== id) {
+      console.error(`[handleChecklistRefund] checkout does not belong to order ${id}`);
+      return failed();
+    }
+    if (checkout.payment_status !== 'paid' || !checkout.payment_intent) return noCharge();
+
+    const refundResponse = await fetch('https://api.stripe.com/v1/refunds', {
+      method: 'POST',
+      headers: {
+        ...stripeAuth,
+        'Content-Type': 'application/x-www-form-urlencoded',
+        // One key per minute: a double tap is one refund, and a later retry after a
+        // failure is not handed the stored failure back.
+        'Idempotency-Key': `checklist-refund-${id}-${Math.floor(Date.now() / 60000)}`,
+      },
+      // No amount: Stripe returns everything that was paid.
+      body: new URLSearchParams({
+        payment_intent: checkout.payment_intent,
+        reason: 'requested_by_customer',
+        'metadata[source]': 'health_checklist',
+        'metadata[assessment_id]': id,
+      }).toString(),
+    });
+    const refund = await refundResponse.json().catch(() => ({}));
+    const alreadyBack = refund.error?.code === 'charge_already_refunded';
+    if (!alreadyBack && (!refundResponse.ok || !['succeeded', 'pending'].includes(refund.status))) {
+      console.error('[handleChecklistRefund] Stripe refused:', refundResponse.status, refund.error?.code || refund.status);
+      return failed();
+    }
+
+    // The money is on its way, so from here the buyer is always told so. A report being
+    // built in another tab checks this status again before it is delivered.
+    let closed = false;
+    try {
+      const close = await fetch(`${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${id}`, {
+        method: 'PATCH', headers,
+        body: JSON.stringify({ payment_status: 'refunded', updated_at: new Date().toISOString() }),
+      });
+      closed = close.ok;
+    } catch { /* reported in the note below */ }
+    if (!closed) console.error(`[ALERT][handleChecklistRefund] refunded but order ${id} not closed`);
+
+    if (env.RESEND_API_KEY) {
+      const amount = `$${((refund.amount ?? checkout.amount_total ?? 0) / 100).toFixed(2)} ${String(checkout.currency || 'usd').toUpperCase()}`;
+      await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
+          to: [ownerAlertAddress(env)],
+          subject: `Report refund processed: ${amount}`,
+          // No health answer and no buyer name in the email; the order id finds both.
+          html: `<p>A buyer was turned away by the health checklist and asked for a refund. ${amount} is on its way back to their card. No report was made.</p>` +
+            `<p>Order: ${escHtml(id)}</p>` +
+            (closed ? '<p>Nothing for you to do.</p>' : '<p><strong>The refund went through but the order did not close by itself. Ask Claude to check it.</strong></p>'),
+        }),
+      }).catch(e => console.error('[handleChecklistRefund] note failed:', e && e.message));
+    }
+    return createSuccessResponse({ success: true, status: 'refunded' });
+  } catch (err) {
+    console.error('[handleChecklistRefund] error:', err && err.message);
+    return failed();
   }
 }
 
@@ -1787,7 +1943,7 @@ const REPORT_GENERATION_FAILED_MESSAGE =
  * POST /api/v1/calculator/report/init
  * Initialize report generation with Claude API
  */
-async function handleReportInit(request, env) {
+async function handleReportInit(request, env, ctx) {
   console.log('=== REPORT GENERATION REQUESTED ===');
 
   try {
@@ -1912,6 +2068,18 @@ async function handleReportInit(request, env) {
       );
     }
 
+    // Readers we turn away (Brew, 2026-12-28), and readers who were never asked. The form
+    // asks first; this is the check that counts. PescoDial has its own form and rules.
+    const checklistData = { ...(session.form_data || {}), diet_type: session.diet_type };
+    const stop = checklistStop(checklistData);
+    if (stop.groups.length) {
+      console.warn('[handleReportInit] turned away by the health checklist');
+      return createErrorResponse('HEALTH_CHECKLIST_STOP', checklistStopCopy(stop).heading, 422, stop);
+    }
+    if (!checklistAnswered(checklistData)) {
+      return createErrorResponse('HEALTH_CHECKLIST_REQUIRED', CHECKLIST_COPY.required, 422);
+    }
+
     // CRITICAL: Calculate macros from form data
     const macros = calculateMacros(session.form_data);
     correctedData.macros = macros;
@@ -1934,6 +2102,16 @@ async function handleReportInit(request, env) {
         return createErrorResponse(err.code, err.message, 422, err.validation);
       }
       throw err;
+    }
+
+    // Building takes minutes. If the order was refunded meanwhile (a second tab), it no
+    // longer buys a report.
+    const stillPaid = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${session.id}&select=payment_status`,
+      { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } }
+    ).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    if (stillPaid?.[0]?.payment_status === 'refunded') {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
     }
 
     // CRITICAL: Combine all 13 sections into single markdown string. A PescoDial
@@ -2033,12 +2211,28 @@ async function handleReportInit(request, env) {
           headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             subject: `🚨 Paid report failed to persist — session ${session.id}`,
             html: `<p>A paid calculator report was generated but could NOT be saved to calculator_reports (retried once).</p><p>Session: ${session.id}<br>Email: ${session.email}<br>Error: ${saveErrorText}</p><p>The customer received the report in-browser/email but their access link will not work. Re-run report init for this session or insert the row manually.</p>`,
           }),
         }).catch(() => {});
       }
+    }
+
+    // Email the buyer their copy now. Until 2026-10-20 the only send was the "Email me"
+    // button on the results page, so a buyer who never tapped it (one paid $29 on
+    // 2026-10-17) had no copy in their inbox. Same body the button sends. This runs
+    // once per report: a retry hits the already_generated return above.
+    const ownerEmail = String(session.email || '').trim().toLowerCase();
+    if (ownerEmail.includes('@') && env.RESEND_API_KEY) {
+      const send = sendReportEmail(env, ownerEmail, reportHTML)
+        .then(async (r) => {
+          if (r.ok) console.log('[handleReportInit] report emailed for session', session.id);
+          else console.error('[handleReportInit] report email failed:', r.status, (await r.text()).substring(0, 300));
+        })
+        .catch((e) => console.error('[handleReportInit] report email error:', e && e.message));
+      if (ctx && ctx.waitUntil) ctx.waitUntil(send);
+      else await send;
     }
 
     // Append AI/medical disclaimer to report
@@ -2099,6 +2293,31 @@ async function handleReportInit(request, env) {
  * no legitimate caller is affected.
  */
 const PAID_STATUS = 'completed';
+
+/**
+ * Mail a report to its owner. Shared by the "Email me" button (handleEmailReport,
+ * after its authorization gate) and the automatic send in handleReportInit, so the
+ * two can never differ in sender, subject or body.
+ */
+async function sendReportEmail(env, ownerEmail, reportHtml) {
+  // Branded by what the report IS: the PD document carries data-pd-section markers
+  // (api/pd-report.js), so the email can never disagree with the plan it delivers.
+  const reportBrand = /data-pd-section="/.test(reportHtml) ? REPORT_BRANDS.pd : REPORT_BRANDS.cw;
+  return fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+    },
+    body: JSON.stringify({
+      from: reportBrand.from,
+      to: [ownerEmail],
+      ...(reportBrand === REPORT_BRANDS.pd ? { reply_to: reportBrand.replyTo } : {}),
+      subject: reportBrand.reportSubject,
+      html: reportHtml,
+    }),
+  });
+}
 
 async function handleEmailReport(request, env) {
   try {
@@ -2194,25 +2413,8 @@ async function handleEmailReport(request, env) {
       return createErrorResponse('EMAIL_NOT_CONFIGURED', 'Email service not available', 500);
     }
 
-    // Branded by what the report IS: the PD document carries data-pd-section markers
-    // (api/pd-report.js), so the email can never disagree with the plan it delivers.
-    const reportBrand = /data-pd-section="/.test(report.report_html) ? REPORT_BRANDS.pd : REPORT_BRANDS.cw;
-
-    const emailResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${resendApiKey}`,
-      },
-      body: JSON.stringify({
-        from: reportBrand.from,
-        // The stored owner, never the request body. See the authorization note above.
-        to: [ownerEmail],
-        ...(reportBrand === REPORT_BRANDS.pd ? { reply_to: reportBrand.replyTo } : {}),
-        subject: reportBrand.reportSubject,
-        html: report.report_html,
-      }),
-    });
+    // The stored owner, never the request body. See the authorization note above.
+    const emailResponse = await sendReportEmail(env, ownerEmail, report.report_html);
 
     if (!emailResponse.ok) {
       const errorText = await emailResponse.text();
@@ -3094,6 +3296,26 @@ function buildSuppressedGroceryListSection() {
   return suppressedSection('shoppingList', 4, RENAL_GROCERY_LIST_NOTICE);
 }
 
+/**
+ * What the calorie gap between a reader's two numbers looks like as food, from the same
+ * food table and the same allergy filter as the plan. Empty when nothing fits.
+ */
+function untilThenFoodExample(data, ctx) {
+  const numbers = twoNumbers(data.macros);
+  if (!numbers) return '';
+  const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
+  const avoid = withMedicalFoodExclusions((data.avoidFoods || data.foodRestrictions || '').toLowerCase(), ctx);
+  const food = ['ribeye', 'ground beef', 'salmon', 'chicken thigh', 'eggs']
+    .map(want => foodDatabase.proteins.find(p => p.name.toLowerCase().includes(want)
+      && p.calories >= 150
+      && p.diet.some(d => d.toLowerCase() === diet)
+      && !shouldFilterOutFood(p, (data.allergies || '').toLowerCase(), avoid)))
+    .find(Boolean);
+  if (!food) return '';
+  const grams = numbers.difference / food.calories * 100;
+  return `about ${Math.max(1, Math.round(grams / 28.35))} oz (${Math.round(grams / 10) * 10} g) more ${food.name.toLowerCase()}`;
+}
+
 function generateFullMealPlan(data) {
   // THE SUPPRESSION BOUNDARY. This plan is protein-anchored: portions are sized to
   // hit data.macros.protein_grams, and the grocery list is derived from the portions.
@@ -3227,10 +3449,10 @@ function generateFullMealPlan(data) {
 
   // Get macro targets for portion calculations
   // The macro set this reader is allowed to be fed from, not the raw calculated one.
-  // For a qualified reader the deficit has already been taken out, so the portions and
-  // the grocery quantities derived from them are maintenance-sized. That is the whole
-  // point: a deficit that still sizes the food is not a qualified recommendation, it is
-  // the same recommendation with softer wording on top.
+  // The food always matches the number printed as "your meal plan is built on". For most
+  // readers on a medicine that is the weight-loss number (ctx.keepDeficit, 2026-12-28).
+  // For a pregnancy or kidney "I understand" reader the deficit has been taken out, so
+  // the portions and grocery quantities are maintenance-sized too.
   const effectiveMacros = applyCalorieGuidance(data.macros || {}, mealPlanContext);
 
   // No `|| 2000` fallback. A missing or withheld target must stop the build, not
@@ -4478,16 +4700,84 @@ function assertReportCopyIsClean(sectionLabel, text, ctx) {
  * or a condition sees why there is a concern BESIDE their numbers, not sections later.
  * Report #1 is where the numbers first appear, and it is model-written, so the fixed
  * warning (the same banner Reports #5/#9/#10 carry) goes in deterministically, under
- * the section heading and above anything the model wrote. Readers who declared
- * nothing, or only symptoms, get Report #1 unchanged.
+ * the section heading and above anything the model wrote.
+ *
+ * Since 2026-12-28 (Brew) the box is medicine-warning.js for CW readers: it names what
+ * they told us, then prints the weight-loss number and the number to stay at until they
+ * have talked to a professional. Kidney and pregnancy readers keep the older banner.
+ * A reader with nothing to warn about gets one line: check with your doctor first.
  */
-function withConcernWarningFirst(summary, ctx) {
-  if (!summary || !(ctx.hasDeclaredMedications || ctx.hasDeclaredConditions)) return summary;
-  const banner = buildMedicalContextBanner(ctx);
+function withConcernWarningFirst(summary, ctx, macros = {}) {
+  if (!summary) return summary;
+  const oldRuleOnly = ctx.renal || ctx.pregnancy;
+  if (oldRuleOnly && !(ctx.hasDeclaredMedications || ctx.hasDeclaredConditions)) return summary;
+  const banner = oldRuleOnly
+    ? buildMedicalContextBanner(ctx)
+    : [
+        ctx.medicineWarning ? buildMedicineWarningBox(ctx, macros) : HEALTHY_START_LINE,
+        ...(ctx.bingeEating ? [BINGE_SUPPORT_LINE] : []),
+      ].join('\n\n');
   const m = String(summary).match(/^(\s*#{1,3} [^\n]*\n)/);
   return m
     ? m[1] + '\n' + banner + '\n\n' + summary.slice(m[1].length).replace(/^\n+/, '')
     : banner + '\n\n' + summary;
+}
+
+/**
+ * THE CW PAID REPORT'S SECTIONS, IN ORDER (2026-12-13).
+ *
+ * The one place that decides which sections a reader gets. Every "Report #N" the
+ * reader sees for a section whose number can move (the stall section and the tracker)
+ * is counted from this list, never typed.
+ *
+ * Why: the stall section is shown to some fat-loss readers and not others, so the
+ * tracker is #13 for some and #12 for the rest. The timeline, science section and
+ * food guide all said "Report #12, your tracker", which sent every healthy fat-loss
+ * reader to the stall section instead (found 2026-12-13, while reading a rendered
+ * Keto report). The next section added or removed changes the count here and the
+ * text follows it.
+ */
+function cwReportSectionPlan(data) {
+  // The stall section is fat-loss only, and withheld from anyone on a medicine or with a
+  // relevant condition (Brew, 2026-12-12). They have the weight-loss number back since
+  // 2026-12-28, but "cut fat 20%, dairy 50%" would push them below it on their own.
+  // Same blunt signal: deriveMedicalContext().calorieGuidance, never a keyword list.
+  const showStall = resolveGoal(data).key === 'lose'
+    && deriveMedicalContext(data).calorieGuidance === 'normal';
+  return [
+    'executiveSummary', 'foodGuide', 'mealCalendar', 'shoppingList', 'physicianConsult',
+    'obstacle', 'restaurant', 'science', 'labs', 'electrolytes', 'timeline',
+    ...(showStall ? ['stallBreaker'] : []),
+    'tracker',
+  ];
+}
+
+/** The report number this reader sees for a section. Throws if they do not get it. */
+function cwReportNumber(sectionKey, data) {
+  const i = cwReportSectionPlan(data).indexOf(sectionKey);
+  if (i < 0) throw new Error(`cwReportNumber: this reader's report has no "${sectionKey}" section`);
+  return i + 1;
+}
+
+/**
+ * Fail closed if the assembled report disagrees with the plan: a missing or extra
+ * section, a heading whose number is not the number it is filed under, or a
+ * "Report #" with no number after it (a placeholder the final sweep emptied).
+ */
+function assertReportMatchesPlan(reports, plan) {
+  const keys = Object.keys(reports).map(Number).sort((a, b) => a - b);
+  const want = plan.map((_, i) => i + 1);
+  if (keys.join(',') !== want.join(',')) {
+    throw new Error(`report sections ${keys.join(',')} do not match the plan ${want.join(',')}`);
+  }
+  for (const n of keys) {
+    const body = String(reports[n] || '');
+    const heading = body.match(/^\s*## Report #(\d+):/);
+    if (heading && Number(heading[1]) !== n) {
+      throw new Error(`Report #${n} is headed "Report #${heading[1]}"`);
+    }
+    if (/Report #(?!\d)/.test(body)) throw new Error(`Report #${n} names a report with no number`);
+  }
 }
 
 async function generateAllReports(data, apiKey) {
@@ -4523,7 +4813,7 @@ async function generateAllReports(data, apiKey) {
     // Section 1: Executive Summary (AI)
     console.log('>>> Section 1: Executive Summary - STARTING');
     const aiReports = await generateAIReports(data, apiKey);
-    reports[1] = withConcernWarningFirst(aiReports.summary, deriveMedicalContext(data));
+    reports[1] = withConcernWarningFirst(aiReports.summary, deriveMedicalContext(data), data.macros);
     console.log('<<< Section 1: Executive Summary - DONE, length:', reports[1]?.length || 'NULL');
 
     // Section 2: Food Guide (Template)
@@ -4596,29 +4886,32 @@ async function generateAllReports(data, apiKey) {
     //
     // SUPPRESS, DO NOT SUBSTITUTE. A goal-appropriate replacement would be new
     // guidance nobody reviewed, so the section is omitted and the tracker moves up to
-    // take its number. Renumbering is safe because nothing cross-references #12 or
-    // #13; the only inline reference in any template points at Report #10.
-    const goalKey = resolveGoal(data).key;
-    if (goalKey === 'lose') {
-      console.log('>>> Section 12: Stall Breaker - STARTING');
-      reports[12] = await loadAndCustomizeTemplate('stallBreaker', data);
-      console.log('<<< Section 12: Stall Breaker - DONE, length:', reports[12]?.length || 'NULL');
-
-      console.log('>>> Section 13: Progress Tracker - STARTING');
-      reports[13] = await loadAndCustomizeTemplate('tracker', data);
-      console.log('<<< Section 13: Progress Tracker - DONE, length:', reports[13]?.length || 'NULL');
+    // take its number. Several sections DO cross-reference the tracker (timeline,
+    // science, food guide, the Report #1 prompt), so its number is never typed: it is
+    // filled from cwReportSectionPlan() (2026-12-13).
+    //
+    // MAINTENANCE BY MEDICAL CONTEXT TOO (Brew, 2026-12-12). A fat-loss reader whose
+    // calories applyCalorieGuidance() moved to maintenance (any declared medicine, a
+    // heart or blood-pressure condition, kidney disease, pregnancy) was still told to
+    // cut added fat by 20% and dairy by 50%, which rebuilds the deficit the report
+    // removed for them. Gated on the same blunt signal that moved their calories,
+    // never on a keyword list, and suppressed exactly like a non-loss goal.
+    //
+    // Both decisions live in cwReportSectionPlan(), and the stall section and the
+    // tracker are filed under the number the plan gives them. Their headings and every
+    // reference to them are filled from the same plan, so they cannot disagree.
+    const plan = cwReportSectionPlan(data);
+    if (plan.includes('stallBreaker')) {
+      const n = plan.indexOf('stallBreaker') + 1;
+      console.log(`>>> Section ${n}: Stall Breaker - STARTING`);
+      reports[n] = await loadAndCustomizeTemplate('stallBreaker', data);
     } else {
-      console.log(`>>> Section 12: Stall Breaker SUPPRESSED (goal=${goalKey}); tracker renumbered to #12`);
-      const tracker = await loadAndCustomizeTemplate('tracker', data);
-      const renumbered = tracker.replace('## Report #13:', '## Report #12:');
-      if (renumbered === tracker) {
-        // The heading the renumber depends on has moved. Fail closed rather than ship
-        // a report whose sections jump from #11 to #13.
-        throw new Error('tracker template heading changed; section renumbering broke');
-      }
-      reports[12] = renumbered;
-      console.log('<<< Section 12: Progress Tracker (renumbered) - DONE, length:', reports[12]?.length || 'NULL');
+      console.log(`>>> Stall Breaker SUPPRESSED (goal=${resolveGoal(data).key}, calorieGuidance=${deriveMedicalContext(data).calorieGuidance})`);
     }
+    const trackerNumber = plan.indexOf('tracker') + 1;
+    console.log(`>>> Section ${trackerNumber}: Progress Tracker - STARTING`);
+    reports[trackerNumber] = await loadAndCustomizeTemplate('tracker', data);
+    assertReportMatchesPlan(reports, plan);
 
     // THE RENDER-TIME CLAIM GATE. Reads back what was actually written, for every
     // section, before any of it can reach a reader.
@@ -4777,7 +5070,9 @@ async function callClaudeAPI(apiKey, systemPrompt, userPrompt, maxTokens) {
     }
 
     const result = await response.json();
-    return result.content[0].text;
+    // The prompts forbid em dashes; the model still slips one in now and then. Empty
+    // table cells (a dash alone between pipes) are left as they are.
+    return String(result.content[0].text).replace(/([^\s|])[ \t]*\u2014[ \t]*(?=[^\s|])/g, '$1, ');
   } catch (error) {
     // SECURITY: Catch and sanitize errors to prevent credential exposure
     console.error('Claude API call failed');
@@ -4941,7 +5236,7 @@ CONTENT REQUIREMENTS:
   vary and you must say so. Do NOT state what the reader's energy, digestion,
   bloating, mood, sleep, skin, hair or mental clarity will do: you do not know.
   Write "some people report", never "energy stabilizes" or "digestion simplifies".
-  Point them at Report #12, their own tracker, as the record of what changed for them.
+  Point them at Report #${cwReportNumber('tracker', data)}, their own tracker, as the record of what changed for them.
 - Biggest Challenge Addressed: Direct response to their stated concern
 - Medical Disclaimer: Required at bottom
 
@@ -5071,6 +5366,140 @@ function buildObstacleProtocolPrompt(data) {
 // 11. TEMPLATE LOADER
 // ============================================================================
 
+// ============================================================================
+// KETO AND LOW CARB COPY FOR REPORTS #7 AND #12 (2026-12-12)
+// ============================================================================
+//
+// Until 2026-12-12 the restaurant guide and the stall section had two branches,
+// pescatarian and "everything else", so a Keto or Low Carb buyer was told to order
+// three beef patties, pack beef jerky, "Trust Carnivore" and "Don't add carbs", and the
+// stall section's hidden-carb check only looked at processed meat labels. Found by an
+// outside audit of the sales cards (PR 203), which promised keto readers help with
+// hidden carbs the report never gave.
+//
+// Wording is Sarah's (writer agent, 2026-12-12). No new numbers: the only reference
+// point is the reader's own carb figure on page one. The sugar-alcohol clause is
+// supported by doi:10.38212/2224-6614.3107 (polyols are partially digested) and
+// doi:10.2337/diacare.13.7.733 (a maltitol-based sweetener still raised glucose).
+//
+// Packing items carry an allergen tag. A tagged item is dropped, never swapped, when
+// the reader's allergies or avoid-list name it, and order lines that use eggs have
+// Sarah's own egg-free line for an egg allergy.
+const KETO_LOWCARB_COPY = {
+  keto: {
+    rule3Heading: 'Protein and Green Vegetables',
+    rule3Line: 'A plain steak, chicken breast or piece of grilled fish with butter and a side of broccoli or salad is on almost every menu.',
+    steakhouse: { order: 'Steak or grilled fish + butter + green vegetable or side salad', ask: 'Cooked in butter, no glaze or steak sauce, oil and vinegar on the side' },
+    diner: {
+      order: 'Eggs any style + bacon or sausage + sliced tomatoes instead of toast',
+      ask: "No toast, no hash browns, and please don't add pancake batter to the omelet",
+      eggFreeOrder: 'Burger patty or ham steak + bacon + side salad',
+      eggFreeAsk: 'No bun, no toast, no hash browns, dressing on the side',
+    },
+    mexican: { order: 'Steak or chicken fajitas + guacamole + sour cream', ask: 'No tortillas, no rice or beans, and can the meat skip the sweet marinade?' },
+    asian: { order: 'Grilled or steamed meat or fish + steamed vegetables', ask: 'Nothing breaded, sauce on the side, no sweet glaze or thick brown sauce' },
+    mcdonalds: 'Double Quarter Pounder with Cheese, no bun, no ketchup, extra pickles and mustard',
+    wendys: 'Baconator, no bun, no ketchup, keep the mayo',
+    wendysEggFree: 'Baconator, no bun, no ketchup, no mayo, add mustard and pickles',
+    chipotle: 'Salad bowl with steak or chicken, fajita vegetables, cheese, sour cream, guacamole and salsa verde. No rice, no beans, no corn salsa, and skip the vinaigrette because it is sweetened.',
+    tacoBell: "A bowl with steak or chicken, no rice, no beans, extra lettuce, cheese, guacamole and sour cream. Skip the red and creamy sauces unless you've checked them.",
+    packing: [
+      ['Beef jerky or meat sticks, unsweetened (read the label, many brands add sugar)'],
+      ['Single-serve olive packs'],
+      ['Hard cheese, like aged cheddar or parmesan, in small portions', 'dairy'],
+      ['Hard-boiled eggs in a small cooler bag', 'eggs'],
+      ['Tuna pouches with a fork in your bag', 'tuna'],
+      ['Nuts like macadamias or pecans, portioned into small bags before you leave', 'nuts'],
+    ],
+    diningClose: 'Most restaurant carbs hide in the sauce, not the steak. When you\'re not sure, ask for it on the side, and ask the server one plain question: "Is there any sugar, flour or cornstarch in this?"',
+    stallChecks: [
+      ['Real Stall or Normal Fluctuation?', 'Has the scale truly not moved for 7+ days? Have you stayed within your daily carb number from page one of this report every day, including weekends and meals out? Are you drinking enough water and getting your electrolytes? Weight moves up and down with water, salt and sleep. Wait 10-14 days before making changes.'],
+      ['Carbs Hiding in Sauces, Dressings and Condiments', "These add up quietly. Ketchup, barbecue sauce, teriyaki, honey mustard, sweet chili sauce, bottled dressings and most marinades carry sugar, and many restaurant sauces are thickened with flour or cornstarch. Write down every sauce, dressing and condiment for 3 days, including restaurant meals. Then read the labels on what's in your fridge, or ask at the restaurant. Plain mustard, hot sauce, olive oil, vinegar, butter, salt and herbs are the easy ones to keep."],
+      ['"Keto" and "Sugar-Free" Products', "A product labelled keto is still a processed food with a marketing label. Chips, crackers, bars, cookies and fat bombs sold as keto are the first thing to stop while you're stalled. Here's why. \"Net carbs\" is the company's own math, usually total carbs minus fiber and minus sugar alcohols. It is not an official label term, and some sugar alcohols, maltitol especially, are partly absorbed, so the net carb number on the front can be lower than what your body actually gets. Read the total carbs on the back, check the serving size, and be honest about how many servings you eat. For some people, sweeteners, including stevia, erythritol and maltitol, also keep cravings going even when the carb count looks small. You don't need a better substitute. A proper meal with enough protein, a little salt and some time is what quiets a craving."],
+      ['Nut, Cheese and Cream Creep', "Each one is small. Together they are not. A handful of almonds becomes three, a spoon of peanut butter becomes a few from the jar, a splash of cream becomes a pour, and cheese shows up at every meal. Nuts and nut butters carry more carbs than most people expect, and they are easy to eat without noticing. Track every handful, spoonful and splash for 3 days. Then trim these extras first, before you shrink your actual meals. If you've been adding fat to hit a number, let the fat that comes with your meat, fish and eggs do most of the work instead."],
+    ],
+    stallClose: "Don't quit {{diet}} • Stay within your daily carb number and check the extras before you cut your meals • Stalls happen, and they usually pass",
+  },
+  lowcarb: {
+    rule3Heading: 'Protein and Vegetables, Then One Small Starch',
+    rule3Line: 'Build the plate around meat or fish and vegetables, then choose one small starchy side if it fits your daily carb number from page one of this report.',
+    steakhouse: { order: 'Steak or grilled fish + butter + vegetable + a small baked potato or a few bites of the starch side', ask: 'Cooked in butter, sauce and dressing on the side, and you can skip the bread basket' },
+    diner: {
+      order: 'Veggie omelet + bacon + one slice of toast or a small side of home fries',
+      ask: "Just one slice of toast, and please don't add pancake batter to the omelet",
+      eggFreeOrder: 'Burger patty with lettuce and tomato + side salad + a small side of home fries',
+      eggFreeAsk: 'No bun, dressing on the side, just a small scoop of home fries',
+    },
+    mexican: { order: 'Steak or chicken fajitas + guacamole + a small scoop of black beans', ask: 'Corn tortillas instead of flour, no rice, and no chips basket for me' },
+    asian: { order: 'Grilled or stir-fried meat or fish + vegetables + a small scoop of steamed rice', ask: 'Nothing breaded, no sweet-and-sour, sauce on the side please' },
+    mcdonalds: 'Quarter Pounder with Cheese, eaten open-faced with half the bun, no ketchup',
+    wendys: "Dave's Single, no ketchup, keep the mayo, with a side salad instead of fries",
+    wendysEggFree: "Dave's Single, no ketchup, no mayo, add mustard, with a side salad instead of fries",
+    chipotle: 'Burrito bowl with steak or chicken, fajita vegetables, a small scoop of black beans or rice (pick one), salsa, cheese and guacamole. Skip the tortilla and the vinaigrette.',
+    tacoBell: 'Crunchy tacos with steak or chicken, or a bowl with a small scoop of beans and no rice. Go easy on the creamy and sweet sauces.',
+    packing: [
+      ['Beef jerky or meat sticks, low sugar (read the label, some are close to candy)'],
+      ['Cut vegetables like snap peas, cucumber and bell pepper'],
+      ['Cheese sticks or small portions of hard cheese', 'dairy'],
+      ['Hard-boiled eggs in a small cooler bag', 'eggs'],
+      ['Tuna pouches with a fork in your bag', 'tuna'],
+      ['Mixed nuts, portioned into small bags before you leave', 'nuts'],
+    ],
+    diningClose: "Low carb gives you room at a restaurant, so spend it on purpose. Pick your one starch, then ask for sauces and dressings on the side so the hidden carbs don't spend it for you.",
+    stallChecks: [
+      ['Real Stall or Normal Fluctuation?', 'Has the scale truly not moved for 7+ days? Have you stayed within your daily carb number from page one of this report most days, including weekends and meals out? Are you drinking enough water and getting your electrolytes? Weight moves up and down with water, salt and sleep. Wait 10-14 days before making changes.'],
+      ['Portion Creep', 'Low carb leaves room for some starch, and that room tends to grow. The small scoop of rice becomes a bowl. One slice of toast becomes two, and then a sandwich at lunch too. A handful of nuts becomes a few, and a spoon of peanut butter becomes a few from the jar. For 3 days, write down every starchy side, piece of bread, piece of fruit, handful of nuts and spoon of nut butter. Then add them up against your daily carb number from page one of this report. Most people find the gap right here.'],
+      ['Carbs Hiding in Sauces, Dressings and Condiments', 'Ketchup, barbecue sauce, teriyaki, honey mustard, sweet chili sauce, bottled dressings and most marinades carry sugar, and many restaurant sauces are thickened with flour or cornstarch. Flavored yogurt and coffee shop drinks belong on this list too. Write them down for the same 3 days and read the labels, or ask at the restaurant. Mustard, hot sauce, salsa, olive oil, vinegar, butter and herbs are the easy ones to keep.'],
+      ['"Low Carb", "Sugar-Free" and "Net Carb" Labels', "A \"low carb\" bar or \"sugar-free\" product is still a processed food with a marketing label. \"Net carbs\" is the company's own math, usually total carbs minus fiber and minus sugar alcohols. It is not an official label term, and some sugar alcohols, maltitol especially, are partly absorbed, so the net carb number on the front can be lower than what your body actually gets. Read the total carbs on the back and check the serving size. For some people, sweeteners, including stevia, erythritol and maltitol, also keep cravings going, so these products are worth stopping while you're stalled rather than swapping for another brand. A proper meal with enough protein, a little salt and some time is what quiets a craving."],
+    ],
+    stallClose: "Don't quit • Don't drop whole food groups in frustration • Check your portions against your daily carb number, then give it time. Stalls happen, and they usually pass",
+  },
+};
+
+/**
+ * 'keto' | 'lowcarb' | null. Resolved through the diet profiles so 'Low Carb',
+ * 'low-carb' and 'lowcarb' all land on the same copy. PescoDial's keto styles never
+ * reach here (they have their own report) and resolve to their own keys anyway.
+ */
+function ketoLowCarbKey(data) {
+  // dietProfile first: buildReportData() sets selectedProtocol to the content FAMILY,
+  // which is 'Keto' for a Low Carb reader too, so it cannot tell the two apart.
+  const key = (data && data.dietProfile && data.dietProfile.key)
+    || resolveDietProfile(data && data.selectedProtocol).key;
+  return key === 'keto' || key === 'lowcarb' ? key : null;
+}
+
+/** Which allergen tags the reader's allergies or avoid-list rule out. Fails toward dropping. */
+function blockedFoodTags(data) {
+  const text = `${data.allergies || ''} ${data.avoidFoods || ''}`.toLowerCase();
+  return {
+    eggs: /\begg/.test(text),
+    dairy: /dairy|milk|lactose|casein|cheese/.test(text),
+    nuts: /nut/.test(text),
+    tuna: /tuna|fish|seafood/.test(text),
+  };
+}
+
+function buildKetoLowCarbRestaurant(copy, data) {
+  const blocked = blockedFoodTags(data);
+  const noEggs = blocked.eggs;
+  const packing = copy.packing
+    .filter(([, tag]) => !tag || !blocked[tag])
+    .map(([item]) => `* [ ] ${item}`)
+    .join('\n');
+  const dinerOrder = noEggs ? copy.diner.eggFreeOrder : copy.diner.order;
+  const dinerAsk = noEggs ? copy.diner.eggFreeAsk : copy.diner.ask;
+  const wendys = noEggs ? copy.wendysEggFree : copy.wendys;
+  return `## Report #7: Dining Out & Travel Survival Guide\n\n*For {{firstName}} navigating the world on {{diet}}*\n\n## The Three Golden Rules\n\n### Rule #1: Be "That Person"\n- Your health comes first. Do not apologize for your dietary needs.\n\n### Rule #2: Beware the Seed Oils\n- Always ask: "What fat do you use for cooking?" Request butter, ghee, or olive oil.\n\n### Rule #3: When in Doubt, Order ${copy.rule3Heading}\n- ${copy.rule3Line}\n\n## Restaurant Strategy by Cuisine\n\n### Steakhouse / Seafood Restaurant\n- Order: ${copy.steakhouse.order}\n- Customization: "${copy.steakhouse.ask}"\n\n### Diner\n- Order: ${dinerOrder}\n- Customization: "${dinerAsk}"\n\n### Mexican\n- Order: ${copy.mexican.order}\n- Customization: "${copy.mexican.ask}"\n\n### Asian\n- Order: ${copy.asian.order}\n- Customization: "${copy.asian.ask}"\n\n## Fast Food Emergency Menu\n\n**McDonald's:** ${copy.mcdonalds}\n**Wendy's:** ${wendys}\n**Chipotle:** ${copy.chipotle}\n**Taco Bell:** ${copy.tacoBell}\n\n## Travel Packing\n${packing}\n\n${copy.diningClose}\n\n**Remember: Own your choices. Your health comes first.** 🍽️`;
+}
+
+function buildKetoLowCarbStallBreaker(copy) {
+  const checks = copy.stallChecks
+    .map(([title, body], i) => `### ${i + 1}. ${title}\n${body}`)
+    .join('\n\n');
+  return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n${checks}\n\n## Keep Going\n\n${copy.stallClose}`;
+}
+
 /**
  * Get template content (stub - will be embedded or fetched)
  */
@@ -5124,6 +5553,8 @@ function getTemplateContent(templateName, dietOrData) {
 
     // Report #7: Restaurant & Travel Guide - DIET-AWARE
     restaurant: (() => {
+      const klKey = ketoLowCarbKey(data);
+      if (klKey) return buildKetoLowCarbRestaurant(KETO_LOWCARB_COPY[klKey], data);
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const hasEggAllergy = (data.allergies || '').toLowerCase().includes('egg');
       const hasShellfishAllergy = (data.allergies || '').toLowerCase().includes('shellfish');
@@ -5159,7 +5590,7 @@ function getTemplateContent(templateName, dietOrData) {
         travelItems.push('Salt packets');
         travelPacking = travelItems.map(item => `* [ ] ${item}`).join('\n');
       } else {
-        // Carnivore/Lion/Keto: Beef, meat-based options
+        // Carnivore/Lion: Beef, meat-based options (Keto and Low Carb returned above)
         dinerOrder = hasEggAllergy ? 'Burger (no bun) + bacon + extra patty' : 'Burger (no bun) + eggs + bacon';
         mcdonaldsOrder = hasEggAllergy ? '3x Beef Patties + cheese (no bun) + bacon' : '3x Beef Patties + cheese (no bun) + eggs + bacon';
         wendysOrder = "Dave's Single (no bun) + extra beef";
@@ -5176,7 +5607,7 @@ function getTemplateContent(templateName, dietOrData) {
     })(),
 
     // Report #8-13: Appendix Reports (Condensed)
-    science: `## Report #8: The Science & Evidence\n\n*What the evidence can and cannot tell us about {{diet}}*\n\n## How to read this section\n\nThree different bodies of research get talked about as if they were one. They are not, and the difference matters when you are deciding what to do:\n\n- **Carbohydrate-restricted and ketogenic diets** have been studied in randomised trials, including for type 2 diabetes and metabolic syndrome.\n\n- **A strict carnivore diet** has not. A 2026 scoping review in Nutrients found nine human studies in total, mostly case reports, case series, modelling analyses and social media surveys. There were no randomised controlled trials, no long-term cohort studies, and no data on hard endpoints such as cardiovascular events or mortality. The review judged the overall quality of evidence to be very limited, because of small samples, short durations and missing control groups.\n\n- **Your own results** are the only evidence about you, which is what Report #12 is for.\n\nEvidence from ketogenic or low-carbohydrate studies cannot simply be assumed to apply to a strict {{diet}} diet. The diets are not the same, and nobody has run the trials that would settle it.\n\n## What the carnivore studies actually reported\n\nWithin those limits, individual publications have reported weight reduction, increased satiety, and changes in some inflammatory and metabolic markers. Those are reports, not findings that generalise, and the same review also identified potential risks: shortfalls in vitamin C, vitamin D, calcium, magnesium, iodine and fibre, and raised LDL cholesterol and total cholesterol.\n\nNone of this is a finding about you, your questionnaire answers, or anything you told us you are dealing with.\n\n## Why people choose {{diet}}\n\nThese are reasons people give, not health claims:\n\n1. **Simple to follow** - A short food list and no calorie counting\n2. **Satiating** - Protein and fat are filling, so many people stop tracking portions\n3. **Easy to shop for** - The same cuts, week after week\n\n## What to ask your clinician\n\n- Given my history, what would you want to monitor if I eat this way?\n- Which of my results would make you want me to stop or change something?\n- Is there anything in my record that makes this a bad idea for me specifically?\n\nWhat any of this does for a condition you are living with is a question for a clinician who treats it, not for this report.\n\n**Work with your doctor for personalized guidance.**`,
+    science: `## Report #8: The Science & Evidence\n\n*What the evidence can and cannot tell us about {{diet}}*\n\n## How to read this section\n\nThree different bodies of research get talked about as if they were one. They are not, and the difference matters when you are deciding what to do:\n\n- **Carbohydrate-restricted and ketogenic diets** have been studied in randomised trials, including for type 2 diabetes and metabolic syndrome.\n\n- **A strict carnivore diet** has not. A 2026 scoping review in Nutrients found nine human studies in total, mostly case reports, case series, modelling analyses and social media surveys. There were no randomised controlled trials, no long-term cohort studies, and no data on hard endpoints such as cardiovascular events or mortality. The review judged the overall quality of evidence to be very limited, because of small samples, short durations and missing control groups.\n\n- **Your own results** are the only evidence about you, which is what Report #{{trackerReportNumber}} is for.\n\nEvidence from ketogenic or low-carbohydrate studies cannot simply be assumed to apply to a strict {{diet}} diet. The diets are not the same, and nobody has run the trials that would settle it.\n\n## What the carnivore studies actually reported\n\nWithin those limits, individual publications have reported weight reduction, increased satiety, and changes in some inflammatory and metabolic markers. Those are reports, not findings that generalise, and the same review also identified potential risks: shortfalls in vitamin C, vitamin D, calcium, magnesium, iodine and fibre, and raised LDL cholesterol and total cholesterol.\n\nNone of this is a finding about you, your questionnaire answers, or anything you told us you are dealing with.\n\n## Why people choose {{diet}}\n\nThese are reasons people give, not health claims:\n\n1. **Simple to follow** - A short food list and no calorie counting\n2. **Satiating** - Protein and fat are filling, so many people stop tracking portions\n3. **Easy to shop for** - The same cuts, week after week\n\n## What to ask your clinician\n\n- Given my history, what would you want to monitor if I eat this way?\n- Which of my results would make you want me to stop or change something?\n- Is there anything in my record that makes this a bad idea for me specifically?\n\nWhat any of this does for a condition you are living with is a question for a clinician who treats it, not for this report.\n\n**Work with your doctor for personalized guidance.**`,
 
     labs: `## Report #9: Laboratory Reference Guide\n\n*Understanding your lab results on {{diet}}*\n\n{{medicalContextBanner}}\n\n## Common Reference Ranges, and Who Interprets Them\n\n### Glucose & Insulin\n| Marker | Common reference | Note |\n|--------|----------|---|\n| Fasting Glucose | 70-100 | This report does not set a personal target |\n| Fasting Insulin | <10 | Measures insulin sensitivity. Your target is your doctor's call |\n| HbA1c | <5.7% | 3-month glucose average. Your target is your doctor's call |\n\n### Lipids\n| Marker | Common reference | What people on this way of eating sometimes report | Note |\n|--------|----------|---|---|\n| LDL-C | set by your risk, not by a single cutoff | Sometimes higher | A treatment target in current guidance. Your number is your doctor's call |\n| Non-HDL-C | set by your risk | Follows LDL-C | A treatment target alongside LDL-C |\n| HDL | >40 | Sometimes higher | Interpretation is your doctor's |\n| Triglycerides | <150 | Sometimes lower | Interpretation is your doctor's |\n| hs-CRP | <1.0 | Sometimes lower | Interpretation is your doctor's |\n\n**On fasting glucose:** this report does not give you a fasting glucose target, and it deliberately does not tell you that lower is better. A fasting glucose under 70 mg/dL is hypoglycemia, and if you take insulin, metformin, a sulfonylurea or any other glucose-lowering medication, chasing a low number is a hazard rather than an achievement. Your target is your doctor\u2019s call. Ask them what yours is.\n\n## What to Expect After 8 Weeks\n\nResults vary between people. Some report movement in HbA1c, glucose, triglycerides, hs-CRP or HDL. LDL-C sometimes rises, and that is one of the things to take to your doctor rather than interpret yourself.\n\n**Ask your doctor:** How do you read my LDL-C and non-HDL-C together, and would ApoB, Lp(a) or a CAC score change how you assess my risk?`,
 
@@ -5186,19 +5617,21 @@ function getTemplateContent(templateName, dietOrData) {
     // called without `data` for this template, so the placeholder is the seam.
     electrolytes: `## Report #10: The Electrolyte Protocol\n\n*Managing sodium, potassium, and magnesium on {{diet}}*\n\n{{medicalContextBanner}}\n\n## Why Electrolytes Matter\n\nOn {{diet}}, your body releases water and electrolytes more rapidly. This causes "keto flu" (headache, fatigue) in Week 1-2.\n\n{{electrolyteProtocol}}`,
 
-    timeline: `## Report #11: The Adaptation Timeline\n\n*What people commonly report, week by week, on {{diet}}*\n\n## Week 1: Starting Out\n\n**Days 1-3:** Some early weight loss is mostly water, and that part is common. How you feel in these first days varies a lot from person to person.\n\n**Days 4-7:** Some people hit a rough patch in the first week. Others barely notice one. Both are normal.\n\n**Action:** Eat normally and stay hydrated. For electrolytes, follow Report #10, the section that knows what you told us about your health.\n\n## Week 2: The Adjustment Window\n\n**Days 8-10:** If you're going to feel off, this is a stretch where people often report it.\n\n**Days 11-14:** Some people start to feel steadier here. Others need longer, and that's not a sign you're doing it wrong.\n\n**Action:** Keep meals simple and keep following Report #10. Write down how you actually feel each day in Report #12, your 30-Day Symptom and Progress Tracker. If you feel genuinely unwell, that's a conversation with your doctor, not something to wait out.\n\n## Week 3: Checking In\n\n**Days 15-21:** Some people report things like steadier energy or hunger that's easier to predict by now. Plenty of people don't notice much yet.\n\n**Action:** Keep logging in your tracker. What you write down is more reliable than what you remember.\n\n## Week 4: Taking Stock\n\n**Days 22-30:** Some people say {{diet}} feels routine by this point. For others it still takes planning, and that's a normal place to be at day 30.\n\n**Action:** Read back through your tracker and see what actually changed for you.\n\n**Adaptation isn't a schedule. This is a rough map of what people commonly report, and your own notes in Report #12 are the only version that's about you.**`,
+    timeline: `## Report #11: The Adaptation Timeline\n\n*What people commonly report, week by week, on {{diet}}*\n\n## Week 1: Starting Out\n\n**Days 1-3:** Some early weight loss is mostly water, and that part is common. How you feel in these first days varies a lot from person to person.\n\n**Days 4-7:** Some people hit a rough patch in the first week. Others barely notice one. Both are normal.\n\n**Action:** Eat normally and stay hydrated. For electrolytes, follow Report #10, the section that knows what you told us about your health.\n\n## Week 2: The Adjustment Window\n\n**Days 8-10:** If you're going to feel off, this is a stretch where people often report it.\n\n**Days 11-14:** Some people start to feel steadier here. Others need longer, and that's not a sign you're doing it wrong.\n\n**Action:** Keep meals simple and keep following Report #10. Write down how you actually feel each day in Report #{{trackerReportNumber}}, your 30-Day Symptom and Progress Tracker. If you feel genuinely unwell, that's a conversation with your doctor, not something to wait out.\n\n## Week 3: Checking In\n\n**Days 15-21:** Some people report things like steadier energy or hunger that's easier to predict by now. Plenty of people don't notice much yet.\n\n**Action:** Keep logging in your tracker. What you write down is more reliable than what you remember.\n\n## Week 4: Taking Stock\n\n**Days 22-30:** Some people say {{diet}} feels routine by this point. For others it still takes planning, and that's a normal place to be at day 30.\n\n**Action:** Read back through your tracker and see what actually changed for you.\n\n**Adaptation isn't a schedule. This is a rough map of what people commonly report, and your own notes in Report #{{trackerReportNumber}} are the only version that's about you.**`,
 
     stallBreaker: (() => {
+      const klKey = ketoLowCarbKey(data);
+      if (klKey) return buildKetoLowCarbStallBreaker(KETO_LOWCARB_COPY[klKey]);
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const isPescatarian = diet === 'pescatarian';
       const naturalFatSource = isPescatarian ? "fish's natural fat" : "meat's natural fat";
       const plainProteinAdvice = isPescatarian ? 'Switch to plain fish and eggs' : 'Switch to plain meats and dairy';
       const processedFoodCheck = isPescatarian ? 'processed fish, supplements, condiments' : 'processed meats, supplements, condiments';
       const trustMessage = isPescatarian ? 'Trust Pescatarian' : 'Trust Carnivore';
-      return `## Report #12: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n### 1. Real Stall or Normal Fluctuation?\n- It's been 7+ days with no weight loss?\n- You've been strict on {{diet}}?\n- You're drinking water and getting electrolytes?\n\nWait 10-14 days before making changes.\n\n### 2. Dairy Creep\nSmall amounts of cheese/cream add 1000+ calories.\n- Are you adding butter to everything? Using cream in coffee?\n- Solution: Track dairy for 3 days, reduce by 50%\n\n### 3. Too Much Fat\n{{diet}} is high-fat, but not unlimited.\n- How many grams of fat daily? Are you adding excessive cooking fat?\n- Solution: Reduce added fat by 20%, let ${naturalFatSource} be primary\n\n### 4. Hidden Carbs\n- Check labels on ${processedFoodCheck}\n- Solution: ${plainProteinAdvice}\n\n## Keep Going\n\nDon't quit {{diet}} • Don't add carbs • ${trustMessage}. Stalls are temporary`;
+      return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n### 1. Real Stall or Normal Fluctuation?\n- It's been 7+ days with no weight loss?\n- You've been strict on {{diet}}?\n- You're drinking water and getting electrolytes?\n\nWait 10-14 days before making changes.\n\n### 2. Dairy Creep\nSmall amounts of cheese/cream add 1000+ calories.\n- Are you adding butter to everything? Using cream in coffee?\n- Solution: Track dairy for 3 days, reduce by 50%\n\n### 3. Too Much Fat\n{{diet}} is high-fat, but not unlimited.\n- How many grams of fat daily? Are you adding excessive cooking fat?\n- Solution: Reduce added fat by 20%, let ${naturalFatSource} be primary\n\n### 4. Hidden Carbs\n- Check labels on ${processedFoodCheck}\n- Solution: ${plainProteinAdvice}\n\n## Keep Going\n\nDon't quit {{diet}} • Don't add carbs • ${trustMessage}. Stalls are temporary`;
     })(),
 
-    tracker: `## Report #13: 30-Day Symptom & Progress Tracker\n\n*Track what matters: How you FEEL, not just the scale*\n\n## How to Use This Tracker\n\n1. Weigh yourself (morning, after bathroom)\n2. Rate energy (1-10)\n3. Rate mood (1-10)\n4. Note digestion quality\n5. Track non-scale victories (NSVs)\n\n## Daily Tracker\n\n| Day | Weight | Energy | Mood | Digestion | NSVs |\n|-----|--------|--------|------|-----------|------|\n| 1 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 7 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 15 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 30 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n\n## Symptom Checklist\n\n| Symptom | Week 1 | Week 2 | Week 3 | Week 4 |\n|---------|--------|--------|--------|--------|\n| Brain fog | ☐ | ☐ | ☐ | ☐ |\n| Energy crashes | ☐ | ☐ | ☐ | ☐ |\n| Cravings | ☐ | ☐ | ☐ | ☐ |\n| Sleep quality | ☐ | ☐ | ☐ | ☐ |\n| Joint pain | ☐ | ☐ | ☐ | ☐ |\n| Bloating | ☐ | ☐ | ☐ | ☐ |\n| Mood | ☐ | ☐ | ☐ | ☐ |\n| Digestion | ☐ | ☐ | ☐ | ☐ |\n\n## End of 30 Days: Reflection\n\n**What improved the most?** _____________\n\n**What's still a challenge?** _____________\n\n**Continue {{diet}} past 30 days?** ☐ Yes ☐ Maybe ☐ No\n\n*Remember: This is YOUR data. Use it to make decisions about {{diet}}.*`
+    tracker: `## Report #{{trackerReportNumber}}: 30-Day Symptom & Progress Tracker\n\n*Track what matters: How you FEEL, not just the scale*\n\n## How to Use This Tracker\n\n1. Weigh yourself (morning, after bathroom)\n2. Rate energy (1-10)\n3. Rate mood (1-10)\n4. Note digestion quality\n5. Track non-scale victories (NSVs)\n\n## Daily Tracker\n\n| Day | Weight | Energy | Mood | Digestion | NSVs |\n|-----|--------|--------|------|-----------|------|\n| 1 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 7 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 15 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n| 30 | ___ | ☐☐☐☐☐ | ☐☐☐☐☐ | Good/OK/Bad | |\n\n## Symptom Checklist\n\n| Symptom | Week 1 | Week 2 | Week 3 | Week 4 |\n|---------|--------|--------|--------|--------|\n| Brain fog | ☐ | ☐ | ☐ | ☐ |\n| Energy crashes | ☐ | ☐ | ☐ | ☐ |\n| Cravings | ☐ | ☐ | ☐ | ☐ |\n| Sleep quality | ☐ | ☐ | ☐ | ☐ |\n| Joint pain | ☐ | ☐ | ☐ | ☐ |\n| Bloating | ☐ | ☐ | ☐ | ☐ |\n| Mood | ☐ | ☐ | ☐ | ☐ |\n| Digestion | ☐ | ☐ | ☐ | ☐ |\n\n## End of 30 Days: Reflection\n\n**What improved the most?** _____________\n\n**What's still a challenge?** _____________\n\n**Continue {{diet}} past 30 days?** ☐ Yes ☐ Maybe ☐ No\n\n*Remember: This is YOUR data. Use it to make decisions about {{diet}}.*`
   };
 
   return templates[templateName] || '';
@@ -5246,6 +5679,17 @@ function replacePlaceholders(template, data) {
   // Derived once, at the top, because several substitutions below it (shopping tips,
   // the doctor-facing diet description) also have to know what the reader declared.
   const medicalContext = deriveMedicalContext(data);
+
+  // Section numbers that move with the reader's section list (cwReportSectionPlan).
+  // Filled FIRST, before any early return below can sweep them away. Filled only where
+  // used: a reader with no stall section has no stall number, and cwReportNumber()
+  // throws rather than invent one.
+  if (result.includes('{{trackerReportNumber}}')) {
+    result = result.replace(/\{\{trackerReportNumber\}\}/g, String(cwReportNumber('tracker', data)));
+  }
+  if (result.includes('{{stallReportNumber}}')) {
+    result = result.replace(/\{\{stallReportNumber\}\}/g, String(cwReportNumber('stallBreaker', data)));
+  }
 
   // First, handle conditional blocks: {{#if condition}} ... {{else if condition}} ... {{else}} ... {{/if}}
   result = result.replace(/\{\{#if\s+([^}]+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (match, condition, content) => {
@@ -5450,7 +5894,11 @@ function replacePlaceholders(template, data) {
   result = result.replace(/\{\{proteinPrecisionClaim\}\}/g, medicalContext.restrictProteinTarget
     ? 'This plan is built around ordinary portions, not around a protein target set for you. You reported kidney disease, and your protein intake is a question for your doctor or a renal dietitian. Take this plan to them before you follow it.'
     : 'Your protein targets are precisely calculated.');
-  result = result.replace(/\{\{mealPlanMedicalNote\}\}/g, () => buildMealPlanMedicalNote(medicalContext));
+  // Top of the meal plan: which number it is built on, then what was left out of it.
+  result = result.replace(/\{\{mealPlanMedicalNote\}\}/g, () => [
+    buildMealPlanNumberNote(medicalContext, data.macros, untilThenFoodExample(data, medicalContext)),
+    buildMealPlanMedicalNote(medicalContext),
+  ].filter(Boolean).join('\n\n'));
 
   // MEAL FREQUENCY DISCLOSURE. Printed whenever the two-meal structure was a default
   // rather than the reader's declaration, which today is every production report. The
@@ -5468,7 +5916,9 @@ function replacePlaceholders(template, data) {
     // template at all: their Report #3 is replaced wholesale by the renal notice, which
     // is where CALORIE_SUPPRESSED_NOTE is attached instead. Pushing it here as well
     // would be dead code that looks like coverage.
-    if (medicalContext.calorieGuidance === 'qualified') {
+    // A reader who kept their weight-loss number has its note at the top of this section
+    // (buildMealPlanNumberNote), and this one would tell them the deficit was removed.
+    if (medicalContext.calorieGuidance === 'qualified' && !medicalContext.keepDeficit) {
       const shown = applyCalorieGuidance(data.macros, medicalContext).calories;
       if (Number.isFinite(Number(shown))) parts.push(CALORIE_QUALIFIED_NOTE(`${Number(shown).toLocaleString('en-US')} calories`));
     }
@@ -6120,6 +6570,14 @@ function buildProfile(data) {
     } else {
       profile.push(`- Calories: ${profileMacros.calories}`);
     }
+    // Printed beside the weight-loss number, so the model has to know it exists.
+    const both = profileContext.medicineWarning && twoNumbers(data.macros);
+    if (both) {
+      profile.push(`- The calorie figure above is this reader's WEIGHT-LOSS number and their meal plan is built on it. The report already prints it with a warning, because they reported a medicine or a health condition.`);
+      profile.push(profileContext.medicineWarning.talkBeforeCuttingCarbs
+        ? `- Before they start, the report tells them to talk to whoever manages their medicine before they cut carbs. Give no other calorie number.`
+        : `- Until they have spoken with a professional, the report tells them to stay at ${both.maintenance} calories, which holds weight steady.`);
+    }
     if (profileMacros.deficitNeutralized) {
       profile.push(`- IMPORTANT: the calorie figure above is this reader's MAINTENANCE level, not a weight-loss deficit. They reported a medication or a heart/kidney/blood-pressure condition, so no deficit has been applied. Do NOT describe it as a deficit, a cut, or a weight-loss target, and do NOT suggest eating below it.`);
     }
@@ -6451,6 +6909,8 @@ async function handleGiftCheckout(request, env) {
   let extra = {};
   if (g.site === 'cw') {
     lineItem = { 'line_items[0][price]': 'price_1T5CZkEVDfkpGz8wnvZEnZH7' }; // $29 USD, same as self-purchase
+    // Card statement BREWMEDIA* CARNIVORE (Brew 2026-11-28). Page look stays the account default.
+    extra = { 'payment_intent_data[statement_descriptor_suffix]': 'CARNIVORE' };
   } else if (g.site === 'pd') {
     lineItem = {
       'line_items[0][price_data][currency]': 'usd',
@@ -6887,8 +7347,12 @@ async function handleCreateCheckout(request, env) {
       // PescoDial look on Stripe's page and on the card statement, this order only;
       // CW orders keep the account defaults (Brew, 2026-10-03).
       for (const [k, v] of Object.entries(PD_STRIPE_BRANDING)) formBody.append(k, v);
+      formBody.append('payment_intent_data[metadata][site]', 'pescodial');
     } else {
       formBody.append('line_items[0][price]', stripePriceId);
+      // Card statement BREWMEDIA* CARNIVORE (Brew 2026-11-28). Page look stays the account default.
+      formBody.append('payment_intent_data[statement_descriptor_suffix]', 'CARNIVORE');
+      formBody.append('payment_intent_data[metadata][site]', 'carnivoreweekly');
     }
     formBody.append('line_items[0][quantity]', '1');
     formBody.append('mode', 'payment');
@@ -7566,7 +8030,7 @@ async function handleCoachWaitlist(request, env) {
           },
           body: JSON.stringify({
             from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             subject: `Coach waitlist signup: ${cleanEmail}`,
             html: `<p>New Carnivore Coach founding-cohort reservation: <strong>${cleanEmail}</strong> (source: ${source || 'coach-page'})</p>`,
           }),
@@ -7760,7 +8224,7 @@ async function handleFeedback(request, env) {
             },
             body: JSON.stringify({
               from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-              to: ['iambrew@gmail.com'],
+              to: [ownerAlertAddress(env)],
               ...(email ? { reply_to: email } : {}),
               subject: `New site feedback (${FEEDBACK_SITE_LABELS[site]})`,
               html: `
@@ -8733,7 +9197,7 @@ async function handleRefundRequest(request, env) {
           },
           body: JSON.stringify({
             from: productConfig.from,
-            to: ['iambrew@gmail.com'],
+            to: [ownerAlertAddress(env)],
             reply_to: email.trim(),
             subject: `Refund request (${rating}/5): ${reason_category.replace(/_/g, ' ')}`,
             html: `
@@ -8857,7 +9321,7 @@ ${product.upsell}
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.RESEND_API_KEY}` },
         body: JSON.stringify({
           from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-          to: ['iambrew@gmail.com'],
+          to: [ownerAlertAddress(env)],
           subject: `🚨 PAID BUT UNDELIVERED: ${shopSlug} for ${buyerEmail}`,
           html: `<p>Stripe checkout ${obj.id} completed (${(obj.amount_total || 0) / 100} ${(obj.currency || '').toUpperCase()}) but the delivery email failed:</p><pre>${sendError.slice(0, 300)}</pre><p>Send the PDF manually to ${buyerEmail}.</p>`,
         }),
@@ -9007,11 +9471,11 @@ const STEP4_FIELDS = new Set([
   'firstName', 'lastName', 'medications', 'conditions', 'otherConditions', 'symptoms', 'otherSymptoms',
   'allergies', 'avoidFoods', 'dairyTolerance', 'previousDiets', 'whatWorked', 'carnivoreExperience',
   'cookingSkill', 'mealPrepTime', 'budget', 'familySituation', 'workTravel', 'goals', 'biggestChallenge',
-  'additionalNotes', 'primaryGoalConfirmed', 'primaryGoalConfirmedAt', 'mealsPerDay',
+  'additionalNotes', 'primaryGoalConfirmed', 'primaryGoalConfirmedAt', 'mealsPerDay', 'healthChecklist',
 ]);
 // Health answers never leave the server through /get-session.
 const HEALTH_FIELDS = ['medications', 'conditions', 'healthConditions', 'otherConditions', 'symptoms',
-  'otherSymptoms', 'allergies', 'avoidFoods', 'additionalNotes', 'biggestChallenge', 'lastName'];
+  'otherSymptoms', 'allergies', 'avoidFoods', 'additionalNotes', 'biggestChallenge', 'lastName', 'healthChecklist'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const escHtml = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PD_PLAN_PRICE_CENTS = 2900; // $29 USD, same as the CW report (Brew, 2026-10-03)
@@ -9838,19 +10302,26 @@ async function handleStripeWebhook(request, env) {
     // Recovery-source revenue line in our own database. Payment is confirmed by now.
     await recordRecoveryConversionIfTagged(env, obj, sessionUUID, patchHeaders);
 
-    // Server-side GA4 purchase event via Measurement Protocol (fire-and-forget)
+    // Server-side GA4 purchase event via Measurement Protocol
     if (env.GA4_API_SECRET && env.GA4_MEASUREMENT_ID) {
       // ga_client_id lives on the funnel row we just patched (the old lookup
       // by assessment id could never find it)
       const clientId = patchedCalcRows[0]?.ga_client_id || sessionUUID;
-      fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${env.GA4_MEASUREMENT_ID}&api_secret=${env.GA4_API_SECRET}`, {
+      // Awaited (with a short timeout). It used to be fire-and-forget, and the
+      // runtime cancels a pending fetch once the response is sent: no server-side
+      // purchase ever reached GA4 (every purchase event on record came from the
+      // browser). transaction_id is the assessment id, the same one the browser
+      // sends, so GA4 keeps one purchase when both arrive (2026-11-23).
+      await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${env.GA4_MEASUREMENT_ID}&api_secret=${env.GA4_API_SECRET}`, {
         method: 'POST',
+        signal: AbortSignal.timeout(4000),
         body: JSON.stringify({
           client_id: clientId,
           events: [{
             name: 'purchase',
             params: {
-              transaction_id: obj.id,
+              transaction_id: sessionUUID,
+              stripe_session_id: obj.id,
               value: (amountTotal || 0) / 100,
               currency: obj.currency?.toUpperCase() || 'USD',
               items: [{ item_id: 'carnivore-protocol', item_name: 'Personalized Carnivore Protocol', price: (amountTotal || 0) / 100, quantity: 1 }],
@@ -10095,7 +10566,11 @@ export default {
 
     // Report flow (NEW ENDPOINTS)
     if (path === '/api/v1/calculator/report/init' && method === 'POST') {
-      return await handleReportInit(request, env);
+      return await handleReportInit(request, env, ctx);
+    }
+
+    if (path === '/api/v1/calculator/refund' && method === 'POST') {
+      return sendWithCors(await handleChecklistRefund(request, env));
     }
 
     if (path === '/api/v1/calculator/email-report' && method === 'POST') {

@@ -8,7 +8,7 @@ GitHub-side automations (workflows, pin-queue commits, publish freshness) are
 checked by the automation-staleness job in .github/workflows/weekly-health-check.yml.
 
 Run: cron, Mondays 10:45 UTC (after the 10:30 scoreboard pass).
-Alerts: emails iambrew@gmail.com via Resend ONLY when something is stale/dead
+Alerts: emails owner_alert_email (secrets/api-keys.json, else support@) via Resend ONLY when something is stale/dead
 (the receipts-flow lesson: a log line nobody reads is not an alert).
 Always appends one summary line to logs/heartbeat.log.
 """
@@ -146,6 +146,24 @@ except (OSError, ValueError):
     problems.append(f'subscriber-backup: no backup file in {_bakdir} — the list '
                     f'has no backup at all')
 
+# 5c. Repeat bounces (Brew 2026-12-11, deck 8a8de32b: "drop it, but track it").
+#     Same counting rule as the Command Center, imported so the two cannot drift:
+#     test addresses excluded, distinct messages, per site. Domains and counts
+#     only: this repo is public.
+try:
+    sys.path.insert(0, os.path.join(PROJECT_ROOT, 'dashboard'))
+    import generate_command_center as cc
+    _is_fixture, _ = cc._load_fixture_filter()
+    _repeat = cc.compute_repeat_bouncers(cc._fetch_events(cc.iso_days_ago(14)), _is_fixture)
+    notes.append(f"repeat bounces: {sum(r['readers'] for r in _repeat.values())} reader(s)")
+    for _site, _r in _repeat.items():
+        for _dom, _n in sorted(_r['domains'].items()):
+            if _n >= cc.REPEAT_BOUNCE_DOMAIN_ALERT:
+                problems.append(f'{_site} email: {_n} readers at {_dom} bounced 3+ times with nothing '
+                                f'delivered in 14 days. Compare the drip template with the newsletter')
+except Exception as e:
+    problems.append(f'repeat bounce check: could not run ({type(e).__name__})')
+
 # 6. Unbounded log growth
 cv = os.path.join(LOGS, 'commit_validation.log')
 if os.path.exists(cv) and os.path.getsize(cv) > 20 * 1024 * 1024:
@@ -155,12 +173,13 @@ if os.path.exists(cv) and os.path.getsize(cv) > 20 * 1024 * 1024:
 def send_alert(body):
     try:
         with open(SECRETS_PATH) as f:
-            key = json.load(f)['resend']['key']
+            secrets = json.load(f)
+        key = secrets['resend']['key']
         req = urllib.request.Request(
             'https://api.resend.com/emails',
             data=json.dumps({
                 'from': 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-                'to': ['iambrew@gmail.com'],
+                'to': [secrets.get('owner_alert_email') or 'support@carnivoreweekly.com'],
                 'subject': f'⚠️ Mac automation heartbeat: {len(problems)} problem(s)',
                 'text': body,
             }).encode(),

@@ -71,6 +71,8 @@ export interface FormData {
   // the warning version it showed; the server decides and stamps the acknowledgment.
   kidneyRiskAcknowledged?: boolean
   kidneyAckVersion?: string
+  // Who the report turns away (api/health-checklist.js, Brew 2026-12-28)
+  healthChecklist?: string[]
 
   // Misc (legacy)
   selectedProtocol?: string

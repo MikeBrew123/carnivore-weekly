@@ -90,6 +90,9 @@ jobs:
       # ── SITE GENERATION (fatal — build failures stop the pipeline) ──
 
       - name: "Step 5: Generate CW site pages"
+        env:
+          # For the weekly roundup picture (capped by scripts/image_budget.py).
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
         run: python3 scripts/generate.py --type all --site cw
 
       # ── NEWSLETTERS (Sunday only — generate + send CW and KD) ──

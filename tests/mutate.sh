@@ -200,16 +200,16 @@ open('$API','w').write(s.replace(old,new))
 
 mutate 20 "suppression drops the tracker instead of renumbering it" report-integrity "
 s=open('$API').read()
-old='      reports[12] = renumbered;'
-new='      void renumbered;'
+old=\"    reports[trackerNumber] = await loadAndCustomizeTemplate('tracker', data);\"
+new='    void 0;'
 assert s.count(old)==1, s.count(old)
 open('$API','w').write(s.replace(old,new))
 "
 
 mutate 21 "tracker kept but not renumbered, so sections jump #11 to #13" report-integrity "
 s=open('$API').read()
-old=\"      const renumbered = tracker.replace('## Report #13:', '## Report #12:');\"
-new='      const renumbered = tracker;'
+old=\"    const trackerNumber = plan.indexOf('tracker') + 1;\"
+new='    const trackerNumber = 13;'
 assert s.count(old)==1, s.count(old)
 open('$API','w').write(s.replace(old,new))
 "

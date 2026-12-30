@@ -224,6 +224,8 @@ function generateHTMLReport(data) {
   const step1Viewed = eventTotals['calculator_step1_viewed'] || 0
   const step2Completed = eventTotals['calculator_step2_completed'] || 0
   const freeResults = eventTotals['calculator_free_results'] || eventTotals['calculator_completed'] || 0
+  // calculator_payment_modal_opened stops on the Phase 1 ship date (2026-12-19): the
+  // $29 buttons go straight to Stripe. Windows after that read 0 here; use begin_checkout.
   const paymentModals = eventTotals['calculator_payment_modal_opened'] || 0
   const checkouts = eventTotals['begin_checkout'] || 0
   const purchases = eventTotals['purchase'] || 0
@@ -718,6 +720,7 @@ function printSummary(data) {
   const events = data.events.totals
   const step1Viewed = events['calculator_step1_viewed'] || 0
   const freeResults = events['calculator_free_results'] || events['calculator_completed'] || 0
+  // Retired on the Phase 1 ship date (2026-12-19); see the note above.
   const paymentModals = events['calculator_payment_modal_opened'] || 0
   const checkouts = events['begin_checkout'] || 0
   const purchases = events['purchase'] || 0

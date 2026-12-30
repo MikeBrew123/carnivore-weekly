@@ -337,7 +337,10 @@ jobs:
               "7|Unrendered Jinja2|raw Jinja2 in blog HTML, pipeline bypassed" \
               "8|No date prefix|blog HTML without a date prefix (warning by design)" \
               "9|Made-to-order|Etsy script sets when_made=made_to_order" \
-              "10|promotes sweet treats|CW sweet-treat brand rule"
+              "10|promotes sweet treats|CW sweet-treat brand rule" \
+              "11|Universal K/Mg dose|electrolyte dose (potassium/magnesium)" \
+              "11|Universal fasting-Na dose|electrolyte dose (fasting sodium)" \
+              "11|Electrolyte dosing guard could not run|electrolyte guard failed to load"
             do
               IFS='|' read -r n text desc <<<"$entry"
               if grep -qF "$text" "$RUNNER_TEMP/gates.txt"; then
@@ -408,6 +411,19 @@ jobs:
             *)   echo "::warning title=Validation gates did not run::Unexpected exit ${STATUS}. Treated as a failure, not a pass. See the job summary."; exit "$STATUS" ;;
           esac
 
+      # XR-19 translation test: a translated page goes live only when Brew approved it
+      # (approved: true in data/translated_posts.json) and its date has arrived.
+      - name: Publish approved translated pages (XR-19)
+        id: translations
+        continue-on-error: true
+        run: |
+          python3 scripts/generate_translated_pages.py
+          if [ -n "$(git status --porcelain -- public/de public/es public/fr public/sitemap.xml)" ]; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Deploy KD to ketodial repo
         if: steps.publish_kd.outputs.has_changes == 'true'
         env:
@@ -432,7 +448,7 @@ jobs:
       # only). Now: rebase-and-retry, and open an issue if it still fails.
       - name: Commit and push if changes
         id: commit
-        if: steps.publish_cw.outputs.has_changes == 'true' || steps.publish_kd.outputs.has_changes == 'true' || steps.publish_pd.outputs.has_changes == 'true' || steps.ledger.outputs.changed == 'true'
+        if: steps.publish_cw.outputs.has_changes == 'true' || steps.publish_kd.outputs.has_changes == 'true' || steps.publish_pd.outputs.has_changes == 'true' || steps.ledger.outputs.changed == 'true' || steps.translations.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -568,10 +584,15 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: './public'
+          # One artifact name per attempt, so a re-run never finds two
+          # "github-pages" artifacts and hard-fails (ISSUE-033).
+          name: github-pages-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   health-check:
     needs: [publish, deploy]

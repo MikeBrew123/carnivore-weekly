@@ -197,7 +197,10 @@ async function handleSession(request, env) {
       calculated_macros: b.macros || null,
       referrer: b.referrer || null,
       device_type: b.device_type || null,
-      landing_page: '/',
+      // Parity with CW rows (2026-11-23): the page sends where the visit landed and
+      // GA4's client id, so a KD run can be tied to its GA4 visit. Validated, never trusted.
+      landing_page: (typeof b.landing_page === 'string' && /^\/[^\s]{0,199}$/.test(b.landing_page)) ? b.landing_page : '/',
+      ga_client_id: (typeof b.ga_client_id === 'string' && /^\d{1,12}\.\d{1,12}$/.test(b.ga_client_id)) ? b.ga_client_id : null,
       utm_source: b.utm_source || null,
       utm_medium: b.utm_medium || null,
       utm_campaign: b.utm_campaign || null,
@@ -690,6 +693,15 @@ async function handleEmailPlan(request, env) {
 // ──────────────────────────────────────────────
 // CHECKOUT
 // ──────────────────────────────────────────────
+// Pre-applied promo codes, keyed by the code a reader arrives with (?promo=, kept by
+// ketodial.js and sent as body.promo). SERVER-SIDE ALLOWLIST: nothing else a browser
+// sends is ever honoured. ETSY25 is printed on the Etsy coupon card; its Stripe
+// promotion code sits on coupon NV7xcM9C (25% off, restricted in Stripe to the Full
+// Protocol Bundle product), so it is only pre-applied when 'protocol' is in the cart.
+const KD_PROMO_CODES = {
+  ETSY25: { promotionCode: 'promo_1UG2yPEVDfkpGz8wt2rbVih6', item: 'protocol', acq: 'etsy' },
+};
+
 async function handleCheckout(request, env) {
   try {
     const body = await request.json();
@@ -774,7 +786,13 @@ async function handleCheckout(request, env) {
     sessionParams.append('mode', 'payment');
     sessionParams.append('ui_mode', 'embedded');
     sessionParams.append('return_url', returnUrl(env));
-    sessionParams.append('allow_promotion_codes', 'true');
+    // Stripe refuses discounts and allow_promotion_codes together, so a pre-applied
+    // promo replaces the "add promotion code" box; every other checkout keeps it.
+    const promoKey = typeof body.promo === 'string' ? body.promo.toUpperCase() : '';
+    const promo = Object.prototype.hasOwnProperty.call(KD_PROMO_CODES, promoKey) &&
+      items.includes(KD_PROMO_CODES[promoKey].item) ? KD_PROMO_CODES[promoKey] : null;
+    if (promo) sessionParams.append('discounts[0][promotion_code]', promo.promotionCode);
+    else sessionParams.append('allow_promotion_codes', 'true');
 
     line_items.forEach((item, i) => {
       sessionParams.append(`line_items[${i}][price]`, item.price);
@@ -785,6 +803,10 @@ async function handleCheckout(request, env) {
 
     sessionParams.append('metadata[customer_name]', name || '');
     sessionParams.append('metadata[items]', items.join(','));
+    // Card statement BREWMEDIA* KETODIAL and the selling site on the PaymentIntent
+    // (Brew 2026-11-28, one Stripe account for all sites).
+    sessionParams.append('payment_intent_data[statement_descriptor_suffix]', 'KETODIAL');
+    sessionParams.append('payment_intent_data[metadata][site]', 'ketodial');
     // THE ONLY INTAKE REFERENCE IN STRIPE. 32 characters, bounded by construction,
     // and it points at calculator_sessions_v2 rather than trying to be it.
     //
@@ -794,6 +816,11 @@ async function handleCheckout(request, env) {
     // customer with more than about 183 characters of free text, and free-text
     // length tracks medical complexity.
     sessionParams.append('metadata[session_token]', token);
+    // Attribution for a pre-applied promo, so a redemption is traceable to its source.
+    if (promo) {
+      sessionParams.append('metadata[promo]', promoKey);
+      sessionParams.append('metadata[acq]', promo.acq);
+    }
 
     const session = await stripeAPI('checkout/sessions', sessionParams, env);
 
@@ -1353,7 +1380,24 @@ async function handlePurchaseStatus(stripeSessionId, env) {
     }
   }
 
-  return jsonResponse(200, { paid: true, purchased, profileComplete, recoverable: !profileComplete, missing });
+  return jsonResponse(200, { paid: true, purchased, profileComplete, recoverable: !profileComplete, missing, ...saleFacts(stripeSessionId, resolved.session) });
+}
+
+/**
+ * What the page needs to count a sale in GA4 exactly once (2026-11-23). The page
+ * used to fire kd_payment_complete on any ?success=true URL, unverified: 12 events
+ * against 1 real sale in 90 days (gift redemptions, other devices, reopened links,
+ * made-up session ids). A gift is not a sale; a link reopened later is not a new one.
+ */
+function saleFacts(ref, session) {
+  const gift = KD_GIFT_REF_RE.test(ref || '');
+  const createdMs = session && session.created ? session.created * 1000 : 0;
+  return {
+    gift,
+    amount_cents: gift ? 0 : (session && Number.isFinite(session.amount_total) ? session.amount_total : null),
+    currency: ((session && session.currency) || 'usd').toUpperCase(),
+    fresh: !gift && createdMs > 0 && Date.now() - createdMs < 6 * 60 * 60 * 1000,
+  };
 }
 
 /**

@@ -6,6 +6,8 @@ import CheckboxGroup from '../shared/CheckboxGroup'
 import SelectField from '../shared/SelectField'
 import { useFormStore } from '../../../stores/formStore'
 // @ts-ignore — shared plain-JS module, same pattern as api/goal-semantics.js
+import { CHECKLIST_COPY, CHECKLIST_GROUPS, toggleChecklist } from '../../../../../api/health-checklist.js'
+// @ts-ignore — shared plain-JS module
 import { needsKidneyAck, KIDNEY_ACK_SCREEN, KIDNEY_ACK_VERSION } from '../../../../../api/medical-context.js'
 
 interface Step4HealthProfileProps {
@@ -89,6 +91,12 @@ export default function Step4HealthProfile({
     }
   }
 
+  // The health check comes first (Brew, 2026-12-28). A tick on one of the three groups
+  // folds the rest of the form away behind one Continue button, which leads to the
+  // two-button screen. Unticking brings everything back with its answers in place.
+  const checklist: string[] = Array.isArray(data.healthChecklist) ? data.healthChecklist : []
+  const checklistStops = checklist.some(v => CHECKLIST_GROUPS.includes(v))
+
   const handleSubmit = (e?: React.MouseEvent<HTMLButtonElement>) => {
     e?.preventDefault() // Prevent form submission/page reload
     console.log('========== Step4HealthProfile handleSubmit CALLED ==========')
@@ -115,19 +123,8 @@ export default function Step4HealthProfile({
 
   return (
     <div className="space-y-8">
-      {/* Price + value callout */}
-      <div style={{ background: '#1a120b', borderRadius: '10px', padding: '20px 24px', border: '1px solid #ffd700' }}>
-        <p style={{ color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 'bold', margin: '0 0 10px 0' }}>
-          You're one step away — $29 unlocks your full protocol
-        </p>
-        <ul style={{ margin: 0, paddingLeft: '18px', color: '#f4e4d4', fontSize: '14px', lineHeight: '1.8' }}>
-          <li>30-day meal plan matched to your exact macros</li>
-          <li>Doctor conversation script for your next bloodwork appointment</li>
-          <li>Week-by-week adaptation guide + plateau protocol</li>
-        </ul>
-        <p style={{ color: '#a89080', fontSize: '13px', margin: '10px 0 0 0' }}>30-day money-back guarantee. No questions asked.</p>
-      </div>
-
+      {/* The "$29 unlocks your full protocol" callout was removed 2026-12-11 (Brew):
+          this step renders only for buyers who have already paid. */}
       <div>
         <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#d4a574', marginBottom: '8px', fontFamily: "'Playfair Display', Georgia, serif" }}>
           Tell us more about you
@@ -142,6 +139,54 @@ export default function Step4HealthProfile({
         </p>
       </div>
 
+      <section
+        id="health-checklist"
+        aria-labelledby="health-checklist-heading"
+        style={{ background: '#fffaf0', border: `2px solid ${errors.healthChecklist ? '#b91c1c' : '#d4a574'}`, borderRadius: '10px', padding: '18px 16px', color: '#1a120b', fontFamily: "'Merriweather', Georgia, serif" }}
+      >
+        <h3 id="health-checklist-heading" style={{ fontSize: '20px', fontWeight: 'bold', color: '#6b3410', margin: '0 0 8px 0', fontFamily: "'Playfair Display', Georgia, serif" }}>
+          {CHECKLIST_COPY.heading}
+        </h3>
+        <p style={{ fontSize: '17px', lineHeight: 1.6, margin: '0 0 12px 0' }}>{CHECKLIST_COPY.intro}</p>
+        {CHECKLIST_COPY.options.map((o: { value: string; label: string; description?: string }) => (
+          <label
+            key={o.value}
+            htmlFor={`health-checklist-${o.value}`}
+            style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', padding: '10px 0', fontSize: '17px', lineHeight: 1.5, cursor: 'pointer' }}
+          >
+            <input
+              id={`health-checklist-${o.value}`}
+              type="checkbox"
+              name="healthChecklist"
+              value={o.value}
+              checked={checklist.includes(o.value)}
+              onChange={() => handleInputChange('healthChecklist', toggleChecklist(checklist, o.value))}
+              style={{ width: '26px', height: '26px', flex: '0 0 26px', marginTop: '1px', accentColor: '#8b4513', cursor: 'pointer' }}
+            />
+            <span>
+              {o.label}
+              {o.description && (
+                <span style={{ display: 'block', fontSize: '15px', color: '#5c4433', marginTop: '4px' }}>{o.description}</span>
+              )}
+            </span>
+          </label>
+        ))}
+        {errors.healthChecklist && (
+          <p role="alert" style={{ color: '#b91c1c', fontSize: '16px', fontWeight: 600, margin: '8px 0 0 0' }}>{errors.healthChecklist}</p>
+        )}
+        {checklistStops && (
+          <button
+            type="button"
+            id="health-checklist-continue"
+            onClick={() => onSubmit()}
+            style={{ marginTop: '12px', width: '100%', minHeight: '52px', background: 'linear-gradient(135deg, #ffd700 0%, #e6c200 100%)', color: '#1a120b', fontWeight: 'bold', fontSize: '17px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
+            Continue
+          </button>
+        )}
+      </section>
+
+      {!checklistStops && <>
       {/* SECTION 1: Contact Information */}
       <section className="border-t pt-6">
         <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>📋 Contact Information</h3>
@@ -649,6 +694,7 @@ export default function Step4HealthProfile({
           </button>
         </div>
       </section>
+      </>}
     </div>
   )
 }

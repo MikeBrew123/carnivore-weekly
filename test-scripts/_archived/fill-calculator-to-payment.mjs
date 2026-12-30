@@ -31,7 +31,7 @@ import { chromium } from 'playwright';
 
   // STEP 3: Results page - enter email and select bundle
   console.log('📝 Entering email on Step 3...');
-  await page.locator('input[type="email"][name="email"]').fill('iambrew@gmail.com');
+  await page.locator('input[type="email"][name="email"]').fill('qa-checkout-probe@carnivoreweekly.com');
 
   // Select $9.99 Complete Protocol Bundle
   console.log('💰 Selecting $9.99 Complete Protocol Bundle...');
@@ -57,7 +57,7 @@ import { chromium } from 'playwright';
   await page.waitForURL(/checkout\.stripe\.com/, { timeout: 30000 });
 
   console.log('\n✅ READY FOR PAYMENT');
-  console.log('📧 Email: iambrew@gmail.com');
+  console.log('📧 Email: qa-checkout-probe@carnivoreweekly.com');
   console.log('💰 Bundle: $9.99 Complete Protocol (with TEST99 discount applied)');
   console.log('👉 Browser will stay open - manually enter your card details\n');
   console.log('⚠️  After payment completes, check if it redirects back to calculator Step 4');

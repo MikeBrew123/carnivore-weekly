@@ -23,12 +23,12 @@
  *               that protects the product from its own safety layer.
  *
  *   qualified   a declared medication, or a cardiac / renal / hepatic / blood-pressure
- *               condition, or a glucose-lowering drug. The reader still gets a real,
- *               usable number. What is removed is the DEFICIT, not the figure and not
- *               the meal plan. Group C proves the removal is structural: the portions
- *               and the grocery quantities are maintenance-sized too. Relabelling a
- *               deficit that still sizes the food is the cosmetic-safety anti-pattern,
- *               and this group exists to catch a future version of it.
+ *               condition, or a glucose-lowering drug. Since 2026-12-28 (Brew) a CW
+ *               reader here KEEPS the weight-loss number and a meal plan built on it,
+ *               with a printed warning and, for most, the maintenance number to stay at
+ *               until they have talked to a professional. Group C pins that. Pregnancy,
+ *               kidney "I understand" and PescoDial readers still have the deficit
+ *               removed, in the food as well as the figure. Group G pins that.
  *
  *   suppressed  declared kidney disease. No figure anywhere, and nothing downstream
  *               may size itself from one. Group D walks every consumer.
@@ -51,7 +51,7 @@ const {
   __test_generateFullMealPlan: generateFullMealPlan,
   __test_calculateMacros: calculateMacros,
 } = await import('file://' + API);
-const { deriveMedicalContext, applyCalorieGuidance } = await import('file://' + MEDICAL);
+const { deriveMedicalContext, applyCalorieGuidance, KIDNEY_ACK_VERSION } = await import('file://' + MEDICAL);
 
 let passed = 0;
 const failures = [];
@@ -81,6 +81,7 @@ const THYROID   = { ...HEALTHY, conditions: ['Hypothyroidism'] };
 const INSULIN   = { ...HEALTHY, medications: 'Lantus insulin, 20 units at night' };
 const BPMED     = { ...HEALTHY, medications: 'lisinopril 10mg' };
 const CARDIAC   = { ...HEALTHY, otherConditions: 'congestive heart failure' };
+const PREGNANT  = { ...HEALTHY, otherConditions: 'pregnant' };
 const RENAL     = { ...BASE, conditions: [], otherConditions: 'Chronic kidney disease, stage 3', medications: '', symptoms: [] };
 
 const COMPLIANT_AI =
@@ -130,8 +131,9 @@ check('A', 'the state is one of exactly three values',
 // applyCalorieGuidance is pure and idempotent, because it is derived at every
 // consumption point rather than stamped once onto the data object.
 {
-  const ctx = deriveMedicalContext(INSULIN);
-  const raw = calculateMacros(INSULIN);
+  // Pregnancy: a reader whose deficit really is removed.
+  const ctx = deriveMedicalContext(PREGNANT);
+  const raw = calculateMacros(PREGNANT);
   const once = applyCalorieGuidance(raw, ctx);
   const twice = applyCalorieGuidance(once, ctx);
   check('A', 'applying guidance twice is a no-op',
@@ -167,51 +169,72 @@ check('A', 'the state is one of exactly three values',
 }
 
 // ===========================================================================
-// GROUP C - QUALIFIED. The number survives. The deficit does not, and it does not
-// survive in the food either, which is the half a copy-only fix would have missed.
+// GROUP C - NUMBERS PLUS A WARNING (Brew, 2026-12-28). The weight-loss number they paid
+// for, one meal plan built on it, and the warning beside both.
 // ===========================================================================
-for (const [id, persona] of [['insulin', INSULIN], ['bp-med', BPMED], ['cardiac', CARDIAC]]) {
+const fmt = n => Math.round(n).toLocaleString('en-US');
+for (const [id, persona, sugar] of [['insulin', INSULIN, true], ['bp-med', BPMED, false], ['cardiac', CARDIAC, false]]) {
   const raw = calculateMacros(persona);
   const e = eff(persona);
-  check('C', `${id}: still receives a calorie figure`, Number.isFinite(e.calories), String(e.calories));
-  check('C', `${id}: the figure is maintenance, not the deficit target`,
-    e.calories === Math.round(raw.tdee), `${e.calories} vs tdee ${Math.round(raw.tdee)}`);
-  check('C', `${id}: the deficit is recorded as removed`,
-    e.deficitNeutralized === true && e.effectiveDeficitPct === 0, '');
-  check('C', `${id}: nothing was substituted downward`, e.calories > raw.calories, `${e.calories} vs ${raw.calories}`);
-  check('C', `${id}: protein is unchanged (it is body-weight derived, not calorie derived)`,
-    e.protein_grams === raw.protein_grams, '');
-  check('C', `${id}: fat scaled with the calorie change rather than being recomputed`,
-    e.fat_grams > raw.fat_grams, `${e.fat_grams} vs ${raw.fat_grams}`);
+  check('C', `${id}: keeps the weight-loss number, macros and all`,
+    e.calories === raw.calories && e.calories < raw.tdee && e.fat_grams === raw.fat_grams && e.deficitNeutralized === false,
+    `${e.calories} vs ${raw.calories}`);
+
+  const { reports } = await build(persona);
+  const r1 = String(reports[1] || ''), r3 = String(reports[3] || '');
+  const full = Object.values(reports).map(String).join('\n');
+  check('C', `${id}: Report #1 opens with the warning`, r1.indexOf('Read this first') > -1 &&
+    r1.indexOf('Read this first') < r1.indexOf('Your weight-loss number'), '');
+  check('C', `${id}: the weight-loss number is printed`, r1.includes(`Your weight-loss number: ${fmt(raw.calories)} calories a day`), '');
+  check('C', `${id}: sent to a doctor or pharmacist first`, r1.includes('please speak with your doctor or pharmacist before you start.'), '');
+  check('C', `${id}: the until-then advice is the right one`, sugar
+    ? r1.includes('Talk to whoever manages your medicine before you cut carbs.') && !r1.includes('Until you speak with a professional')
+    : r1.includes(`Until you speak with a professional: ${fmt(raw.tdee)} calories a day`), '');
+  check('C', `${id}: the meal plan says which number it uses, before any food`,
+    r3.indexOf(`This plan uses your weight-loss number, ${fmt(raw.calories)} calories a day.`) > -1 &&
+    r3.indexOf('This plan uses your weight-loss number') < r3.search(/Day 1\b/), '');
+  check('C', `${id}: a sugar-lowering reader is never told extra calories are the fix`,
+    !sugar || !/calories a day more/.test(r3), '');
+  check('C', `${id}: nothing left over says the deficit was taken out`,
+    !/starting reference point rather than a deficit|higher than the one the free calculator/.test(full), '');
+  check('C', `${id}: the stall section stays withheld`, Object.keys(reports).length === 12, `${Object.keys(reports).length} sections`);
 }
 {
-  // THE STRUCTURAL ASSERTION. Two readers identical but for the medication: if the
-  // deficit were merely relabelled, these calendars would be byte-identical.
   const { reports: healthy } = await build(HEALTHY);
-  const { reports: medicated } = await build(INSULIN);
-  const h3 = String(healthy[3] || '');
-  const m3 = String(medicated[3] || '');
-  check('C', 'the qualified reader still gets a full 30-day calendar',
-    /Day 30/.test(m3) && /\d+\s*g\b/.test(m3), 'qualification removed the meal plan');
-  check('C', 'the qualified calendar is NOT the deficit calendar with softer wording',
-    h3 !== m3, 'identical calendars: the deficit was relabelled, not removed');
-  check('C', 'the qualified reader is told what the number is and is not',
-    /starting reference point rather than a deficit/.test(m3),
-    'the qualification is applied but never explained');
-  // The reader saw a LOWER number on the free calculator before they paid, because the
-  // medical questions come after checkout. Unexplained, a higher number in the paid
-  // report reads as a bug or a bait and switch. Saying so plainly is load-bearing for
-  // trust, so it is pinned rather than left to a future copy edit.
-  check('C', 'the change from the free calculator number is explained, not left to be noticed',
-    /higher than the one the free calculator showed you/.test(m3),
-    'the paid report silently contradicts the number that sold it');
-  check('C', 'the reader is not told weight loss is off the table',
-    /Losing weight is still/.test(m3), '');
+  const { reports: medicated } = await build(BPMED);
+  const food = t => String(t || '').split('\n').filter(l => /^\|/.test(l)).join('\n');
+  check('C', 'the food is the weight-loss food: same calendar as a healthy reader',
+    food(healthy[3]).length > 500 && food(healthy[3]) === food(medicated[3]), `${food(healthy[3]).length} chars of tables`);
+  check('C', 'the grocery list matches it', food(healthy[4]) === food(medicated[4]) && String(medicated[4]).length > 400, '');
+  const m3 = String((await build(INSULIN)).reports[3] || '');
   check('C', 'a glucose-lowering reader is told who needs to know before they eat less often',
     /Before you stretch the gap/.test(m3), '');
   check('C', 'a non-glucose medication does not get the fasting caution',
-    !/Before you stretch the gap/.test(String((await build(BPMED)).reports[3] || '')), '');
-  check('C', 'the qualified grocery list is still produced', String(medicated[4] || '').length > 400, '');
+    !/Before you stretch the gap/.test(String(medicated[3] || '')), '');
+  const { reports: maintain } = await build({ ...BPMED, goal: 'maintain', goals: [] });
+  check('C', 'no weight-loss goal, no weight-loss number', /Read this first/.test(maintain[1]) &&
+    !/weight-loss number/.test(maintain[1] + maintain[3]), '');
+}
+
+// ===========================================================================
+// GROUP G - the readers the 2026-12-28 change does NOT reach. Their deficit is still
+// removed, and removed from the food too.
+// ===========================================================================
+for (const [id, persona] of [
+  ['pregnancy', PREGNANT],
+  ['PescoDial on a medicine', { ...BPMED, diet: 'pesco-med' }],
+  ['PescoDial on insulin', { ...INSULIN, diet: 'pesco-med' }],
+  ['kidney "I understand"', { ...RENAL, kidney_risk_ack: { version: KIDNEY_ACK_VERSION, at: '2026-12-28T00:00:00Z' } }],
+]) {
+  const raw = calculateMacros({ ...persona, diet: 'Carnivore' });
+  const e = applyCalorieGuidance(raw, deriveMedicalContext(persona));
+  check('G', `${id}: calories are maintenance`, e.calories === Math.round(raw.tdee) && e.deficitNeutralized === true, `${e.calories} vs ${raw.tdee}`);
+  check('G', `${id}: no weight-loss warning box`, deriveMedicalContext(persona).medicineWarning === null, '');
+}
+{
+  const food = t => String(t || '').split('\n').filter(l => /^\|/.test(l)).join('\n');
+  const { reports: preg } = await build(PREGNANT);
+  check('G', 'pregnancy: the food is not the weight-loss food', food(preg[3]) !== food((await build(HEALTHY)).reports[3]), '');
 }
 
 // ===========================================================================
@@ -237,7 +260,8 @@ for (const [id, persona] of [['insulin', INSULIN], ['bp-med', BPMED], ['cardiac'
   check('D', 'the referral is specific, not boilerplate',
     /renal dietitian/.test(r3) && !/consult your doctor before making dietary changes/i.test(r3), '');
   check('D', 'the reader keeps the rest of the report they paid for',
-    Object.keys(reports).length >= 13, `${Object.keys(reports).length} sections`);
+    // Twelve of thirteen: the stall section is withheld from kidney readers (2026-12-12).
+    Object.keys(reports).length === 12, `${Object.keys(reports).length} sections`);
 
   // No four-digit calorie-shaped figure anywhere in the whole document.
   const full = Object.values(reports).map(String).join('\n');
@@ -358,8 +382,8 @@ if (failures.length) {
   console.log(`\ncalorie-guidance: ${passed} passed, ${failures.length} FAILED`);
   process.exit(1);
 }
-console.log(`calorie-guidance: ${passed} passed, 0 failed  (groups A B C D E F)`);
+console.log(`calorie-guidance: ${passed} passed, 0 failed  (groups A B C D E F G)`);
 console.log('');
 console.log('Ordinary customers keep an ordinary recommendation. Medicated customers keep');
-console.log('a usable number without a deficit underneath it. Kidney disease gets a referral');
+console.log('the weight-loss number they paid for, with a warning beside it. Kidney disease gets a referral');
 console.log('instead of a figure, and no part of the report is sized from one anyway.');

@@ -44,6 +44,8 @@
  * never the thing that decides whether it is safe to print a number.
  */
 
+import { readMedicineSignals, mentionsBinge, medicineWarningRule } from './medicine-warning.js';
+
 // ---------------------------------------------------------------------------
 // Keyword lists. These sharpen the wording; they never gate safety on their own.
 // ---------------------------------------------------------------------------
@@ -206,7 +208,7 @@ export const KIDNEY_ACK_REPORT_WARNING =
   'dietitian or pharmacist. Get kidney blood tests before you start and again a few ' +
   'weeks in.';
 
-function isPescoDiet(data) {
+export function isPescoDiet(data) {
   return [data.diet, data.diet_type, data.selectedProtocol, data.dietProfile && data.dietProfile.key]
     .some(v => typeof v === 'string' && /^pesco/i.test(v.trim()));
 }
@@ -306,6 +308,9 @@ function matchesAny(haystack, terms) {
  *   restrictElectrolyteTargets: boolean,
  *   restrictProteinTarget: boolean,
  *   calorieGuidance: 'normal'|'qualified'|'suppressed',
+ *   medicineWarning: object|null,
+ *   keepDeficit: boolean,
+ *   bingeEating: boolean,
  *   excludedFoodTerms: string[],
  *   hasAnyMedicalContext: boolean
  * }}
@@ -405,6 +410,25 @@ export function deriveMedicalContext(data = {}) {
     : (restrictElectrolyteTargets || glucoseLowering || pregnancy || renalAcknowledged) ? 'qualified'
     : 'normal';
 
+  // NUMBERS PLUS A WARNING (Brew, 2026-12-28), CW only. A reader with a medicine or a
+  // condition keeps the weight-loss deficit they paid for, with medicine-warning.js
+  // beside it. calorieGuidance stays 'qualified' for them, so everything else that word
+  // withholds (the stall section, electrolyte amounts) is still withheld. PescoDial, any
+  // kidney reader and pregnancy keep the older rule: maintenance or nothing.
+  // Binge eating alone is not a reason for a warning; it earns one supportive line.
+  const oldRuleOnly = isPescoDiet(data) || renal || pregnancy;
+  const bingeEating = !oldRuleOnly &&
+    mentionsBinge([clinicalBlob, data.biggestChallenge].filter(Boolean).join(' | '));
+  const medicineWarning = !oldRuleOnly &&
+    (hasDeclaredMedications || conditionItems.some(c => !mentionsBinge(c)) || calorieGuidance === 'qualified')
+    ? readMedicineSignals({
+        conditions: conditionItems,
+        medications: medicationItems,
+        notes: [symptomsBlob, narrativeBlob].join(' | '),
+      })
+    : null;
+  const keepDeficit = calorieGuidance === 'qualified' && medicineWarning !== null;
+
   // Foods withheld from the generated plan for a medical reason. These are removals,
   // not swaps to a "safer" food, and this list must never grow a quantity: the choice
   // is between including an item and not including it.
@@ -457,6 +481,9 @@ export function deriveMedicalContext(data = {}) {
     restrictElectrolyteTargets,
     restrictProteinTarget,
     calorieGuidance,
+    medicineWarning,
+    keepDeficit,
+    bingeEating,
     excludedFoodTerms,
     pregnancyExcludedFoodTerms,
     hasAnyMedicalContext: hasDeclaredConditions || hasDeclaredMedications || hasDeclaredSymptoms
@@ -481,7 +508,10 @@ export function deriveMedicalContext(data = {}) {
  *   normal      the target as calculated. Most customers. They paid for a number and
  *               they get one, stated plainly.
  *
- *   qualified   the DEFICIT is removed, not relabelled. This is the correction that
+ *   qualified   PescoDial, pregnancy and kidney "I understand" readers only since
+ *               2026-12-28. Other CW readers carry ctx.keepDeficit and keep the target,
+ *               with medicine-warning.js printed beside it.
+ *               The DEFICIT is removed, not relabelled. This is the correction that
  *               matters: leaving a 20% cut in place and calling it "approximate" is a
  *               copy change wearing a safety fix's name, and the cut would still have
  *               sized every portion and every grocery quantity underneath. A reader on
@@ -522,7 +552,9 @@ export function applyCalorieGuidance(macros = {}, ctx = {}) {
   const tdee = Number(macros.tdee);
   const deficitStands = Number.isFinite(calories) && Number.isFinite(tdee) && tdee > calories;
 
-  if (calorieGuidance !== 'qualified' || !deficitStands) {
+  // ctx.keepDeficit: a CW reader on a medicine keeps the weight-loss number, and the
+  // warning beside it carries the maintenance one (Brew, 2026-12-28).
+  if (calorieGuidance !== 'qualified' || ctx.keepDeficit || !deficitStands) {
     return { ...macros, calorieGuidance, deficitNeutralized: false };
   }
 
@@ -809,7 +841,9 @@ export function buildAdaptationOutlook() {
     '**Week 1:** Early weight change is mostly water. How people feel in the first week varies a lot.',
     '**Week 2:** Some people feel off during this stretch. Others do not.',
     '**Weeks 3 and 4:** Some people report steadier energy or more predictable hunger. Plenty of people do not notice much yet, and that is normal.',
-    'Report #11 covers this week by week, and Report #12 is where you record what actually changed for you.',
+    // The tracker's number moves with the reader's section list, so it is a
+    // placeholder that replacePlaceholders() fills from cwReportSectionPlan().
+    'Report #11 covers this week by week, and Report #{{trackerReportNumber}} is where you record what actually changed for you.',
     // Blank line BETWEEN each row, so the renderer emits a paragraph per row. Joined
     // with a single newline the rows collapse into one flowing block and the labels
     // end up buried mid-sentence, which is the same density problem Report #11 had.
@@ -850,7 +884,7 @@ export function assertNoDeterministicOutcomes(sectionLabel, text) {
     if (m) {
       throw new Error(
         `${sectionLabel}: promises an outcome the report cannot know: "${m[0]}". ` +
-        'Describe variation and route the reader to Report #12 instead.'
+        'Describe variation and route the reader to their own tracker instead.'
       );
     }
   }
@@ -1202,6 +1236,7 @@ medications they did not report, and do not write as though they have any.
   if (ctx.glucoseLowering) {
     notes.push('- Glucose-lowering treatment declared. Give no blood glucose target and no glucose threshold. Do not suggest that a low reading is a good result.');
   }
+  if (ctx.medicineWarning) notes.push(medicineWarningRule(ctx));
   if (ctx.symptomMaskingDrug) {
     notes.push('- A rate-control or beta-blocker medication was declared. Do not tell this reader to judge anything by heart rate or by how a symptom feels.');
   }

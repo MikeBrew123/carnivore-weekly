@@ -10,6 +10,9 @@ import Step1PhysicalStats from './steps/Step1PhysicalStats'
 import Step2FitnessDiet from './steps/Step2FitnessDiet'
 import Step3FreeResults from './steps/Step3FreeResults'
 import Step4HealthProfile from './steps/Step4HealthProfile'
+import TurnedAwayScreen from './TurnedAwayScreen'
+// @ts-ignore — shared plain-JS module, same rules as the server
+import { checklistStop, checklistAnswered, CHECKLIST_COPY } from '../../../../api/health-checklist.js'
 
 declare global {
   interface Window {
@@ -17,6 +20,11 @@ declare global {
   }
 }
 import StripePaymentModal from '../ui/StripePaymentModal'
+import { useDirectCheckout } from '../../hooks/useDirectCheckout'
+
+// Phase 1 (Brew + Gemini audit, 2026-12-11): the $29 buttons go straight to Stripe.
+// false restores the old payment window in one line (rollback switch).
+const DIRECT_CHECKOUT = true
 import { detectGoalConflict } from '../../../../api/goal-semantics.js'
 import ReportGeneratingScreen from '../ui/ReportGeneratingScreen'
 
@@ -99,6 +107,12 @@ export default function CalculatorApp({
               setFormData({ diet: normalized })
             }
           }
+          // Preselect the goal when a reader answered the goal question on a blog post
+          // (?goal=lose, maintain or gain, test XR-18). Anything else is ignored.
+          const goal = params.get('goal')
+          if (goal === 'lose' || goal === 'maintain' || goal === 'gain') {
+            setFormData({ goal })
+          }
         }
       } catch (e) {
         console.warn('[CalculatorApp] URL param preselect failed:', e)
@@ -156,6 +170,8 @@ export default function CalculatorApp({
   const [showPaymentModal, setShowPaymentModal] = useState(false)
   const [isGenerating, setIsGenerating] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [turnedAway, setTurnedAway] = useState<{ groups: string[]; ticked: string[] } | null>(null)
+  const [refunded, setRefunded] = useState(false)
   const [email, setEmail] = useState('')
   const [reportHtml, setReportHtml] = useState<string | null>(null)
   // Error shown on the payment-success screen if resuming the session fails —
@@ -163,6 +179,10 @@ export default function CalculatorApp({
   const [successScreenError, setSuccessScreenError] = useState<string | null>(null)
   const [isEmailingSent, setIsEmailingSent] = useState(false)
   const [isEmailingReport, setIsEmailingReport] = useState(false)
+  const checkout = useDirectCheckout({
+    email: email || (formData as any).email || '',
+    formData: formData as Record<string, any>,
+  })
 
   // Helper: Scroll to a specific anchor after React render settles.
   // Polls for the element instead of firing once on a blind timeout — the old
@@ -221,6 +241,18 @@ export default function CalculatorApp({
       handlePaymentSuccess()
     }
   }, [paymentState.isPremium, isPremium, setIsPremium])
+
+  // GA4 purchase, keyed on the Stripe return itself, not on the premium flip above.
+  // Since 2026-09-09 the late-return restore (App.tsx) marks the store premium
+  // before this component mounts, so the flip never happens and no purchase was
+  // sent from 09-09 to 11-23 (5 real sales, 0 events). Paid returns only: a 100%
+  // coupon ('free') is not revenue. Deduped per browser by localStorage, and the
+  // webhook's server-side event uses the same transaction_id, so GA4 counts one.
+  useEffect(() => {
+    if (paymentState.paymentStatus === 'success' && paymentState.stripeSessionId) {
+      firePurchaseOnce(paymentState.stripeSessionId)
+    }
+  }, [paymentState.paymentStatus, paymentState.stripeSessionId])
 
   // Scroll to success message when success page shows after payment redirect
   useEffect(() => {
@@ -372,6 +404,13 @@ export default function CalculatorApp({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: formData.email, source: 'calculator', diet_type: formData.diet || '' }),
+        }).then((res) => {
+          // GA4 signup. Until 2026-11-23 this, the path behind 306 of 323 CW
+          // signups, sent no event at all (GA4 saw 20). Fired only once the worker
+          // accepted the address; no email or name goes to GA4.
+          if (res.ok && window.gtag) {
+            window.gtag('event', 'generate_lead', { method: 'calculator', diet_type: formData.diet || '' })
+          }
         }).catch(() => {})
       }
     }
@@ -440,11 +479,14 @@ export default function CalculatorApp({
     if (!email && formData.email) {
       setEmail(formData.email)
     }
+    if (DIRECT_CHECKOUT) {
+      checkout.startCheckout(surface)
+      return
+    }
     setShowPaymentModal(true)
   }
 
-  const handlePaymentSuccess = () => {
-    const sessionId = paymentState.stripeSessionId || 'unknown'
+  function firePurchaseOnce(sessionId: string) {
     const dedupKey = `purchase_fired_${sessionId}`
     if (window.gtag && !localStorage.getItem(dedupKey)) {
       const paidCents = parseInt(localStorage.getItem('amountPaidCents') || '2900', 10)
@@ -463,13 +505,72 @@ export default function CalculatorApp({
       })
       localStorage.setItem(dedupKey, '1')
     }
+  }
+
+  const handlePaymentSuccess = () => {
     setIsPremium(true)
     setShowPaymentModal(false)
     setCurrentStep(4) // Go to premium health profile
     scrollToAnchor('health-profile-start')
   }
 
+  const scrollToChecklist = () => requestAnimationFrame(() =>
+    document.getElementById('health-checklist')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+
+  const askChecklist = () => {
+    setErrors({ healthChecklist: CHECKLIST_COPY.required })
+    scrollToChecklist()
+  }
+
+  const showTurnedAway = (stop: { groups: string[]; ticked: string[] }) => {
+    setErrors({})
+    setIsGenerating(false)
+    setTurnedAway(stop)
+    trackCalculatorEvent('calculator_health_stop_shown') // never which box: that is health data
+    scrollToAnchor('health-profile-start')
+  }
+
+  const showRefunded = () => {
+    setIsGenerating(false)
+    setRefunded(true)
+    scrollToAnchor('health-profile-start')
+  }
+
+  // "Please refund me" (Brew, 2026-12-29). The answers are saved first because the server
+  // refunds on what is saved on the order, never on what this page says.
+  const handleRefund = async (): Promise<string | null> => {
+    const post = (path: string, body: unknown) => fetch(`${API_BASE}/api/v1/calculator/${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    })
+    const codeOf = async (res: Response) => (await res.json().catch(() => ({} as any))).code
+    try {
+      const saved = await post('step/4', { assessment_id: stripeSessionId, data: formData })
+      if (!saved.ok) {
+        const code = await codeOf(saved)
+        if (code === 'ANSWERS_LOCKED') return CHECKLIST_COPY.refundReportMade
+        if (code !== 'ORDER_REFUNDED') return CHECKLIST_COPY.refundFailed
+      }
+      const res = await post('refund', { assessment_id: stripeSessionId })
+      if (!res.ok) {
+        const code = await codeOf(res)
+        return code === 'NOTHING_TO_REFUND' ? CHECKLIST_COPY.giftNote
+          : code === 'REPORT_ALREADY_MADE' ? CHECKLIST_COPY.refundReportMade
+          : CHECKLIST_COPY.refundFailed
+      }
+      trackCalculatorEvent('calculator_health_stop_refunded')
+      showRefunded()
+      return null
+    } catch {
+      return CHECKLIST_COPY.refundFailed
+    }
+  }
+
   const handleStep4Submit = async () => {
+    // Before anything else is asked of them: is this someone we turn away?
+    const stop = checklistStop(formData)
+    if (stop.groups.length) return showTurnedAway(stop)
+    if (!checklistAnswered(formData)) return askChecklist()
+
     // An unresolved contradiction between the goal radio and the motivations
     // checklist stops here. This is the customer-facing gate: the same rule runs
     // server side at /create-checkout and again at report generation, so this is a
@@ -522,6 +623,7 @@ export default function CalculatorApp({
 
       if (!response.ok) {
         const errorData = await response.json()
+        if (errorData.code === 'ORDER_REFUNDED') return showRefunded()
         throw new Error(`Step 4 submission failed: ${errorData.message || response.status}`)
       }
 
@@ -577,6 +679,15 @@ export default function CalculatorApp({
               ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           })
           return
+        }
+
+        if (reportError.code === 'HEALTH_CHECKLIST_STOP') {
+          return showTurnedAway(reportError.details || checklistStop(formData))
+        }
+        if (reportError.code === 'ORDER_REFUNDED') return showRefunded()
+        if (reportError.code === 'HEALTH_CHECKLIST_REQUIRED') {
+          setIsGenerating(false)
+          return askChecklist()
         }
 
         // The two eligibility refusals are permanent for this session's answers:
@@ -1143,9 +1254,25 @@ export default function CalculatorApp({
             onUpgrade={handleUpgradeClick}
             onBack={() => handleStepContinue(2)}
             alreadyPaid={isPremium && !!stripeSessionId}
+            checkoutBusySurface={checkout.busySurface}
+            checkoutError={checkout.error}
+            couponNote={checkout.couponNote}
           />
         )
       case 4:
+        if (isPremium && (refunded || turnedAway)) {
+          return (
+            <><div id="health-profile-start" style={{ position: 'relative', top: '-16px' }} /><TurnedAwayScreen
+              stop={turnedAway}
+              refunded={refunded}
+              onRefund={handleRefund}
+              onGoBack={() => {
+                setTurnedAway(null)
+                scrollToChecklist()
+              }}
+            /></>
+          )
+        }
         return isPremium ? (
           <><div id="health-profile-start" style={{ position: 'relative', top: '-16px' }} /><Step4HealthProfile
             data={dataAsFormData}
@@ -1162,8 +1289,17 @@ export default function CalculatorApp({
             <p style={{ color: '#f5f5f5', marginBottom: '24px', fontSize: '18px', fontFamily: "'Merriweather', Georgia, serif" }}>
               Please upgrade to access the full health profile.
             </p>
+            {/* Same feedback as the Step 3 buttons: code note above, busy label,
+                refusal or error below (Gemini audit, 2026-12-12). */}
+            {checkout.couponNote && (
+              <p role="status" data-testid="coupon-note" style={{ color: '#f5f5f5', margin: '0 auto 16px', maxWidth: '520px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+                {checkout.couponNote.kind === 'saved' ? '✓ ' : ''}{checkout.couponNote.text}
+              </p>
+            )}
             <button
               onClick={() => handleUpgradeClick('step4_locked_prompt')}
+              disabled={!!checkout.busySurface}
+              aria-busy={checkout.busySurface === 'step4_locked_prompt'}
               style={{
                 backgroundColor: '#ffd700',
                 color: '#1a120b',
@@ -1188,8 +1324,13 @@ export default function CalculatorApp({
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              Upgrade Now
+              {checkout.busySurface === 'step4_locked_prompt' ? 'Opening secure checkout...' : 'Upgrade Now'}
             </button>
+            {checkout.error?.surface === 'step4_locked_prompt' && (
+              <p role="alert" style={{ color: '#f5f5f5', marginTop: '16px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+                {checkout.error.text}
+              </p>
+            )}
           </div>
         )
       default:

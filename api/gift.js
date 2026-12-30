@@ -20,6 +20,9 @@ export const GIFT_CODE_RE = /^(CW|KD|PD)-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
 const CARD_TOKEN_RE = /^[a-f0-9]{32}$/;
 export const KD_GIFT_REF_RE = /^kg_[a-f0-9]{32}$/;
 
+// Stripe metadata `site` value per gift site (Brew 2026-11-28).
+export const STRIPE_SITE_KEY = { cw: 'carnivoreweekly', kd: 'ketodial', pd: 'pescodial' };
+
 export const GIFT_BRANDS = {
   cw: {
     name: 'Carnivore Weekly',
@@ -308,6 +311,8 @@ export function giftCheckoutForm(g, lineItemFields, extraFields = {}) {
   if (g.note) f.append('metadata[note]', g.note);
   f.append('payment_intent_data[metadata][kind]', 'gift');
   f.append('payment_intent_data[metadata][gift_site]', g.site);
+  // Which site sold it, on the PaymentIntent (Brew 2026-11-28, one Stripe account for all sites).
+  f.append('payment_intent_data[metadata][site]', STRIPE_SITE_KEY[g.site]);
   for (const [k, v] of Object.entries(extraFields)) f.append(k, v);
   return f;
 }
@@ -396,7 +401,7 @@ async function alertUndelivered(env, row, detail) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` },
       body: JSON.stringify({
         from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-        to: ['iambrew@gmail.com'],
+        to: [env.OWNER_ALERT_EMAIL || 'support@carnivoreweekly.com'],
         subject: `🚨 PAID BUT UNDELIVERED: ${row.site.toUpperCase()} gift card for ${row.buyer_email}`,
         html: `<p>Gift ${esc(row.code)} (Stripe ${esc(row.stripe_session_id)}) is paid and saved, but the card email failed. Stripe will retry. Card page: ${esc(cardUrl(row))}</p><pre>${esc(detail)}</pre>`,
       }),

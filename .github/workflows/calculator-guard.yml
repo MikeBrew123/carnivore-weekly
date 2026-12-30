@@ -22,6 +22,12 @@ on:
     paths:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
+      - 'api/medicine-warning.js'
+      - 'api/health-checklist.js'
+      - 'tests/calorie-guidance.test.mjs'
+      - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
+      - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
       - 'tests/calculator-goal-weight-save.test.mjs'
@@ -44,13 +50,23 @@ on:
       - 'pescodial/scripts/build_pd_drip.py'
       - 'pescodial/scripts/pd_email_shell.py'
       - 'tests/fixtures/pd_newsletter_sample.json'
+      - 'tests/test_pd_newsletter.py'
+      - 'scripts/pd_newsletter.py'
+      - 'scripts/pd_newsletter_checks.py'
+      - 'data/newsletters/pd/**'
       - 'scripts/send_newsletter.py'
+      - 'scripts/log_redaction.py'
+      - 'scripts/resend_quota.py'
+      - 'scripts/weekly_newsletter.py'
+      - 'tests/test_log_redaction.py'
       - 'tests/test_newsletter_site_feature.py'
       - 'scripts/generate_newsletter.py'
       - 'templates/newsletter_template.html'
       - 'data/newsletter_affiliates.json'
       - 'data/drip-emails/pd/**'
       - 'tests/report-diet-fidelity.test.mjs'
+      - 'tests/report-keto-lowcarb-content.test.mjs'
+      - 'tests/report-tracker-number.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -101,6 +117,12 @@ on:
     paths:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
+      - 'api/medicine-warning.js'
+      - 'api/health-checklist.js'
+      - 'tests/calorie-guidance.test.mjs'
+      - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
+      - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
       - 'tests/calculator-goal-weight-save.test.mjs'
@@ -123,13 +145,23 @@ on:
       - 'pescodial/scripts/build_pd_drip.py'
       - 'pescodial/scripts/pd_email_shell.py'
       - 'tests/fixtures/pd_newsletter_sample.json'
+      - 'tests/test_pd_newsletter.py'
+      - 'scripts/pd_newsletter.py'
+      - 'scripts/pd_newsletter_checks.py'
+      - 'data/newsletters/pd/**'
       - 'scripts/send_newsletter.py'
+      - 'scripts/log_redaction.py'
+      - 'scripts/resend_quota.py'
+      - 'scripts/weekly_newsletter.py'
+      - 'tests/test_log_redaction.py'
       - 'tests/test_newsletter_site_feature.py'
       - 'scripts/generate_newsletter.py'
       - 'templates/newsletter_template.html'
       - 'data/newsletter_affiliates.json'
       - 'data/drip-emails/pd/**'
       - 'tests/report-diet-fidelity.test.mjs'
+      - 'tests/report-keto-lowcarb-content.test.mjs'
+      - 'tests/report-tracker-number.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -322,6 +354,10 @@ jobs:
       # regression cannot pass by mailing first and erroring afterwards.
       - name: Paid-report delivery authorization
         run: node tests/report-email-authorization.test.mjs
+      # Until 2026-10-20 the report only reached the inbox if the buyer tapped "Email me".
+      # report/init now mails it once; this asserts one send to the stored owner, none on retry.
+      - name: Paid report is emailed on generation
+        run: node tests/report-init-auto-email.test.mjs
       # A blank line between numbered steps used to close the list, so each item
       # opened its own <ol> and the reader counted 1, 1, 1, 1 in a delivered PDF.
       # The suites checked that <ol> tags existed and balanced, which they did.
@@ -368,6 +404,14 @@ jobs:
       # the blood-thinner line stays true to every diet's plan.
       - name: CW report warning placement and blood-thinner line
         run: node tests/cw-report-warning.test.mjs
+      # Brew, 2026-12-28: a declared medicine keeps the weight-loss numbers, with a warning
+      # and a maintenance number beside them; three groups are turned away, on the server too.
+      - name: Medicine keeps the weight-loss plan
+        run: node tests/calorie-guidance.test.mjs
+      - name: Health checklist, server side
+        run: node tests/health-checklist.test.mjs
+      - name: Turned-away refund, right buyer, full amount, once
+        run: node tests/checklist-refund.test.mjs
       - name: PescoDial report
         run: node tests/pd-report.test.mjs
       # Which brand a paid-report email goes out under: CW stays CW, a PescoDial
@@ -380,12 +424,27 @@ jobs:
         run: |
           python3 -m pip install --quiet requests
           python3 tests/test_pd_drip.py
+      # PescoDial weekly newsletter: issue 1 passes every check, checks catch
+      # dashes/doses/bad links, --test reaches only test inboxes, mid-drip readers
+      # are held, a failing issue is skipped and never sent twice.
+      - name: PescoDial newsletter
+        run: |
+          python3 -m pip install --quiet requests
+          python3 tests/test_pd_newsletter.py
       # CW newsletter sister-site feature: renders only inside its dated window,
       # UTM-tagged, no dashes, weekday, price or code.
       - name: CW newsletter site feature
         run: |
           python3 -m pip install --quiet jinja2
           python3 tests/test_newsletter_site_feature.py
+
+      # Public Actions logs must never carry subscriber addresses (incident
+      # 2026-11-10): senders name readers by row id, and stdout/stderr redact
+      # any address before it is written.
+      - name: Subscriber addresses stay out of run logs
+        run: |
+          python3 -m pip install --quiet requests jinja2
+          python3 tests/test_log_redaction.py
 
   bundle-builds:
     runs-on: ubuntu-latest
@@ -424,6 +483,12 @@ jobs:
 
       - name: Every diet gets its own report (ISSUE-086)
         run: node tests/report-diet-fidelity.test.mjs carnivore pescatarian keto lowcarb pesco-carnivore pesco-keto pesco-lowcarb pesco-mediterranean
+
+      - name: Keto and Low Carb get their own dining and stall sections; no stall advice at maintenance
+        run: node tests/report-keto-lowcarb-content.test.mjs
+
+      - name: Every pointer to the progress tracker names its real number
+        run: node tests/report-tracker-number.test.mjs
       # The P0 this batch fixed: dismissing the $29 modal used to leave an
       # invisible full-screen overlay that swallowed every subsequent click,
       # including the buy button. It serves public/ — the COMMITTED bundle, which
@@ -434,6 +499,7 @@ jobs:
           npm install --no-audit --no-fund --no-save @playwright/test
           npx playwright install --with-deps chromium
           node tests/payment-modal-dismiss.test.mjs
+          node tests/health-checklist-browser.test.mjs
       # Needs calculator2-demo/node_modules (react + esbuild), so it runs in this
       # job rather than the dependency-free one. Skips cleanly if they are absent.
       - name: Step 4 state-update regression

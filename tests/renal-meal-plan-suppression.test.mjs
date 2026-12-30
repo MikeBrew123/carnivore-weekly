@@ -29,7 +29,7 @@
  *      quantity, and the protein-anchored generator refuses to run for them at all
  *   B  the healthy reader's calendar and grocery list are untouched
  *   C  nothing is substituted: no smaller figure, no percentage, no grams per day
- *   D  the rest of the paid report still generates, all thirteen sections
+ *   D  the rest of the paid report still generates (twelve sections: no stall section at withheld calories)
  *
  * SUPPRESS, DO NOT SUBSTITUTE. Choosing a protein intake for reduced kidney function
  * is a clinical decision. The software stops rather than inventing a second number,
@@ -235,14 +235,17 @@ const renalProteinTarget = renalData.macros.protein_grams;
 {
   check('D', 'the renal report generated at all',
     renal && Object.keys(renal).length > 0, 'generation threw for a renal reader');
-  check('D', 'the renal report has all thirteen sections',
-    Object.keys(renal).length === 13, `${Object.keys(renal).length} sections`);
+  // Twelve, not thirteen (Brew, 2026-12-12): a renal reader's calories are withheld,
+  // so the fat-loss stall section is withheld too and the tracker becomes #12.
+  check('D', 'the renal report has twelve sections, stall section withheld',
+    Object.keys(renal).length === 12 && !/Stall-Breaker Protocol/.test(Object.values(renal).join('\n')),
+    `${Object.keys(renal).length} sections`);
   check('D', 'every section has content',
     Object.entries(renal).every(([, s]) => String(s || '').trim().length > 100),
     Object.entries(renal).filter(([, s]) => String(s || '').trim().length <= 100).map(([n]) => `#${n}`).join(', '));
-  check('D', 'the sections are numbered 1 to 13 with no gap',
+  check('D', 'the sections are numbered 1 to 12 with no gap',
     Object.keys(renal).map(Number).sort((a, b) => a - b).join(',') ===
-      Array.from({ length: 13 }, (_, i) => i + 1).join(','),
+      Array.from({ length: 12 }, (_, i) => i + 1).join(','),
     Object.keys(renal).join(','));
   check('D', 'the physician handout still reaches the reader',
     /## Report #5:/.test(String(renal[5] || '')), '');

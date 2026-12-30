@@ -2,6 +2,17 @@
 
 | Date | Decision | Why | Alternatives |
 |------|----------|-----|--------------|
+| 2026-12-28 | **PescoDial weekly newsletter moves from Sunday to Monday, 14:00 UTC (Brew).** `.github/workflows/pd-newsletter.yml` cron only; CW and KD schedules unchanged. | So a reader on more than one list does not get PescoDial at the same time as the CW and KD newsletters. | Keep Sunday |
+| 2026-12-10 | **MAIN CHECKOUT KEPT CURRENT BY A SESSION-START GUARD (Brew: "create a system to insure it does not get this bad again").** Main folder was 220 commits behind with ~50 lines of uncommitted decisions (saved in PR #198). New SessionStart hook fast-forwards main when safe and flags unsaved notes with their age; CLAUDE.md rule: notes written in the main checkout are saved via PR the same session. | A session-start check runs every time without depending on anyone remembering; nothing scheduled on the MacBook. | Scheduled sync on the Mini (cannot see this laptop's unsaved edits); rule only (that is what failed). |
+| 2026-11-24 | **CW Flow jobs pin their Claude model (Coach deck acd302a3, Brew "do it" 11-23 17:39).** Nothing in this repo, the LaunchAgents or crontab hardcoded a model; the Mini wrappers ran the CLI default. 11-12 to 11-18 that default drifted server-side to `claude-fable-5-2` (`[claude-code:unrecognized_model]` in every task log), then the Fable usage limit failed flow-watchdog 11-17 and cwyt-flow-daily 11-17/18. It drifted back to claude-opus-5-5 on 11-18 and all runs since exit 0. Fix (Mini, outside git): `~/bin/claude-task.sh` and `~/bin/cwyt-flow-task.sh` now pass `--model ${CLAUDE_TASK_MODEL:-claude-opus-5-5}` (same model the jobs ran on before and after the drift). Verified: wrapper end-to-end test task exit 0 on claude-opus-5-5; flow login (`~/.claude-flow`) under launchd exit 0 on claude-opus-5-5. The 11-03 and 11-07 Coach fixes (2735f757, 98f76ff0) were alert-dedup fixes in cwyt-flow-task.sh, not a model fix, so no earlier model fix existed to revert. The 11-16 command-center exit 1 was a missing `requests` module on the Monday email path, not a model. `NARRATIVE_MODEL = claude-sonnet-5` in dashboard/generate_command_center.py still works (narrative generated 11-24), left as is. Undo: `cp ~/bin/claude-task.sh.bak-20261124 ~/bin/claude-task.sh; cp ~/bin/cwyt-flow-task.sh.bak-20261124 ~/bin/cwyt-flow-task.sh`, or set CLAUDE_TASK_MODEL per run. | A server-side default can move to a model the installed CLI does not know or that has a usage cap; pinning makes nightly jobs deterministic. Risk: when opus-5-5 retires, change the one default in both wrappers. | Pin claude-sonnet-5-5 (rejected: would change quality of the CEO brief and journal loop that share the wrapper); use the `opus` alias (rejected: card asked for an explicit current id); do nothing because it self-healed (rejected: it can drift again). |
+| 2026-11-10 | **ETSY BESTSELLER 4464219356: 10-05 FLAGSHIP MENTION REVERTED (Brew 10:42 MST "Revert it").** One-field PATCH back to etsy/_build/4464219356-pre-2026-10-05.json, verified (description = saved 982 chars, all other fields and image ids identical). Pre-revert copy etsy/_build/4464219356-pre-2026-11-10.json. Read 2026-12-08. | Written trigger (>25% below 67.7 views/day, shop flat) held from 10-24; line drove 0 flagship sales. Drop was all off-site ("Etsy marketing & SEO"), so cause unproven; report docs/archive/reports-archive/2026-11-10-etsy-bestseller-keep-revert.md | KEEP (recommended, moderate confidence); WAIT |
+| 2026-10-14 | **PERSONA CLAIM FIXES: ONE POST EVERY 14 DAYS (Brew 16:17).** "Don't blow up our readership... one of the 26 every 2 weeks... each needs focused attention to improve rank not hinder it." Queue (vault Legacy Project/persona-claim-fixes.json, out of the public repo): sale-adjacent first (#5 period-came-back, #6 electrolyte mistake, #21 KD cholesterol legacy), then low-traffic PROOF posts, then the winners (#8 hair loss, 2,487 impr/90d, last of the PROOF group), then COLOR. Mini task persona-claim-fix (Tue 05:41 weekly, acts only when 14 days have passed): GSC baseline, preservation plan (title/URL/H1/meta/H2s fixed on pos<=15), writer rewrites only the claim sentences to a true source plus one focused improvement for top queries, ships via PR, Live Changes Log row first, 14-day read, STOP RULE pauses the queue if the last fix lost >30% impressions or >3 positions. Skips pages in another plan (#11 alcohol is in the 10-13 upgrade plan; that plan should carry its claim fix). KD exact-sentence edits only, never generate_kd_blog.py without --only-new. First run 2026-10-20. | Fixes the false claims without risking rankings; one change at a time is measurable. | Fix all 26 at once (rejected by Brew). |
+| 2026-10-14 | **THE LAB COVERS ALL THREE SITES; FOOTERS UNIFIED (Brew 15:55 "approved").** Lab rewritten by Sarah (personas written by the person behind the sites, lives part real part invented, health never invented, "our readers say" = several readers, replies aggregate-only, no credentials/attendance). KD: About/The Lab/Privacy/Terms on every footer (162 pages had no links). PD footer + About disclosure + softened privacy line. Privacy aggregate-use line on CW/KD/PD. Live and verified. | One disclosure, reachable from every page on every site. | Per-site Lab pages (rejected: three copies drift). |
+| 2026-10-14 | **WRITER LIVES IN THE DB (Brew 15:39 "go, let them write it"; 15:42 no meat-named pets).** memory_type 'life_fact' + guard trigger applied live; context script and publish skill pull every active life fact. Sarah, Marcus, Chloe each wrote ~37 life rows (scratchpad, not in the public repo): Sarah 52, Alpine Meadows, Moose, carnivore since spring 2018 (fixes the decade/three-years clash); Marcus 52, wife Dana, Tank; Chloe 42, partner Dev, Juno. writers.bio for Sarah lost the client/coaching-decade claim. Rows load after PR #136 merges. | One source of truth per writer; lives move forward post to post. | Flat sheet in agent files (rejected: drifts). |
+| 2026-10-14 | **ALL THREE PERSONAS: TRUE SOURCES ONLY, NO CLAIMED CONFERENCES (Brew 15:34).** Conference attendance in bios (SMHP for Sarah and Marcus, Hack Your Health for Chloe) was never true; Brew wanted them able to discuss that public material. Now "follows the publicly available talks". Brew: every symptom came from people in his life, some from him. Marcus's brain fog/joint pain and Chloe's acne reframed as people close to them; Chloe's PCOS dropped (duplicated Sarah's sister). Hard rule added to sarah.md, marcus.md, chloe.md: no first-person diagnosis, labs or outcomes (Sarah's weight loss excepted). Worktree sarah-backstory, not merged. | Invented credentials and first-person outcomes are the E-E-A-T/FTC risk; true-source framing keeps the voice. | Keep attended claims (rejected: untrue). |
+| 2026-10-14 | **SARAH'S TRUE BACKSTORY SOURCES (Brew 15:28).** Inventory found 26 first-person persona health claims (21 Sarah; 3 PROOF+SALE: CW 2026-04-08-period-came-back, CW 2026-04-14-the-carnivore-mistake-i-wish, KD legacy keto-cholesterol-bloodwork-guide). Brew: weight loss is his own (first person stays, numbers must be consistent); autoimmune flares were his ex-partner, 9+ years of working through it together (Sarah tells it as supporting someone close, no identifying detail); PCOS is his sister (told as her story, her outcomes, never Sarah's own). Not named as real: beta thalassemia (pending Brew confirm). Next: correct .claude/agents/sarah.md and data/personas.json so new content stops generating false first-person claims, then sentence-level fixes to published posts (PROOF+SALE first, ranking pages with baseline). | Personal facts must be true of Brew or told as someone else's story; FTC testimonial risk on first-person outcomes next to sales. | Strip all personal health detail (rejected: flat). |
+| 2026-10-14 | **PERSONA STORIES COME FROM READER PATTERNS; DISCLOSURE LIVES IN THE FOOTER (Brew 15:23).** Drip answers are never shown individually (matches the existing drip promises). Persona stories are framed as "our readers say" and need several readers giving the same answer, never one. Disclosure is the footer catch-all, not the drip questions: The Lab (all 3 sites: personas written by the person behind the sites, personal details from his life, AI-assisted drafting, how reader patterns are used) + one Privacy line on CW/KD/PD (replies and survey answers used only in aggregate, never quoted individually) + Lab link added to KD and PD footers. Sarah drafts, Brew approves. | Keeps the drip promises intact; one catch-all instead of consent lines in every email. | Opt-out or opt-in line in each drip question (rejected by Brew). |
+| 2026-10-14 | **WRITER PERSONAS KEEP PERSONAL FACTS; ONE DISCLOSURE ACROSS CW, KD, PD (Brew 15:17).** Sarah, Marcus and Chloe keep first-person personal details because they come from Brew's real life (e.g. Whistler); a fact goes in a bio only if it is true of Brew, never invented credentials or results. Wording shifts from "I'm a health coach" to "I act as your health coach" (Coach product still planned). KD and PD About pages get CW's persona/AI disclosure line plus a link to The Lab; The Lab gets rewritten to cover all three sites and say the stories come from the person behind them. Copy by Sarah, Brew approves before live. | Without personal facts the writing is flat; the Lab is where the persona model is disclosed. KD and PD currently have no disclosure at all. | Strip personal facts (rejected by Brew); "health guide" instead of coach (rejected: Coach launch planned). Brew 15:18: some persona health issues are made up; inventory of persona health claims (PROOF / SALE / COLOR) running before any copy changes. |
 | 2026-10-11 | **Feedback form on KetoDial and PescoDial, one table for all three sites (Brew: "yes, both Keto and Pesco should have feedback forms").** `content_feedback.site` (cw/kd/pd, default cw); `/api/v1/feedback` takes `site` (missing = cw, unknown = 400). One self-contained `feedback.js` (source `pescodial/static/js/`, byte-identical copy in `ketodial/public/js/`, checked by `tests/feedback-form.test.mjs`). The writer-inbox digest labels rows by site and drafts for that site. | Readers on KD and PD had no on-site way to write in; one table keeps one funnel into the digest. | Separate per-site tables (rejected: two more queries to forget); reuse the CW modal HTML (rejected: CW-styled, fetches a component per page). |
 | 2026-10-10 | **Brief Me gets an opt-out personal money section, read live from the MyBudget sheet, shown by exception only.** New `dashboard/brief_me/wallet.py` reads Brew's personal Banana Stand v2 sheet (not Banana Stand Media) with a read-only service-account scope; nothing is written. Seven gated facts, each absent unless its gate opens: bills due in 7 days (Subscriptions, Upcoming & Recurring); watchlist items with a dollar value and a deadline in 14 days; Budget vs Actual categories off pace, only after a bank import lands this month, paced to the last imported day; Friday only, Stripe (USD) and Etsy (units) against the Goals-tab revenue target (CAD), no mixed-currency percentage; Net Worth once per month after a month-end snapshot; Holdings when a unit price moves 10%+ in a fresh snapshot, said once, facts only; trip spend against the Goals vacation line during a trip, rent/bills/business excluded. `"money": "off"` in `~/.brief-me/config.json` turns it off. Sheet unreadable = a 'missing, not clear' line. Sheet id stays out of the public repo. Tests `tests/test_brief_me_money.py` 29/29; 24 mutations, each red on a named test. Wired into gather and the plan the same day without waiting for trip mode (Brew: "why not just make it all live now"); the trip-mode PR rebases onto it. PR #105. | Brew wants personal money in the brief without daily net worth and without investment advice. | Daily net-worth slide (rejected by Brew); quoting figures from MyBudget docs (rejected: numbers must be live); folding personal facts into the rotating areas (rejected: they must be one opt-out section). |
 | 2026-10-04 | **CW paid report: warning moved beside the numbers, blood-thinner line corrected (Brew: 'yes do both').** Readers who declared a medicine or a condition now get the existing medical banner at the top of Report #1, under its heading and above the model-written numbers (`withConcernWarningFirst`); nothing-declared and symptoms-only readers get Report #1 unchanged. The plan-variant blood-thinner line said organ meats and leafy greens were left out; only organ meats are, and keto/low-carb plans schedule broccoli ~35 times, so Sarah rewrote it (organ meats left out; keep vitamin K foods like greens and broccoli steady week to week; review with prescriber). Tests: `tests/cw-report-warning.test.mjs` 11/11 in CI, 5 mutations red; `report-copy-gate-retry` D2 and `renal-meal-plan-suppression` E updated for the intended change. Guard suite 30/30. On branch `pescodial-build-sr4qkr`, not deployed. | CLAUDE.md rule of the same day: the warning goes beside the numbers. The CW check found the warning first appeared in Report #3/#5 and one sentence was false for keto/low-carb readers. | Leave placement as is (rejected: fails the rule); strip broccoli from blood-thinner plans (rejected: a removal nobody asked for, and keeping intake steady is the source's advice, not avoidance). |
@@ -123,7 +134,7 @@
 - **Sell direct on-site, keep Etsy as discovery.** Site margin ~97% vs Etsy ~90%, and buyer emails land in our funnel. CW carnivore products / KD keto products, never crossed.
 - **Fulfillment = email the PDF; the thank-you email carries ONE soft upsell personalized to the purchase.** Delivery tracked via existing Resend webhook; paid-but-undelivered alerts immediately.
 - **All selling prices in USD** (calculator parity), stated once per page in fine print (Canadian business → ambiguity risk under Competition Act).
-- **Customer replies never go to iambrew@gmail.com.** Branded addresses only (newsletter@/sarah@ etc.), now that Resend receiving is enabled. System notifications to Brew's Gmail are fine.
+- **Customer replies never go to Brew's personal inbox.** Branded addresses only (newsletter@/sarah@ etc.), now that Resend receiving is enabled. System notifications to Brew's Gmail are fine.
 - **KD stays on free Resend plan** (1 domain); KD uses CW-domain addresses until KD revenue justifies $20/mo Pro.
 - **Tracker spreadsheet bead closed as superseded** — July 4 roadmap kill-list forbids generic trackers; High-Protein Food List is the sanctioned next SKU.
 
@@ -1365,7 +1376,7 @@ Safety changes the offer, not the ability to buy.
 and no context, which is why the email could not know about the gate. Reading the row fixes both at once.
 An integration test sends deliberately wrong client macros and asserts the stored ones are used.
 
-**Also fixed while in this function:** `reply_to` was `iambrew@gmail.com`. CLAUDE.md is explicit that
+**Also fixed while in this function:** `reply_to` was Brew's personal inbox. CLAUDE.md is explicit that
 KetoDial replies go to `ketodial@carnivoreweekly.com`. Now pinned by an assertion.
 
 ### Mutations — six, all detected
@@ -2611,3 +2622,236 @@ women-over-40 (held 2026-10-03), and the alcohol page upgrade plan
 (`alcohol-page-upgrade-plan-2026-10-13.md`), whose 252/4/7.0 baseline matches this
 read. The alcohol page's impression decline predates both changes; its read on
 2026-11-11 should allow for that trend. No page content was edited by this read.
+
+## 2026-10-13: calculator report mockups stay as they are (PR #127 closed)
+Brew rejected replacing the 5 AI-made images in `public/images/report-mockups` with real report pages. Two rounds were tried: plain Pillow backgrounds, then real pages warped onto AI empty scene plates with `scripts/composite_product_scene.py` ($0.21 of plates). His verdict: pages cut off and not matching the scene; "better to have the slightly inaccurate images". The originals are a known exception to the real-screenshot mockup rule. Do not re-propose a composite replacement; revisit only if Brew asks, with a different method.
+
+## 2026-10-13: Alcohol page upgrade shipped (Brew: "go ahead with the alcohol upgrade")
+
+One change to `/blog/2026-06-15-carnivore-and-alcohol.html`, per
+`docs/project-log/alcohol-page-upgrade-plan-2026-10-13.md`: a drink-by-drink quick
+answer (H2 "Can You Drink on Carnivore? The Quick Answer by Drink", 6-row table,
+~170 words, written by Sarah) inserted after the intro, before "Why Your Tolerance
+Tanked". Facts match the existing "Which Drinks Are Less Bad" section; no new
+numbers, no sweeteners or diet mixers, no doses, one see-your-pharmacist line.
+
+Preserved and diff-checked: URL, title, meta description, canonical, H1, every
+existing H2 and all other body copy. Checked at 375px: table fits, 16px text, no
+horizontal scroll.
+
+Baseline (page dimension, 09-15 to 10-11): 251 impressions, 4 clicks, position 7.0.
+The page's impressions were already falling before both the 09-14 edit and this
+one (see the 2026-10-13 electrolyte read). **Read 2026-11-11.** Win: clicks up,
+position 10 or better, drink-specific queries inside the top 20. Revert: position
+down more than 3 places or zero clicks in the window. No title change until read.
+
+Found while validating, not fixed here: `scripts/check_electrolyte_dosing.py` FAILS
+on three live posts published after the sweep with magnesium doses (300-400 mg):
+CW `2026-09-23-resting-heart-rate-up-carnivore`, CW
+`2026-10-01-leg-cramps-night-carnivore`, KD `2026-10-06-keto-bloating-what-changes`.
+The guard is not wired into the weekly generation or the pre-push validator, so new
+posts regress the 2026-09-14 rule unnoticed.
+
+## 2026-10-13: Writers rewrite their 3 worst posts from reader questions; restaurant merge step 1
+
+Brew: "get the writers together and brief them on this info.. let them pick the 3 worst performing posts they have and fix them with our best practices", then chose "Ship all 9 today" and approved the restaurant merge to ship the same day.
+
+- Reader questions: ~700 from ~10k YouTube comments (free YouTube Data API) + cached Reddit, tagged by Haiku, grouped by Sonnet (`scripts/reader_question_mining.py`).
+- 9 posts rewritten in place (URL and date unchanged), 3 per writer. Two are topic swaps on zero-traffic URLs: meal-prep -> chuck roast in the slow cooker (Marcus), purists-vs-pragmatists -> ketovore vs carnivore (Chloe). Chloe removed a stevia line and a "meat candy" line (no-sweets rule).
+- Restaurant cluster: 3 posts unpublished with meta-refresh stubs into `2026-08-25-order-carnivore-any-restaurant` (123 impr / pos 6.0 over 90d, strongest of 5). Fast-food page kept, given its first 3 internal links. Drip day-6 link repointed. Plan: `docs/project-log/restaurant-consolidation-plan-2026-10-13.md`.
+- Tracking: `data/content-refresh-cohorts.json` (3 cohorts incl. the alcohol quick answer, 3d874354), baselines 2026-09-14 to 10-11 page dimension, matched control of 23 untouched low posts. `scripts/content_refresh_tracker.py read all` on 2026-11-13, run by a Mini one-off task that reports to Brew unprompted.
+- Repeatable process: `.claude/skills/reader-question-refresh/SKILL.md`, brief `docs/project-log/reader-question-refresh-brief.md`. Repeat only if the 11-13 read says it worked.
+
+## 2026-10-13: Three electrolyte regressions fixed; the dose guard now runs in the pipeline
+
+**Root cause, not just the symptom.** `docs/house-claims.md` still said "Magnesium:
+300-400 mg magnesium glycinate in the evening" and carried potassium daily targets.
+Both generation tasks tell writers every number must agree with that file, so the
+2026-09-14 sweep fixed 24 pages while the file kept ordering new ones to reprint the
+dose. Sarah did exactly what the prompt required. The guard
+(`scripts/check_electrolyte_dosing.py`) existed but ran only by hand.
+
+**Fixed (Sarah wrote every replacement, tier-2 pattern: no number, say why, ask your
+pharmacist; salt to taste kept):** CW `2026-09-23-resting-heart-rate-up-carnivore`
+and CW `2026-10-01-leg-cramps-night-carnivore` (magnesium mg and the 3-5 g daily
+sodium target), KD `keto-bloating-what-changes` (same; ketodial `6750b6e`, rendered
+as one page from blog_posts.json and proven byte-identical to the live file before
+the edit, no bulk regen). Title, meta, H1, URL and links unchanged on all three.
+Baseline (GSC page dimension, 09-15..10-12): RHR 96 impr / 1 click / pos 5.2,
+leg cramps 19 / 2 / 6.2, KD bloating no data. Read 2026-11-10.
+
+**Controls added:**
+- Gate 11 in `validate_before_commit.py` (pre-push hook, CW daily publish): whole
+  corpus, every site. A checker that fails to load is CRITICAL, not a warning.
+- `daily_publish.py` checks the posts it is about to publish on every site and exits
+  before writing anything. Needed because the validator is skipped for KD and PD.
+- `check_electrolyte_dosing.py --site cw|kd|pd` (CW drips sit at the top of
+  `data/drip-emails/`, other sites in subfolders).
+- Both scheduled generation prompts: an ELECTROLYTES rule in the writer prompt and
+  a step 4d gate that sends a flagged post back to the same writer.
+- `house-claims.md` electrolyte section aligned with the 09-14 rule (changelog
+  2026-10-13).
+
+Mutation tested: planted "Take 300-400 mg of magnesium glycinate daily" in the KD
+post. Validator exit 1 on Gate 11, `--site kd` FAIL, `--site cw` PASS,
+`daily_publish` guard exit 1. Renamed `find_flags` to break the import: validator
+exit 1 ("could not run"). Restored: exit 2 (warnings only), checker PASS on 404 docs.
+
+**Open for Brew (not changed):** a daily sodium gram target ("3-5 g a day") is
+the approved CW/KD position in house-claims and appears on 7 other live pages
+(5 CW, 2 KD). The 09-14 rule kept salt-to-taste and the guard does not flag
+non-fasting sodium. Whether a daily gram target is a dose for readers on blood
+pressure medicine is a stance call.
+
+## 2026-10-14: Sodium is salt to taste, no daily target (Brew, deck `9abbfdc5`)
+
+Brew answered Command Deck card `9abbfdc5` at 05:49 PDT: "yes, switch to salt to
+taste (recommended)". This closes the question the 2026-10-13 electrolyte entry
+left open: a daily sodium gram target is a dose. Same reason as magnesium: a fixed
+number addressed to every reader can hurt one on a salt limit.
+
+**Shipped.** carnivore-weekly `a1a1c30e`, ketodial `215b82a`.
+- 36 live pages lost their daily sodium or salt amount (31 CW, 5 KD) and gained
+  one line: "If you have high blood pressure or your doctor has you on a salt
+  limit, check with them first." The why and the salt-to-taste advice stayed.
+  Title, meta, H1, URL and dates unchanged. The card said 7 pages; the real count
+  was higher because the 10-13 count only matched "3-5 g a day" and missed
+  "4 to 6 grams", "3,000-5,000 mg", "2-3 g per meal" and "1-2 teaspoons a day".
+- Also fixed before they publish: 4 queued CW posts (10-15 blood pressure, 10-16,
+  10-23, 10-26) and the unpublished CW copy of keto-cramps-decision-tree.
+- CW HTML rendered from blog_posts.json with `generate_blog_pages.py --site cw`;
+  the diff touched exactly the 31 pages. KD HTML edited in place in the ketodial
+  repo with the same text as the JSON.
+- `docs/house-claims.md`: sodium is "salt to taste, no daily number", with the
+  doctor line; 1 tsp salt = about 2.3 g sodium kept as a fact only.
+
+**Guard.** `check_electrolyte_dosing.py` gained a `daily-Na` rule (grams,
+milligrams or teaspoons a day or per meal, CW and KD; PD exempt because its
+"under 2,300 mg" line is a ceiling) and now scans KD legacy pages in
+`ketodial/public/blog/`. Gate 11 and `daily_publish.py` use it. New test
+`tests/test_daily_sodium_guard.py`. Mutation tested: planted targets in a CW
+post, a queued post and a KD legacy page went red in the checker, Gate 11
+(exit 1) and the daily_publish guard; restored, PASS, validator exit 2.
+
+**Prompts.** The Mini runs `~/.claude/scheduled-tasks/*/SKILL.md`, and those
+copies did NOT have the 10-13 step 4d (it was written to the MacBook copies,
+which are paused since the 10-12 cutover). Added on the Mini today: the
+ELECTROLYTES writer rule and step 4d in weekly-blog-content-generation and
+kd-blog-content-generation, and content-queue-review now removes electrolyte
+numbers instead of "correcting to the house number". Backups `SKILL.md.bak-20261014`.
+
+**Excluded (frozen), not edited:**
+- `2026-04-14-the-carnivore-mistake-i-wish-someone-warned-me` ("4 to 6 grams of
+  sodium per day"): control page in the writer-rewrites cohort, read 2026-11-13.
+  Held in the guard until 2026-11-14, after which Gate 11 fails until it is fixed.
+- Checked and clean: the alcohol page, the 9 writer rewrites, the 3 restaurant
+  redirects, CW 09-23, CW 10-01, KD 10-06, and the calculator page.
+
+**Still printing sodium targets, out of scope (need their own call):**
+- Paid CW report, `api/medical-context.js:1059` ("Sodium: 3-5 grams a day ... up
+  to 6 grams"; same block prints "300-400 mg of magnesium glycinate").
+- KD Starter Kit, `ketodial/worker/reports.js` (~3044, "3,000-5,000 mg/day" card).
+- CW wiki `public/wiki/index.html` (4-6 g/day, an activity table up to 7-10 g/day)
+  and `public/bride-protocol.html` (2,000-3,000 mg); not blog posts.
+- KD `keto-electrolytes-doses`: body is clean, but its meta description and
+  JSON-LD still read "3000-5000mg sodium, ... 300-400mg magnesium" (meta was out
+  of scope for this change).
+- The submodule pointer `ketodial/public` in this repo was left uncommitted as
+  instructed; its checkout is now at ketodial `215b82a`.
+
+## 2026-10-12: Brief Me moves to its own private repo (Brew)
+Brief Me now lives in the private repo MikeBrew123/brief-me (`~/Developer/brief-me`, history kept); its code and tests are removed from carnivore-weekly. The Mac mini runs brief-me's main and still keeps the `briefme-runner` CW worktree on main for the Command Center generator and the Etsy snapshot.
+
+## 2026-10-17 · PescoDial newsletter launch approved
+- Brew approved all three recommendations in `docs/project-log/pd-newsletter-launch-plan-2026-10-17.md`: weekly on Sunday; readers still in the 30-day drip are held (same rule as CW/KD), so the first live issue is Sun 2026-11-08; Sarah hand-writes issue 1, after which `scripts/pd_newsletter.py` drafts each week in her voice and skips with an alert if any check fails. Brew reads the --test of issue 1 before anything goes live.
+- Built: `SITES["pd"]` in `send_newsletter.py` (from sarah@pescodial.com, reply-to pescodial@carnivoreweekly.com), checks in `scripts/pd_newsletter_checks.py` (style, dose guard, live www.pescodial.com links only, unsubscribe tag, never sent twice), own workflow `pd-newsletter.yml` (Sun 14:00 UTC).
+
+## 2026-10-28 · Women's health post safety copy fix (deck 9bb2e6f5)
+- Brew approved Command Deck card 9bb2e6f5 (2026-10-27 22:01 PT). `2026-01-05-womens-health`: magnesium "300-400 mg" replaced with the tier-2 no-number pharmacist wording already live on the September-fixed posts; "You're reversing insulin resistance" softened to "You're likely improving insulin sensitivity". Line "PCOS is fundamentally a disease of insulin resistance" kept (description, not a carnivore claim). Meta description and JSON-LD carried neither. Edited in `data/blog_posts.json`, `blog/` and `public/blog/`. Commit 552c23ee. Unblocks the post for the KD deep-link batch (kd-deep-link-plan-2026-10-20).
+
+## 2026-10-30: Carnivore picker label includes eggs
+Brew approved. The picker said "beef, lamb, organs only"; the sample day leads with eggs. Label now "beef, lamb, eggs, organs" (PR #153). Diet bridge card read since 10-04: about 160 offer views, 6 offer clicks (about 4 percent, bar 8), 2 real sales, both after a recovery email (confound: recovery turned on 10-12). Call pending with Brew.
+## 2026-10-30: Blog calculator button stops promising a free 30-day plan
+Brew: "Ship it". `public/js/calculator-cta.js` promised a free 30-day meal plan, custom protocol, meal timing and supplements; the calculator gives targets plus a sample day. Sarah rewrote all variants; electrolyte posts fall back to default copy (doses are withheld for many readers). Tracked in `dashboard/experiments.json` ("CW honest blog calculator button"). Baseline 10-02 to 10-29: 75 blog-referred starts, 4 offer clicks, 2 sales; about 1,200 box views and 4 button clicks since 10-20.
+
+## 2026-10-31: Carnivore $29 card replaced with Draft 1; diet bridge cards ended LOST
+Brew 2026-10-30: "End it, Draft 1", then "Add the stall line". Diet cards since 10-04: about 160 offer views, 6 clicks (about 4 percent vs 8 percent bar), 2 sales, both after a recovery email. New carnivore card (Sarah): "Your numbers are the easy part." / "Here's what to eat, every day, for 30 days." / "Meals planned around your goal", "One grocery list a week", and a third bullet chosen by goal: fat-loss readers see "What to do when the scale stops" (the stall section is fat-loss only, same `resolveGoal` rule as the report), everyone else "What to expect, week by week". Other diets unchanged. Tracked as "CW carnivore Draft 1 card" from 11-01, bar 5 percent clicks within 100 viewers.
+
+## 2026-11-11: XR-18 blog first-question test built, held until 11-21
+Brew: "Go" (chat, 21:30). `scripts/generate_blog_pages.py` now inserts the calculator's goal question (Fat Loss, Maintenance, Muscle Gain) after paragraph 1 of the ten posts in `data/first_question_cta.json`. The tapped answer reaches `/calculator.html` as `?goal=` and `CalculatorApp.tsx` preselects it (lose, maintain or gain only, anything else ignored). Click event: `blog_first_question_click` (post, answer). First built with the biological sex question; Brew switched it to the goal question on 2026-11-12 ("Switch to goal") because a sex question reads oddly inside an article. The goal question sits on the calculator's second screen, so the reader finds it already picked there. Nothing else on the ten posts changes: titles, meta, headings and body text are untouched, and the early calculator line stays where it is on the five posts that carry it. **Do not merge before 2026-11-21** (XR-07 and XR-08 read 11-20 on the same path). Window 11-21 to 12-04, read 12-05. The bar, the baseline and the search-position guard for these pages are in the BSM vault ledger and Experiment Review Queue under XR-18. To end the test: empty the list, run both generators, commit. Test: `node tests/blog-first-question.test.mjs` (broken three ways on purpose, each went red on a named check). The wording is a draft that mirrors the 10-30 blog box copy; Brew OKs it before merge.
+
+## 2026-11-13: 28-day read of the 10-13 content refresh (read only, no site changes)
+Report: `docs/archive/reports-archive/2026-11-13-content-refresh-read.md`. Windows 09-14..10-11 vs 10-14..11-10, GSC page dimension, `scripts/content_refresh_tracker.py read all`.
+- Writer rewrites: DID NOT WORK. Pages shown 1/9 -> 1/9; impressions 535 -> 127 (-76%) vs untouched blog -8%; control 3 -> 1. 8 of 9 pages are not indexed or never shown, so the rewrite had nothing to act on. Pork chops (title and angle changed) fell from about 135 to about 20 impressions a week, position flat. Index: 1 better, 3 worse.
+- Restaurant merge: keeper HELD (pos 5.9 -> 6.3, impressions 77 -> 112, clicks 1 -> 3). Fast-food page still not indexed (now "unknown to Google"). No revert; step 2 not recommended yet.
+- Alcohol quick answer: too small to call (clicks 4 -> 3, pos 7.0 -> 8.1, impressions -8% in line with the blog). No revert. Page had zero impressions 10-19..10-25.
+- Recommendation pending Brew: do not start the 2-week cadence. Next run, if any, targets indexed pages with impressions and low CTR, keeps titles, and verifies picks against live page-level GSC.
+- Note: the two 10-13 plan files referenced by the task are not on disk or in git history.
+
+## 2026-11-19 — CW drip day 17: cravings and boredom (Brew: "Ship it")
+- New `data/drip-emails/day-17.html` (Sarah). Source: voice-of-customer trial using boring-marketing-skills `audience-research`; files in BSM `growth/CW-VOC-2026-11-19.md` and `CW-Audience-2026-11-19.md`.
+- Day 14 closing line now says the next email is day 17. Sender unchanged (sends any `day-N.html`). Day 4 stays quiet.
+- Read: day-17 opens/clicks vs days 14 and 21 once 20+ subscribers have received it.
+
+## 2026-11-19 — Research sources on new posts, PubMed only (Brew: "Go as proposed")
+- Plan: BSM `00 Command Centre/Sources-Plan-2026-11-19.md`. Contact email for NCBI: research@carnivoreweekly.com. Health posts need at least 2 sources.
+- `scripts/pubmed_lookup.py`: search, show, source (JSON entry), verify. NCBI rules: 3 req/s max, tool + email sent, metadata only.
+- New `sources` field on posts; CW template and KD generator render a "Sources" list after the body plus Article JSON-LD `citation`. Pages without sources render byte-identical (all CW posts re-rendered, zero diffs).
+- `daily_publish.py` holds (keeps ready) CW/KD posts dated 2026-11-25 or later whose sources fail PubMed, any post that already has sources and fails, any post linking consensus.app, and fails closed when PubMed is unreachable. PD keeps its in-body Sources contract.
+- Consensus not used: terms are personal-use and bar acts that boost another site's rankings. Chloe's old Consensus Science Check is retired.
+- Tests: `tests/test_post_sources.py` (19). Mutation-tested: 7 protections broken one at a time, each turned a named test red, restored.
+- Mini writer task prompts (CW, KD, PD) patched with Step 4d on 2026-11-19, MacBook copies mirrored.
+
+## 2026-11-23 — Tracking instrumentation repaired and shipped (Brew: "Ship it")
+- Brew approved shipping PR #182 + MikeBrew123/ketodial#14 (Deck card efb6f29b). Instrumentation only: no content, offer, price or email copy change; XR-08/11/12/13/18 untouched.
+- GA4 now: CW `purchase` fires on the Stripe return and from the webhook (awaited, same transaction_id); CW `generate_lead` on calculator signup (added as a CW key event); KD `kd_payment_complete` only after the server confirms a fresh, paid, non-gift sale.
+- CW drip links to carnivoreweekly.com get utm_source=drip / utm_medium=email / utm_campaign=dayN unless already tagged. Expect GA4 Email sessions to rise and Direct to fall from 2026-11-24: a tracking change, not a traffic change. Do not trend Email/Direct or purchase/signup counts across 2026-11-23.
+- PescoDial calculator runs now save to calculator_sessions_v2 with source 'pd'.
+- Root causes: ISSUE-110 in recurring-issues.md.
+
+## 2026-11-23 — Day-28 welcome email: discount replaced by sister-site calculators (Brew)
+- 362 day-28 GRAD codes minted in 90 days, 0 used. Day 28 removed from PROMO_DAYS: no more GRAD codes are minted; existing codes in Stripe are left to expire.
+- CW day 28 (Sarah): offer slot now leads with the KetoDial calculator, one line for PescoDial. Heading "If you're staying carnivore" became "If you want real numbers for month two" (Sarah: the old heading would have read as a bait and switch). Rest of the email unchanged.
+- KD day 28 (Chloe): "A graduation gift" replaced by "Curious about the next dial?" pointing to the CW calculator; preheader no longer names a gift.
+- Tags: utm_campaign cw_day28_sister (utm_source=carnivoreweekly, utm_content ketodial_calculator / pescodial_calculator) and kd_day28_sister (utm_source=ketodial, utm_content cw_calculator).
+- Day 7 on CW, KD and PD renders byte-identical before and after (buyer and non-buyer). Sender settings untouched (XR-11 reads Dec 1). Not an A/B test.
+## 2026-11-10 - Sender logs name readers by row id; output redacts addresses (PR #169)
+Brew approved. `send_drip.py`, `send_newsletter.py`, `weekly_newsletter.py`, `pd_newsletter.py` and `resend_quota.py` no longer print email addresses. Readers appear as `sub:<row-id prefix>`. `scripts/log_redaction.py` wraps stdout and stderr as the first statement of each entrypoint, so any address that reaches output is replaced before it is written. `tests/test_log_redaction.py` (71 checks, mutation-tested) runs in calculator-guard on push and pull_request. Rule: never print subscriber identifiers in any script that runs in Actions. This repo's run logs are public.
+
+## 2026-11-24 — Personal note to a calculator buyer with a straining concern (Brew)
+A $29 report buyer (woman, 56, tight budget) noted a prolapse and hernia and a fear of straining. Brew approved a personal note from Sarah (sent via Resend from sarah@, id 01a20f1c-308e-7e34-989d-3ffd93e486aa). Precedent set by Brew: for readers worried about bowel changes, Sarah may say "there are no rules" and suggest keeping psyllium husk in at first and tapering, framed as the reader's own experiment. Guardrails kept: refer to family doctor/pharmacist/pelvic floor physio/RD by role, acknowledge cost kindly, no dose numbers or brands, water warning, "ease back rather than pushing through", no upsell.
+
+## 2026-12-11 - Calculator Phase 1: direct checkout, compact results, form above the fold (Brew, Gemini audit)
+Brew approved, ship target 2026-12-19. The $29 buttons go straight to Stripe; the payment window stays in code behind `DIRECT_CHECKOUT` for rollback. A landing `?coupon=` is kept for the tab and applied server-side (discounts) with a saved-code note; an expired code shows the 48-hour note and is cleared so the next click is a plain $29 session. Refusals (under 18, suppressed target, goal conflict) show beside the clicked button. `begin_checkout` goes as a beacon. Stripe promotion codes ETSY50, WELCOME5, THANKYOU25 created on the existing coupons. Results: one-line profile summary, two-column macro grid, Extremely Active label fixed, goal-aware cards (stall help only for fat loss, no calorie figure on the final card), Sarah's per-diet copy; the low-carb "inside your daily carb number" clause left out (4 of 30 days exceed 20 g total carbs on liver days). calculator.html: move-only swap, calculator above the intro; every word unchanged; slot no longer pinned to grid row 2; phone spacing tightened. Command Center retires the payment-window stage from 2026-12-19. Combined search read (12-08 FAQ + reorder) on 2027-01-19; ledger row 2026-12-11.
+Brew approved the card wording and the Dec 19 ship in chat, 2026-12-11 15:50 (PR 203). Live zero-money check passed the same day; all test rows and the test coupon deleted.
+Brew also approved (chat, 2026-12-11 15:52) deleting the '$29 unlocks your full protocol' box from the health-profile step, which only paid buyers see. No new copy.
+
+### 2026-12-12: Phase 1 calculator, Gemini review fixes (PR 203)
+- Discount-code notes now sit above each $29 button (copy says "click below"); a valid code shows the real price ("Your price at checkout is $14.50").
+- Tapping the blurred sample meals scrolls to the final $29 card instead of starting checkout (no surprise jump to Stripe, no hidden expired-code dead end).
+- Step 4 locked prompt gets the busy label and the code note.
+- Plain-English refusal copy for the calorie-suppressed case and the goal-conflict case (the server's goal message was log wording).
+- Recorded purchase value uses Stripe's own total, so an unreachable code check no longer records $29 for a discounted sale.
+- Report check: the report's "hidden carbs" stall step and restaurant guide are carnivore content for Keto and Low Carb readers, so the Keto/Low Carb cards no longer promise "hidden carbs"; Pescatarian cards say "pescatarian meals" (the plan includes eggs and butter). Report-side fixes are a separate worker change under the paid-report rule.
+- Copy changes listed in PR 203 for Brew's OK before the Dec 19 merge.
+- Brew approved Sarah's final wording in chat, 2026-12-12 12:38. Sarah kept 5 of the 7 strings and rewrote the two refusal messages (calorie estimate too low; main goal and other reasons don't match, with "Start over"). PR 203 merges Dec 19 after a green CI run and the Dec 18 search baseline re-pull.
+
+## 2026-12-12 — CW paid report: Keto and Low Carb get their own Reports #7 and #12; stall section withheld at maintenance (Brew)
+- Found after the Gemini audit of the sales cards (PR 203): Keto and Low Carb readers got the carnivore restaurant guide (beef patties, beef jerky) and the carnivore stall section ("Trust Carnivore", "Don't add carbs", a hidden-carb check that only read processed-meat labels).
+- Keto and Low Carb now have their own dining guide and stall section (Sarah's wording). Stall checks cover sauces, dressings, sweeteners and sugar alcohols, net vs total carbs, and nut/cheese/cream creep (keto) or portion creep (low carb). No new numbers; the only reference is the reader's own carb figure on page one. Sugar-alcohol clause checked on PubMed (doi:10.38212/2224-6614.3107, doi:10.2337/diacare.13.7.733).
+- Brew, in chat: the stall section is REMOVED (not rewritten) for fat-loss readers whose calories were moved to maintenance (calorieGuidance not 'normal': any declared medicine, heart or blood-pressure condition, kidney disease, pregnancy). Same suppression as maintain/gain readers: tracker becomes #12. Alternatives rejected: keep the section minus the fat/dairy cuts (new unreviewed guidance), leave as is (contradicts the maintenance message).
+- Knock-on: the fat-loss sales-card bullet "What to do when the scale stops" is shown before the health questions, so it is not true for these readers. Flagged in the PR for the Step 3 card work.
+- Pinned by tests/report-keto-lowcarb-content.test.mjs (139 assertions, mutation-tested 9 ways).
+
+## 2026-12-12: PescoDial coupon card for the pescatarian Etsy listings
+Brew chose "Build a PD card". The 3 pescatarian listings swap the KetoDial card for a PescoDial card (QR to www.pescodial.com/calculator?coupon=ETSY50, $29 to $14.50, copy by Sarah), via the weekly card-swap queue (deck pd, front of queue). Live test passed. Merge PR 206 only after Brew approves the card.
+
+## 2026-12-13 — CW paid report: tracker pointers name the real report number (Brew)
+- Found 12-13 reading a rendered Keto report: the timeline, science section, food guide and the Report #1 prompt all said "Report #12, your tracker". For healthy fat-loss readers the tracker is #13 (the stall section is #12), so they were sent to the wrong page. Pre-existing, not caused by PR 205.
+- Brew, 11:20 via the audit session: "Yes, all three" (includes this fix).
+- Fix: one section list (`cwReportSectionPlan`) decides which sections a reader gets; the stall and tracker headings and every pointer to the tracker are filled from it. `assertReportMatchesPlan` fails the report if a section number, heading or "Report #" disagrees with the plan.
+- Pinned by tests/report-tracker-number.test.mjs (154 assertions, 11 reader types), mutation-tested 5 ways.
+- Brew 2026-12-13 11:46, chat: "Leave it as is". The fat-loss cards keep the stall line ("what to do if the scale stalls" / "Get past a stall") even though, since PR 205, buyers who later declare a medicine or a heart condition get calories at maintenance and no stall section. Known gap, accepted by Brew; not reworded.
+
+### 2026-12-13 (later): fine print under the $29 card (Brew)
+Brew: "lets just leave it in the fine print at the bottom.. serious health conditions restrict our advice and will limit the full report, always consult a professional". Added under the guarantee on the final $29 card, small text, every reader: "Serious health conditions restrict our advice and may limit parts of the full report. Always consult a professional." ("may limit parts" because only some declared conditions trim the report.) The stall line stays. Pinned by tests/payment-modal-dismiss.test.mjs (390px check).

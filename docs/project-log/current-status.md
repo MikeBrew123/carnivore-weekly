@@ -2,6 +2,8 @@
 
 **Last Updated:** 2026-10-04 (PescoDial launched: paid plan, tracking, drip, CW invite)
 
+**2026-10-13 · Calculator report mockups: kept as-is.** Real-page replacements (PR #127) rejected by Brew and closed; see decisions.md 2026-10-13. No site change.
+
 **2026-10-12 · PescoDial GA4 Google signals on.** PR #112 (95346e5c): `pescodial/static/js/analytics.js` sends `allow_google_signals: true` (ad personalisation off), privacy page explains it with opt-out links, `tests/pd-analytics.test.mjs` pins it and runs in the PD deploy. GA4 property 557125657 enabled after Brew's one-time UI activation (API confirmed). Read PD demographics 2026-10-19.
 
 **2026-10-03/04 · PescoDial launched (www.pescodial.com).** PRs #84 (paid flow + 4-style report + health-safety fixes), #85 (Brew's email design, Sarah's reply question + $29 plan box in all 10 drip emails), #86 (PescoDial branding + PESCODIAL statement suffix on Stripe, PD orders only), #87 (e2e fixes), #89 (PRELAUNCH off), #91 (CW invite sender), #92 (email wordmark nowrap on phones); worker + site deployed. GA4 557125657 / G-FWZ3VJ6D32 (www only), GSC sc-domain:pescodial.com and Bing verified, sitemap submitted to both, homepage indexing requested. Live e2e with a single-use 100% code (created, used, deleted) passed end to end; real-card path not exercised (100% bypasses Stripe). PD drip ON (`PD_DRIP_ENABLED=true`, daily-publish 14:00 UTC). PESCO50 (50%, no expiry, max 50) created; CW pescatarian invite sent to 8 on 10-03 22:37 PDT (Brian excluded, closed). PR #90 closed unmerged: the writer-inbox sweep already reads content_feedback. Open: first drip send check, Etsy PD cards from 10-05, Sarah's 7 report copy TODOs, red-team P1s (report/init token reuse, rate limits, trust pages), AI-crawler policy. Reads: invite 10-10, GSC page-level ~10-17.
@@ -189,6 +191,12 @@ regeneration produces no surprise diff.
   otherwise. `templates/index_template.html` was fixed in the same commit, so the
   Sunday refresh will regenerate these two files identically. Comment only, no
   markup or behaviour touched.
+- **2026-10-20 — `public/index.html` and `public/blog/index.html`.** Sarah's credit
+  changed from "health coach" to "your carnivore guide" (homepage) and "Writer and
+  guide" (blog index author card), under Brew's 10-20 wording rule. Same edit made
+  in `templates/index_template.html` and `templates/blog_index_template.html`, so
+  regeneration matches. Per-post bylines (`author_title` in `blog_posts.json`) were
+  NOT changed and still say "Health Coach" on 114 posts, pending Brew.
 
 ## Outstanding TODOs
 
@@ -604,3 +612,12 @@ live property; the synthetic verification row `evt_1UFFL2EVDfkpGz8wNre6XZsv` in
 - Group A check-ins (4 early-drip survey answerers, no pitch) sent on Brew's go 08:50 PDT: 3 CW from "Sarah at Carnivore Weekly", 1 KD from "Sarah at KetoDial" (blood-sugar doctor line posed as a question per Brew). Resend 01a0e38e-f817, 01a0e38f-078b, 01a0e38f-18fb, 01a0e38f-2b43. Replies to sarah@.
 - FINDING: drip_survey_responses only links answers to a subscriber since 2026-09-13 (41 linked). 110 answers from 07-20 onward are anonymous, and unlinked answers are still arriving (latest 09-27), so some answer path still drops the subscriber id. Engineering, ours.
 - Group B batch 1 (10 drip finishers, no buy) sent 09:03 PDT, split A (keep emails going?) / B (report worth it?) / offer (2 who clicked 50% off). Full list and next steps: BSM vault reports/reader-outreach-2026-09-27.md. Read due 10-02.
+
+- 2026-10-12 (PD side session): RD outreach gate not met (0 guides live). pd-first-guide-live-check moved to 13:30 PT 10-13 because daily-publish cron runs 4-5h late. Outreach rerun on/after 10-20.
+
+## 2026-11-10 — Etsy bestseller 4464219356: flagship mention reverted
+- Read-only keep-or-revert read (report: docs/archive/reports-archive/2026-11-10-etsy-bestseller-keep-revert.md) recommended KEEP; Brew chose revert at 10:42 MST.
+- Revert shipped: one-field PATCH (description) back to etsy/_build/4464219356-pre-2026-10-05.json, verified; title, tags, materials, price, state, taxonomy and images unchanged. Pre-revert copy: etsy/_build/4464219356-pre-2026-11-10.json. Edit 1 of 3 in the 11-04 to 11-10 window. Live Changes Log row written before the call.
+- Read 2026-12-08: Stats visits/day and "Etsy marketing & SEO" vs 34.8/day (09-07 to 10-04) and 20.7/day (10-23 to 11-09).
+
+**2026-11-10 · Sender logs no longer print reader addresses (PR #169, `fc9c5d67`).** Redaction layer and regression test in place, and old run logs cleaned up. Open: first post-merge drip-run log check, and a GitHub Support follow-up (bead 8j4d). The private record is in the BSM vault under `00 Command Centre/incidents/`.

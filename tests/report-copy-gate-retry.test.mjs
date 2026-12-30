@@ -90,6 +90,7 @@ const DECLARED_FORM = {
   lifestyle: 'sedentary', exercise: '1-2', carnivoreExperience: 'beginner',
   goals: ['weight-loss'], medications: '', otherConditions: '',
   conditions: ['diabetes'], healthConditions: ['diabetes'], symptoms: ['fatigue'],
+  healthChecklist: ['none'],
 };
 
 /**

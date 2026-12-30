@@ -40,7 +40,7 @@ HTML = ROOT / "emails" / "2026-10-04-pd-invite.html"
 LEDGER = ROOT / "reports" / "pd-invite-send-ledger.jsonl"
 FROM = "Sarah at Carnivore Weekly <newsletter@carnivoreweekly.com>"
 REPLY_TO = "sarah@carnivoreweekly.com"   # @carnivoreweekly.com catch-all, swept daily
-TEST_EMAILS = ["qa-checkout-probe@carnivoreweekly.com", "iambrew@gmail.com"]
+TEST_EMAILS = ["qa-checkout-probe@carnivoreweekly.com", "support@carnivoreweekly.com"]
 FOOTER_REASON = "You're getting this because you subscribed to Carnivore Weekly emails."
 UTM = "utm_source=carnivoreweekly&utm_medium=email&utm_campaign=pd_invite"
 

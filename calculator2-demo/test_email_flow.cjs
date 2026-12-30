@@ -179,13 +179,13 @@ const { chromium } = require('playwright');
       console.log('✅ Email field detected in Step 4');
 
       // Fill in the email address
-      console.log(`📝 Entering email: iambrew@gmail.com`);
-      await emailInput.first().fill('iambrew@gmail.com');
+      console.log(`📝 Entering email: qa-checkout-probe@carnivoreweekly.com`);
+      await emailInput.first().fill('qa-checkout-probe@carnivoreweekly.com');
       await page.waitForTimeout(500);
 
       // Get the value to verify it was entered
       const enteredEmail = await emailInput.first().inputValue();
-      if (enteredEmail === 'iambrew@gmail.com') {
+      if (enteredEmail === 'qa-checkout-probe@carnivoreweekly.com') {
         console.log(`✅ Email successfully entered: ${enteredEmail}`);
       } else {
         console.log(`❌ Email not entered correctly. Got: ${enteredEmail}`);

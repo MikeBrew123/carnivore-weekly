@@ -60,8 +60,12 @@ data/*.csv
 !data/content-of-the-week.json
 !data/seen_video_ids.json
 !data/blog_posts.json
+# XR-19 translated posts (scripts/generate_translated_pages.py)
+!data/translated_posts.json
+!data/content-refresh-cohorts.json
 !data/scheduled_posts_batch.json
 !data/blog_topics_queue.json
+!data/roundup_notes.json
 !data/published_blogs.json
 !data/wiki-keywords.json
 !data/newsletter_content.json
@@ -164,6 +168,8 @@ reports/etsy-snapshots/
 reports/coach-launch-send-ledger*.jsonl
 # Same rule for the CW -> PescoDial invite (scripts/send_pd_invite.py).
 reports/pd-invite-send-ledger*.jsonl
+# And the January 2027 emails (scripts/send_new_year.py).
+reports/new-year-2027-send-ledger*
 
 # Subscriber list backups — full dumps of newsletter_subscribers + drip_subscribers.
 # The SCRIPT (scripts/backup_subscribers.py) is committed; the subscriber DATA never is.
@@ -199,6 +205,7 @@ data/reddit-trends-history.jsonl
 data/reddit-comments-*.json
 !data/reddit-trends-cw.json
 !data/reddit-trends-kd.json
+!data/good_photos.json
 
 # calculator2-demo lockfile IS committed: it pins the dependency set that
 # reproduces the live bundle byte-for-byte (verified 2026-08-30). CI needs it.

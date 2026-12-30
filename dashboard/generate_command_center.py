@@ -120,6 +120,17 @@ BING_CW = 'https://carnivoreweekly.com'
 BING_KD = 'https://ketodial.com'
 BING_PD = 'https://www.pescodial.com'
 PD_LAUNCH = '2026-10-03'
+# My Little Shadow (mylittleshadow.com, whistlerbrew-demos repo). Sales share the
+# CW Stripe account and are told apart by Checkout metadata.app.
+MLS_GA4 = 'properties/561753960'
+MLS_APPS = {'rainbow-bridge': 'Rainbow Bridge reading', 'what-theyd-tell-you': "What they'd tell you"}
+MLS_USAGE_URL = 'https://mylittleshadow.com/api/bridge/usage?days=14'
+# List prices, USD, checked 2026-11-01. Claude Sonnet 5.5 per token; OpenAI
+# gpt-4o-mini-tts about $0.015 a spoken minute (~900 characters), so per character;
+# gpt-4o-mini-transcribe $0.003 a minute, or per token when it reports tokens.
+MLS_PRICES = {'claude_in': 2.00e-6, 'claude_out': 10.00e-6, 'claude_cache_read': 0.20e-6,
+              'claude_cache_write': 2.50e-6, 'tts_chars': 0.015 / 900,
+              'stt_seconds': 0.003 / 60, 'stt_in': 1.25e-6, 'stt_out': 5.00e-6}
 NET_TARGET_MONTHLY = 1000.0  # CW goal: $1k/month NET profit
 CW_DEMO_BASELINE = {'45_plus_share': 66, 'female_share': 53, 'weight_loss_share': 84}
 
@@ -129,8 +140,8 @@ NOW_STR = datetime.now().strftime('%Y-%m-%d %H:%M')
 # Internal / test accounts filtered out of people-level data.
 # NOTE: never filter on '+' alone — real readers use plus-addressing
 # (see memory feedback-plus-addressing-not-junk).
-TEST_EMAIL_MARKERS = ('iambrew@gmail.com', 'iambrew+', '@test.ketodial.com', '@example.com',
-                      'mbrew@telus.net', 'shoptest@', 'qa+hermes@', 'm@e.com',
+TEST_EMAIL_MARKERS = ('iambrew@', 'iambrew+', '@test.ketodial.com', '@example.com',
+                      'mbrew@telus', 'shoptest@', 'qa+hermes@', 'm@e.',
                       'brew+calctest@', 'mctestface', '@test123.com', '@test.com',
                       'qa-checkout-probe@')
 
@@ -144,7 +155,7 @@ OWN_SENDER_MARKERS = ('newsletter@carnivoreweekly.com', 'ketodial@carnivoreweekl
 # Server-side equivalents for supa_count()/PostgREST, since those counts never
 # pass through is_test_email(). '+' must be %2B in the URL or PostgREST reads a
 # space. CALC variant keeps email-less rows (started-but-no-email is real data).
-CALC_TEST_FILTER = ('or=(email.is.null,and(email.neq.iambrew@gmail.com,'
+CALC_TEST_FILTER = ('or=(email.is.null,and(email.not.ilike.iambrew@*,'
                     'email.not.ilike.iambrew%2B*,email.not.ilike.*@test.ketodial.com,'
                     'email.not.ilike.*@example.com))')
 def _test_email_filter():
@@ -275,6 +286,8 @@ def load_secrets():
 
 
 SECRETS = load_secrets()
+# Where the daily email goes: a private setting, because this repo is public.
+OWNER_ALERT_EMAIL = SECRETS.get('owner_alert_email') or 'support@carnivoreweekly.com'
 
 
 def get_service_role_key():
@@ -335,6 +348,20 @@ def ga4_run(property_id, dimensions, metrics, date_ranges, limit=25, order_desc_
     return resp
 
 
+def range_values(resp, n_metrics, as_int=False):
+    """{0: [...], 1: [...]} metric values per date range, matched by GA4's
+    dateRange name. GA4 does not return ranges in request order: on 2026-11-11 it
+    sent date_range_1 first, so reading rows[0] as "this week" swapped the weeks
+    (CW showed +10% when it was down 9%)."""
+    out = {}
+    for i, r in enumerate(resp.rows):
+        name = r.dimension_values[-1].value if r.dimension_values else f'date_range_{i}'
+        if name.startswith('date_range_'):
+            cast = (lambda v: int(float(v))) if as_int else float
+            out[int(name.rsplit('_', 1)[1])] = [cast(v.value) for v in r.metric_values]
+    return {k: out.get(k, [0] * n_metrics) for k in (0, 1)}
+
+
 def fetch_traffic(property_id):
     """Traffic block for one site. Week-over-week, today, realtime, 28d daily, sources, pages."""
     out = {}
@@ -345,8 +372,8 @@ def fetch_traffic(property_id):
     # "today so far" and never enters a comparison.
     resp = ga4_run(property_id, [], metrics,
                    [('7daysAgo', 'yesterday'), ('14daysAgo', '8daysAgo')], order_desc_metric=False)
-    cur = [float(v.value) for v in resp.rows[0].metric_values] if resp.rows else [0] * 6
-    prev = [float(v.value) for v in resp.rows[1].metric_values] if len(resp.rows) > 1 else [0] * 6
+    rv = range_values(resp, 6)
+    cur, prev = rv[0], rv[1]
     out['week'] = {m: {'current': c, 'previous': p, 'change_pct': pct_change(c, p)}
                    for m, c, p in zip(metrics, cur, prev)}
 
@@ -380,14 +407,18 @@ def fetch_traffic(property_id):
     out['daily_median_28d'] = med
     out['spike_days'] = [x for x in daily if med >= 5 and x['sessions'] > 3 * med]
     spike_dates = {x['date'] for x in out['spike_days']}
-    if len(daily) >= 14:
-        cur_days = [x for x in daily[-7:] if x['date'] not in spike_dates]
-        prev_days = [x for x in daily[-14:-7] if x['date'] not in spike_dates]
+    # Complete days only: the 28-day list runs to today, so daily[-7:] held a
+    # partial today and pushed a full day into the prior week (2026-11-11: -37%
+    # shown for a -9% week).
+    full = [x for x in daily if x['date'] < TODAY.isoformat()]
+    if len(full) >= 14:
+        cur_days = [x for x in full[-7:] if x['date'] not in spike_dates]
+        prev_days = [x for x in full[-14:-7] if x['date'] not in spike_dates]
         cur_s = sum(x['sessions'] for x in cur_days)
         prev_s = sum(x['sessions'] for x in prev_days)
         out['week_ex_spike'] = {
             'current': cur_s, 'previous': prev_s, 'change_pct': pct_change(cur_s, prev_s),
-            'excluded': sorted(spike_dates & {x['date'] for x in daily[-14:]})}
+            'excluded': sorted(spike_dates & {x['date'] for x in full[-14:]})}
 
     resp = ga4_run(property_id, ['sessionSourceMedium'], ['sessions'], [('7daysAgo', 'today')], limit=10)
     out['sources_7d'] = [{'source': r.dimension_values[0].value, 'sessions': int(r.metric_values[0].value)}
@@ -426,7 +457,10 @@ FUNNEL_EVENTS = ('calculator_step1_viewed', 'calculator_step1_engaged', 'calcula
                  'calculator_payment_modal_opened', 'begin_checkout', 'purchase',
                  # 2026-09-27: fires only on arrival from the abandoned-checkout
                  # recovery email. Split out by split_recovery, never an organic stage.
-                 X.RECOVERY_LANDING_EVENT)
+                 X.RECOVERY_LANDING_EVENT,
+                 # 2026-11-11: the honest blog calculator button experiment (XR-07)
+                 # reads these; without them its counts were None since 11-03.
+                 'blog_calculator_cta_impression', 'blog_calculator_cta_click')
 
 
 def fetch_offer_events(property_id, days=28):
@@ -584,7 +618,7 @@ def ga4_bing_sessions(property_id):
         DateRange, Filter, FilterExpression, Metric, RunReportRequest)
     resp = ga4_client().run_report(RunReportRequest(
         property=property_id,
-        date_ranges=[DateRange(start_date='7daysAgo', end_date='today'),
+        date_ranges=[DateRange(start_date='7daysAgo', end_date='yesterday'),
                      DateRange(start_date='14daysAgo', end_date='8daysAgo')],
         metrics=[Metric(name='sessions')],
         dimension_filter=FilterExpression(filter=Filter(
@@ -592,8 +626,8 @@ def ga4_bing_sessions(property_id):
             string_filter=Filter.StringFilter(
                 value='bing', match_type=Filter.StringFilter.MatchType.CONTAINS))),
     ))
-    cur = int(float(resp.rows[0].metric_values[0].value)) if resp.rows else 0
-    prev = int(float(resp.rows[1].metric_values[0].value)) if len(resp.rows) > 1 else 0
+    rv = range_values(resp, 1, as_int=True)
+    cur, prev = rv[0][0], rv[1][0]
     return cur, prev
 
 
@@ -1101,17 +1135,50 @@ def compute_email_metrics(rows, is_fixture):
     return out
 
 
+REPEAT_BOUNCE_MIN = 3          # bounced messages in 14 days, with none delivered
+REPEAT_BOUNCE_DOMAIN_ALERT = 2  # readers on one domain before it is a pattern
+
+
+def compute_repeat_bouncers(rows, is_fixture):
+    """Readers whose mail bounced 3+ times in the window and never arrived.
+
+    Brew, 2026-12-11 (Deck 8a8de32b): one Optus reader's drip mail bounced
+    every time; drop that reader, but track it in case more readers hit it.
+    Two or more such readers on one domain points at the template, not the
+    reader. Reports counts and domains only, never addresses.
+    """
+    out = {}
+    for site in ('cw', 'kd'):
+        per = {}
+        for r in rows:
+            em = (r.get('email') or '').strip().lower()
+            if r.get('site') != site or not em or is_fixture(em) or not r.get('resend_id'):
+                continue
+            ev = r.get('event_type')
+            if ev in ('bounced', 'delivered'):
+                per.setdefault(em, {'bounced': set(), 'delivered': set()})[ev].add(r['resend_id'])
+        domains = {}
+        for em, s in per.items():
+            if len(s['bounced']) >= REPEAT_BOUNCE_MIN and not s['delivered']:
+                dom = em.rsplit('@', 1)[-1]
+                domains[dom] = domains.get(dom, 0) + 1
+        out[site] = {'readers': sum(domains.values()), 'domains': domains}
+    return out
+
+
 def fetch_email_engagement():
     d7, d8, d14 = iso_days_ago(7), iso_days_ago(8), iso_days_ago(14)
     is_fixture, fixture_ok = _load_fixture_filter()
 
     cur = compute_email_metrics(_fetch_events(d7), is_fixture)
     prev = compute_email_metrics(_fetch_events(d14, d8), is_fixture)
+    repeat = compute_repeat_bouncers(_fetch_events(d14), is_fixture)
 
     out = {'fixture_filter_active': fixture_ok, 'fixture_note': FIXTURE_EXCLUDED_NOTE}
     for site in ('cw', 'kd', 'pd'):
         s = dict(cur[site])
         s['previous_7d'] = prev[site]
+        s['repeat_bouncers'] = repeat[site]
         out[site] = s
     return out
 
@@ -1170,6 +1237,8 @@ def fetch_revenue():
                     label = 'CW calculator report'
             elif md.get('items') or str(md.get('session_token', '')).startswith('kd_'):
                 label = f"KD {md.get('items') or 'protocol'}"
+            elif md.get('app') in MLS_APPS:
+                label = f"MLS {MLS_APPS[md['app']]}"
             elif md.get('shop_product'):
                 label = f"{(md.get('site') or 'cw').upper()} shop: {md['shop_product']}"
             else:
@@ -1207,11 +1276,48 @@ def fetch_revenue():
         'month_pace': pace,
         'target': NET_TARGET_MONTHLY,
         'by_product_30d': by_product,
+        'mls_7d': window([c for c in ok if c['created'] >= now_ts - 7 * 86400
+                          and str(pi_label.get(c.get('payment_intent'), '')).startswith('MLS ')]),
+        'mls_30d': window([c for c in ok if str(pi_label.get(c.get('payment_intent'), '')).startswith('MLS ')]),
         'recent': [{'desc': charge_label(c),
                     'amount': round(c['amount'] / 100, 2),
                     'date': datetime.fromtimestamp(c['created']).strftime('%Y-%m-%d'),
                     'refunded': bool(c.get('refunded'))} for c in ok[:10]],
     }
+
+
+def _env_value(name):
+    if os.environ.get(name):
+        return os.environ[name]
+    for path in (os.path.join(PROJECT_ROOT, '.env'), os.path.join(SCRIPT_DIR, '.env')):
+        try:
+            for line in open(path):
+                if line.startswith(name + '='):
+                    return line.split('=', 1)[1].strip().strip('"\'')
+        except OSError:
+            pass
+    return ''
+
+
+def fetch_mls_cost():
+    """My Little Shadow API spend, priced here from the site's daily raw usage
+    (Claude tokens, voice characters, transcription). An estimate from list prices."""
+    key = _env_value('MLS_USAGE_KEY')
+    if not key:
+        return {'configured': False}
+    days = http_json(MLS_USAGE_URL, headers={'x-usage-key': key, 'User-Agent': 'command-center'}).get('days') or {}
+    today_start = TODAY.isoformat()
+
+    def cost(rows):
+        return round(sum(v * MLS_PRICES.get(k, 0) for r in rows for k, v in r.items()), 2)
+
+    last7 = [r for d, r in days.items() if d >= (TODAY - timedelta(days=7)).isoformat() and d < today_start]
+    prev7 = [r for d, r in days.items() if (TODAY - timedelta(days=14)).isoformat() <= d
+             < (TODAY - timedelta(days=7)).isoformat()]
+    return {'configured': True, 'cost_7d': cost(last7), 'cost_prev_7d': cost(prev7),
+            'claude_calls_7d': int(sum(r.get('claude_calls', 0) for r in last7)),
+            'voice_calls_7d': int(sum(r.get('tts_calls', 0) + r.get('stt_calls', 0) for r in last7)),
+            'days_logged': len(days), 'since': min(days) if days else None}
 
 
 # ── Insights (rule-based; always runs) ───────────────────────────────
@@ -1970,7 +2076,8 @@ def collect(use_model=True):
     print('  GA4 traffic...')
     data['traffic'] = {'cw': guarded('GA4 CW', fetch_traffic, CW_GA4),
                        'kd': guarded('GA4 KD', fetch_traffic, KD_GA4),
-                       'pd': guarded('GA4 PD', fetch_traffic, PD_GA4)}
+                       'pd': guarded('GA4 PD', fetch_traffic, PD_GA4),
+                       'mls': guarded('GA4 MLS', fetch_traffic, MLS_GA4)}
     print('  Search Console...')
     data['search'] = {'cw': guarded('GSC CW', fetch_gsc, GSC_CW),
                       'kd': guarded('GSC KD', fetch_gsc, GSC_KD),
@@ -2004,6 +2111,8 @@ def collect(use_model=True):
     data['offer_events'] = guarded('Offer events', fetch_offer_events, CW_GA4)
     print('  PescoDial...')
     data['pescodial'] = guarded('PescoDial', fetch_pescodial)
+    print('  My Little Shadow API cost...')
+    data['mls_cost'] = guarded('MLS cost', fetch_mls_cost)
     data['decisions'] = load_open_decisions()
 
     # ── Executive layer (deterministic; see dashboard/command_center_exec.py) ──
@@ -2658,9 +2767,10 @@ def paid_funnel_html(d):
                    f'<div class="branches">'
                    f'<div class="branch"><span>Arrived from the email</span>'
                    f'<span class="n">{rc["landings"]:,} sessions</span></div>'
-                   f'<div class="branch"><span>Payment modal opened</span>'
-                   f'<span class="n">{rc["modal_opened"]:,} sessions</span></div>'
-                   f'<div class="branch"><span>Checkout started</span>'
+                   + (f'<div class="branch"><span>Payment modal opened</span>'
+                      f'<span class="n">{rc["modal_opened"]:,} sessions</span></div>'
+                      if rc.get('modal_opened') else '')
+                   + f'<div class="branch"><span>Checkout started</span>'
                    f'<span class="n">{rc["checkouts"]:,} sessions</span></div>'
                    f'<div class="branch"><span>Purchase</span>'
                    f'<span class="n">{rc["purchases_ga4"]:,} sessions</span></div></div>'
@@ -4096,7 +4206,7 @@ def email_report(data, html, nas_ok=False):
         'https://api.resend.com/emails',
         headers={'Authorization': f'Bearer {resend_key}', 'Content-Type': 'application/json'},
         json={'from': 'Command Center <newsletter@carnivoreweekly.com>',
-              'to': ['iambrew@gmail.com'],
+              'to': [OWNER_ALERT_EMAIL],
               'subject': (f'{ex.get("status_icon", "🎛️")} Command Center — '
                           f'{data["meta"]["generated_date"]}'
                           + (f' · {ex["status_label"]}' if ex.get('status_label') else '')
@@ -4106,7 +4216,8 @@ def email_report(data, html, nas_ok=False):
                                'content': base64.b64encode(html.encode()).decode()}]},
         timeout=30)
     resp.raise_for_status()
-    print(f'  Emailed to iambrew@gmail.com (id {resp.json().get("id", "?")})')
+    where = 'the owner' if SECRETS.get('owner_alert_email') else 'support@ (owner_alert_email is not set)'
+    print(f'  Emailed to {where} (id {resp.json().get("id", "?")})')
 
 
 def main():
