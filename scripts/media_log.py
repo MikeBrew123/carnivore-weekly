@@ -6,7 +6,7 @@
     media_log.py page                  rebuild the searchable page (Mini only)
 
 The log lives on the Mini (~/CWYouTube-staging/data/media-log.json): website photos (CW, KD), shop
-pictures, stock clips and stock photos. Runs nightly there (com.cwyt.medialog).
+pictures, stock clips, stock photos, Facebook pictures and ad artwork. Runs nightly there (com.cwyt.medialog).
 The page: https://minibrew.tail4bb545.ts.net:8448/pages/media/ (our own devices only). Where a photo is used is
 worked out from blog_posts.json and licenses.csv each time, never typed in.
 """
@@ -96,6 +96,14 @@ def everything():
             rows.append((f"stock:{f.name}", "stock photo", "all", f, f"assets/stock/image/{f.name}"))
     for f in sorted((STUDIO / "assets/stock/video").glob("*.mp4")):
         rows.append((f"stock:{f.name}", "stock clip", "all", f, f"assets/stock/video/{f.name}"))
+    # one folder a week, named by post date, so new weeks are picked up on their own
+    for f in sorted((STUDIO / "assets/facebook").glob("*/*")):
+        if f.suffix.lower() in PICS:
+            rel = f"{f.parent.name}/{f.name}"
+            rows.append((f"facebook:{rel}", "Facebook picture", "cw", f, f"assets/facebook/{rel}"))
+    for f in sorted((STUDIO / "assets/ads").glob("*")):
+        if f.suffix.lower() in PICS or f.suffix == ".mp4":
+            rows.append((f"ad:{f.name}", "ad artwork", "cw", f, f"assets/ads/{f.name}"))
     return rows
 
 
@@ -147,6 +155,10 @@ def where_used(kind, site, shown, posts, licences, pages):
         # the index pages list every article, so they only count when nothing else shows the photo
         on = pages.get((site, shown.rsplit(".", 1)[0]), set())
         return sorted(({p for p in on if not p.endswith("index")} or on) | queued)
+    if kind == "Facebook picture":
+        return ["Facebook " + Path(shown).stem]
+    if kind == "ad artwork":
+        return ["made for ads"]      # so it is never picked as a fresh, unused picture
     if kind.startswith("stock"):
         return [u for u in licences.get(shown, {}).get("used", "").split(";") if u.strip()]
     return []
@@ -259,7 +271,7 @@ def page():
     base = {"cw": "https://carnivoreweekly.com", "kd": "https://ketodial.com"}
     data = []
     for e in sorted(load(FULL_LOG), key=lambda e: (-e["look"], e["text"], e["key"])):
-        link = base[e["site"]] + e["path"] if e["site"] in base else (e.get("url") or e['thumb'])
+        link = base[e["site"]] + e["path"] if e["path"].startswith("/images/") else (e.get("url") or e['thumb'])
         data.append({"i": e["thumb"], "d": e["shows"], "x": (" ".join([e["shows"], *e["foods"], e["path"]])).lower(),
                      "l": e["look"], "t": e["text"], "h": e["people"], "p": len(e["plants"]), "f": len(e["foods"]),
                      "s": e["site"], "g": f"{names[e['site']]} {e['kind']}".strip(), "u": len(e["used"]), "o": link})
