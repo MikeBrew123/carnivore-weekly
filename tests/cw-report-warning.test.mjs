@@ -8,7 +8,8 @@
  *
  *   A. a reader who declared a medicine or a condition sees the warning in Report #1,
  *      under its heading and ABOVE the numbers the model wrote;
- *   B. a reader who declared nothing, or only symptoms, gets Report #1 unchanged;
+ *   B. a reader who declared nothing, or only symptoms, gets one added line (check with
+ *      your doctor) and no warning;
  *   C. the blood-thinner line is true for every diet's plan: organ meats really are
  *      absent, and it no longer claims leafy greens were removed (keto and low-carb
  *      plans schedule broccoli).
@@ -46,30 +47,61 @@ async function check(name, fn) {
   try { await fn(); console.log('PASS', name); } catch (e) { failed++; console.log('FAIL', name, '-', e.message); }
 }
 const ok = (c, m) => { if (!c) throw new Error(m); };
+// CW box since 2026-12-28; kidney readers keep the older banner.
+const BOX = 'Read this first';
 const BANNER = 'What you told us, and what it means for this report';
 
-for (const [label, over] of [
-  ['blood pressure medicine', { medications: 'lisinopril' }],
-  ['diabetes medicine', { medications: 'metformin' }],
-  ['blood thinner', { medications: 'warfarin' }],
-  ['blood pressure condition, no medicine', { otherConditions: 'high blood pressure' }],
-  ['kidney disease', { otherConditions: 'CKD stage 3' }],
+for (const [label, over, title] of [
+  ['blood pressure medicine', { medications: 'lisinopril' }, BOX],
+  ['diabetes medicine', { medications: 'metformin' }, BOX],
+  ['blood thinner', { medications: 'warfarin' }, BOX],
+  ['blood pressure condition, no medicine', { otherConditions: 'high blood pressure' }, BOX],
+  ['kidney disease', { otherConditions: 'CKD stage 3' }, BANNER],
 ]) {
   await check(`A. ${label}: warning sits under the Report #1 heading, above the numbers`, async () => {
     const s = await render(over);
     const r1 = s[1];
     ok(r1.startsWith('## Report #1: Executive Summary\n'), 'heading moved');
-    const b = r1.indexOf(BANNER), n = r1.indexOf('NUMBERS_FROM_MODEL');
+    const b = r1.indexOf(title), n = r1.indexOf('NUMBERS_FROM_MODEL');
     ok(b > 0 && n > b, `banner at ${b}, numbers at ${n}`);
   });
 }
 
 for (const [label, over] of [['nothing declared', {}], ['symptoms only', { symptoms: ['bloating'] }]]) {
-  await check(`B. ${label}: Report #1 unchanged`, async () => {
+  await check(`B. ${label}: one line added, no warning`, async () => {
     const s = await render(over);
-    ok(s[1] === SUMMARY, 'Report #1 was changed');
+    ok(s[1] === SUMMARY.replace('\n\n', '\n\nCheck with your doctor before you start any new diet, including this one.\n\n'), s[1]);
   });
 }
+
+const LINES = {
+  sugar: 'can drop your blood sugar too low', diabetes: 'ask your care team how often to check',
+  pressure: 'can both lower blood pressure', thinner: 'high in vitamin K',
+  other: 'Your pharmacist can check yours', surgery: 'your surgery team or a dietitian', condition: "A form can't tell us",
+};
+for (const [label, over, want] of [
+  ['inhaler', { medications: 'albuterol inhaler' }, ['other']],
+  ['metformin and diabetes', { medications: 'metformin', conditions: ['diabetes'] }, ['sugar', 'diabetes']],
+  ['blood pressure pill', { medications: 'lisinopril 10mg' }, ['pressure']],
+  ['warfarin', { medications: 'warfarin' }, ['thinner']],
+  ['past gastric sleeve', { otherConditions: 'gastric sleeve 2015' }, ['surgery']],
+  ['thyroid', { conditions: ['thyroid'] }, ['condition']],
+  ['a medicine nobody can read', { medications: 'little white one for my heart' }, ['other']],
+]) {
+  await check(`D. ${label}: exactly the lines that fit`, async () => {
+    const r1 = (await render(over))[1];
+    const got = Object.keys(LINES).filter(k => r1.includes(LINES[k]));
+    ok(want.every(k => got.includes(k)), `wanted ${want}, got ${got}`);
+    if (label !== 'a medicine nobody can read') ok(got.length === want.length, `wanted ${want}, got ${got}`);
+  });
+}
+
+await check('E. binge eating alone: normal plan, one kind line, no warning', async () => {
+  const s = await render({ otherConditions: 'binge eating' });
+  ok(s[1].includes("You mentioned binge eating, and you're in good company here."), 'line missing');
+  ok(!s[1].includes('Read this first'), 'binge eating got the medicine warning');
+  ok(Object.keys(s).length === 13, 'the plan was cut down');
+});
 
 for (const diet of ['carnivore', 'pescatarian', 'keto', 'lowcarb']) {
   await check(`C. ${diet} + blood thinner: the warning matches the plan`, async () => {

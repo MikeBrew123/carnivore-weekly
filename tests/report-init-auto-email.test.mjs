@@ -37,7 +37,7 @@ const SESSION = {
     goal: 'lose', deficit: 20, diet: 'Carnivore', selectedProtocol: 'Carnivore',
     firstName: 'Auto', lastName: 'Email', budget: 'flexible', lifestyle: 'sedentary',
     exercise: '1-2', carnivoreExperience: 'new', goals: ['weightloss'], medications: '',
-    conditions: ['none'], symptoms: [],
+    conditions: ['none'], symptoms: [], healthChecklist: ['none'],
   },
 };
 

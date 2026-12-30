@@ -57,6 +57,19 @@ import {
   needsKidneyAck,
   KIDNEY_ACK_VERSION,
 } from './medical-context.js';
+import {
+  buildMedicineWarningBox,
+  buildMealPlanNumberNote,
+  twoNumbers,
+  BINGE_SUPPORT_LINE,
+  HEALTHY_START_LINE,
+} from './medicine-warning.js';
+import {
+  checklistStop,
+  checklistAnswered,
+  checklistStopCopy,
+  CHECKLIST_COPY,
+} from './health-checklist.js';
 import { resolveGoal, detectGoalConflict } from './goal-semantics.js';
 import { buildPescoWeek, buildPescoDishWeek, groceryFromWeek, groceryNamesFromWeek } from './pd-meal-plan.js';
 import { PD_FOODS } from './pd-foods.js';
@@ -1619,6 +1632,10 @@ async function handleStep4Submission(request, env) {
     const session = sessions[0];
     console.log('[handleStep4Submission] Session found, payment_status:', session.payment_status);
 
+    if (session.payment_status === 'refunded') {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
+    }
+
     // Verify payment was completed
     if (session.payment_status !== 'completed' && session.payment_status !== 'success') {
       console.error('[handleStep4Submission] Payment not completed, status:', session.payment_status);
@@ -1673,12 +1690,14 @@ async function handleStep4Submission(request, env) {
 
     // Note: lastName is stored in form_data JSONB, not as separate column
 
-    // Update session with Step 4 data
+    // Update session with Step 4 data. Only while the order is still paid: this write sets
+    // payment_status, so without the filter a second tab could re-open a refunded order.
     const updateResponse = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${assessment_id}`,
+      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${assessment_id}&payment_status=in.(completed,success)`,
       {
         method: 'PATCH',
         headers: {
+          'Prefer': 'return=representation',
           'Content-Type': 'application/json',
           'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
           'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
@@ -1692,6 +1711,10 @@ async function handleStep4Submission(request, env) {
       console.error('[handleStep4Submission] DB update failed:', error);
       return createErrorResponse('DB_UPDATE_FAILED', 'Failed to save step 4 data', 500);
     }
+    const savedRows = await updateResponse.json().catch(() => null);
+    if (Array.isArray(savedRows) && savedRows.length === 0) {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
+    }
 
     console.log('[handleStep4Submission] Step 4 data saved successfully');
 
@@ -1704,6 +1727,126 @@ async function handleStep4Submission(request, env) {
   } catch (err) {
     console.error('handleStep4Submission error:', err);
     return createErrorResponse('INTERNAL_ERROR', String(err), 500);
+  }
+}
+
+/**
+ * POST /api/v1/calculator/refund   { assessment_id }
+ *
+ * "Please refund me" on the turned-away screen (Brew, 2026-12-29: a reader we turn away
+ * for a medical reason must not have to email us for their money). Returns the whole
+ * payment to the card it came from, only when ALL of these hold:
+ *   - the order is paid and the answers SAVED on it are ones we turn away (checklistStop);
+ *   - no report has been made for it;
+ *   - the Stripe checkout on the order names this same order.
+ * The request carries no amount and no card: both are Stripe's own. Pressing twice is
+ * safe, Stripe will not refund a charge that is already refunded.
+ */
+async function handleChecklistRefund(request, env) {
+  const headers = {
+    'Content-Type': 'application/json',
+    'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+    'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+  };
+  const failed = () => createErrorResponse('REFUND_FAILED', CHECKLIST_COPY.refundFailed, 502);
+  try {
+    const { assessment_id: id } = await parseJsonBody(request);
+    if (!id || !UUID_RE.test(id)) return createErrorResponse('INVALID_SESSION_ID', 'Invalid order id', 400);
+    if (!checkRateLimit(`checklist-refund:${id}`, 10)) return createErrorResponse('RATE_LIMITED', CHECKLIST_COPY.refundFailed, 429);
+
+    const orderResponse = await fetch(`${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${id}`, { headers });
+    if (!orderResponse.ok) return failed();
+    const order = (await orderResponse.json())?.[0];
+    if (!order) return createErrorResponse('SESSION_NOT_FOUND', 'Order not found', 404);
+    if (order.payment_status === 'refunded') return createSuccessResponse({ success: true, status: 'already_refunded' });
+    if (!['completed', 'success'].includes(order.payment_status)) {
+      return createErrorResponse('PAYMENT_REQUIRED', 'This order has not been paid for.', 402);
+    }
+    if (!checklistStop({ ...(order.form_data || {}), diet_type: order.diet_type }).groups.length) {
+      return createErrorResponse('REFUND_NOT_AVAILABLE', 'This order cannot be refunded here.', 403);
+    }
+
+    // Fails closed: if we cannot tell whether a report exists, no money moves.
+    const reportResponse = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/calculator_reports?session_id=eq.${id}&select=id&limit=1`, { headers });
+    const reports = reportResponse.ok ? await reportResponse.json().catch(() => null) : null;
+    if (!Array.isArray(reports)) return failed();
+    if (reports.length) return createErrorResponse('REPORT_ALREADY_MADE', CHECKLIST_COPY.refundReportMade, 409);
+
+    // Gifts, free codes and 100%-off checkouts took no card payment from this reader.
+    const noCharge = () => createErrorResponse('NOTHING_TO_REFUND', CHECKLIST_COPY.giftNote, 409);
+    if (!order.stripe_session_id || String(order.stripe_payment_intent_id || '').startsWith('gift_')) return noCharge();
+
+    const stripeAuth = { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` };
+    const checkoutResponse = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(order.stripe_session_id)}`, { headers: stripeAuth });
+    if (!checkoutResponse.ok) {
+      console.error('[handleChecklistRefund] Stripe checkout lookup failed:', checkoutResponse.status);
+      return failed();
+    }
+    const checkout = await checkoutResponse.json();
+    if (checkout.client_reference_id !== id) {
+      console.error(`[handleChecklistRefund] checkout does not belong to order ${id}`);
+      return failed();
+    }
+    if (checkout.payment_status !== 'paid' || !checkout.payment_intent) return noCharge();
+
+    const refundResponse = await fetch('https://api.stripe.com/v1/refunds', {
+      method: 'POST',
+      headers: {
+        ...stripeAuth,
+        'Content-Type': 'application/x-www-form-urlencoded',
+        // One key per minute: a double tap is one refund, and a later retry after a
+        // failure is not handed the stored failure back.
+        'Idempotency-Key': `checklist-refund-${id}-${Math.floor(Date.now() / 60000)}`,
+      },
+      // No amount: Stripe returns everything that was paid.
+      body: new URLSearchParams({
+        payment_intent: checkout.payment_intent,
+        reason: 'requested_by_customer',
+        'metadata[source]': 'health_checklist',
+        'metadata[assessment_id]': id,
+      }).toString(),
+    });
+    const refund = await refundResponse.json().catch(() => ({}));
+    const alreadyBack = refund.error?.code === 'charge_already_refunded';
+    if (!alreadyBack && (!refundResponse.ok || !['succeeded', 'pending'].includes(refund.status))) {
+      console.error('[handleChecklistRefund] Stripe refused:', refundResponse.status, refund.error?.code || refund.status);
+      return failed();
+    }
+
+    // The money is on its way, so from here the buyer is always told so. A report being
+    // built in another tab checks this status again before it is delivered.
+    let closed = false;
+    try {
+      const close = await fetch(`${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${id}`, {
+        method: 'PATCH', headers,
+        body: JSON.stringify({ payment_status: 'refunded', updated_at: new Date().toISOString() }),
+      });
+      closed = close.ok;
+    } catch { /* reported in the note below */ }
+    if (!closed) console.error(`[ALERT][handleChecklistRefund] refunded but order ${id} not closed`);
+
+    if (env.RESEND_API_KEY) {
+      const amount = `$${((refund.amount ?? checkout.amount_total ?? 0) / 100).toFixed(2)} ${String(checkout.currency || 'usd').toUpperCase()}`;
+      await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
+          to: [ownerAlertAddress(env)],
+          subject: `Report refund processed: ${amount}`,
+          // No health answer and no buyer name in the email; the order id finds both.
+          html: `<p>A buyer was turned away by the health checklist and asked for a refund. ${amount} is on its way back to their card. No report was made.</p>` +
+            `<p>Order: ${escHtml(id)}</p>` +
+            (closed ? '<p>Nothing for you to do.</p>' : '<p><strong>The refund went through but the order did not close by itself. Ask Claude to check it.</strong></p>'),
+        }),
+      }).catch(e => console.error('[handleChecklistRefund] note failed:', e && e.message));
+    }
+    return createSuccessResponse({ success: true, status: 'refunded' });
+  } catch (err) {
+    console.error('[handleChecklistRefund] error:', err && err.message);
+    return failed();
   }
 }
 
@@ -1925,6 +2068,18 @@ async function handleReportInit(request, env, ctx) {
       );
     }
 
+    // Readers we turn away (Brew, 2026-12-28), and readers who were never asked. The form
+    // asks first; this is the check that counts. PescoDial has its own form and rules.
+    const checklistData = { ...(session.form_data || {}), diet_type: session.diet_type };
+    const stop = checklistStop(checklistData);
+    if (stop.groups.length) {
+      console.warn('[handleReportInit] turned away by the health checklist');
+      return createErrorResponse('HEALTH_CHECKLIST_STOP', checklistStopCopy(stop).heading, 422, stop);
+    }
+    if (!checklistAnswered(checklistData)) {
+      return createErrorResponse('HEALTH_CHECKLIST_REQUIRED', CHECKLIST_COPY.required, 422);
+    }
+
     // CRITICAL: Calculate macros from form data
     const macros = calculateMacros(session.form_data);
     correctedData.macros = macros;
@@ -1947,6 +2102,16 @@ async function handleReportInit(request, env, ctx) {
         return createErrorResponse(err.code, err.message, 422, err.validation);
       }
       throw err;
+    }
+
+    // Building takes minutes. If the order was refunded meanwhile (a second tab), it no
+    // longer buys a report.
+    const stillPaid = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/cw_assessment_sessions?id=eq.${session.id}&select=payment_status`,
+      { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } }
+    ).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    if (stillPaid?.[0]?.payment_status === 'refunded') {
+      return createErrorResponse('ORDER_REFUNDED', 'This order has been refunded.', 403);
     }
 
     // CRITICAL: Combine all 13 sections into single markdown string. A PescoDial
@@ -3131,6 +3296,26 @@ function buildSuppressedGroceryListSection() {
   return suppressedSection('shoppingList', 4, RENAL_GROCERY_LIST_NOTICE);
 }
 
+/**
+ * What the calorie gap between a reader's two numbers looks like as food, from the same
+ * food table and the same allergy filter as the plan. Empty when nothing fits.
+ */
+function untilThenFoodExample(data, ctx) {
+  const numbers = twoNumbers(data.macros);
+  if (!numbers) return '';
+  const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
+  const avoid = withMedicalFoodExclusions((data.avoidFoods || data.foodRestrictions || '').toLowerCase(), ctx);
+  const food = ['ribeye', 'ground beef', 'salmon', 'chicken thigh', 'eggs']
+    .map(want => foodDatabase.proteins.find(p => p.name.toLowerCase().includes(want)
+      && p.calories >= 150
+      && p.diet.some(d => d.toLowerCase() === diet)
+      && !shouldFilterOutFood(p, (data.allergies || '').toLowerCase(), avoid)))
+    .find(Boolean);
+  if (!food) return '';
+  const grams = numbers.difference / food.calories * 100;
+  return `about ${Math.max(1, Math.round(grams / 28.35))} oz (${Math.round(grams / 10) * 10} g) more ${food.name.toLowerCase()}`;
+}
+
 function generateFullMealPlan(data) {
   // THE SUPPRESSION BOUNDARY. This plan is protein-anchored: portions are sized to
   // hit data.macros.protein_grams, and the grocery list is derived from the portions.
@@ -3264,10 +3449,10 @@ function generateFullMealPlan(data) {
 
   // Get macro targets for portion calculations
   // The macro set this reader is allowed to be fed from, not the raw calculated one.
-  // For a qualified reader the deficit has already been taken out, so the portions and
-  // the grocery quantities derived from them are maintenance-sized. That is the whole
-  // point: a deficit that still sizes the food is not a qualified recommendation, it is
-  // the same recommendation with softer wording on top.
+  // The food always matches the number printed as "your meal plan is built on". For most
+  // readers on a medicine that is the weight-loss number (ctx.keepDeficit, 2026-12-28).
+  // For a pregnancy or kidney "I understand" reader the deficit has been taken out, so
+  // the portions and grocery quantities are maintenance-sized too.
   const effectiveMacros = applyCalorieGuidance(data.macros || {}, mealPlanContext);
 
   // No `|| 2000` fallback. A missing or withheld target must stop the build, not
@@ -4515,12 +4700,23 @@ function assertReportCopyIsClean(sectionLabel, text, ctx) {
  * or a condition sees why there is a concern BESIDE their numbers, not sections later.
  * Report #1 is where the numbers first appear, and it is model-written, so the fixed
  * warning (the same banner Reports #5/#9/#10 carry) goes in deterministically, under
- * the section heading and above anything the model wrote. Readers who declared
- * nothing, or only symptoms, get Report #1 unchanged.
+ * the section heading and above anything the model wrote.
+ *
+ * Since 2026-12-28 (Brew) the box is medicine-warning.js for CW readers: it names what
+ * they told us, then prints the weight-loss number and the number to stay at until they
+ * have talked to a professional. Kidney and pregnancy readers keep the older banner.
+ * A reader with nothing to warn about gets one line: check with your doctor first.
  */
-function withConcernWarningFirst(summary, ctx) {
-  if (!summary || !(ctx.hasDeclaredMedications || ctx.hasDeclaredConditions)) return summary;
-  const banner = buildMedicalContextBanner(ctx);
+function withConcernWarningFirst(summary, ctx, macros = {}) {
+  if (!summary) return summary;
+  const oldRuleOnly = ctx.renal || ctx.pregnancy;
+  if (oldRuleOnly && !(ctx.hasDeclaredMedications || ctx.hasDeclaredConditions)) return summary;
+  const banner = oldRuleOnly
+    ? buildMedicalContextBanner(ctx)
+    : [
+        ctx.medicineWarning ? buildMedicineWarningBox(ctx, macros) : HEALTHY_START_LINE,
+        ...(ctx.bingeEating ? [BINGE_SUPPORT_LINE] : []),
+      ].join('\n\n');
   const m = String(summary).match(/^(\s*#{1,3} [^\n]*\n)/);
   return m
     ? m[1] + '\n' + banner + '\n\n' + summary.slice(m[1].length).replace(/^\n+/, '')
@@ -4542,9 +4738,10 @@ function withConcernWarningFirst(summary, ctx) {
  * text follows it.
  */
 function cwReportSectionPlan(data) {
-  // The stall section is fat-loss only, and withheld when calories were moved to
-  // maintenance for a medical reason (Brew, 2026-12-12). Same blunt signal that moved
-  // the calories: deriveMedicalContext().calorieGuidance, never a keyword list.
+  // The stall section is fat-loss only, and withheld from anyone on a medicine or with a
+  // relevant condition (Brew, 2026-12-12). They have the weight-loss number back since
+  // 2026-12-28, but "cut fat 20%, dairy 50%" would push them below it on their own.
+  // Same blunt signal: deriveMedicalContext().calorieGuidance, never a keyword list.
   const showStall = resolveGoal(data).key === 'lose'
     && deriveMedicalContext(data).calorieGuidance === 'normal';
   return [
@@ -4616,7 +4813,7 @@ async function generateAllReports(data, apiKey) {
     // Section 1: Executive Summary (AI)
     console.log('>>> Section 1: Executive Summary - STARTING');
     const aiReports = await generateAIReports(data, apiKey);
-    reports[1] = withConcernWarningFirst(aiReports.summary, deriveMedicalContext(data));
+    reports[1] = withConcernWarningFirst(aiReports.summary, deriveMedicalContext(data), data.macros);
     console.log('<<< Section 1: Executive Summary - DONE, length:', reports[1]?.length || 'NULL');
 
     // Section 2: Food Guide (Template)
@@ -4873,7 +5070,9 @@ async function callClaudeAPI(apiKey, systemPrompt, userPrompt, maxTokens) {
     }
 
     const result = await response.json();
-    return result.content[0].text;
+    // The prompts forbid em dashes; the model still slips one in now and then. Empty
+    // table cells (a dash alone between pipes) are left as they are.
+    return String(result.content[0].text).replace(/([^\s|])[ \t]*\u2014[ \t]*(?=[^\s|])/g, '$1, ');
   } catch (error) {
     // SECURITY: Catch and sanitize errors to prevent credential exposure
     console.error('Claude API call failed');
@@ -5695,7 +5894,11 @@ function replacePlaceholders(template, data) {
   result = result.replace(/\{\{proteinPrecisionClaim\}\}/g, medicalContext.restrictProteinTarget
     ? 'This plan is built around ordinary portions, not around a protein target set for you. You reported kidney disease, and your protein intake is a question for your doctor or a renal dietitian. Take this plan to them before you follow it.'
     : 'Your protein targets are precisely calculated.');
-  result = result.replace(/\{\{mealPlanMedicalNote\}\}/g, () => buildMealPlanMedicalNote(medicalContext));
+  // Top of the meal plan: which number it is built on, then what was left out of it.
+  result = result.replace(/\{\{mealPlanMedicalNote\}\}/g, () => [
+    buildMealPlanNumberNote(medicalContext, data.macros, untilThenFoodExample(data, medicalContext)),
+    buildMealPlanMedicalNote(medicalContext),
+  ].filter(Boolean).join('\n\n'));
 
   // MEAL FREQUENCY DISCLOSURE. Printed whenever the two-meal structure was a default
   // rather than the reader's declaration, which today is every production report. The
@@ -5713,7 +5916,9 @@ function replacePlaceholders(template, data) {
     // template at all: their Report #3 is replaced wholesale by the renal notice, which
     // is where CALORIE_SUPPRESSED_NOTE is attached instead. Pushing it here as well
     // would be dead code that looks like coverage.
-    if (medicalContext.calorieGuidance === 'qualified') {
+    // A reader who kept their weight-loss number has its note at the top of this section
+    // (buildMealPlanNumberNote), and this one would tell them the deficit was removed.
+    if (medicalContext.calorieGuidance === 'qualified' && !medicalContext.keepDeficit) {
       const shown = applyCalorieGuidance(data.macros, medicalContext).calories;
       if (Number.isFinite(Number(shown))) parts.push(CALORIE_QUALIFIED_NOTE(`${Number(shown).toLocaleString('en-US')} calories`));
     }
@@ -6364,6 +6569,14 @@ function buildProfile(data) {
       profile.push(`- Calories: WITHHELD - this reader declared kidney disease. State no calorie target of any kind. See rule 9.`);
     } else {
       profile.push(`- Calories: ${profileMacros.calories}`);
+    }
+    // Printed beside the weight-loss number, so the model has to know it exists.
+    const both = profileContext.medicineWarning && twoNumbers(data.macros);
+    if (both) {
+      profile.push(`- The calorie figure above is this reader's WEIGHT-LOSS number and their meal plan is built on it. The report already prints it with a warning, because they reported a medicine or a health condition.`);
+      profile.push(profileContext.medicineWarning.talkBeforeCuttingCarbs
+        ? `- Before they start, the report tells them to talk to whoever manages their medicine before they cut carbs. Give no other calorie number.`
+        : `- Until they have spoken with a professional, the report tells them to stay at ${both.maintenance} calories, which holds weight steady.`);
     }
     if (profileMacros.deficitNeutralized) {
       profile.push(`- IMPORTANT: the calorie figure above is this reader's MAINTENANCE level, not a weight-loss deficit. They reported a medication or a heart/kidney/blood-pressure condition, so no deficit has been applied. Do NOT describe it as a deficit, a cut, or a weight-loss target, and do NOT suggest eating below it.`);
@@ -9258,11 +9471,11 @@ const STEP4_FIELDS = new Set([
   'firstName', 'lastName', 'medications', 'conditions', 'otherConditions', 'symptoms', 'otherSymptoms',
   'allergies', 'avoidFoods', 'dairyTolerance', 'previousDiets', 'whatWorked', 'carnivoreExperience',
   'cookingSkill', 'mealPrepTime', 'budget', 'familySituation', 'workTravel', 'goals', 'biggestChallenge',
-  'additionalNotes', 'primaryGoalConfirmed', 'primaryGoalConfirmedAt', 'mealsPerDay',
+  'additionalNotes', 'primaryGoalConfirmed', 'primaryGoalConfirmedAt', 'mealsPerDay', 'healthChecklist',
 ]);
 // Health answers never leave the server through /get-session.
 const HEALTH_FIELDS = ['medications', 'conditions', 'healthConditions', 'otherConditions', 'symptoms',
-  'otherSymptoms', 'allergies', 'avoidFoods', 'additionalNotes', 'biggestChallenge', 'lastName'];
+  'otherSymptoms', 'allergies', 'avoidFoods', 'additionalNotes', 'biggestChallenge', 'lastName', 'healthChecklist'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const escHtml = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PD_PLAN_PRICE_CENTS = 2900; // $29 USD, same as the CW report (Brew, 2026-10-03)
@@ -10354,6 +10567,10 @@ export default {
     // Report flow (NEW ENDPOINTS)
     if (path === '/api/v1/calculator/report/init' && method === 'POST') {
       return await handleReportInit(request, env, ctx);
+    }
+
+    if (path === '/api/v1/calculator/refund' && method === 'POST') {
+      return sendWithCors(await handleChecklistRefund(request, env));
     }
 
     if (path === '/api/v1/calculator/email-report' && method === 'POST') {

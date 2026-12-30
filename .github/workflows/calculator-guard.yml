@@ -22,6 +22,12 @@ on:
     paths:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
+      - 'api/medicine-warning.js'
+      - 'api/health-checklist.js'
+      - 'tests/calorie-guidance.test.mjs'
+      - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
+      - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
       - 'tests/calculator-goal-weight-save.test.mjs'
@@ -111,6 +117,12 @@ on:
     paths:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
+      - 'api/medicine-warning.js'
+      - 'api/health-checklist.js'
+      - 'tests/calorie-guidance.test.mjs'
+      - 'tests/health-checklist.test.mjs'
+      - 'tests/checklist-refund.test.mjs'
+      - 'tests/health-checklist-browser.test.mjs'
       - 'calculator2-demo/**'
       - 'tests/macro_parity/**'
       - 'tests/calculator-goal-weight-save.test.mjs'
@@ -392,6 +404,14 @@ jobs:
       # the blood-thinner line stays true to every diet's plan.
       - name: CW report warning placement and blood-thinner line
         run: node tests/cw-report-warning.test.mjs
+      # Brew, 2026-12-28: a declared medicine keeps the weight-loss numbers, with a warning
+      # and a maintenance number beside them; three groups are turned away, on the server too.
+      - name: Medicine keeps the weight-loss plan
+        run: node tests/calorie-guidance.test.mjs
+      - name: Health checklist, server side
+        run: node tests/health-checklist.test.mjs
+      - name: Turned-away refund, right buyer, full amount, once
+        run: node tests/checklist-refund.test.mjs
       - name: PescoDial report
         run: node tests/pd-report.test.mjs
       # Which brand a paid-report email goes out under: CW stays CW, a PescoDial
@@ -479,6 +499,7 @@ jobs:
           npm install --no-audit --no-fund --no-save @playwright/test
           npx playwright install --with-deps chromium
           node tests/payment-modal-dismiss.test.mjs
+          node tests/health-checklist-browser.test.mjs
       # Needs calculator2-demo/node_modules (react + esbuild), so it runs in this
       # job rather than the dependency-free one. Skips cleanly if they are absent.
       - name: Step 4 state-update regression
