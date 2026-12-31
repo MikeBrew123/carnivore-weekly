@@ -41,16 +41,16 @@ export default function CheckboxGroup({
           fontFamily: "'Merriweather', Georgia, serif",
           fontSize: '16px',
           fontWeight: '500',
-          marginBottom: '12px'
+          marginBottom: '1px'
         }}
       >
         {label}
         {required && <span style={{ color: '#b91c1c', marginLeft: '4px' }}>*</span>}
       </legend>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         {options.map((option) => (
-          <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', cursor: 'pointer', gap: '12px' }}>
+          <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', cursor: 'pointer', gap: '12px', padding: '11px 0' }}>
             <input
               type="checkbox"
               name={name}
