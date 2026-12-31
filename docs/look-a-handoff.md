@@ -112,6 +112,8 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - Not touched: the 30 question-test posts, the macro calculator article, translations (Apr 20), customer-only pages, redirects.
 
 ### Calculator page (Brew, 06:09: "The entire point of this was to clean up that calculator page.. the old format will look bad next to the updated site")
+- **Launch date: Tuesday 2027-01-05** (Brew, 06:13: "Yes, January 5"). The layout test that locked this page to Jan 19 has ended. The rest of the site does not wait for it.
+- The page has about 850 lines of its own styles plus a separately built form stylesheet, so this is not a simple stylesheet swap. Show Brew the design before launch, check it on a real iPhone and iPad, and rehearse the undo.
 - Build it after the rest of the site, on its own branch `feat/look-a-calculator` with its own draft pull request, so it can launch or be undone alone.
 - Look only: page shell, form, results and offer screens. Same questions, order, wording, sums, safety messages, prices, checkout and tracking events. No progress bar (PR 259) and no one-page form.
 - The form still starts near the top on a phone, and links to #calculator-start land on it on a slow connection.
