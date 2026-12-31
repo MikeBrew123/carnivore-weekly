@@ -34,6 +34,9 @@ const FIELD_ORDER = ['email', 'sex', 'age', 'height', 'weight']
 // Every error key that belongs to the height group. "height" (nothing entered)
 // is not the name of any input, which is why it used to render nowhere and a
 // failed Continue looked like a dead button (mobile audit 2026-09-10).
+// Adults only. Without a range, "64" typed as inches gave 14,717 calories a day.
+const MIN_HEIGHT_FEET = 4
+const MAX_HEIGHT_FEET = 7
 const HEIGHT_ERROR_KEYS = ['height', 'heightFeet', 'heightInches', 'heightCm']
 
 const UNIT_OPTIONS: { system: UnitSystem; label: string }[] = [
@@ -209,7 +212,8 @@ export default function Step1PhysicalStats({
   }
 
   const isHeightFeetValid = () => {
-    return data.heightFeet !== undefined && data.heightFeet !== '' && !errors.heightFeet && !errors.height
+    const feet = Number(data.heightFeet)
+    return feet >= MIN_HEIGHT_FEET && feet <= MAX_HEIGHT_FEET && !errors.heightFeet && !errors.height
   }
 
   const isHeightInchesValid = () => {
@@ -273,28 +277,30 @@ export default function Step1PhysicalStats({
     // Validate required fields
     const newErrors: Record<string, string> = {}
 
-    if (!data.email) newErrors.email = 'Email is required to continue'
+    if (!data.email) newErrors.email = 'Please add your email to see your free results'
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) newErrors.email = 'Please enter a valid email'
     if (!data.sex) newErrors.sex = 'Please select your sex'
-    if (!data.age || data.age > 99) newErrors.age = 'Age must be between 18 and 99'
+    if (!data.age || data.age > 99) newErrors.age = 'Please use an age from 18 to 99'
     else if (data.age < ADULT_MIN_AGE) newErrors.age = ADULT_ONLY_MESSAGE
     // Height, checked against the system on screen. In metric mode the imperial
     // fields are derived from cm, so checking them there reported errors against
     // inputs the reader cannot see.
     if (isMetric) {
       if (!data.heightCm) newErrors.height = 'Please enter your height'
-      else if (data.heightCm < 90 || data.heightCm > 250) newErrors.heightCm = 'Height must be between 90 and 250 cm'
+      else if (data.heightCm < 90 || data.heightCm > 250) newErrors.heightCm = 'Please use a height from 90 to 250 cm'
     } else if (!data.heightFeet) {
       newErrors.height = 'Please enter your height'
+    } else if (Number(data.heightFeet) < MIN_HEIGHT_FEET || Number(data.heightFeet) > MAX_HEIGHT_FEET) {
+      newErrors.heightFeet = 'Please use 4 to 7 for feet. If you are 5 foot 4, put 5 in Feet and 4 in Inches.'
     } else if (typeof data.heightInches === 'number' && (data.heightInches < 0 || data.heightInches > 11)) {
-      newErrors.heightInches = 'Inches must be between 0 and 11'
+      newErrors.heightInches = 'Please use 0 to 11 for inches'
     }
     // Weight, in the unit on screen (metric mode includes the toggle's 0
     // sentinel and a cleared cm field, both falsy but still metric)
     if (isMetric) {
-      if (!data.weightKg || data.weightKg < 36 || data.weightKg > 227) newErrors.weightKg = 'Weight must be between 36 and 227 kg'
+      if (!data.weightKg || data.weightKg < 36 || data.weightKg > 227) newErrors.weightKg = 'Please use a weight from 36 to 227 kg'
     } else {
-      if (!data.weight || data.weight < 80 || data.weight > 500) newErrors.weight = 'Weight must be between 80 and 500 lbs'
+      if (!data.weight || data.weight < 80 || data.weight > 500) newErrors.weight = 'Please use a weight from 80 to 500 lbs'
     }
 
     console.log('[Step1] Validation errors:', newErrors)
@@ -342,8 +348,9 @@ export default function Step1PhysicalStats({
           // calculator finisher in a 30-day starter series AND the weekly list,
           // and send_newsletter.py holds the weekly back until the series
           // finishes. The old copy mentioned only the weekly email, so the
-          // starter series arrived unannounced (audit 2026-09-10).
-          helpText="Enter your email to continue. Your results appear here in the calculator. Using it also signs you up for free emails matched to the diet you choose, usually a short starter series followed by the related weekly newsletter. Unsubscribe anytime."
+          // starter series arrived unannounced (audit 2026-09-10). Shortened
+          // 2026-12-30 (Brew: to the point, never scary); keep naming both.
+          helpText="Your free results show up right here. You'll also get our free starter emails and weekly newsletter. Unsubscribe anytime."
         />
         {emailSuggestion && (
           <div
@@ -486,8 +493,8 @@ export default function Step1PhysicalStats({
                 onBlur={validateHeightFeet}
                 isValid={isHeightFeetValid()}
                 placeholder="ft"
-                min={3}
-                max={8}
+                min={MIN_HEIGHT_FEET}
+                max={MAX_HEIGHT_FEET}
                 required
                 {...heightFieldA11y(Boolean(errors.height || errors.heightFeet))}
               />

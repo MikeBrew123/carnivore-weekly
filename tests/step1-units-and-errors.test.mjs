@@ -11,7 +11,7 @@
  *     selected unit changes nothing;
  *   - a missing height shows a message at the height fields, focus lands on
  *     the field to fix, and it is on screen;
- *   - the email message says "Email is required to continue";
+ *   - the email message says "Please add your email to see your free results";
  *   - 182 cm and a valid imperial Step 1 both still move on to Step 2;
  *   - nothing overflows sideways.
  *
@@ -256,7 +256,7 @@ try {
           onScreen: r.top >= 0 && r.bottom <= window.innerHeight,
         };
       });
-      check(`${tag} missing email: message reads "Email is required to continue"`, st.text === 'Email is required to continue', String(st.text));
+      check(`${tag} missing email: message reads "Please add your email to see your free results"`, st.text === 'Please add your email to see your free results', String(st.text));
       check(`${tag} missing email: focus moves to the email input, on screen`, st.active === 'email' && st.onScreen, JSON.stringify(st));
       await context.close();
     }

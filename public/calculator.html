@@ -883,12 +883,19 @@
             .protein-table td:first-child { background: #8b4513; color: #f4e4d4; font-weight: 700; padding-left: 16px; font-size: 18px; }
             .protein-table td:first-child::before { display: none; }
         }
-        /* Mobile: two fixed bottom elements share this page — the Start Calculator
-           pill (bottom:20px, centered) and the feedback FAB (bottom:2rem, right).
-           At <=360px wide they collide; lift the FAB above the pill's row.
-           !important because the FAB's styles are injected after this block. */
+        /* No floating feedback button here (Brew, 2026-12-30): it covered the form
+           and the results. "Send feedback" in the footer opens the same form.
+           The footer keeps room for the Start Calculator pill on phones. */
+        .feedback-fab { display: none !important; }
+        .footer-feedback { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
+        /* Above the phone menu button, which hid the form's close X. */
+        .feedback-modal { z-index: 100000 !important; }
+        /* Clip, not hidden: a hidden wrapper can still be scrolled sideways by
+           focus, which slid the form off the left edge after repeated errors. */
+        @supports (overflow-x: clip) {
+            body, .layout-wrapper-2026, .calculator-slot, .calculator-slot #root#root { overflow-x: clip !important; overflow-y: visible !important; }
+        }
         @media (max-width: 768px) {
-            .feedback-fab { bottom: 92px !important; }
             .site-footer { padding-bottom: 110px; }
         }
     </style>
@@ -1580,6 +1587,7 @@
                         <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
                         <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
                         <li style="margin-bottom: var(--space-2);"><a href="javascript:void(0)" data-open-refund-modal>Request a Refund</a></li>
+                        <li><button type="button" class="footer-feedback" onclick="document.getElementById('feedback-button')?.click()">Send feedback</button></li>
                     </ul>
                 </div>
 
@@ -1618,7 +1626,7 @@
          in CalculatorApp.tsx). Keep the src in sync with the Vite bundle hash above. -->
     <script>
         (function () {
-            var SRC = '/assets/calculator2/assets/index-CLXMKxBI.js';
+            var SRC = '/assets/calculator2/assets/index-D6Fc0yuj.js';
             var CSS = '/assets/calculator2/assets/index-Cj7H_50e.css';
             var loaded = false;
             function loadCalc() {
