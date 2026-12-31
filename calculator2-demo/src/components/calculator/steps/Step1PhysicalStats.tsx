@@ -277,7 +277,7 @@ export default function Step1PhysicalStats({
     // Validate required fields
     const newErrors: Record<string, string> = {}
 
-    if (!data.email) newErrors.email = 'Please add your email to see your free results'
+    if (!data.email) newErrors.email = 'Please add your email to join and get your macros'
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) newErrors.email = 'Please enter a valid email'
     if (!data.sex) newErrors.sex = 'Please select your sex'
     if (!data.age || data.age > 99) newErrors.age = 'Please use an age from 18 to 99'
@@ -325,8 +325,8 @@ export default function Step1PhysicalStats({
   return (
     <div className="space-y-10" ref={formRef} onFocusCapture={handleFocusCapture}>
       <div className="mb-10">
-        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: 'var(--ink)', fontWeight: '600', marginBottom: '8px' }}>Let's Start with Your Basics</h2>
-        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: 'var(--ink)' }}>These measurements help us calculate your personalized macros.</p>
+        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: 'var(--ink)', fontWeight: '600', marginBottom: '8px' }}>Join Our Newsletter, Get Your Macros as a Gift</h2>
+        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: 'var(--ink)' }}>Tell us a little about you and we'll work out your daily protein, fat and calories.</p>
       </div>
 
       {/* Email */}
@@ -350,7 +350,9 @@ export default function Step1PhysicalStats({
           // finishes. The old copy mentioned only the weekly email, so the
           // starter series arrived unannounced (audit 2026-09-10). Shortened
           // 2026-12-30 (Brew: to the point, never scary); keep naming both.
-          helpText="Your free results show up right here. We'll also send free emails for the diet you pick, usually a short starter series, then a weekly newsletter. Unsubscribe anytime."
+          // 2026-12-31 (Brew): the newsletter is what people sign up for and the
+          // macros are the gift, so the heading above must keep saying so.
+          helpText="Your macros show up right here. You'll get emails for the diet you pick, usually a short starter series, then a weekly newsletter. Unsubscribe anytime and keep your macros."
         />
         {emailSuggestion && (
           <div
