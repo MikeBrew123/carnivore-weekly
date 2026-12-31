@@ -180,7 +180,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .la-box > :last-child { margin-bottom: 0; }
 .la-actions { display: grid; gap: 12px; margin: 26px 0; }
 .la-form .la-btn + p { margin: 12px 0 0; }
-.la-error { margin: 12px 0 0; color: #a1271b; font-weight: 700; }
+.look-a .la-error { margin: 14px 0 0; color: #a1271b; font-weight: 700; }
 .la-tag { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--sand); color: var(--ink); font-size: 0.875rem; line-height: 1.5; }
 .la-text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
 .la-photo { width: 100%; border-radius: 12px; margin: 22px 0 8px; }
