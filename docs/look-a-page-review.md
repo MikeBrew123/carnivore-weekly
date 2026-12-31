@@ -1,6 +1,6 @@
 # Page review, Look A, 2026-12-31
 
-Every page of the built site, looked at by a reviewer in real screenshots at phone (390), iPad (820) and computer (1280) width. The new-look pages were looked at again by a different reviewer after the last fix.
+Every page of the built site, looked at by a reviewer in real screenshots at phone (390), iPad (820) and computer (1280) width. The new-look pages were looked at again by a different reviewer after the last site-wide fix. Three articles and the wiki were then changed once more and looked at again by another new reviewer.
 
 **430 pages: 430 pass, 0 fail, 0 not looked at.** 107 of the passes carry a note.
 
@@ -186,7 +186,7 @@ The last round also followed a site-wide fix: article headings had lost the spac
 | PASS | `blog/2026-07-28-carnivore-influencers-plants.html` |  |
 | PASS | `blog/2026-07-29-regenerative-meat-sourcing.html` |  |
 | PASS | `blog/2026-07-30-alpha-gal-syndrome.html` |  |
-| PASS | `blog/2026-07-31-glycogen-without-carbs.html` | lead picture 3:2 crop cuts off the woman's face (only chin and earring left; the face shows in the old uncropped picture), all widths |
+| PASS | `blog/2026-07-31-glycogen-without-carbs.html` | lead picture now cropped from the top; the profile shows from eye to chin, the original is cut above that |
 | PASS | `blog/2026-08-01-home-curing-bacon-biltong.html` |  |
 | PASS | `blog/2026-08-02-high-creatinine-kidneys.html` |  |
 | PASS | `blog/2026-08-03-rabbit-starvation-fat-floor.html` |  |
@@ -257,12 +257,12 @@ The last round also followed a site-wide fix: article headings had lost the spac
 | PASS | `blog/2026-10-14-how-much-meat-a-day-carnivore-after-50.html` |  |
 | PASS | `blog/2026-10-16-back-on-carnivore-after-a-break-first-week.html` |  |
 | PASS | `blog/2026-10-20-blood-tests-before-carnivore-after-50.html` |  |
-| PASS | `blog/2026-10-21-carnivore-maintenance-after-goal-weight.html` | lead picture crop cuts the face at the eyes, all widths (source photo already cut through the eyes; the 3:2 crop removes a bit more) |
+| PASS | `blog/2026-10-21-carnivore-maintenance-after-goal-weight.html` | lead picture now cropped from the top; the original itself cuts off the forehead and one eye |
 | PASS | `blog/2026-10-22-intermittent-fasting-carnivore-women-over-50.html` |  |
 | PASS | `blog/2026-10-23-missing-vegetables-on-carnivore.html` |  |
 | PASS | `blog/2026-10-24-prediabetes-after-55-carnivore.html` |  |
 | PASS | `blog/2026-10-25-carnivore-meatloaf-without-breadcrumbs.html` |  |
-| PASS | `blog/2026-10-26-tired-all-the-time-after-50-carnivore.html` | lead picture crop cuts the face above the nose, all widths (source already had no eyes; crop removes a bit more) |
+| PASS | `blog/2026-10-26-tired-all-the-time-after-50-carnivore.html` | lead picture now cropped from the top; the original itself is cut at the brow |
 | PASS | `blog/2026-10-27-carnivore-through-the-holidays.html` |  |
 | PASS | `blog/2026-10-28-is-carnivore-safe-long-term-after-50.html` | lead picture crop cuts the face just above the lips, all widths (source already cut at the nose; crop removes a bit more) |
 | PASS | `blog/2026-10-29-salt-carnivore-blood-pressure-pills.html` |  |
@@ -340,7 +340,7 @@ The last round also followed a site-wide fix: article headings had lost the spac
 | PASS | `starter-plan.html` |  |
 | PASS | `terms.html` |  |
 | PASS | `the-lab.html` |  |
-| PASS | `wiki/index.html` | new sheets clean, no white strips beside tables, heading gaps good at 390, 820, 1280; raw "[Name](#)" text, all widths (same as before, per the earlier review); quote sources sit in their own boxes starting with a comma, all widths (not compared with old version); small at 390: headings break awkwardly at "The 90- / Day Glucose Average" and "(Weeks 3- / 6)"; sheet wiki_index.2 still has one old 06:46 photo in its third column (rev/wiki_index~10-390.png, showing "Consensus Score"), a leftover file and not on the live page |
+| PASS | `wiki/index.html` | raw link codes and 20 empty video boxes removed; two headings still carry planning words, "Affiliate-Ready Section" and "Best Salts to Use (Affiliate Section)" |
 
 ## Not part of the redesign (translations, customer pages, redirects, held posts): 111 pages
 
