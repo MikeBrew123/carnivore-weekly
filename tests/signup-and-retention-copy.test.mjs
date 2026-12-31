@@ -116,9 +116,11 @@ if (helpMatch) {
   // The "enter your email to continue" sentence went on 2026-12-30 (Brew: to the
   // point, never scary). The field is marked required, and its message says so.
   check('Step 1 tells anyone who skips the email why it is needed',
-    step1.includes("newErrors.email = 'Please add your email to see your free results'"));
+    step1.includes("newErrors.email = 'Please add your email to join and get your macros'"));
   check('Step 1 says the results appear in the calculator',
     /(appear|show up) (right )?here|in the calculator|on this page/i.test(help), help);
+  // Newsletter-first (Brew, 2026-12-31): the newsletter is the offer, macros the gift.
+  check('Step 1 leads with joining the newsletter', step1.includes('Join Our Newsletter, Get Your Macros as a Gift'));
   check('Step 1 discloses the starter email series', /starter series|starter email series/i.test(help), help);
   check('Step 1 says a regular email follows', /weekly|regular newsletter|newsletter/i.test(help), help);
   // Routing is diet-based and intentional: a CW visitor who picks keto or

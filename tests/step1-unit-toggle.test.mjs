@@ -324,8 +324,8 @@ function mountStep1(initialForm = {}, initialErrors = {}) {
 {
   const c = mountStep1({ sex: 'female', age: 58, heightFeet: 5, heightInches: 4, weight: 185 });
   c.tap('Continue to Next Step');
-  check('missing email: message reads "Please add your email to see your free results"',
-    c.s.errors.email === 'Please add your email to see your free results', String(c.s.errors.email));
+  check('missing email: message reads "Please add your email to join and get your macros"',
+    c.s.errors.email === 'Please add your email to join and get your macros', String(c.s.errors.email));
   check('Step 1 no longer says the email is needed to "receive your results"',
     !fs.readFileSync(STEP1, 'utf8').includes('receive your results'));
 }
