@@ -294,7 +294,8 @@
         "P16 (owns white fish verdicts: link only)"
       ],
       "pair_with": "P14",
-      "status": "queued"
+      "status": "drafted",
+      "slug": "is-frozen-fish-as-healthy-as-fresh"
     },
     {
       "order": 19,
@@ -310,7 +311,8 @@
         "P8 (cholesterol: link only)"
       ],
       "pair_with": "P4",
-      "status": "queued"
+      "status": "drafted",
+      "slug": "eating-fish-vs-fish-oil"
     },
     {
       "order": 20,
