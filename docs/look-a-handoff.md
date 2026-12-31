@@ -139,7 +139,7 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 
 ### Things to know
 - Writing `:is(h1, .some-class)` in the shared stylesheet makes the rule as strong as the class, and it then beats every page's own heading spacing. This removed the space around article headings during the build. Keep tags and classes in separate selectors.
-- Article lead pictures are 3:2, cropped to the centre (Brew's decision). A handful of stock photos of people lose part of the face. New pictures should leave room above the head.
+- Article lead pictures are 3:2. The shape comes from the design notes for the look Brew picked; cropping to the centre was the builder's choice, not Brew's. Three posts whose photo has a face near the top edge are cropped from the top instead (`top_pictures` in `data/look_a.json`). New pictures should leave room above the head.
 - The small brand line at the top of six pages is now "Carnivore Weekly" instead of "CARNIVORE WEEKLY". Google sees a heading that differs in capitals only.
 - The wiki links to the papers themselves (pull request 179, approved 2026-11-19).
 - The wiki's own security line used to block Google Analytics. It now has the same list as the 404 page.
