@@ -640,6 +640,9 @@ export default function Step1PhysicalStats({
         >
           Continue to Next Step
         </button>
+        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', color: '#d4a574', textAlign: 'center', margin: '12px 0 0' }}>
+          Then just 4 more quick questions to your free results
+        </p>
       </div>
     </div>
   )

@@ -368,6 +368,17 @@
             margin: 0 auto;
         }
 
+        /* The question countdown sticks to the top of the screen. overflow-x:hidden
+           on any wrapper makes that wrapper a scroll box and breaks sticky; clip
+           hides the same overflow without that. Old browsers keep hidden, and
+           the countdown simply scrolls with the form there. */
+        @supports (overflow-x: clip) {
+            body, .layout-wrapper-2026, .calculator-slot, .calculator-slot #root#root {
+                overflow-x: clip !important;
+                overflow-y: visible !important;
+            }
+        }
+
         /* Ensure React container doesn't nest padding */
         .calculator-slot #root > div {
             /* Override FormContainer's extra padding when embedded */
@@ -1618,8 +1629,8 @@
          in CalculatorApp.tsx). Keep the src in sync with the Vite bundle hash above. -->
     <script>
         (function () {
-            var SRC = '/assets/calculator2/assets/index-CLXMKxBI.js';
-            var CSS = '/assets/calculator2/assets/index-Cj7H_50e.css';
+            var SRC = '/assets/calculator2/assets/index-D0c7El1T.js';
+            var CSS = '/assets/calculator2/assets/index-CgOL9jom.css';
             var loaded = false;
             function loadCalc() {
                 if (loaded) return;
