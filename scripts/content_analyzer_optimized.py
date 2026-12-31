@@ -106,7 +106,7 @@ def humanize_text(text: str) -> str:
         text = text.replace(old.capitalize(), new.capitalize())
 
     # Remove em-dashes (replace with comma for better flow)
-    text = text.replace("—", ", ")
+    text = re.sub(r"\s*—\s*", ", ", text)
     text = text.replace(" , ", ", ")  # Clean up spacing
 
     # Fix double commas
