@@ -109,4 +109,17 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - One shared bar and footer from `templates/look_a/`. Hand-kept pages must get them from the same source, not from pasted copies.
 - Update the templates and generators, not only the output: `blog_index_template.html`, `channels_template.html`, `archive_template.html`, `newsletter_template.html` only if it feeds a web page, and whatever writes `wiki/index.html`. Prove the look survives a generator run.
 - Layout only: wording, prices, offers, forms, links, tracking, search tags and disclosures stay the same.
-- Not touched: calculator.html (read Jan 19), the 30 question-test posts, translations (Apr 20), customer-only pages, redirects.
+- Not touched: the 30 question-test posts, the macro calculator article, translations (Apr 20), customer-only pages, redirects.
+
+### Calculator page (Brew, 06:09: "The entire point of this was to clean up that calculator page.. the old format will look bad next to the updated site")
+- Build it after the rest of the site, on its own branch `feat/look-a-calculator` with its own draft pull request, so it can launch or be undone alone.
+- Look only: page shell, form, results and offer screens. Same questions, order, wording, sums, safety messages, prices, checkout and tracking events. No progress bar (PR 259) and no one-page form.
+- The form still starts near the top on a phone, and links to #calculator-start land on it on a slow connection.
+- Test every path with the api faked in the browser, never a real checkout. Run every calculator suite and the calculator-guard checks. Numbers and tracking events must match the old page exactly.
+
+### Rules for the build
+- Nothing goes live: no merge, no push to main, no deploy, no workflow started. The launch is a separate step.
+- No emails, real form sends, purchases, or newsletter and refresh scripts. Block sends and Google Analytics in browser tests.
+- Never --no-verify, force push, or changes to git hooks or config. If a hook or permission blocks a step, report it.
+- Test the new pages the way run 2 above did, look at real screenshots of each page type at 390, 820 and 1280, then refresh the phone preview in ~/look-a-preview on the Mini.
+- Report what passed with real numbers, what was not tested, and what is still wrong, on pull request 263.
