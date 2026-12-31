@@ -883,6 +883,9 @@
             .protein-table td:first-child { background: #8b4513; color: #f4e4d4; font-weight: 700; padding-left: 16px; font-size: 18px; }
             .protein-table td:first-child::before { display: none; }
         }
+        /* Article links use #calculator-start. On a slow connection the form mounts
+           after the jump, and scroll anchoring then pushed readers past it. */
+        html { overflow-anchor: none; }
         /* No floating feedback button here (Brew, 2026-12-30): it covered the form
            and the results. "Send feedback" in the footer opens the same form.
            The footer keeps room for the Start Calculator pill on phones. */
