@@ -95,10 +95,10 @@
 {% include "look_a/head.html" %}
 </head>
 <body class="look-a">
-{% include "look_a/bar.html" %}
+{% set site_h1 = true %}{% include "look_a/bar.html" %}
     <main id="main-content" class="la-page la-page--wide">
         <p class="la-kicker">Top Carnivore Content Creators</p>
-        <h1>Featured Channels</h1>
+        <p class="la-title">Featured Channels</p>
 
         <div class="la-chips la-tabs" role="tablist" aria-label="Video view options">
             <button type="button" role="tab" aria-selected="true" aria-controls="trending-panel" class="la-chip toggle-btn toggle-btn--active" data-view="trending" id="trending-tab">Top Videos This Week</button>

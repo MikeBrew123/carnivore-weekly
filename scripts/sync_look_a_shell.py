@@ -21,17 +21,18 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Page: settings for foot.html
+# Page: settings for the shared parts. site_h1: the site name stays the main heading, as it
+# was before Look A (search baseline of 2026-12-31).
 HAND_KEPT = {
     "404.html": {},
-    "about/index.html": {},
+    "about/index.html": {"site_h1": True},
     "bonus.html": {},
     "bride-protocol.html": {},
     "coach.html": {},
-    "privacy.html": {},
+    "privacy.html": {"site_h1": True},
     "shop.html": {},
     "starter-plan.html": {},
-    "terms.html": {},
+    "terms.html": {"site_h1": True},
     "the-lab.html": {},
     "wiki/index.html": {},
 }

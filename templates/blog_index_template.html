@@ -74,11 +74,11 @@
 {% include "look_a/head.html" %}
 </head>
 <body class="look-a">
-{% include "look_a/bar.html" %}
+{% set site_h1 = true %}{% include "look_a/bar.html" %}
     <main id="main-content" class="la-page la-page--wide">
         {% set featured_post = blog_posts | selectattr('featured', 'true') | first | default(blog_posts[0]) %}
         <p class="la-kicker">Carnivore Weekly Insights</p>
-        <h1>Evidence-Based Insights</h1>
+        <p class="la-title">Evidence-Based Insights</p>
         <h2 class="la-sub-title">Evidence Over Opinion</h2>
         <p class="la-lead">No fluff. No influencer BS. Research-backed insights on carnivore health, performance, and community from writers who actually live this.</p>
         <p class="la-note">{{ total_posts }} Articles &middot; 3 Expert Writers &middot; Updated Weekly</p>

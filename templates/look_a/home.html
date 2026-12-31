@@ -1,10 +1,10 @@
 <body class="look-a">
-{% include "look_a/bar.html" %}
+{% set site_h1 = true %}{% include "look_a/bar.html" %}
     <main id="main-content">
         <section class="la-wrap la-hero">
             <div>
                 <p class="la-kicker">Starting carnivore or keto after 45</p>
-                <h1>Know what to eat, and how much</h1>
+                <h2 class="la-title">Know what to eat, and how much</h2>
                 <p>We'll help you find real numbers for your body, so you're not guessing at every meal.</p>
                 <a class="la-btn" href="/calculator.html?src=homepage-hero#calculator-start" onclick="try{gtag('event','homepage_hero_calculator_cta',{event_category:'engagement'})}catch(e){}">Get Your Free Numbers</a>
                 <small>No hype &middot; Free calculator &middot; Real food</small>

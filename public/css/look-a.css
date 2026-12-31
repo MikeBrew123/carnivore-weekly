@@ -11,7 +11,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.0625rem/1.6 Merriweather, Georgia, serif; overflow-wrap: break-word; }
-.look-a h1, .look-a h2, .look-a h3, .look-a h4 { font-family: var(--font-heading); line-height: 1.18; margin: 0; text-wrap: balance; }
+.look-a :is(h1, h2, h3, h4, .la-title) { font-family: var(--font-heading); line-height: 1.18; margin: 0; text-wrap: balance; }
 .look-a img { max-width: 100%; height: auto; display: block; }
 .look-a a { color: var(--link); }
 .look-a button { font: inherit; cursor: pointer; }
@@ -22,6 +22,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 /* Top bar and menu */
 .la-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--brown); min-height: 64px; padding: 6px 16px; }
 .look-a .la-brand { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--gold); text-decoration: none; font: 800 1.3125rem/1.1 var(--font-heading); }
+.la-site { min-width: 0; }
 .la-brand img { width: 48px; height: 48px; flex: none; }
 .la-menu-btn { display: none; min-height: 48px; padding: 0 16px; border: 2px solid var(--tan); border-radius: 8px; background: none; color: #fff; font-weight: 700 !important; }
 /* Without JavaScript the links simply show; la-js (set in the head) turns on the Menu button */
@@ -108,7 +109,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .la-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 .la-hero { padding-top: 22px; }
 .la-kicker { font-size: 1.0625rem; font-weight: 700; margin: 0 0 8px; color: var(--soft); }
-.look-a .la-hero h1 { font-size: 2.25rem; font-weight: 800; }
+.look-a .la-hero h2.la-title { margin: 0; font-size: 2.25rem; font-weight: 800; }
 .la-hero p { margin: 12px 0 20px; font-size: 1.1875rem; }
 .la-hero p.la-kicker { margin: 0 0 8px; font-size: 1.0625rem; }
 .la-hero small { display: block; margin-top: 14px; font-size: 1rem; text-align: center; }
@@ -154,15 +155,15 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 /* Every other page: about, privacy, terms, the lab, shop, wiki, channels and so on */
 .la-page { min-height: 60vh; max-width: 760px; margin: 0 auto; padding: 0 20px; font-size: 1.125rem; }
 .la-page--wide { max-width: 1124px; }
-.look-a .la-page h1 { font-size: 2.0625rem; font-weight: 800; padding-top: 22px; }
+.look-a .la-page :is(h1, .la-title) { font-size: 2.0625rem; font-weight: 800; padding-top: 22px; }
 .look-a .la-page .la-lead { margin: 12px 0 0; }
-.look-a .la-page h1 + .la-prose { margin-top: 14px; }
+.look-a .la-page :is(h1, .la-title) + .la-prose { margin-top: 14px; }
 .look-a .la-page .la-note { margin: 14px 0; }
 .look-a .la-box > .la-note:last-child { margin-bottom: 0; }
 .look-a .la-page .la-steps { padding: 0; }
 .look-a .la-page .la-kicker { margin-bottom: 8px; }
 .la-page > .la-kicker { padding-top: 22px; margin-bottom: 6px; }
-.look-a .la-page > .la-kicker + h1 { padding-top: 0; }
+.look-a .la-page > .la-kicker + :is(h1, .la-title) { padding-top: 0; }
 .la-lead { margin: 12px 0 0; font-size: 1.1875rem; max-width: 42em; }
 .look-a .la-page h2 { font-size: 1.625rem; margin: 38px 0 12px; }
 .look-a .la-page h3 { font-size: 1.3125rem; margin: 26px 0 8px; }
@@ -309,7 +310,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 @media (min-width: 760px) {
     .la-page { padding: 0 32px; }
     .la-page--wide { max-width: 1124px; }
-    .look-a .la-page h1 { font-size: 2.625rem; padding-top: 32px; }
+    .look-a .la-page :is(h1, .la-title) { font-size: 2.625rem; padding-top: 32px; }
     .look-a .la-page h2 { font-size: 1.875rem; }
     .la-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -355,7 +356,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
     .la-text h2 { font-size: 1.9375rem; }
     .la-wrap { max-width: 1060px; padding: 0 32px; }
     .la-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: center; padding-top: 32px; }
-    .look-a .la-hero h1 { font-size: 2.875rem; }
+    .look-a .la-hero h2.la-title { font-size: 2.875rem; }
     .look-a .la-hero img { margin: 0; aspect-ratio: 1; }
     .la-rows { grid-template-columns: 1fr 1fr; }
     .la-rows--three { grid-template-columns: repeat(3, 1fr); }
