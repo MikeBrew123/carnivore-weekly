@@ -70,7 +70,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 :is(.post-content, .la-prose) li { margin-bottom: 14px; }
 :is(.post-content, .la-prose) blockquote { margin: 28px 0; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
 :is(.post-content, .la-prose) blockquote > :last-child { margin-bottom: 0; }
-.look-a .la-pic { width: 100%; height: auto; border-radius: 10px; margin: 4px 0 24px; }
+/* 3:2, cropped a little more from the bottom than the top so faces stay in */
+.look-a .la-pic { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 10%; border-radius: 10px; margin: 4px 0 24px; }
 :is(.post-content, .la-prose) table { display: block; overflow-x: auto; width: fit-content; max-width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 1.0625rem; line-height: 1.45; background: #fff; }
 :is(.post-content, .la-prose) th, :is(.post-content, .la-prose) td { padding: 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 /* A wide table scrolls sideways inside itself; a soft shadow at an edge shows there is more */
