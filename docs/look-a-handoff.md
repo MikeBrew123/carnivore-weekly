@@ -51,14 +51,25 @@ Mockup source: `docs/look-a-mockup/index.html`, open it from disk. Where it and 
 
 These ran on the older branch, before #261. Repeated on this branch: held posts unchanged, menus and forms in Chrome at all three sizes, home at 390, and `validate_before_commit.py`.
 
+## Overnight test, 2026-12-30 (run 1, on the Mac mini)
+Chromium and Playwright WebKit 2413, all 305 pages at 11 widths (320 to 1440), forms in both engines with sending blocked, the Jan 6 setting with the 16 goal-question posts, Lighthouse, and the Nu HTML checker run locally (validator.w3.org was offline after a W3C security incident; the same checker, version 26.12.22, ran on the Mac). Fixed and pushed:
+- Home cards had headings inside a span (10 Nu errors on home). Now 0 new errors on all 305 pages.
+- The contents list swallowed a paragraph when an old post closes an h2 with `</h3>` (lion diet challenge).
+- Sources lines printed "et al.." (17 articles).
+- Feedback and refund forms now return the cursor to the link that opened them and keep Tab inside.
+- Without JavaScript the phone bar shows its links; Menu and Send feedback, which need it, stay hidden.
+- Footer fits a phone at 200% zoom; reduced motion stops the refund form animations.
+- Font sizes in rem, so a reader's own larger text setting works (renders pixel for pixel the same at the default size).
+- Articles send `starter_plan_cta_impression` again.
+- `validate.py` structure and alt-text checks now give the same counts as main.
+
 ## Left
-1. Real iPhone and iPad, or a simulator. None was available on the MacBook.
-2. Forms in Safari's engine. Only layout and menus were run there.
-3. All 304 articles at iPad sizes. Only two articles were checked at 820.
-4. Page speed, before and after.
-5. The 16 goal-question posts in Look A. Their question block has never been looked at in this layout. Test by changing `hold_lists` locally.
-6. Blog list and shop, if Brew wants them.
-7. Brew's yes on the wording, then on launch.
+1. Real iPhone and iPad. No simulator on the Mini either (no Xcode).
+2. Home page weight: about 1.25 MB against 0.56 MB on main, because the 7 card pictures are the full 1200px article pictures. Lighthouse still scores it higher (96 against 92). A fix needs small copies made by the generator.
+3. Tracking that ends on Look A articles: the injected calculator box (`blog_calculator_cta_impression`, `blog_calculator_cta_click`; XR-07 closed 12-18 but the Command Center still reads them), newsletter box, share, reactions and topic vote. `calculator_cta_post_body` stays.
+4. The home page links to 28 internal pages instead of 105.
+5. Blog list and shop, if Brew wants them.
+6. Brew's yes on the wording, then on launch.
 
 ## Launch dates
 - **Jan 6 at the earliest**, after the Jan 5 read is recorded: set `hold_lists` to `["stage_ab_posts"]`, run both generators, merge. Home and 320 articles, including the meal plan guide.
