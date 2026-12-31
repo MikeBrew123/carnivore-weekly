@@ -350,7 +350,7 @@ export default function Step1PhysicalStats({
           // finishes. The old copy mentioned only the weekly email, so the
           // starter series arrived unannounced (audit 2026-09-10). Shortened
           // 2026-12-30 (Brew: to the point, never scary); keep naming both.
-          helpText="Your free results show up right here. You'll also get our free starter emails and weekly newsletter. Unsubscribe anytime."
+          helpText="Your free results show up right here. We'll also send free emails for the diet you pick, usually a short starter series, then a weekly newsletter. Unsubscribe anytime."
         />
         {emailSuggestion && (
           <div
