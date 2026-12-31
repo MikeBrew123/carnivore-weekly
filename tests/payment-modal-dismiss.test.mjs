@@ -127,7 +127,7 @@ async function reachResults(page, state) {
   await page.waitForTimeout(500);
   await page.evaluate(() => {
     const R = document.getElementById('root');
-    [...R.querySelectorAll('button')].find((b) => /See Your Results/.test(b.innerText)).click();
+    [...R.querySelectorAll('button')].find((b) => /See My Macros/.test(b.innerText)).click();
   });
   await page.waitForFunction(() => /Your Personalized/.test(document.getElementById('root').innerText), null, { timeout: 20000 });
 }

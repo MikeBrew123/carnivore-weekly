@@ -170,7 +170,7 @@ async function walk(s) {
   await page.selectOption('select[name="exercise"]', '1-2');
   await page.locator('#root input[name="goal"][value="maintain"]').check();
   await page.selectOption('select[name="diet"]', 'carnivore');
-  await page.getByRole('button', { name: /See Your Results/i }).click();
+  await page.getByRole('button', { name: /See My Macros/i }).click();
   await page.waitForTimeout(2500);
   const reachedStep3 = await page.evaluate(() => {
     try { return JSON.parse(localStorage.getItem('carnivore-calculator-form')).state.currentStep; } catch { return null; }

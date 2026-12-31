@@ -121,6 +121,8 @@ if (helpMatch) {
     /(appear|show up) (right )?here|in the calculator|on this page/i.test(help), help);
   // Newsletter-first (Brew, 2026-12-31): the newsletter is the offer, macros the gift.
   check('Step 1 leads with joining the newsletter', step1.includes('Join Our Newsletter, Get Your Macros as a Gift'));
+  const step2 = await read('calculator2-demo/src/components/calculator/steps/Step2FitnessDiet.tsx');
+  check('The button that subscribes says Subscribe', step2.includes('Subscribe &amp; See My Macros'));
   check('Step 1 discloses the starter email series', /starter series|starter email series/i.test(help), help);
   check('Step 1 says a regular email follows', /weekly|regular newsletter|newsletter/i.test(help), help);
   // Routing is diet-based and intentional: a CW visitor who picks keto or
