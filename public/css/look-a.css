@@ -128,6 +128,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .la-round summary::-webkit-details-marker { display: none; }
 .la-round details[open] summary { display: none; }
 .la-part { background: #fff; border-radius: 12px; padding: 20px; }
+/* This picture carries words, so it is never cropped */
+.look-a .la-part img[src*="butcherbox"] { height: auto; }
 .la-part h3 { font-size: 1.375rem; }
 .la-part p { margin: 6px 0 14px; }
 .look-a .la-part img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
@@ -177,7 +179,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .la-box > :last-child { margin-bottom: 0; }
 .la-actions { display: grid; gap: 12px; margin: 26px 0; }
 .la-form .la-btn + p { margin: 12px 0 0; }
-.la-error { color: #a1271b; font-weight: 700; }
+.la-error { margin: 12px 0 0; color: #a1271b; font-weight: 700; }
 .la-tag { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--sand); color: var(--ink); font-size: 0.875rem; line-height: 1.5; }
 .la-text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
 .la-photo { width: 100%; border-radius: 12px; margin: 22px 0 8px; }
@@ -212,7 +214,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .look-a .la-kicker--gap { margin-top: 44px; }
 .look-a .la-kicker--gap + h2 { margin-top: 0; }
 .look-a .la-item > .la-thumb { aspect-ratio: 16 / 9; }
-.la-item > img.la-face:first-child { width: 96px; margin: 0; border-radius: 50%; }
+/* round portrait */
+.look-a .la-item > img.la-face:first-child { width: 96px; margin: 0; border-radius: 50%; }
 .la-grid > .la-ad { grid-column: 1 / -1; max-width: 700px; justify-self: center; margin: 12px 0; }
 .look-a .la-offer--stack { grid-template-columns: minmax(0, 1fr); }
 .look-a .la-page .la-sub-title { margin: 12px 0 0; font-size: 1.375rem; }
@@ -230,7 +233,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .look-a .la-price { margin: 0 0 14px; font: 800 1.75rem/1.1 var(--font-heading); font-variant-numeric: lining-nums; }
 .la-price s { font-size: 1.25rem; font-weight: 700; margin-right: 8px; opacity: 0.85; }
 .la-price small { display: block; margin-top: 4px; font: 0.9375rem/1.4 Merriweather, Georgia, serif; }
-.la-face { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.look-a .la-face { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
 
 /* Protocols & Basics */
 .la-topics { display: grid; gap: 0; margin: 14px 0 0; }
@@ -295,14 +298,23 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .g-list, .g-steps { margin: 0; padding-left: 24px; }
 .g-list li, .g-steps li { margin-bottom: 12px; }
 .g-faq details { border-bottom: 1px solid var(--line); }
-.g-faq summary { display: flex; align-items: center; min-height: 54px; font-weight: 700; cursor: pointer; }
+.g-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; font-weight: 700; cursor: pointer; list-style: none; }
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after { content: "+"; font-size: 1.625rem; }
+.g-faq details[open] summary::after { content: "\2212"; }
 .g-faq p { margin: 0 0 16px; }
+.g-thanks .g-card-code { margin: 0 0 16px; }
+.g-thanks .la-btn { margin-top: 14px; }
+.look-a .sp-success h3 { margin-top: 0; }
+.look-a .la-row:has(> .posts-count) { align-items: baseline; }
+.look-a .la-row > h2:first-child:has(+ .posts-count) { margin-bottom: 0; }
 .look-a .g-thanks-h { font-size: 2.0625rem; }
 
 /* The Bride Protocol, a printable guide */
 .la-guide section { border-top: 3px solid var(--brown); margin-top: 44px; }
 .look-a .la-guide section h2 { margin-top: 8px; }
 .la-guide .la-kicker { margin-top: 18px; }
+@media (min-width: 760px) { .la-guide table { display: table; width: 100%; } }
 .la-guide td:empty::before { content: "\00a0"; }
 .la-guide .la-lines { display: grid; gap: 34px; padding: 26px 0 6px; }
 .la-guide .la-lines i { border-bottom: 1px solid var(--soft); }
@@ -316,6 +328,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
     .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .la-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
     .la-feature { grid-template-columns: 1fr 1fr; }
+    .la-feature { position: relative; }
+    .look-a .la-feature img { max-height: none; min-height: 340px; height: 0; min-width: 100%; min-block-size: 100%; }
     .la-feature > div { padding: 28px; align-self: center; }
     .la-offer { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 24px; }
     .la-offer .la-btn, .la-form--row .la-btn { width: auto; white-space: nowrap; }
