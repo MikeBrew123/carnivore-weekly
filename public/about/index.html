@@ -53,302 +53,150 @@
         }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/global.css">
-    <style>
-        /* Page-specific styles */
-        .content {
-            background: linear-gradient(135deg, #d4a574 0%, #c49a6c 100%);
-            padding: 50px;
-            border-radius: 15px;
-            border: 3px solid #8b4513;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-            margin-bottom: 40px;
-        }
-
-        .content h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5em;
-            color: #1a120b;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #8b4513;
-            padding-bottom: 15px;
-        }
-
-        .content h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8em;
-            color: #2c1810;
-            margin: 30px 0 15px 0;
-        }
-
-        .content p {
-            font-size: 1.2em;
-            margin-bottom: 20px;
-            color: #1a120b;
-            line-height: 2;
-        }
-
-        .content ul {
-            margin: 20px 0 20px 40px;
-        }
-
-        .content li {
-            font-size: 1.2em;
-            margin-bottom: 15px;
-            color: #1a120b;
-        }
-
-        .highlight-box {
-            background: rgba(139, 69, 19, 0.2);
-            border-left: 5px solid #8b4513;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 5px;
-        }
-
-        .highlight-box p {
-            margin-bottom: 0;
-            font-style: italic;
-        }
-
-        .back-link {
-            display: inline-block;
-            background: linear-gradient(135deg, #8b4513 0%, #6d3819 100%);
-            color: #f4e4d4;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            margin-top: 30px;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .back-link:hover {
-            background: linear-gradient(135deg, #6d3819 0%, #5a2d14 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-        }
-
-        /* Mobile optimizations for 375px viewports */
-        @media (max-width: 600px) {
-            .content {
-                padding: 20px;
-                margin-bottom: 20px;
-            }
-
-            .content h2 {
-                font-size: 1.4em;
-                margin-bottom: 20px;
-                padding-bottom: 10px;
-            }
-
-            .content h3 {
-                font-size: 1.2em;
-                margin: 20px 0 12px 0;
-            }
-
-            .content p {
-                font-size: 1em;
-                line-height: 1.6;
-                margin-bottom: 15px;
-            }
-
-            .content ul {
-                margin: 15px 0 15px 25px;
-            }
-
-            .content li {
-                font-size: 1em;
-                margin-bottom: 10px;
-            }
-
-            .highlight-box {
-                padding: 20px;
-                margin: 20px 0;
-            }
-
-            .back-link {
-                padding: 12px 25px;
-                font-size: 0.95em;
-                margin-top: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .content {
-                padding: 30px 25px;
-            }
-
-            .content h2 {
-                font-size: 1.8em;
-            }
-        }
-    </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Carnivore Weekly","url":"https://carnivoreweekly.com","publisher":{"@type":"Organization","name":"Carnivore Weekly"}}
 </script>
+
+    <!-- look-a:head -->
+    <script>document.documentElement.className += " la-js";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
+    <!-- /look-a:head -->
 </head>
-<body>
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-    <!-- HEADER -->
-    <header class="header-2026">
-        <div class="container-2026">
-            <img width="900" height="491" src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo">
-            <h1>CARNIVORE WEEKLY</h1>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Premium Editorial for 2026</p>
-            <p class="update-date">About This Project</p>
-        </div>
+<body class="look-a">
+    <!-- look-a:bar -->
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <h1 class="la-site"><a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a></h1>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
+    <!-- /look-a:bar -->
+    <main id="main-content" class="la-page">
+        <p class="la-title">About This Project</p>
+        <div class="la-prose">
+        <h2>Why This Exists</h2>
 
-    <!-- NAVIGATION -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Channels</a>
-        <a href="/wiki/">Wiki</a>
-        <a href="/blog/">Blog</a>
-        <a href="/calculator.html">Calculator</a>
+        <a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" class="la-photo la-photo--small" onclick="gtag('event', 'click', {'event_category': 'Affiliate', 'event_label': 'LMNT - About Page'});">
+            <img width="1176" height="1176" src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte sticks">
+        </a>
 
-    </nav>
+        <p>Every single day, I found myself doing the same thing: searching YouTube for the latest carnivore content. Scrolling through Dr. Ken Berry's channel. Checking what Shawn Baker posted. Looking for Kelly Hogan's updates. Reading through hundreds of comments to see what people were actually experiencing.</p>
 
-    <!-- Fixed Side Feedback Button -->
-    <a href="#feedback" onclick="var b=document.getElementById('feedback-button');if(b){b.click();return false}return true" class="feedback-btn feedback-side feedback-btn-small">
-        💬 Feedback
-    </a>
+        <p>I wanted to know what the influencers were saying. I wanted to know what real people thought about what they were saying. I wanted to see if there were studies backing up the claims. I wanted success stories, controversies, debates-all of it.</p>
 
-    <div class="container">
-        <div class="content">
-            <h2>Why This Exists</h2>
+        <div class="la-box">
+            <p><strong>And I thought:</strong> If I'm spending an hour a day searching for this stuff, there's no way I'm the only one.</p>
+        </div>
 
-            <a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" style="float: right; margin: 0 0 20px 30px; max-width: 280px; display: block;" onclick="gtag('event', 'click', {'event_category': 'Affiliate', 'event_label': 'LMNT - About Page'});">
-                <img width="1176" height="1176" src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte sticks" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+        <p>So I built this. A weekly digest that puts everything I was looking for in one place. Fresh content from the top creators. Community sentiment from the comments. Scientific citations when available. The good, the bad, and the controversial-all curated and organized.</p>
+
+        <p>If I want to see it, I figured you probably do too.</p>
+
+        <h2>What You Get</h2>
+
+        <ul>
+            <li><strong>Top Videos from Leading Creators</strong> - I track the biggest names in carnivore and pull their most-viewed, most-discussed content from the past week.</li>
+            <li><strong>Community Voice</strong> - Real comments, real sentiment, real success stories. Not just what influencers say, but what the community thinks.</li>
+            <li><strong>Trending Topics</strong> - What's being debated this week? What's gaining traction? What questions keep coming up?</li>
+            <li><strong>Evidence-Based Answers</strong> - Common questions answered with scientific citations when available. No BS, just facts.</li>
+            <li><strong>All in One Place</strong> - No more tab overload. No more searching. Just one weekly roundup with everything you need.</li>
+        </ul>
+
+        <h2>Who I Am</h2>
+
+        <p>I'm a 20-year firefighter and structure protection specialist. My job demands peak physical and mental performance. I can't afford brain fog, energy crashes, or inflammation slowing me down when lives are on the line.</p>
+
+        <p>I'm also a CrossFitter. I need fuel that builds strength, supports recovery, and keeps me operating at full capacity. The carnivore diet does that for me in ways nothing else has.</p>
+
+        <p>But I'm not a doctor. I'm not a scientist. I'm not selling supplements or meal plans. I'm just a guy who wanted a better way to stay informed about this lifestyle without spending hours hunting for information.</p>
+
+        <div class="la-box">
+            <p>This isn't a business. It's a resource I built for myself and decided to share. That's it.</p>
+        </div>
+
+        <h2 id="team">The Editorial Team</h2>
+
+        <p>Carnivore Weekly outgrew what I could write alone. Three writers now run the editorial side, and each of them reads their own mail. If something they wrote helped you, confused you, or got it wrong, tell them directly:</p>
+
+        <ul>
+            <li><strong>Sarah</strong> (Writer and guide) - The health side: bloodwork, hormones, electrolytes, and what the research actually supports. <a href="mailto:sarah@carnivoreweekly.com">sarah@carnivoreweekly.com</a></li>
+            <li><strong>Marcus</strong> (Performance Coach) - Training, meal prep, macros, and protocols over pep talks. <a href="mailto:marcus@carnivoreweekly.com">marcus@carnivoreweekly.com</a></li>
+            <li><strong>Chloe</strong> (Community Manager) - The lived experience: cravings, restaurants, family dinners, and what real people report actually helps. <a href="mailto:chloe@carnivoreweekly.com">chloe@carnivoreweekly.com</a></li>
+        </ul>
+
+        <p>They also write for our keto sister site, <a href="https://ketodial.com">KetoDial</a>. Same team, different fuel.</p>
+
+        <p>Sarah, Marcus and Chloe are editorial personas rather than three separate people. The
+        people behind Carnivore Weekly would rather not be the face of it, so we publish under
+        consistent bylines instead, each one covering the ground it says it covers.</p>
+
+        <p><strong>Here is how the work actually gets done.</strong> We use AI to draft and to
+        help us process what comes in. Nothing goes out unchecked, but the checking is not the same
+        everywhere, so it is worth being specific.</p>
+
+        <p>Articles are reviewed against a written standard before they publish: sourcing, reading
+        level, and a house set of numbers we hold ourselves to so the site does not contradict
+        itself. We correct what misses. We do not claim that one of us reads every word of every
+        piece, because on a site this size that would not be true.</p>
+
+        <p><strong>Anything written to you personally is different.</strong> Replies to your mail
+        and every personal response are read by a person and adjusted before they reach you, with
+        no exceptions. If you have written to us, a human read it and a human answered it.</p>
+
+        <p>The full version of how this works, and why we do it this way, is in
+        <a href="/the-lab.html">The Lab</a>.</p>
+
+        <h2>How It Works</h2>
+
+        <p>Every week, I collect data from the top carnivore YouTube channels. I analyze view counts, engagement, comments, and trending topics. I look for patterns, controversies, success stories, and common questions.</p>
+
+        <p>Then I package it all into one clean, organized page. You get the highlights without the noise. The insights without the overwhelm. The community pulse without scrolling through thousands of comments.</p>
+
+        <p>It updates every Monday. Bookmark it. Make it part of your routine. Stay informed without the time sink.</p>
+
+        <h2>My Promise</h2>
+
+        <p>I'm not here to sell you anything beyond affiliate links to products I'd recommend anyway (quality cookware, electrolytes, grass-fed meat delivery). If you buy through them, great-it keeps this site running. If not, no hard feelings.</p>
+
+        <p>I'm not pushing an agenda. I'm not cherry-picking data to fit a narrative. If there's controversy in the community, you'll see it. If studies contradict claims, I'll cite them. If someone has a different take, it'll be included.</p>
+
+        <p><strong>This is carnivore content, unfiltered and uncurated for bias-just organized for convenience.</strong></p>
+
+        <!-- ButcherBox Affiliate Ad -->
+        <div class="la-photo">
+            <a href="https://butcherbox.pxf.io/Z6oVMR?utm_source=carnivore_weekly&utm_medium=affiliate&utm_campaign=evergreen_ad" target="_blank" rel="noopener" onclick="trackAffiliateClick('ButcherBox', 'https://butcherbox.pxf.io/Z6oVMR')">
+                <img width="600" height="300" src="/butcherbox-evergreen.jpeg" alt="ButcherBox: Wild-caught seafood, Free-range organic chicken, Humanely raised pork, Grass-fed & finished beef">
             </a>
-
-            <p>Every single day, I found myself doing the same thing: searching YouTube for the latest carnivore content. Scrolling through Dr. Ken Berry's channel. Checking what Shawn Baker posted. Looking for Kelly Hogan's updates. Reading through hundreds of comments to see what people were actually experiencing.</p>
-
-            <p>I wanted to know what the influencers were saying. I wanted to know what real people thought about what they were saying. I wanted to see if there were studies backing up the claims. I wanted success stories, controversies, debates-all of it.</p>
-
-            <div class="highlight-box">
-                <p><strong>And I thought:</strong> If I'm spending an hour a day searching for this stuff, there's no way I'm the only one.</p>
-            </div>
-
-            <p>So I built this. A weekly digest that puts everything I was looking for in one place. Fresh content from the top creators. Community sentiment from the comments. Scientific citations when available. The good, the bad, and the controversial-all curated and organized.</p>
-
-            <p>If I want to see it, I figured you probably do too.</p>
-
-            <h2>What You Get</h2>
-
-            <ul>
-                <li><strong>Top Videos from Leading Creators</strong> - I track the biggest names in carnivore and pull their most-viewed, most-discussed content from the past week.</li>
-                <li><strong>Community Voice</strong> - Real comments, real sentiment, real success stories. Not just what influencers say, but what the community thinks.</li>
-                <li><strong>Trending Topics</strong> - What's being debated this week? What's gaining traction? What questions keep coming up?</li>
-                <li><strong>Evidence-Based Answers</strong> - Common questions answered with scientific citations when available. No BS, just facts.</li>
-                <li><strong>All in One Place</strong> - No more tab overload. No more searching. Just one weekly roundup with everything you need.</li>
-            </ul>
-
-            <h2>Who I Am</h2>
-
-            <p>I'm a 20-year firefighter and structure protection specialist. My job demands peak physical and mental performance. I can't afford brain fog, energy crashes, or inflammation slowing me down when lives are on the line.</p>
-
-            <p>I'm also a CrossFitter. I need fuel that builds strength, supports recovery, and keeps me operating at full capacity. The carnivore diet does that for me in ways nothing else has.</p>
-
-            <p>But I'm not a doctor. I'm not a scientist. I'm not selling supplements or meal plans. I'm just a guy who wanted a better way to stay informed about this lifestyle without spending hours hunting for information.</p>
-
-            <div class="highlight-box">
-                <p>This isn't a business. It's a resource I built for myself and decided to share. That's it.</p>
-            </div>
-
-            <h2 id="team">The Editorial Team</h2>
-
-            <p>Carnivore Weekly outgrew what I could write alone. Three writers now run the editorial side, and each of them reads their own mail. If something they wrote helped you, confused you, or got it wrong, tell them directly:</p>
-
-            <ul>
-                <li><strong>Sarah</strong> (Writer and guide) - The health side: bloodwork, hormones, electrolytes, and what the research actually supports. <a href="mailto:sarah@carnivoreweekly.com">sarah@carnivoreweekly.com</a></li>
-                <li><strong>Marcus</strong> (Performance Coach) - Training, meal prep, macros, and protocols over pep talks. <a href="mailto:marcus@carnivoreweekly.com">marcus@carnivoreweekly.com</a></li>
-                <li><strong>Chloe</strong> (Community Manager) - The lived experience: cravings, restaurants, family dinners, and what real people report actually helps. <a href="mailto:chloe@carnivoreweekly.com">chloe@carnivoreweekly.com</a></li>
-            </ul>
-
-            <p>They also write for our keto sister site, <a href="https://ketodial.com">KetoDial</a>. Same team, different fuel.</p>
-
-            <p>Sarah, Marcus and Chloe are editorial personas rather than three separate people. The
-            people behind Carnivore Weekly would rather not be the face of it, so we publish under
-            consistent bylines instead, each one covering the ground it says it covers.</p>
-
-            <p><strong>Here is how the work actually gets done.</strong> We use AI to draft and to
-            help us process what comes in. Nothing goes out unchecked, but the checking is not the same
-            everywhere, so it is worth being specific.</p>
-
-            <p>Articles are reviewed against a written standard before they publish: sourcing, reading
-            level, and a house set of numbers we hold ourselves to so the site does not contradict
-            itself. We correct what misses. We do not claim that one of us reads every word of every
-            piece, because on a site this size that would not be true.</p>
-
-            <p><strong>Anything written to you personally is different.</strong> Replies to your mail
-            and every personal response are read by a person and adjusted before they reach you, with
-            no exceptions. If you have written to us, a human read it and a human answered it.</p>
-
-            <p>The full version of how this works, and why we do it this way, is in
-            <a href="/the-lab.html">The Lab</a>.</p>
-
-            <h2>How It Works</h2>
-
-            <p>Every week, I collect data from the top carnivore YouTube channels. I analyze view counts, engagement, comments, and trending topics. I look for patterns, controversies, success stories, and common questions.</p>
-
-            <p>Then I package it all into one clean, organized page. You get the highlights without the noise. The insights without the overwhelm. The community pulse without scrolling through thousands of comments.</p>
-
-            <p>It updates every Monday. Bookmark it. Make it part of your routine. Stay informed without the time sink.</p>
-
-            <h2>My Promise</h2>
-
-            <p>I'm not here to sell you anything beyond affiliate links to products I'd recommend anyway (quality cookware, electrolytes, grass-fed meat delivery). If you buy through them, great-it keeps this site running. If not, no hard feelings.</p>
-
-            <p>I'm not pushing an agenda. I'm not cherry-picking data to fit a narrative. If there's controversy in the community, you'll see it. If studies contradict claims, I'll cite them. If someone has a different take, it'll be included.</p>
-
-            <p><strong>This is carnivore content, unfiltered and uncurated for bias-just organized for convenience.</strong></p>
-
-            <!-- ButcherBox Affiliate Ad -->
-            <div style="margin-top: 50px;">
-                <a href="https://butcherbox.pxf.io/Z6oVMR?utm_source=carnivore_weekly&utm_medium=affiliate&utm_campaign=evergreen_ad" target="_blank" rel="noopener" onclick="trackAffiliateClick('ButcherBox', 'https://butcherbox.pxf.io/Z6oVMR')">
-                    <img width="600" height="300" src="/butcherbox-evergreen.jpeg" alt="ButcherBox: Wild-caught seafood, Free-range organic chicken, Humanely raised pork, Grass-fed & finished beef" style="width: 100%; height: auto; display: block; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.5); margin-top: 30px;">
-                </a>
-            </div>
-
         </div>
-    </div>
-
-    <!-- Bottom Navigation Menu -->
-    <nav class="nav-menu" style="margin-top: 60px;">
-        <a href="/">Home</a>
-        <a href="/channels.html">Channels</a>
-        <a href="/wiki/">Wiki</a>
-        <a href="/blog/">Blog</a>
-        <a href="/calculator.html">Calculator</a>
-        <a href="/about/" class="active">About</a>
-    </nav>
-
-    <!-- FOOTER -->
-    <footer class="footer-2026">
-        <div class="container-2026">
-            <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
-            <p><a href="/privacy.html"><a href="/the-lab.html">The Lab</a> | Privacy</a> | <a href="/about.html">About</a> | <a href="/archive.html">Archive</a> | <a href="#feedback" onclick="var b=document.getElementById('feedback-button');if(b){b.click();return false}return true">Feedback</a> | <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></p>
         </div>
+    </main>
+    <!-- look-a:foot -->
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-    <script src="/js/mobile-nav.js"></script>
-
-    <!-- Feedback Modal Component (replaces the retired Google Form) -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
-    </script>
+    <!-- /look-a:foot -->
+    <script src="/js/look-a.js"></script>
 </body>
 </html>

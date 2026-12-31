@@ -75,6 +75,78 @@ def load_first_question_posts(key="posts"):
         return set()
 
 
+LOOK_A_PATH = Path(__file__).resolve().parent.parent / "data" / "look_a.json"
+
+
+def load_look_a():
+    """Look A switch (data/look_a.json) as (articles on, slugs that keep the old layout,
+    slugs whose lead picture is cropped from the top)."""
+    try:
+        with open(LOOK_A_PATH) as fh:
+            cfg = json.load(fh)
+    except FileNotFoundError:
+        return False, set(), set()
+    held = set(cfg.get("hold_slugs", []))
+    for key in cfg.get("hold_lists", []):
+        held |= load_first_question_posts(key)
+    return bool(cfg.get("articles")), held, set(cfg.get("top_pictures", []))
+
+
+def look_a_content(content, title, image, dims, from_top=False):
+    """Post body for Look A: ids on the h2s for the contents list, and the picture after
+    the second opening paragraph (or before the first h2, if that comes sooner).
+    Returns (html, [{"id", "text"}, ...])."""
+    toc = []
+
+    # Some stored posts close one div too many. Today's layout then ends the article
+    # early; here it would end the text column and push the boxes below the text into
+    # the contents column on wide screens. Drop closing divs that close nothing.
+    depth, kept, last = 0, [], 0
+    for tag in re.finditer(r"<(/?)div\b[^>]*>", content):
+        if not tag.group(1):
+            depth += 1
+        elif depth:
+            depth -= 1
+        else:
+            kept.append(content[last : tag.start()])
+            last = tag.end()
+    content = "".join(kept) + content[last:]
+
+    def add_id(match):
+        attrs, inner, close = match.group(1), match.group(2), match.group(3)
+        own = re.search(r'\bid="([^"]+)"', attrs)
+        anchor = own.group(1) if own else f"section-{len(toc) + 1}"
+        toc.append({"id": anchor, "text": re.sub(r"<[^>]+>", "", inner).strip()})
+        return match.group(0) if own else f'<h2 id="{anchor}"{attrs}>{inner}{close}'
+
+    # A browser ends an h2 at any closing heading tag, so a stray </h3> after an h2
+    # (one old post has that) must end the match too, or the next paragraph joins it.
+    content = re.sub(r"<h2([^>]*)>(.*?)(</h[1-6]>)", add_id, content, flags=re.DOTALL)
+    if image:
+        alt = (title or "").replace('"', "&quot;")
+        pic = (
+            f'<img class="la-pic{" la-pic--top" if from_top else ""}" src="{image}" alt="{alt}" '
+            f'width="{dims[0]}" height="{dims[1]}">'
+        )
+        first_h2 = content.find("<h2")
+        opening = content if first_h2 == -1 else content[:first_h2]
+        # Only paragraphs that are not inside a quote, list or box
+        depth, seen, cut = 0, 0, None
+        for tag in re.finditer(r"<(/?)(blockquote|ul|ol|div|table|p)\b[^>]*>", opening):
+            closing, name = tag.group(1), tag.group(2)
+            if name != "p":
+                depth += -1 if closing else 1
+            elif closing and depth == 0:
+                seen += 1
+                cut = tag.end()
+                if seen == 2:
+                    break
+        if cut is None:
+            cut = len(opening) if depth == 0 and first_h2 != -1 else 0
+        content = content[:cut] + "\n" + pic + "\n" + content[cut:]
+    return content, toc
+
+
 def _insert_after_paragraph(html, n, snippet):
     """Insert snippet after the nth closing </p>; leave html unchanged if it has fewer."""
     pos = -1
@@ -314,6 +386,9 @@ def setup_jinja():
     # Add custom filters
     env.filters["wordcount"] = lambda s: len(s.split())
     env.filters["format_date"] = lambda d: d.replace("-", " ").title() if d else "Unknown"
+    env.filters["long_date"] = lambda d: (
+        datetime.strptime(d, "%Y-%m-%d").strftime("%B %d, %Y").replace(" 0", " ") if d else ""
+    )
     env.filters["rss_date"] = lambda date_str: (
         datetime.strptime(date_str, "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 GMT")
         if date_str
@@ -353,6 +428,7 @@ def find_related_posts(current_post, all_posts, n=3):
 EARLY_CTAS = load_early_ctas()
 FIRST_QUESTION_POSTS = load_first_question_posts()
 STAGE_AB_POSTS = load_first_question_posts("stage_ab_posts") & FIRST_QUESTION_POSTS
+LOOK_A_ARTICLES, LOOK_A_HELD, LOOK_A_TOP_PICTURES = load_look_a()
 
 
 def generate_blog_posts(env, posts, validator=None):
@@ -423,7 +499,19 @@ def generate_blog_posts(env, posts, validator=None):
 
         # Render the template with post data
         post_image_width, post_image_height = get_post_image_dims(post.get("image"))
+        look_a = LOOK_A_ARTICLES and post.get("slug") not in LOOK_A_HELD
+        toc = []
+        if look_a:
+            content, toc = look_a_content(
+                content,
+                post.get("image_alt") or post.get("title"),
+                post.get("image"),
+                (post_image_width, post_image_height),
+                from_top=post.get("slug") in LOOK_A_TOP_PICTURES,
+            )
         rendered = template.render(
+            look_a=look_a,
+            toc=toc,
             title=post.get("title"),
             author=post.get("author"),
             author_name=author_name,
@@ -433,6 +521,7 @@ def generate_blog_posts(env, posts, validator=None):
             slug=post.get("slug"),
             content=content,
             post_image=post.get("image"),
+            image_alt=post.get("image_alt") or post.get("title"),
             post_image_width=post_image_width,
             post_image_height=post_image_height,
             tags=post.get("tags", []),
@@ -765,6 +854,10 @@ def main():
     else:
         generate_blog_index(env, posts)
         generate_rss_feed(env, posts)
+        # Hand-kept pages (about, wiki, shop...) carry the same menu and footer
+        import sync_look_a_shell
+
+        sync_look_a_shell.main()
         update_sitemap(posts)
 
     print("\n" + "=" * 50)

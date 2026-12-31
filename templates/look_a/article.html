@@ -1,0 +1,62 @@
+<body class="look-a">
+{% include "look_a/bar.html" %}
+    <main id="main-content">
+        <article>
+            <div class="la-head">
+                <h1>{{ title | safe }}</h1>
+                <p class="la-meta">by {{ author_name }}, <time datetime="{{ publish_date }}">{{ publish_date | long_date }}</time></p>
+                <p class="la-disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html">Details</a></p>
+            </div>
+            <div class="la-cols{% if toc|length < 3 %} la-cols--one{% endif %}">
+                {% if toc|length >= 3 %}
+                <details class="la-toc">
+                    <summary>In this article</summary>
+                    <nav aria-label="In this article">
+                        {% for h in toc %}<a href="#{{ h.id }}">{{ h.text | safe }}</a>
+                        {% endfor %}
+                    </nav>
+                </details>
+                {% endif %}
+                <div class="la-text">
+                    <!-- Post Content -->
+                    <div class="post-content">
+                    {{ content | safe }}
+                    </div>
+                    <!-- END Post Content -->
+                    {% if sources %}
+                    <section class="post-sources" aria-labelledby="post-sources-heading">
+                        <h2 id="post-sources-heading">Sources</h2>
+                        <ol>
+                            {% for s in sources %}
+                            <li>{{ s.authors }}{% if not (s.authors|string).endswith('.') %}.{% endif %} <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>. <em>{{ s.journal }}</em>, {{ s.year }}.</li>
+                            {% endfor %}
+                        </ol>
+                    </section>
+                    {% endif %}
+                    <section class="la-calc">
+                        <h2>Not sure how much you should be eating?</h2>
+                        <p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
+                        <a class="la-btn" href="/calculator.html?src=blog-{{ slug }}#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'{{ slug }}'});gtag('event','blog_calculator_cta_click',{article:location.pathname,cta_text:this.textContent})}catch(e){}">Get My Free Targets</a>
+                        <small>Email required &middot; Unsubscribe anytime</small>
+                    </section>
+                    <div class="la-mail">
+                        <p><strong>New to carnivore?</strong> Get Your First Weeks on Carnivore, our free email series.</p>
+                        <a class="la-btn la-btn--dark" href="/starter-plan.html">Start Free</a>
+                    </div>
+                    {% if related_posts %}
+                    <section class="related-content">
+                        <h2>Related Articles</h2>
+                        {% for rp in related_posts %}
+                        <a class="la-card la-card--text" href="/blog/{{ rp.slug }}.html"><h3>{{ rp.title }}</h3></a>
+                        {% endfor %}
+                    </section>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    </main>
+{% include "look_a/foot.html" %}
+    <script src="/js/look-a.js"></script>
+    <script src="/js/engagement-tracking.js"></script>
+    <script src="/js/ketodial-inject.js" defer></script>
+</body>

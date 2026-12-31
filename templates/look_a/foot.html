@@ -1,0 +1,19 @@
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            {% if look_a_home or look_a_gift %}<a href="/gift/">Give a plan</a>
+            {% endif %}{% if look_a_home %}<a href="#" data-open-refund-modal>Request a Refund</a>
+            {% endif %}<a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        {% if look_a_home %}<p><strong>Medical Disclaimer:</strong> We're writers and researchers, not doctors or dietitians. Everything here is educational, including the calculator numbers and the protocols we cover. As always, check with your doctor before starting something new, and never change a prescription because of something you read here.</p>
+        {% endif %}<p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
+    </footer>

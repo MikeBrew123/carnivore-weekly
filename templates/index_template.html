@@ -63,13 +63,15 @@
     }
     </script>
 
-    <!-- Fonts -->
+{% if look_a %}{% include "look_a/head.html" %}
+{% else %}    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Consolidated stylesheet -->
     <link rel="stylesheet" href="/css/global.css">
-</head>
-<body>
+{% endif %}</head>
+{% if look_a %}{% include "look_a/home.html" %}
+{% else %}<body>
     <!-- Skip Navigation -->
     <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
 
@@ -634,7 +636,7 @@
         </div>
     </footer>
 
-    <!-- Analytics & Interaction Scripts -->
+{% endif %}    <!-- Analytics & Interaction Scripts -->
     <script>
         // Load More Posts (progressive disclosure on homepage)
         document.getElementById('load-more-posts')?.addEventListener('click', function() {
@@ -724,9 +726,10 @@
         });
     </script>
 
-    <!-- Mobile Nav -->
+{% if look_a %}    <script src="/js/look-a.js"></script>
+{% else %}    <!-- Mobile Nav -->
     <script src="/js/mobile-nav.js"></script>
-
+{% endif %}
     <!-- Engagement Tracking (Internal Links, Scroll Depth, Outbound Clicks) -->
     <script src="/js/engagement-tracking.js"></script>
 
@@ -744,7 +747,7 @@
             });
     </script>
 
-    <!-- Feedback Modal Component -->
+{% if not look_a %}    <!-- Feedback Modal Component -->
     <script>
         fetch('/components/feedback-modal.html')
             .then(response => response.text())
@@ -758,5 +761,5 @@
                 document.body.appendChild(script);
             });
     </script>
-</body>
+{% endif %}</body>
 </html>

@@ -56,514 +56,194 @@
     }
     </script>
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/global.css">
-
-    <style>
-        /* Page-specific styles that extend global.css */
-        .sp-intro {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: var(--space-12) var(--space-6) var(--space-8);
-            text-align: center;
-        }
-
-        .sp-intro .sp-eyebrow {
-            font-size: var(--text-xs);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 700;
-            color: #8b4513;
-            margin: 0 0 var(--space-3) 0;
-        }
-
-        .sp-intro h1,
-        .sp-intro h2 {
-            font-family: var(--font-heading);
-            font-size: var(--text-4xl);
-            font-weight: 900;
-            color: #8b4513;
-            margin: 0 0 var(--space-4) 0;
-            line-height: 1.15;
-        }
-
-        .sp-intro .subtitle {
-            font-size: var(--text-xl);
-            color: var(--color-text-secondary);
-            line-height: var(--leading-relaxed);
-            margin: 0 0 var(--space-8) 0;
-        }
-
-        /* Form card */
-        .sp-form-card {
-            max-width: 520px;
-            margin: 0 auto var(--space-12);
-            background: var(--color-white);
-            border-radius: 12px;
-            padding: var(--space-8);
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            border: 1px solid var(--color-border);
-        }
-
-        .sp-form-card h2 {
-            font-family: var(--font-heading);
-            font-size: var(--text-xl);
-            color: #8b4513;
-            margin: 0 0 var(--space-2) 0;
-            text-align: center;
-        }
-
-        .sp-form-card .form-subtitle {
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            text-align: center;
-            margin: 0 0 var(--space-6) 0;
-        }
-
-        .sp-form {
-            display: flex;
-            gap: var(--space-3);
-        }
-
-        .sp-input {
-            flex: 1;
-            padding: 0.85rem 1rem;
-            font-family: inherit;
-            font-size: var(--text-base);
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-            background: var(--color-cream);
-            color: var(--color-charcoal);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .sp-input:focus {
-            outline: none;
-            border-color: var(--color-amber);
-            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.15);
-            background: var(--color-white);
-        }
-
-        .sp-input::placeholder { color: #999; }
-
-        .sp-button {
-            padding: 0.85rem 1.75rem;
-            font-family: inherit;
-            font-size: var(--text-base);
-            font-weight: 700;
-            background: var(--color-amber);
-            color: var(--color-charcoal);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .sp-button:hover:not(:disabled) {
-            background: var(--color-amber-hover, #e6ac00);
-            transform: translateY(-1px);
-        }
-
-        .sp-button:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .sp-privacy {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            margin: var(--space-3) 0 0;
-            text-align: center;
-        }
-
-        .sp-spinner {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            border: 2px solid rgba(0,0,0,0.2);
-            border-top-color: var(--color-charcoal);
-            border-radius: 50%;
-            animation: sp-spin 0.6s linear infinite;
-        }
-        @keyframes sp-spin { to { transform: rotate(360deg); } }
-
-        /* Success / Error */
-        .sp-success, .sp-error { display: none; text-align: center; }
-
-        .sp-success h3 {
-            font-family: var(--font-heading);
-            color: #8b4513;
-            font-size: var(--text-xl);
-            margin: 0 0 var(--space-2) 0;
-        }
-        .sp-success p { color: var(--color-text-secondary); margin: var(--space-1) 0; }
-        .sp-success .email-confirm { color: #8b4513; font-weight: 600; }
-
-        .sp-error p {
-            color: #c0392b;
-            font-weight: 500;
-            background: rgba(192, 57, 43, 0.08);
-            padding: var(--space-3) var(--space-4);
-            border-radius: 8px;
-        }
-
-        /* Day-by-day breakdown */
-        .sp-schedule {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 var(--space-6) var(--space-12);
-        }
-
-        .sp-schedule h2 {
-            font-family: var(--font-heading);
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: #8b4513;
-            margin: 0 0 var(--space-8) 0;
-            text-align: center;
-        }
-
-        .sp-day-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .sp-day-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-4);
-            padding: var(--space-4) 0;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .sp-day-list li:last-child { border-bottom: none; }
-
-        .sp-day-num {
-            flex-shrink: 0;
-            width: 40px;
-            height: 40px;
-            background: #8b4513;
-            color: #ffd700;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: var(--text-sm);
-        }
-
-        .sp-day-content h3 {
-            margin: 0 0 var(--space-1) 0;
-            font-size: var(--text-base);
-            font-weight: 600;
-            color: var(--color-charcoal);
-        }
-
-        .sp-day-content p {
-            margin: 0;
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            line-height: var(--leading-relaxed);
-        }
-
-        /* Bottom CTA — cream background, gold accent */
-        .sp-bottom-cta {
-            background: var(--color-cream);
-            text-align: center;
-            padding: var(--space-12) var(--space-6);
-            border-top: 3px solid #8b4513;
-        }
-
-        .sp-bottom-cta p.cta-heading {
-            font-family: var(--font-heading);
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: #8b4513;
-            margin: 0 0 var(--space-2) 0;
-        }
-
-        .sp-bottom-cta p.cta-sub {
-            font-size: var(--text-lg);
-            color: var(--color-text-secondary);
-            margin: 0 0 var(--space-8) 0;
-        }
-
-        .sp-bottom-cta .sp-form-card {
-            background: var(--color-white);
-            border: 1px solid var(--color-border);
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-        }
-
-        .sp-bottom-cta .sp-input {
-            background: var(--color-cream);
-            border-color: var(--color-border);
-        }
-
-        .sp-bottom-cta .sp-privacy {
-            color: var(--color-text-muted);
-        }
-
-        .sp-bottom-cta .sp-success h3 { color: var(--color-oxblood); }
-        .sp-bottom-cta .sp-success p { color: var(--color-text-secondary); }
-        .sp-bottom-cta .sp-success .email-confirm { color: var(--color-oxblood); }
-
-        /* Sarah callout */
-        .sp-author {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 var(--space-6) var(--space-10);
-            text-align: center;
-        }
-
-        .sp-author p {
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            line-height: var(--leading-relaxed);
-            font-style: italic;
-        }
-
-        .sp-author strong {
-            color: #8b4513;
-            font-style: normal;
-        }
-
-        /* Mobile */
-        @media (max-width: 640px) {
-            .sp-intro { padding: var(--space-8) var(--space-4) var(--space-6); }
-            .sp-intro h1 { font-size: var(--text-2xl); }
-            .sp-form { flex-direction: column; }
-            .sp-button { width: 100%; }
-            .sp-form-card { margin-left: var(--space-4); margin-right: var(--space-4); padding: var(--space-6); }
-            .sp-schedule { padding: 0 var(--space-4) var(--space-8); }
-            .sp-bottom-cta { padding: var(--space-8) var(--space-4); }
-        }
-    </style>
+    <!-- look-a:head -->
+    <script>document.documentElement.className += " la-js";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
+    <!-- /look-a:head -->
 </head>
-<body>
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-
-    <!-- HEADER — matches site header -->
-    <header class="header-2026">
-        <div class="container-2026">
-            <img src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo" width="900" height="491">
-            <h1>Your First Weeks on Carnivore</h1>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-        </div>
+<body class="look-a">
+    <!-- look-a:bar -->
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
+    <!-- /look-a:bar -->
+    <main id="main-content" class="la-page">
+        <p class="la-kicker">Free Email Series</p>
+        <h1>Your First Weeks on Carnivore</h1>
+        <p class="la-lead">Short emails from Sarah. Everything you need to start carnivore — no fluff, no guesswork.</p>
 
-    <!-- NAVIGATION — matches site nav -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols & Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-    </nav>
+    <!-- Sign-up form card -->
+        <div class="sp-form-card la-box" id="hero-form-wrap">
+            <h2>Get started free</h2>
+            <p class="form-subtitle">Your first email arrives in your inbox instantly.</p>
 
-    <!-- MAIN CONTENT -->
-    <main class="site-content" role="main" id="main-content">
+            <form class="sp-form la-form la-form--row" id="sp-form-hero">
+                <input type="email" placeholder="your@email.com" required aria-label="Email address">
+                <button type="submit" class="sp-button la-btn la-btn--dark">
+                    <span class="btn-text">Start Free</span>
+                    <span class="btn-loading"><span class="sp-spinner"></span></span>
+                </button>
+            </form>
+            <p class="sp-privacy la-note">No spam. Unsubscribe anytime.</p>
 
-        <!-- Intro -->
-        <section class="sp-intro">
-            <p class="sp-eyebrow">Free Email Series</p>
-            <h2>Your First Weeks on Carnivore</h2>
-            <p class="subtitle">Short emails from Sarah. Everything you need to start carnivore — no fluff, no guesswork.</p>
-        </section>
-
-        <!-- Sign-up form card -->
-        <div class="container">
-            <div class="sp-form-card" id="hero-form-wrap">
-                <h2>Get started free</h2>
-                <p class="form-subtitle">Your first email arrives in your inbox instantly.</p>
-
-                <form class="sp-form" id="sp-form-hero">
-                    <input type="email" class="sp-input" placeholder="your@email.com" required aria-label="Email address">
-                    <button type="submit" class="sp-button">
-                        <span class="btn-text">Start Free</span>
-                        <span class="btn-loading" style="display:none"><span class="sp-spinner"></span></span>
-                    </button>
-                </form>
-                <p class="sp-privacy">No spam. Unsubscribe anytime.</p>
-
-                <div class="sp-success">
-                    <h3>Check your inbox</h3>
-                    <p>Your first email is on its way to <span class="email-confirm"></span></p>
-                    <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3);">Short emails from Sarah, spread across your first weeks. Don't forget to check your spam folder!</p>
-                </div>
-
-                <div class="sp-error">
-                    <p class="error-msg">Something went wrong. Please try again.</p>
-                </div>
+            <div class="sp-success">
+                <h3>Check your inbox</h3>
+                <p>Your first email is on its way to <span class="email-confirm"></span></p>
+                <p class="la-note">Short emails from Sarah, spread across your first weeks. Don't forget to check your spam folder!</p>
             </div>
 
-            <!-- What You'll Get -->
-            <section class="sp-schedule">
-                <h2>What we'll cover</h2>
-                <ul class="sp-day-list">
-                    <li>
-                        <div class="sp-day-num">1</div>
-                        <div class="sp-day-content">
-                            <h3>What to eat (keep it simple)</h3>
-                            <p>Beef, salt, water. We strip away the overthinking and give you a dead-simple starting point.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">2</div>
-                        <div class="sp-day-content">
-                            <h3>The first few days might suck</h3>
-                            <p>Adaptation symptoms are real — headaches, fatigue, cravings. Here's what's happening and why it passes.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">3</div>
-                        <div class="sp-day-content">
-                            <h3>Your shopping list</h3>
-                            <p>Exactly what to buy and how to meal prep so you're never stuck wondering what to eat.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">4</div>
-                        <div class="sp-day-content">
-                            <h3>The #1 mistake beginners make</h3>
-                            <p>Most people undereat fat and skip salt. We'll make sure you don't fall into the same trap.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">5</div>
-                        <div class="sp-day-content">
-                            <h3>When the magic kicks in</h3>
-                            <p>Energy, mental clarity, better sleep — here's a realistic timeline for when you'll start feeling the difference.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">6</div>
-                        <div class="sp-day-content">
-                            <h3>Eating out and handling questions</h3>
-                            <p>Social situations, restaurants, the "but what about fiber?" crowd. Practical answers for real life.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">7</div>
-                        <div class="sp-day-content">
-                            <h3>What's next</h3>
-                            <p>You made it through the first week. Here's how to dial in your approach with a personalized protocol.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">10</div>
-                        <div class="sp-day-content">
-                            <h3>Why week 2 is where people quit</h3>
-                            <p>The wall most people hit isn't willpower, it's electrolytes. Salt targets, a DIY mineral drink, and why the cramps stop.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">14</div>
-                        <div class="sp-day-content">
-                            <h3>Get the plan out of your phone</h3>
-                            <p>Screenshots you never open don't help at 5pm. What to stick on the fridge so the decision is already made.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">21</div>
-                        <div class="sp-day-content">
-                            <h3>How to afford all this meat</h3>
-                            <p>Cheap cuts, bulk ground beef, markdown timing, a chest freezer, and buying direct from a farm. Real numbers, not vibes.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="sp-day-num">28</div>
-                        <div class="sp-day-content">
-                            <h3>Your four-week check-in</h3>
-                            <p>Energy, cravings, sleep, and whether eating finally feels simpler. Take stock of the month, then decide where month two goes.</p>
-                        </div>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Sarah attribution -->
-            <div class="sp-author">
-                <p>Written by <strong>Sarah</strong>, your carnivore guide at Carnivore Weekly.</p>
-                <p style="margin-top: var(--space-4);">I'm not a doctor and this plan isn't medical advice. Dropping carbs this fast changes how insulin, sulfonylureas, and blood pressure medication behave, sometimes within the first few days, so if you take any of those, talk to whoever prescribes them before you start. Same goes if you're pregnant, nursing, or have kidney trouble, because the "eat more salt" advice in these emails isn't written for you. As always, check with your doctor before starting something new.</p>
+            <div class="sp-error la-error">
+                <p class="error-msg">Something went wrong. Please try again.</p>
             </div>
         </div>
 
-        <!-- Bottom CTA — oxblood gradient like calculator-cta -->
-        <section class="sp-bottom-cta">
-            <p class="cta-heading">Ready to start?</p>
-            <p class="cta-sub">Your first email arrives in minutes.</p>
-            <div class="sp-form-card" id="bottom-form-wrap">
-                <form class="sp-form" id="sp-form-bottom">
-                    <input type="email" class="sp-input" placeholder="your@email.com" required aria-label="Email address">
-                    <button type="submit" class="sp-button">
-                        <span class="btn-text">Start Free</span>
-                        <span class="btn-loading" style="display:none"><span class="sp-spinner"></span></span>
-                    </button>
-                </form>
-                <p class="sp-privacy">No spam. Unsubscribe anytime.</p>
-
-                <div class="sp-success">
-                    <h3>Check your inbox</h3>
-                    <p>Your first email is on its way to <span class="email-confirm"></span></p>
-                    <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3);">Don't forget to check your spam folder!</p>
-                </div>
-
-                <div class="sp-error">
-                    <p class="error-msg">Something went wrong. Please try again.</p>
-                </div>
-            </div>
+        <!-- What You'll Get -->
+        <section>
+            <h2>What we'll cover</h2>
+            <ul class="la-steps">
+                <li>
+                    <div class="la-num">1</div>
+                    <div>
+                        <h3>What to eat (keep it simple)</h3>
+                        <p>Beef, salt, water. We strip away the overthinking and give you a dead-simple starting point.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">2</div>
+                    <div>
+                        <h3>The first few days might suck</h3>
+                        <p>Adaptation symptoms are real — headaches, fatigue, cravings. Here's what's happening and why it passes.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">3</div>
+                    <div>
+                        <h3>Your shopping list</h3>
+                        <p>Exactly what to buy and how to meal prep so you're never stuck wondering what to eat.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">4</div>
+                    <div>
+                        <h3>The #1 mistake beginners make</h3>
+                        <p>Most people undereat fat and skip salt. We'll make sure you don't fall into the same trap.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">5</div>
+                    <div>
+                        <h3>When the magic kicks in</h3>
+                        <p>Energy, mental clarity, better sleep — here's a realistic timeline for when you'll start feeling the difference.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">6</div>
+                    <div>
+                        <h3>Eating out and handling questions</h3>
+                        <p>Social situations, restaurants, the "but what about fiber?" crowd. Practical answers for real life.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">7</div>
+                    <div>
+                        <h3>What's next</h3>
+                        <p>You made it through the first week. Here's how to dial in your approach with a personalized protocol.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">10</div>
+                    <div>
+                        <h3>Why week 2 is where people quit</h3>
+                        <p>The wall most people hit isn't willpower, it's electrolytes. Salt targets, a DIY mineral drink, and why the cramps stop.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">14</div>
+                    <div>
+                        <h3>Get the plan out of your phone</h3>
+                        <p>Screenshots you never open don't help at 5pm. What to stick on the fridge so the decision is already made.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">21</div>
+                    <div>
+                        <h3>How to afford all this meat</h3>
+                        <p>Cheap cuts, bulk ground beef, markdown timing, a chest freezer, and buying direct from a farm. Real numbers, not vibes.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="la-num">28</div>
+                    <div>
+                        <h3>Your four-week check-in</h3>
+                        <p>Energy, cravings, sleep, and whether eating finally feels simpler. Take stock of the month, then decide where month two goes.</p>
+                    </div>
+                </li>
+            </ul>
         </section>
 
+        <!-- Sarah attribution -->
+        <div class="la-box la-box--sand">
+            <p>Written by <strong>Sarah</strong>, your carnivore guide at Carnivore Weekly.</p>
+            <p>I'm not a doctor and this plan isn't medical advice. Dropping carbs this fast changes how insulin, sulfonylureas, and blood pressure medication behave, sometimes within the first few days, so if you take any of those, talk to whoever prescribes them before you start. Same goes if you're pregnant, nursing, or have kidney trouble, because the "eat more salt" advice in these emails isn't written for you. As always, check with your doctor before starting something new.</p>
+        </div>
+
+    <section>
+        <h2>Ready to start?</h2>
+        <p>Your first email arrives in minutes.</p>
+        <div class="sp-form-card la-box" id="bottom-form-wrap">
+            <form class="sp-form la-form la-form--row" id="sp-form-bottom">
+                <input type="email" placeholder="your@email.com" required aria-label="Email address">
+                <button type="submit" class="sp-button la-btn la-btn--dark">
+                    <span class="btn-text">Start Free</span>
+                    <span class="btn-loading"><span class="sp-spinner"></span></span>
+                </button>
+            </form>
+            <p class="sp-privacy la-note">No spam. Unsubscribe anytime.</p>
+
+            <div class="sp-success">
+                <h3>Check your inbox</h3>
+                <p>Your first email is on its way to <span class="email-confirm"></span></p>
+                <p class="la-note">Don't forget to check your spam folder!</p>
+            </div>
+
+            <div class="sp-error la-error">
+                <p class="error-msg">Something went wrong. Please try again.</p>
+            </div>
+        </div>
+    </section>
     </main>
-
-    <!-- FOOTER — matches site footer -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Carnivore Weekly</h3>
-                    <p style="color: var(--color-cream); font-size: var(--text-sm); line-height: var(--leading-relaxed);">
-                        Evidence-based insights, real community stories, and practical protocols for the meat-based movement.
-                    </p>
-                </div>
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Explore</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/">Home</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/channels.html">Weekly Watch</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/wiki/">Protocols & Basics</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/blog/">Insights</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">Calculator</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/archive.html">Archive</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/the-lab.html">The Lab</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/privacy.html">Privacy</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: var(--color-cream); font-size: var(--text-sm); margin: 0;">
-                    &copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.
-                </p>
-            </div>
-        </div>
+    <!-- look-a:foot -->
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-
-    <!-- Engagement Tracking -->
+    <!-- /look-a:foot -->
+    <script src="/js/look-a.js"></script>
     <script src="/js/engagement-tracking.js"></script>
-
-    <!-- Mobile Nav -->
-    <script src="/js/mobile-nav.js"></script>
-
     <script>
     (function() {
         'use strict';
@@ -672,20 +352,6 @@
             initForms();
         }
     })();
-    </script>
-
-    <!-- Feedback Modal Component -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
     </script>
 </body>
 </html>

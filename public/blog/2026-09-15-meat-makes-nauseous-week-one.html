@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com https://carnivore-report-api-production.iambrew.workers.dev; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meat Makes You Nauseous in Week One: Why</title>
     <meta name="description" content="You used to love ribeye. Now the thought of it makes you queasy and you are barely eating. This is common in week one. Carnivore diet nausea first week, expla">
     <meta name="keywords" content="nausea, first week, digestion">
-    <link rel="stylesheet" href="../css/global.css">
-
-    <!-- Google Fonts -->
+    <script>document.documentElement.className += " la-js";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
     <link rel="canonical" href="https://carnivoreweekly.com/blog/2026-09-15-meat-makes-nauseous-week-one.html">
     <meta property="og:title" content="Meat Makes You Nauseous in Week One: Why">
     <meta property="og:description" content="You used to love ribeye. Now the thought of it makes you queasy and you are barely eating. This is common in week one. Carnivore diet nausea first week, expla">
@@ -106,203 +104,51 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-    <style>
-        /* 2026 Brand Colors - Comprehensive Styling */
-
-        /* Global link styling */
-        a { color: #d4a574 !important;
-            text-decoration: underline;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: #ffd700;
-            text-decoration: underline;
-        }
-
-        /* Navigation menu styling - override main stylesheet for light backgrounds */
-        .nav-menu-2026,
-        nav.nav-menu-2026 {
-            background: #2c1810 !important;
-            padding: 15px 0 !important;
-            display: flex !important;
-            justify-content: center !important;
-            gap: 50px !important;
-        }
-
-        body .nav-menu-2026 a,
-        nav.nav-menu-2026 a {
-            color: #d4a574 !important;
-            border-bottom-color: #d4a574 !important;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            padding: 5px 10px !important;
-            border-bottom: 3px solid transparent !important;
-            transition: all 0.3s ease !important;
-        }
-
-        body .nav-menu-2026 a:hover,
-        nav.nav-menu-2026 a:hover {
-            color: #ffd700 !important;
-            border-bottom-color: #ffd700 !important;
-        }
-
-        /* Site Title - styled like H1 but semantically correct */
-        header .site-title {
-            color: #d4a574 !important;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 0;
-            font-family: 'Libre Baskerville', serif;
-        }
-
-        /* Headings - ensure visual hierarchy */
-        h1, h2, h3, h4, h5, h6 { color: #6A1B1B !important;
-        }
-
-        /* Override stylesheet for light theme background */
-        .post-content {
-            color: #1a120b !important;
-        }
-
-        .post-content p {
-            color: #1a120b !important;
-        }
-
-        .post-content li {
-            color: #1a120b !important;
-        }
-
-        article {
-            color: #1a120b !important;
-        }
-
-        /* Post header styling */
-        .post-header {
-            margin-bottom: 40px;
-            border-bottom: 2px solid #8b4513;
-            padding-bottom: 20px;
-        }
-
-
-        /* Post meta information */
-        .post-meta {
-            color: #d4a574 !important;
-            font-size: 14px;
-        }
-
-        /* Share Buttons */
-        .share-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 30px 0;
-            padding: 16px 0;
-            border-top: 1px solid #e0e0e0;
-        }
-        .share-bar__label {
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .share-bar a,
-        .share-bar button {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none !important;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-            border: 1px solid #d0d0d0;
-            background: #fff;
-            color: #333 !important;
-        }
-        .share-bar a:hover,
-        .share-bar button:hover {
-            background: #f5f5f0;
-            color: #1a1a1a !important;
-        }
-        .share-bar .share-icon {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-        .share-bar__copied {
-            font-size: 13px;
-            color: #2d5016;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        .share-bar__copied.visible {
-            opacity: 1;
-        }
-    </style>
-
-    <!-- Blog Post Styles -->
-    <link rel="stylesheet" href="../css/blog-post.css">
 </head>
-<body>
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-
-    <!-- Site Header -->
-    <header class="header-2026">
-        <div class="container-2026">
-            <img src="../images/logo.png" alt="Carnivore Weekly Logo" class="logo" width="900" height="491">
-            <p class="site-title">CARNIVORE WEEKLY</p>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Premium Cuts of Carnivore Content</p>
-        </div>
+<body class="look-a">
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
-
-    <!-- Navigation Menu -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols &amp; Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-
-    </nav>
-
-    <!-- Layout Wrapper -->
-    <div class="layout-wrapper-2026">
-        <main class="main-content-2026">
-            <a id="main-content"></a>
-            <a href="/blog/" class="back-to-blog">← Back to Blog</a>
-
-            <!-- Post Header -->
-            <article>
-                <div class="post-header">
-                    <h1 class="post-title page-header">Meat Makes You Nauseous in Week One: Why</h1>
-                    <div class="post-meta">
-                        <span>2026-09-15</span>
-                        <span>by Sarah Whitfield</span>
-                    </div>
-
-                </div>
-
-                <!-- Post Content -->
-                <div class="post-content">
-                <p style="font-size: 12px; color: #999; margin: 0 0 16px 0; font-style: italic; font-family: 'Inter', sans-serif;">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html" style="color: #999; text-decoration: underline;">Details</a></p>
+    <main id="main-content">
+        <article>
+            <div class="la-head">
+                <h1>Meat Makes You Nauseous in Week One: Why</h1>
+                <p class="la-meta">by Sarah Whitfield, <time datetime="2026-09-15">September 15, 2026</time></p>
+                <p class="la-disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html">Details</a></p>
+            </div>
+            <div class="la-cols">
                 
-                <img class="post-inline-image" src="/images/blog/2026-09-15-meat-makes-nauseous-week-one.jpg" alt="Meat Makes You Nauseous in Week One: Why" width="1152" height="896" loading="lazy">
+                <details class="la-toc">
+                    <summary>In this article</summary>
+                    <nav aria-label="In this article">
+                        <a href="#section-1">What's actually making you queasy</a>
+                        <a href="#section-2">The low-nausea way to keep eating</a>
+                        <a href="#section-3">If your appetite has just left the building</a>
+                        <a href="#section-4">About the "additives leaving your body" theory</a>
+                        <a href="#section-5">When it isn't adaptation</a>
+                        
+                    </nav>
+                </details>
                 
-                <p>You cooked a ribeye, the smell hit you, and your stomach turned. Three days ago you were excited about this. Now the sight of a beef patty makes you want to lie down. That's one of the most common week-one experiences nobody warns you about, and it's usually not a sign meat is wrong for you.</p>
+                <div class="la-text">
+                    <!-- Post Content -->
+                    <div class="post-content">
+                    <p>You cooked a ribeye, the smell hit you, and your stomach turned. Three days ago you were excited about this. Now the sight of a beef patty makes you want to lie down. That's one of the most common week-one experiences nobody warns you about, and it's usually not a sign meat is wrong for you.</p>
 
 <p>Here's the short answer. Nausea in the first 7 to 10 days is mostly a timing problem, not a food problem. Your <a href="/wiki/#digestion" class="wiki-link">digestion</a> is set up for whatever you ate for the last thirty years, and retooling takes a little while. Bile and fat-splitting enzymes lag behind the jump in fat. Stomach acid may be low, especially over 50 or on acid-reducing medication. Fat volume climbs fast. And <a href="/wiki/#salt" class="wiki-link">sodium</a> drops as insulin falls, which makes you queasy on its own. Days 3 to 10 are the roughest patch for almost everyone, and most people feel adapted by weeks 4 to 6.</p>
+<img class="la-pic" src="/images/blog/2026-09-15-meat-makes-nauseous-week-one.jpg" alt="Meat Makes You Nauseous in Week One: Why" width="1152" height="896">
 
-<h2>What's actually making you queasy</h2>
+
+<h2 id="section-1">What's actually making you queasy</h2>
 
 <p><strong>Bile and enzyme lag.</strong> Bile is what lets you handle fat. Your gallbladder releases it when fat shows up, and the amount is still sized for your old meals. Give it a 12-ounce ribeye with <a href="/wiki/#dairy" class="wiki-link">butter</a> on top and the math doesn't work yet. Undigested fat sitting in your gut is exactly what nausea and loose stools feel like. It's the reason I hear most often when someone says they can't look at meat in week one.</p>
 
@@ -312,7 +158,7 @@
 
 <p><strong>The electrolyte dip.</strong> When carbs go, insulin falls, and your kidneys flush sodium and water. That's the 3 to 7 pound whoosh on the scale, and it's also the headache, the lightheadedness, and yes, the nausea. Most adults need more salt here than they expect, so salt your food to taste and spread it out instead of taking it in one hit. If you have high blood pressure or your doctor has you on a salt limit, check with them first. We covered this in <a href="/blog/2026-01-04-electrolyte-deficiency-part-1.html">why almost everyone starts out low on electrolytes</a>, and week one is the exact window where it matters most. It's the same dip the keto world calls <a href="https://ketodial.com/blog/keto-flu-electrolyte-fix.html">keto flu</a>, and it answers to the same fix.</p>
 
-<h2>The low-nausea way to keep eating</h2>
+<h2 id="section-2">The low-nausea way to keep eating</h2>
 
 <p>The goal this week isn't a perfect meal. It's enough protein, kept down, without a fight.</p>
 
@@ -325,7 +171,7 @@
 <li><strong>Magnesium in the evening.</strong> Glycinate, at an amount your pharmacist clears for you: magnesium is kidney-cleared, and blood pressure or diuretic medication changes what's safe. Avoid oxide, which absorbs poorly and can make the gut worse.</li>
 </ul>
 
-<h2>If your appetite has just left the building</h2>
+<h2 id="section-3">If your appetite has just left the building</h2>
 
 <p>Readers write in worried that they're barely eating, and their instinct is to force food down. Some of that is real satiety showing up for the first time in years. If you've spent decades eating food designed to be easy to overeat, real fullness feels strange, almost like something's wrong.</p>
 
@@ -333,231 +179,65 @@
 
 <p>You'll also see people suggest fasting until you're hungry enough to want a steak. It works for some. But fasting changes how medications absorb and how blood sugar behaves, so if you take anything, run that past your doctor first.</p>
 
-<h2>About the "additives leaving your body" theory</h2>
+<h2 id="section-4">About the "additives leaving your body" theory</h2>
 
 <p>You'll run into the idea that week-one nausea is old seed oils, corn syrup, or additives working their way out over months. I understand why that story spreads, but there isn't good evidence for it, and the numbers people quote for how long these things linger aren't real. The explanations above are less dramatic and far better supported. Your gut really is changing in this window, which we covered in <a href="/blog/2026-02-11-gut-health-microbiome.html">the carnivore gut health paradox</a>.</p>
 
-<h2>When it isn't adaptation</h2>
+<h2 id="section-5">When it isn't adaptation</h2>
 
 <p>Adaptation nausea is background queasiness that eases between meals and improves week over week. Get seen if you're vomiting repeatedly, can't keep fluids down, have pain under your right ribs after fatty meals, notice yellowing eyes or pale stools, or you're getting worse instead of better past day 10. Gallbladder trouble and reflux are both real, and both look like this at the start.</p>
 
 <p>Give it the full window. Days 3 to 10 are the worst of it, most people are steady by weeks 4 to 6, and a fair trial is 60 to 90 days. Nearly everyone who tells me they couldn't stand meat in week one has forgotten they ever felt that way by month three.</p>
 
 <blockquote>I'm not a doctor. I've researched this deeply and worked with many people, but I'm not your doctor. If you have health conditions, take medications, or need specific guidance, talk to someone who knows your full medical picture. Everything I write is educational based on research and what I've seen work. Your situation might be different.</blockquote>
-                </div>
-                <!-- END Post Content -->
-
-        <!-- Calculator CTA (post body) -->
-        <div class="calc-cta-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-left: 4px solid #2d5016; border-radius: 8px; padding: 28px 24px; margin: 40px 0;">
-            <h3 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.25rem; color: #2c1810; margin: 0 0 10px 0;">Not sure how much you should be eating?</h3>
-            <p style="font-size: 1.05rem; line-height: 1.6; color: #4a3f35; margin: 0 0 18px 0;">Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
-            <a href="/calculator.html#calculator-start" style="display: inline-block; padding: 14px 28px; background: #2d5016; color: #fff; font-weight: 600; font-size: 1rem; border-radius: 6px; text-decoration: none;" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-09-15-meat-makes-nauseous-week-one'})}catch(e){}">Get My Free Targets</a>
-        </div>
-
-        <!-- Post Footer -->
-        
-        <div class="post-footer">
-            <div class="tags">
-                
-                <span class="tag">nausea</span>
-                
-                <span class="tag">first week</span>
-                
-                <span class="tag">digestion</span>
-                
-            </div>
-        </div>
-        
-
-        <!-- Share Buttons -->
-        <div class="share-bar">
-            <span class="share-bar__label">Share</span>
-            <a href="https://twitter.com/intent/tweet?text=Meat%20Makes%20You%20Nauseous%20in%20Week%20One%3A%20Why&url=https://carnivoreweekly.com/blog/2026-09-15-meat-makes-nauseous-week-one.html" target="_blank" rel="noopener" aria-label="Share on X (Twitter)" onclick="trackShare('twitter')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                X
-            </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=https://carnivoreweekly.com/blog/2026-09-15-meat-makes-nauseous-week-one.html" target="_blank" rel="noopener" aria-label="Share on Facebook" onclick="trackShare('facebook')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                Facebook
-            </a>
-            <button onclick="copyPostLink(this)" aria-label="Copy link to clipboard">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Copy Link
-            </button>
-            <span class="share-bar__copied" aria-live="polite"></span>
-        </div>
-        <script>
-        function trackShare(method){
-            try{if(typeof gtag!=='undefined')gtag('event','share',{method:method,content_type:'blog_post',item_id:'2026-09-15-meat-makes-nauseous-week-one'});}catch(e){}
-        }
-        function copyPostLink(btn){
-            var url='https://carnivoreweekly.com/blog/2026-09-15-meat-makes-nauseous-week-one.html';
-            navigator.clipboard.writeText(url).then(function(){
-                trackShare('copy_link');
-                var msg=btn.parentElement.querySelector('.share-bar__copied');
-                msg.textContent='Copied!';
-                msg.classList.add('visible');
-                setTimeout(function(){msg.classList.remove('visible');msg.textContent='';},2000);
-            });
-        }
-        </script>
-
-        <!-- Post Reactions - Bottom -->
-        <div class="post-reactions post-reactions--bottom" data-post-slug="2026-09-15-meat-makes-nauseous-week-one" style="background: #f5f5f0; padding: 16px 20px; border-radius: 8px; margin: 30px 0; text-align: center; border: 1px solid #e0e0e0;">
-            <div class="reactions-header" style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                <p style="font-size: 14px; color: #4a4a4a; font-weight: 600; margin: 0;">Was this helpful?</p>
-                <div class="reactions-buttons" style="display: flex; gap: 10px; align-items: center;">
-                    <button class="reaction-btn reaction-btn--up" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #51cf66; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👍</span>
-                        <span class="reaction-count" data-type="up" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                    <button class="reaction-btn reaction-btn--down" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #ff6b6b; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👎</span>
-                        <span class="reaction-count" data-type="down" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                </div>
-            </div>
-            <div class="reactions-thanks" style="display: none; margin-top: 10px;">
-                <p class="thanks-message" style="font-size: 14px; color: #2d5016; font-weight: 600; margin: 0;">Thanks for your feedback!</p>
-            </div>
-        </div>
-        <script src="/js/post-reactions.js" defer></script>
-
-        <!-- Interaction Block: Topic Vote + Calculator CTA -->
-        <div class="interaction-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-radius: 8px; padding: 28px 24px; margin: 40px 0; text-align: center;">
-            <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.25rem; color: #1a1a1a; margin: 0 0 8px 0;">What should we cover next?</h3>
-            <p style="font-size: 0.95rem; color: #4a4a4a; margin: 0 0 20px 0; line-height: 1.5;">Help us choose future guides. Pick a topic or tell us what you're working on.</p>
-            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto;">
-                <button type="button" class="interaction-btn interaction-btn--vote" style="display: inline-block; padding: 12px 24px; background: #2d5016; color: #fff; font-weight: 600; font-size: 0.95rem; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;" onclick="try{gtag('event','interaction_topic_vote',{event_category:'engagement',content_id:'2026-09-15-meat-makes-nauseous-week-one'})}catch(e){};var b=document.getElementById('feedback-button');if(b){b.click()}else{window.location='/#feedback'}">Tell Us What to Cover</button>
-                <a href="/calculator.html#calculator-start" class="interaction-btn interaction-btn--calc" style="display: inline-block; padding: 12px 24px; background: #fff; color: #2d5016; font-weight: 600; font-size: 0.95rem; border-radius: 6px; text-decoration: none; border: 2px solid #2d5016; transition: all 0.2s;" onclick="try{gtag('event','interaction_calculator_cta',{event_category:'engagement',content_id:'2026-09-15-meat-makes-nauseous-week-one'})}catch(e){}">Run the Free Calculator</a>
-            </div>
-        </div>
-
-        <!-- Footer -->
-
-<!-- Related Posts -->
-
-<section class="related-content" style="margin: var(--space-12) 0;">
-    <h3 class="related-content-title">Related Articles</h3>
-    <div class="related-content-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
-        
-        <a href="/blog/2026-09-08-sick-after-eating-meat-months-in.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Suddenly Sick After Eating Meat Months In</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Six good months, then meat starts turning your stomach. Four common causes, and the one that needs a...</p>
-        </a>
-        
-        <a href="/blog/2026-02-11-gut-health-microbiome.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">The Carnivore Gut Health Paradox: No Fiber, Better Digestion</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Every nutritionist says you need fiber for gut health. So why do so many people fix their digestion ...</p>
-        </a>
-        
-        <a href="/blog/2026-02-08-carnivore-constipation.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Carnivore Constipation: Causes, Remedies &amp; When It Stops</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Low-fiber carnivore shouldn&#39;t cause constipation, but it does for some people. Here&#39;s the real cause...</p>
-        </a>
-        
-    </div>
-</section>
-
-
-            </article>
-        </main>
-    </div>
-    <!-- END Layout Wrapper -->
-
-    <!-- Site Footer - Direct child of body for full-width -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
-
-                <!-- About Section -->
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Carnivore Weekly</h3>
-                    <p style="color: var(--color-cream); font-size: var(--text-sm); line-height: var(--leading-relaxed);">
-                        Evidence-based insights, real community stories, and practical protocols for the meat-based movement.
-                    </p>
-                </div>
-
-                <!-- Navigation -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Explore</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/">Home</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/channels.html">Weekly Watch</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/wiki/">Protocols & Basics</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/blog/">Insights</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">Calculator</a></li>
-                    </ul>
-                </div>
-
-                <!-- Resources -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/archive.html">Archive</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/the-lab.html">The Lab</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/privacy.html">Privacy</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/about/#team">Contact the Team</a></li>
-                    </ul>
-                </div>
-
-                <!-- Tools -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Tools</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">CW Macro Calculator</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/shop.html">Printable Guides Shop</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
-                    </ul>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4); margin-top: var(--space-6);">Partners</h4>
-                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-                        <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">ButcherBox</a>
-                        <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">LMNT</a>
                     </div>
-                    <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3);">
-                        Products we personally use and recommend.
-                    </p>
+                    <!-- END Post Content -->
+                    
+                    <section class="la-calc">
+                        <h2>Not sure how much you should be eating?</h2>
+                        <p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
+                        <a class="la-btn" href="/calculator.html?src=blog-2026-09-15-meat-makes-nauseous-week-one#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-09-15-meat-makes-nauseous-week-one'});gtag('event','blog_calculator_cta_click',{article:location.pathname,cta_text:this.textContent})}catch(e){}">Get My Free Targets</a>
+                        <small>Email required &middot; Unsubscribe anytime</small>
+                    </section>
+                    <div class="la-mail">
+                        <p><strong>New to carnivore?</strong> Get Your First Weeks on Carnivore, our free email series.</p>
+                        <a class="la-btn la-btn--dark" href="/starter-plan.html">Start Free</a>
+                    </div>
+                    
+                    <section class="related-content">
+                        <h2>Related Articles</h2>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-09-08-sick-after-eating-meat-months-in.html"><h3>Suddenly Sick After Eating Meat Months In</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-02-11-gut-health-microbiome.html"><h3>The Carnivore Gut Health Paradox: No Fiber, Better Digestion</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-02-08-carnivore-constipation.html"><h3>Carnivore Constipation: Causes, Remedies &amp; When It Stops</h3></a>
+                        
+                    </section>
+                    
                 </div>
             </div>
-
-            <!-- Affiliate Disclosure -->
-            <div class="affiliate-footer-disclosure">
-                <strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use.
-                When you purchase through our links, we may earn a commission at no extra cost to you.
-                This supports our free content. We only recommend products that align with our values.
-            </div>
-
-            <!-- Copyright -->
-            <div style="text-align: center; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: var(--color-cream); font-size: var(--text-sm); margin: 0;">
-                    &copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.
-                </p>
-            </div>
-        </div>
+        </article>
+    </main>
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-
-    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/look-a.js"></script>
     <script src="/js/engagement-tracking.js"></script>
-    <script src="/js/calculator-cta.js" defer></script>
-    <script src="/js/newsletter-inject.js" defer></script>
-    <script src="/js/starter-plan-inject.js" defer></script>
     <script src="/js/ketodial-inject.js" defer></script>
-    <!-- Feedback Modal Component (replaces the retired Google Form) -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
-    </script>
 </body>
+
 </html>

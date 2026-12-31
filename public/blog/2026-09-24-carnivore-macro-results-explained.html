@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com https://carnivore-report-api-production.iambrew.workers.dev; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Carnivore Macro Results, Explained Line by Line</title>
     <meta name="description" content="What your carnivore macro calculator results mean: calories, protein from goal weight, fat as the lever, and how to turn them into simple meals and a grocery list.">
     <meta name="keywords" content="macros, calculator, weight loss">
-    <link rel="stylesheet" href="../css/global.css">
-
-    <!-- Google Fonts -->
+    <script>document.documentElement.className += " la-js";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
     <link rel="canonical" href="https://carnivoreweekly.com/blog/2026-09-24-carnivore-macro-results-explained.html">
     <meta property="og:title" content="Your Carnivore Macro Results, Explained Line by Line">
     <meta property="og:description" content="What your carnivore macro calculator results mean: calories, protein from goal weight, fat as the lever, and how to turn them into simple meals and a grocery list.">
@@ -106,209 +104,61 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-    <style>
-        /* 2026 Brand Colors - Comprehensive Styling */
-
-        /* Global link styling */
-        a { color: #d4a574 !important;
-            text-decoration: underline;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: #ffd700;
-            text-decoration: underline;
-        }
-
-        /* Navigation menu styling - override main stylesheet for light backgrounds */
-        .nav-menu-2026,
-        nav.nav-menu-2026 {
-            background: #2c1810 !important;
-            padding: 15px 0 !important;
-            display: flex !important;
-            justify-content: center !important;
-            gap: 50px !important;
-        }
-
-        body .nav-menu-2026 a,
-        nav.nav-menu-2026 a {
-            color: #d4a574 !important;
-            border-bottom-color: #d4a574 !important;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            padding: 5px 10px !important;
-            border-bottom: 3px solid transparent !important;
-            transition: all 0.3s ease !important;
-        }
-
-        body .nav-menu-2026 a:hover,
-        nav.nav-menu-2026 a:hover {
-            color: #ffd700 !important;
-            border-bottom-color: #ffd700 !important;
-        }
-
-        /* Site Title - styled like H1 but semantically correct */
-        header .site-title {
-            color: #d4a574 !important;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 0;
-            font-family: 'Libre Baskerville', serif;
-        }
-
-        /* Headings - ensure visual hierarchy */
-        h1, h2, h3, h4, h5, h6 { color: #6A1B1B !important;
-        }
-
-        /* Override stylesheet for light theme background */
-        .post-content {
-            color: #1a120b !important;
-        }
-
-        .post-content p {
-            color: #1a120b !important;
-        }
-
-        .post-content li {
-            color: #1a120b !important;
-        }
-
-        article {
-            color: #1a120b !important;
-        }
-
-        /* Post header styling */
-        .post-header {
-            margin-bottom: 40px;
-            border-bottom: 2px solid #8b4513;
-            padding-bottom: 20px;
-        }
-
-
-        /* Post meta information */
-        .post-meta {
-            color: #d4a574 !important;
-            font-size: 14px;
-        }
-
-        /* Share Buttons */
-        .share-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 30px 0;
-            padding: 16px 0;
-            border-top: 1px solid #e0e0e0;
-        }
-        .share-bar__label {
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .share-bar a,
-        .share-bar button {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none !important;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-            border: 1px solid #d0d0d0;
-            background: #fff;
-            color: #333 !important;
-        }
-        .share-bar a:hover,
-        .share-bar button:hover {
-            background: #f5f5f0;
-            color: #1a1a1a !important;
-        }
-        .share-bar .share-icon {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-        .share-bar__copied {
-            font-size: 13px;
-            color: #2d5016;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        .share-bar__copied.visible {
-            opacity: 1;
-        }
-    </style>
-
-    <!-- Blog Post Styles -->
-    <link rel="stylesheet" href="../css/blog-post.css">
 </head>
-<body>
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-
-    <!-- Site Header -->
-    <header class="header-2026">
-        <div class="container-2026">
-            <img src="../images/logo.png" alt="Carnivore Weekly Logo" class="logo" width="900" height="491">
-            <p class="site-title">CARNIVORE WEEKLY</p>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Premium Cuts of Carnivore Content</p>
-        </div>
+<body class="look-a">
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
-
-    <!-- Navigation Menu -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols &amp; Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-
-    </nav>
-
-    <!-- Layout Wrapper -->
-    <div class="layout-wrapper-2026">
-        <main class="main-content-2026">
-            <a id="main-content"></a>
-            <a href="/blog/" class="back-to-blog">← Back to Blog</a>
-
-            <!-- Post Header -->
-            <article>
-                <div class="post-header">
-                    <h1 class="post-title page-header">Your Carnivore Macro Results, Explained Line by Line</h1>
-                    <div class="post-meta">
-                        <span>2026-09-24</span>
-                        <span>by Marcus Cole</span>
-                    </div>
-
-                </div>
-
-                <!-- Post Content -->
-                <div class="post-content">
-                <p style="font-size: 12px; color: #999; margin: 0 0 16px 0; font-style: italic; font-family: 'Inter', sans-serif;">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html" style="color: #999; text-decoration: underline;">Details</a></p>
+    <main id="main-content">
+        <article>
+            <div class="la-head">
+                <h1>Your Carnivore Macro Results, Explained Line by Line</h1>
+                <p class="la-meta">by Marcus Cole, <time datetime="2026-09-24">September 24, 2026</time></p>
+                <p class="la-disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html">Details</a></p>
+            </div>
+            <div class="la-cols">
                 
-                <img class="post-inline-image" src="/images/blog/2026-09-24-carnivore-macro-results-explained.jpg" alt="Your Carnivore Macro Results, Explained Line by Line" width="1152" height="896" loading="lazy">
+                <details class="la-toc">
+                    <summary>In this article</summary>
+                    <nav aria-label="In this article">
+                        <a href="#section-1">The Example We'll Use</a>
+                        <a href="#section-2">Line 1: Calories</a>
+                        <a href="#section-3">Line 2: Protein</a>
+                        <a href="#section-4">Line 3: Fat</a>
+                        <a href="#section-5">Line 4: The Deficit</a>
+                        <a href="#section-6">Monday Morning: Three Meals</a>
+                        <a href="#section-7">The Grocery List for One Week</a>
+                        <a href="#section-8">What If You're on Medication?</a>
+                        <a href="#section-9">The Numbers Are a Starting Point</a>
+                        
+                    </nav>
+                </details>
                 
-                <p>You ran the numbers. Now you're staring at four lines: calories, protein, fat, and a deficit. Here's what each one means in plain terms. <strong>Protein is the number you build meals around. Fat is the one you adjust. Calories and the deficit are background guides, not a daily test.</strong></p>
+                <div class="la-text">
+                    <!-- Post Content -->
+                    <div class="post-content">
+                    <p>You ran the numbers. Now you're staring at four lines: calories, protein, fat, and a deficit. Here's what each one means in plain terms. <strong>Protein is the number you build meals around. Fat is the one you adjust. Calories and the deficit are background guides, not a daily test.</strong></p>
 
 <p>That's the whole answer. The rest of this post walks through one real-world example line by line, then turns it into a grocery list and three simple meals you can start on Monday morning.</p>
+<img class="la-pic" src="/images/blog/2026-09-24-carnivore-macro-results-explained.jpg" alt="Your Carnivore Macro Results, Explained Line by Line" width="1152" height="896">
 
-<h2>The Example We'll Use</h2>
+
+<h2 id="section-1">The Example We'll Use</h2>
 
 <p>Meet a reader we'll call Linda. She's 58, 5'5", weighs 190 lb, and wants to reach 150 lb. She walks the dog and gardens.</p>
 
 <p>Your numbers will differ. The method won't.</p>
 
-<h2>Line 1: Calories</h2>
+<h2 id="section-2">Line 1: Calories</h2>
 
 <p>The calorie line is an estimate. The calculator starts with what a body your size, age, and activity level likely burns in a day, then subtracts a deficit based on the pace you chose. The result is a rough daily target.</p>
 
@@ -316,7 +166,7 @@
 
 <p>So here's the protocol. <strong>Don't count calories for your first 8 weeks.</strong> Eat protein first, eat until you're comfortably full, and stop. The calorie number earns its keep later, if you truly <a href="/wiki/#weight-stall" class="wiki-link">stall</a> for 3-4 weeks. That's when you run a 7-day food log and compare it to this line. We cover that step in <a href="/blog/2026-08-31-count-calories-on-carnivore.html">whether you need to count calories on carnivore</a>.</p>
 
-<h2>Line 2: Protein</h2>
+<h2 id="section-3">Line 2: Protein</h2>
 
 <p>This is the number that matters most. Our standard is <strong>0.8-1.0 g of protein per pound of goal body weight.</strong> When you enter a goal weight, the calculator bases your protein on it.</p>
 
@@ -333,7 +183,7 @@
 
 <p><strong>Split it into meals of 30-40 g each.</strong> Your body uses protein better in a few solid servings than in one giant one. For Linda, three meals of about 40 g lands her right at 120 g. Two meals would mean 60 g or more each, which is a lot of meat in one sitting. If you only want two meals, add a small third hit, like 3 eggs.</p>
 
-<h2>Line 3: Fat</h2>
+<h2 id="section-4">Line 3: Fat</h2>
 
 <p><strong>Protein is the anchor. Fat is the lever.</strong> The fat line tells you roughly how much fat fits your target, but you don't need to chase it with a measuring spoon.</p>
 
@@ -348,7 +198,7 @@
 
 <p>If you want the full breakdown on why that ratio matters, read <a href="/blog/2026-09-10-fat-to-protein-ratio-stalls-fat-loss.html">how the fat-to-protein ratio can stall fat loss</a>.</p>
 
-<h2>Line 4: The Deficit</h2>
+<h2 id="section-5">Line 4: The Deficit</h2>
 
 <p>The deficit is the gap between your estimated burn and your calorie target. It's what moves the scale. A bigger gap sounds faster. It isn't better.</p>
 
@@ -356,7 +206,7 @@
 
 <p>Give it 60-90 days before you judge whether it's working. The first few weeks are about getting used to the food.</p>
 
-<h2>Monday Morning: Three Meals</h2>
+<h2 id="section-6">Monday Morning: Three Meals</h2>
 
 <p>Here's how Linda's 120 g turns into food. These numbers use cooked weights.</p>
 
@@ -370,7 +220,7 @@
 
 <p><strong>Stop overthinking it.</strong> You don't need to weigh every meal forever. Weigh your portions for the first week so you learn what 5-6 oz looks like on your plate. After that, eyeball it.</p>
 
-<h2>The Grocery List for One Week</h2>
+<h2 id="section-7">The Grocery List for One Week</h2>
 
 <p>Raw meat loses about a quarter of its weight when cooked, so buy more than the cooked amounts above.</p>
 
@@ -384,231 +234,65 @@
 
 <p>At typical grocery prices, that's roughly $50-55 a week, or about $7-8 a day. Most people land somewhere between $5 and $10 a day depending on cuts and where they live. Brown all 5 lb of beef on Sunday and your week is half done.</p>
 
-<h2>What If You're on Medication?</h2>
+<h2 id="section-8">What If You're on Medication?</h2>
 
 <p>This part isn't optional. Eating this way can shift blood sugar and blood pressure faster than people expect. <strong>If you take medication for diabetes or blood pressure, or you have a diagnosed condition, talk with your doctor before you start.</strong> Any change to your medication is your prescriber's call. Bring your calculator results to that appointment.</p>
 
-<h2>The Numbers Are a Starting Point</h2>
+<h2 id="section-9">The Numbers Are a Starting Point</h2>
 
 <p>Your results aren't a verdict. They're a first draft. Build every plate around protein. Let fat follow your hunger. Leave the calorie line alone for 8 weeks. If you stall for a real 3-4 weeks, then recalculate at your current weight and tighten up. KetoDial explains why that recheck matters in <a href="https://ketodial.com/blog/recalculate-macros-every-10-pounds.html">why you should recalculate your macros every 10 pounds</a>.</p>
 
 <p>If you haven't run your own numbers yet, or want to redo them with a goal weight, the <a href="/calculator.html">free carnivore macro calculator</a> takes a few minutes.</p>
 
 <blockquote><strong>Not a doctor:</strong> This article is general information, not medical advice. If you have a health condition or take medication, talk with your doctor before changing your diet.</blockquote>
-                </div>
-                <!-- END Post Content -->
-
-        <!-- Calculator CTA (post body) -->
-        <div class="calc-cta-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-left: 4px solid #2d5016; border-radius: 8px; padding: 28px 24px; margin: 40px 0;">
-            <h3 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.25rem; color: #2c1810; margin: 0 0 10px 0;">Not sure how much you should be eating?</h3>
-            <p style="font-size: 1.05rem; line-height: 1.6; color: #4a3f35; margin: 0 0 18px 0;">Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
-            <a href="/calculator.html#calculator-start" style="display: inline-block; padding: 14px 28px; background: #2d5016; color: #fff; font-weight: 600; font-size: 1rem; border-radius: 6px; text-decoration: none;" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-09-24-carnivore-macro-results-explained'})}catch(e){}">Get My Free Targets</a>
-        </div>
-
-        <!-- Post Footer -->
-        
-        <div class="post-footer">
-            <div class="tags">
-                
-                <span class="tag">macros</span>
-                
-                <span class="tag">calculator</span>
-                
-                <span class="tag">weight loss</span>
-                
-            </div>
-        </div>
-        
-
-        <!-- Share Buttons -->
-        <div class="share-bar">
-            <span class="share-bar__label">Share</span>
-            <a href="https://twitter.com/intent/tweet?text=Your%20Carnivore%20Macro%20Results%2C%20Explained%20Line%20by%20Line&url=https://carnivoreweekly.com/blog/2026-09-24-carnivore-macro-results-explained.html" target="_blank" rel="noopener" aria-label="Share on X (Twitter)" onclick="trackShare('twitter')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                X
-            </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=https://carnivoreweekly.com/blog/2026-09-24-carnivore-macro-results-explained.html" target="_blank" rel="noopener" aria-label="Share on Facebook" onclick="trackShare('facebook')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                Facebook
-            </a>
-            <button onclick="copyPostLink(this)" aria-label="Copy link to clipboard">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Copy Link
-            </button>
-            <span class="share-bar__copied" aria-live="polite"></span>
-        </div>
-        <script>
-        function trackShare(method){
-            try{if(typeof gtag!=='undefined')gtag('event','share',{method:method,content_type:'blog_post',item_id:'2026-09-24-carnivore-macro-results-explained'});}catch(e){}
-        }
-        function copyPostLink(btn){
-            var url='https://carnivoreweekly.com/blog/2026-09-24-carnivore-macro-results-explained.html';
-            navigator.clipboard.writeText(url).then(function(){
-                trackShare('copy_link');
-                var msg=btn.parentElement.querySelector('.share-bar__copied');
-                msg.textContent='Copied!';
-                msg.classList.add('visible');
-                setTimeout(function(){msg.classList.remove('visible');msg.textContent='';},2000);
-            });
-        }
-        </script>
-
-        <!-- Post Reactions - Bottom -->
-        <div class="post-reactions post-reactions--bottom" data-post-slug="2026-09-24-carnivore-macro-results-explained" style="background: #f5f5f0; padding: 16px 20px; border-radius: 8px; margin: 30px 0; text-align: center; border: 1px solid #e0e0e0;">
-            <div class="reactions-header" style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                <p style="font-size: 14px; color: #4a4a4a; font-weight: 600; margin: 0;">Was this helpful?</p>
-                <div class="reactions-buttons" style="display: flex; gap: 10px; align-items: center;">
-                    <button class="reaction-btn reaction-btn--up" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #51cf66; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👍</span>
-                        <span class="reaction-count" data-type="up" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                    <button class="reaction-btn reaction-btn--down" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #ff6b6b; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👎</span>
-                        <span class="reaction-count" data-type="down" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                </div>
-            </div>
-            <div class="reactions-thanks" style="display: none; margin-top: 10px;">
-                <p class="thanks-message" style="font-size: 14px; color: #2d5016; font-weight: 600; margin: 0;">Thanks for your feedback!</p>
-            </div>
-        </div>
-        <script src="/js/post-reactions.js" defer></script>
-
-        <!-- Interaction Block: Topic Vote + Calculator CTA -->
-        <div class="interaction-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-radius: 8px; padding: 28px 24px; margin: 40px 0; text-align: center;">
-            <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.25rem; color: #1a1a1a; margin: 0 0 8px 0;">What should we cover next?</h3>
-            <p style="font-size: 0.95rem; color: #4a4a4a; margin: 0 0 20px 0; line-height: 1.5;">Help us choose future guides. Pick a topic or tell us what you're working on.</p>
-            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto;">
-                <button type="button" class="interaction-btn interaction-btn--vote" style="display: inline-block; padding: 12px 24px; background: #2d5016; color: #fff; font-weight: 600; font-size: 0.95rem; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;" onclick="try{gtag('event','interaction_topic_vote',{event_category:'engagement',content_id:'2026-09-24-carnivore-macro-results-explained'})}catch(e){};var b=document.getElementById('feedback-button');if(b){b.click()}else{window.location='/#feedback'}">Tell Us What to Cover</button>
-                <a href="/calculator.html#calculator-start" class="interaction-btn interaction-btn--calc" style="display: inline-block; padding: 12px 24px; background: #fff; color: #2d5016; font-weight: 600; font-size: 0.95rem; border-radius: 6px; text-decoration: none; border: 2px solid #2d5016; transition: all 0.2s;" onclick="try{gtag('event','interaction_calculator_cta',{event_category:'engagement',content_id:'2026-09-24-carnivore-macro-results-explained'})}catch(e){}">Run the Free Calculator</a>
-            </div>
-        </div>
-
-        <!-- Footer -->
-
-<!-- Related Posts -->
-
-<section class="related-content" style="margin: var(--space-12) 0;">
-    <h3 class="related-content-title">Related Articles</h3>
-    <div class="related-content-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
-        
-        <a href="/blog/2026-11-08-recalculate-carnivore-macros-after-weight-loss.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Lost 20 Pounds? Recalculate Your Carnivore Macros</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">The numbers that got you your first 20 pounds may be why the next 20 won&#39;t budge. Here&#39;s when to red...</p>
-        </a>
-        
-        <a href="/blog/2026-11-26-how-much-fat-carnivore-weight-loss.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">How Much Fat Is Too Much on Carnivore for Weight Loss?</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Butter on everything, or lean cuts only? Here&#39;s how many grams of fat a day makes sense when the goa...</p>
-        </a>
-        
-        <a href="/blog/2026-12-14-last-10-pounds-carnivore-after-50.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">The Last 10 Pounds on Carnivore After 50</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Close enough to see your goal weight and suddenly nothing moves. Here&#39;s the math behind the last 10 ...</p>
-        </a>
-        
-    </div>
-</section>
-
-
-            </article>
-        </main>
-    </div>
-    <!-- END Layout Wrapper -->
-
-    <!-- Site Footer - Direct child of body for full-width -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
-
-                <!-- About Section -->
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Carnivore Weekly</h3>
-                    <p style="color: var(--color-cream); font-size: var(--text-sm); line-height: var(--leading-relaxed);">
-                        Evidence-based insights, real community stories, and practical protocols for the meat-based movement.
-                    </p>
-                </div>
-
-                <!-- Navigation -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Explore</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/">Home</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/channels.html">Weekly Watch</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/wiki/">Protocols & Basics</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/blog/">Insights</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">Calculator</a></li>
-                    </ul>
-                </div>
-
-                <!-- Resources -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/archive.html">Archive</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/the-lab.html">The Lab</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/privacy.html">Privacy</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/about/#team">Contact the Team</a></li>
-                    </ul>
-                </div>
-
-                <!-- Tools -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Tools</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">CW Macro Calculator</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/shop.html">Printable Guides Shop</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
-                    </ul>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4); margin-top: var(--space-6);">Partners</h4>
-                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-                        <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">ButcherBox</a>
-                        <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">LMNT</a>
                     </div>
-                    <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3);">
-                        Products we personally use and recommend.
-                    </p>
+                    <!-- END Post Content -->
+                    
+                    <section class="la-calc">
+                        <h2>Not sure how much you should be eating?</h2>
+                        <p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
+                        <a class="la-btn" href="/calculator.html?src=blog-2026-09-24-carnivore-macro-results-explained#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-09-24-carnivore-macro-results-explained'});gtag('event','blog_calculator_cta_click',{article:location.pathname,cta_text:this.textContent})}catch(e){}">Get My Free Targets</a>
+                        <small>Email required &middot; Unsubscribe anytime</small>
+                    </section>
+                    <div class="la-mail">
+                        <p><strong>New to carnivore?</strong> Get Your First Weeks on Carnivore, our free email series.</p>
+                        <a class="la-btn la-btn--dark" href="/starter-plan.html">Start Free</a>
+                    </div>
+                    
+                    <section class="related-content">
+                        <h2>Related Articles</h2>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-11-08-recalculate-carnivore-macros-after-weight-loss.html"><h3>Lost 20 Pounds? Recalculate Your Carnivore Macros</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-11-26-how-much-fat-carnivore-weight-loss.html"><h3>How Much Fat Is Too Much on Carnivore for Weight Loss?</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-12-14-last-10-pounds-carnivore-after-50.html"><h3>The Last 10 Pounds on Carnivore After 50</h3></a>
+                        
+                    </section>
+                    
                 </div>
             </div>
-
-            <!-- Affiliate Disclosure -->
-            <div class="affiliate-footer-disclosure">
-                <strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use.
-                When you purchase through our links, we may earn a commission at no extra cost to you.
-                This supports our free content. We only recommend products that align with our values.
-            </div>
-
-            <!-- Copyright -->
-            <div style="text-align: center; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: var(--color-cream); font-size: var(--text-sm); margin: 0;">
-                    &copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.
-                </p>
-            </div>
-        </div>
+        </article>
+    </main>
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-
-    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/look-a.js"></script>
     <script src="/js/engagement-tracking.js"></script>
-    <script src="/js/calculator-cta.js" defer></script>
-    <script src="/js/newsletter-inject.js" defer></script>
-    <script src="/js/starter-plan-inject.js" defer></script>
     <script src="/js/ketodial-inject.js" defer></script>
-    <!-- Feedback Modal Component (replaces the retired Google Form) -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
-    </script>
 </body>
+
 </html>
