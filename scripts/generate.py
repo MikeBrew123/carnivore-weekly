@@ -1035,6 +1035,7 @@ class UnifiedGenerator:
         look_a_path = self.project_root / "data" / "look_a.json"
         if self.site == "cw" and look_a_path.exists():
             template_vars["look_a"] = bool(json.loads(look_a_path.read_text()).get("home"))
+            template_vars["la_card_image"] = look_a_card_image
 
         # Render template
         try:
@@ -1929,6 +1930,48 @@ def _get_image_dims(image_url):
             return im.size
     except Exception:
         return DEFAULT_ROUNDUP_IMAGE_DIMS
+
+
+LOOK_A_CARD_WIDTH = 640
+
+
+def look_a_card_image(src):
+    """Small copy of a Look A home card picture, made once next to the original.
+
+    The cards show pictures at 112 to 323 px wide, so the full 1200 px article
+    picture is about four times the bytes needed. Returns {"src", "width", "height"}
+    for the <img>; falls back to the original picture if a copy cannot be made.
+    """
+    fallback = {"src": src, "width": 1200, "height": 896}
+    public = Path(__file__).resolve().parent.parent / "public"
+    if not src or not src.startswith("/images/"):
+        return fallback
+    original = public / src.lstrip("/")
+    try:
+        from PIL import Image as PILImage
+
+        with PILImage.open(original) as im:
+            width, height = im.size
+            fallback = {"src": src, "width": width, "height": height}
+            if width <= LOOK_A_CARD_WIDTH:
+                return fallback
+            small_height = round(height * LOOK_A_CARD_WIDTH / width)
+            rel = Path(src).relative_to("/images")
+            copy = (
+                public / "images" / "cards" / rel.parent / f"{rel.stem}-{LOOK_A_CARD_WIDTH}w.webp"
+            )
+            if not copy.exists() or copy.stat().st_mtime < original.stat().st_mtime:
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                im.convert("RGB").resize((LOOK_A_CARD_WIDTH, small_height), PILImage.LANCZOS).save(
+                    copy, "WEBP", quality=78, method=6
+                )
+        return {
+            "src": "/" + copy.relative_to(public).as_posix(),
+            "width": LOOK_A_CARD_WIDTH,
+            "height": small_height,
+        }
+    except Exception:
+        return fallback
 
 
 def main():

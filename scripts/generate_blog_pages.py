@@ -97,6 +97,20 @@ def look_a_content(content, title, image, dims):
     Returns (html, [{"id", "text"}, ...])."""
     toc = []
 
+    # Some stored posts close one div too many. Today's layout then ends the article
+    # early; here it would end the text column and push the boxes below the text into
+    # the contents column on wide screens. Drop closing divs that close nothing.
+    depth, kept, last = 0, [], 0
+    for tag in re.finditer(r"<(/?)div\b[^>]*>", content):
+        if not tag.group(1):
+            depth += 1
+        elif depth:
+            depth -= 1
+        else:
+            kept.append(content[last : tag.start()])
+            last = tag.end()
+    content = "".join(kept) + content[last:]
+
     def add_id(match):
         attrs, inner, close = match.group(1), match.group(2), match.group(3)
         own = re.search(r'\bid="([^"]+)"', attrs)

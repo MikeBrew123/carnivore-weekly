@@ -69,6 +69,19 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .look-a .la-pic { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin: 4px 0 24px; }
 .post-content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 1.0625rem; line-height: 1.45; background: #fff; }
 .post-content th, .post-content td { padding: 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+/* A wide table scrolls sideways inside itself; a soft shadow at an edge shows there is more */
+.post-content table {
+    background:
+        linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 32px 100% no-repeat local,
+        linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 32px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(44, 24, 16, 0.3), transparent) left center / 12px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(44, 24, 16, 0.3), transparent) right center / 12px 100% no-repeat scroll,
+        #fff;
+}
+@media (max-width: 759px) {
+    .post-content table { font-size: 0.9375rem; }
+    .post-content th, .post-content td { padding: 8px 7px; }
+}
 /* Wins over a post's own table styles, so header text is never white on a pale background */
 .look-a .post-content th { background: var(--brown); color: #fff; }
 .post-content hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
