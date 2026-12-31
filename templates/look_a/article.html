@@ -2,11 +2,11 @@
 {% include "look_a/bar.html" %}
     <main id="main-content">
         <article>
-            <header class="la-head">
+            <div class="la-head">
                 <h1>{{ title | safe }}</h1>
                 <p class="la-meta">by {{ author_name }}, <time datetime="{{ publish_date }}">{{ publish_date | long_date }}</time></p>
                 <p class="la-disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html">Details</a></p>
-            </header>
+            </div>
             <div class="la-cols{% if toc|length < 3 %} la-cols--one{% endif %}">
                 {% if toc|length >= 3 %}
                 <details class="la-toc">
