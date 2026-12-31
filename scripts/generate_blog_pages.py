@@ -75,6 +75,20 @@ def load_first_question_posts(key="posts"):
         return set()
 
 
+# Brew 2026-12-31: "Yes, use Guide". Old stored titles still say coach; every page shows these.
+GUIDE_TITLES = {"sarah": "Your Carnivore Guide", "marcus": "Your Training Guide"}
+
+
+# Untouched until their Google ranking read on 2027-01-24
+GUIDE_HELD = {"2026-06-07-two-meal-carnivore-day"}
+
+
+def guide_title(author, stored):
+    """Byline title for a CW post: a stored coach title becomes the guide title."""
+    guide = GUIDE_TITLES.get((author or "").lower())
+    return guide if guide and "coach" in (stored or "").lower() else stored
+
+
 LOOK_A_PATH = Path(__file__).resolve().parent.parent / "data" / "look_a.json"
 
 
@@ -515,7 +529,11 @@ def generate_blog_posts(env, posts, validator=None):
             title=post.get("title"),
             author=post.get("author"),
             author_name=author_name,
-            author_title=post.get("author_title"),
+            author_title=(
+                post.get("author_title")
+                if SITE_FILTER != "cw" or post.get("slug") in LOOK_A_HELD | GUIDE_HELD
+                else guide_title(post.get("author"), post.get("author_title"))
+            ),
             date=post.get("date"),
             publish_date=post.get("date"),
             slug=post.get("slug"),
@@ -571,6 +589,12 @@ def generate_blog_index(env, posts):
 
     # Sort by date, newest first
     published_posts.sort(key=lambda p: p.get("date", ""), reverse=True)
+
+    # Copies, so the stored posts keep their own title
+    published_posts = [
+        {**p, "author_title": guide_title(p.get("author"), p.get("author_title"))}
+        for p in published_posts
+    ]
 
     rendered = template.render(blog_posts=published_posts, total_posts=len(published_posts))
 

@@ -41,7 +41,7 @@ ALL fields required; partial entries fail silently.
   "title": "...",
   "content": "<full HTML body>",
   "author": "sarah|marcus|chloe",
-  "author_title": "Health Coach|Performance Coach|Community Manager",
+  "author_title": "Your Carnivore Guide|Your Training Guide|Community Manager",
   "status": "ready|published",
   "published": true,
   "publish_date": "YYYY-MM-DD",
