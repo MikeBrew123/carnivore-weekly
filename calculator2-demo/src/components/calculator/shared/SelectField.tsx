@@ -52,7 +52,6 @@ export default function SelectField({
           fontFamily: "'Merriweather', Georgia, serif",
           color: 'var(--ink)',
           transition: 'border-color 0.2s, box-shadow 0.2s',
-          outline: 'none',
           appearance: 'none',
           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%231a120b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
           backgroundPosition: 'right 0.5rem center',
@@ -63,12 +62,10 @@ export default function SelectField({
         }}
         onFocus={(e) => {
           e.currentTarget.style.borderColor = 'var(--ink)';
-          e.currentTarget.style.boxShadow = '0 0 0 3px rgba(26, 18, 11, 0.25)';
           props.onFocus?.(e);
         }}
         onBlur={(e) => {
           e.currentTarget.style.borderColor = error ? '#b91c1c' : 'var(--soft)';
-          e.currentTarget.style.boxShadow = 'none';
           props.onBlur?.(e);
         }}
         className={className}

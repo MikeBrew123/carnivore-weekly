@@ -56,18 +56,15 @@ export default function TextArea({
           fontFamily: "'Merriweather', Georgia, serif",
           color: 'var(--ink)',
           transition: 'border-color 0.2s, box-shadow 0.2s',
-          outline: 'none',
           resize: 'none',
           minHeight: '120px'
         }}
         onFocus={(e) => {
           e.currentTarget.style.borderColor = 'var(--ink)';
-          e.currentTarget.style.boxShadow = '0 0 0 3px rgba(26, 18, 11, 0.25)';
           props.onFocus?.(e);
         }}
         onBlur={(e) => {
           e.currentTarget.style.borderColor = error ? '#b91c1c' : 'var(--soft)';
-          e.currentTarget.style.boxShadow = 'none';
           props.onBlur?.(e);
         }}
         className={className}
