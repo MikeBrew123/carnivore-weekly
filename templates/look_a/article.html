@@ -28,7 +28,7 @@
                         <h2 id="post-sources-heading">Sources</h2>
                         <ol>
                             {% for s in sources %}
-                            <li>{{ s.authors }}. <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>. <em>{{ s.journal }}</em>, {{ s.year }}.</li>
+                            <li>{{ s.authors }}{% if not (s.authors|string).endswith('.') %}.{% endif %} <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>. <em>{{ s.journal }}</em>, {{ s.year }}.</li>
                             {% endfor %}
                         </ol>
                     </section>

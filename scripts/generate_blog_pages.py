@@ -98,13 +98,15 @@ def look_a_content(content, title, image, dims):
     toc = []
 
     def add_id(match):
-        attrs, inner = match.group(1), match.group(2)
+        attrs, inner, close = match.group(1), match.group(2), match.group(3)
         own = re.search(r'\bid="([^"]+)"', attrs)
         anchor = own.group(1) if own else f"section-{len(toc) + 1}"
         toc.append({"id": anchor, "text": re.sub(r"<[^>]+>", "", inner).strip()})
-        return match.group(0) if own else f'<h2 id="{anchor}"{attrs}>{inner}</h2>'
+        return match.group(0) if own else f'<h2 id="{anchor}"{attrs}>{inner}{close}'
 
-    content = re.sub(r"<h2([^>]*)>(.*?)</h2>", add_id, content, flags=re.DOTALL)
+    # A browser ends an h2 at any closing heading tag, so a stray </h3> after an h2
+    # (one old post has that) must end the match too, or the next paragraph joins it.
+    content = re.sub(r"<h2([^>]*)>(.*?)(</h[1-6]>)", add_id, content, flags=re.DOTALL)
     if image:
         alt = (title or "").replace('"', "&quot;")
         pic = (

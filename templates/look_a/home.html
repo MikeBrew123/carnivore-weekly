@@ -18,15 +18,15 @@
         <div class="la-wrap">
             <h2>Start Here</h2>
             <div class="la-rows la-rows--three">
-                <a class="la-card" href="/blog/2026-02-09-carnivore-food-list-complete.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'food-list'})}catch(e){}"><img src="/images/blog/2026-02-09-carnivore-food-list-complete.jpg" alt="" loading="lazy" width="1200" height="896"><span><h3>What can I actually eat?</h3><span>A clear list of carnivore and keto foods, no guesswork.</span></span></a>
-                <a class="la-card" href="/blog/2026-02-09-carnivore-meal-plan-complete-guide.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'meal-plan'})}catch(e){}"><img src="/images/blog/2026-02-09-carnivore-meal-plan-complete-guide.jpg" alt="" loading="lazy" width="1200" height="896"><span><h3>What does a week look like?</h3><span>See real daily meals so you know what to cook and when.</span></span></a>
-                <a class="la-card" href="/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'calculator-guide'})}catch(e){}"><img src="/images/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.jpg" alt="" loading="lazy" width="1200" height="896"><span><h3>How much should I actually eat?</h3><span>Get your personal calorie and protein targets in minutes.</span></span></a>
+                <a class="la-card" href="/blog/2026-02-09-carnivore-food-list-complete.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'food-list'})}catch(e){}"><img src="/images/blog/2026-02-09-carnivore-food-list-complete.jpg" alt="" loading="lazy" width="1200" height="896"><div><h3>What can I actually eat?</h3><span>A clear list of carnivore and keto foods, no guesswork.</span></div></a>
+                <a class="la-card" href="/blog/2026-02-09-carnivore-meal-plan-complete-guide.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'meal-plan'})}catch(e){}"><img src="/images/blog/2026-02-09-carnivore-meal-plan-complete-guide.jpg" alt="" loading="lazy" width="1200" height="896"><div><h3>What does a week look like?</h3><span>See real daily meals so you know what to cook and when.</span></div></a>
+                <a class="la-card" href="/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'calculator-guide'})}catch(e){}"><img src="/images/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.jpg" alt="" loading="lazy" width="1200" height="896"><div><h3>How much should I actually eat?</h3><span>Get your personal calorie and protein targets in minutes.</span></div></a>
             </div>
 
             <h2>Featured Insights</h2>
             <div class="la-rows">
                 {% for post in newest_blog_posts[:4] %}
-                <a class="la-card" href="/blog/{{ post.slug }}.html"><img src="{{ post.image or '/images/blog/' ~ post.slug ~ '.jpg' }}" alt="" loading="lazy" width="1200" height="896"><span><h3>{{ post.title }}</h3><span>By {{ post.author|title }}</span></span></a>
+                <a class="la-card" href="/blog/{{ post.slug }}.html"><img src="{{ post.image or '/images/blog/' ~ post.slug ~ '.jpg' }}" alt="" loading="lazy" width="1200" height="896"><div><h3>{{ post.title }}</h3><span>By {{ post.author|title }}</span></div></a>
                 {% endfor %}
             </div>
             <a class="la-more" href="/blog/">View All Insights &rarr;</a>
@@ -48,7 +48,7 @@
                 <h2>Content of the Week</h2>
                 <div class="la-rows la-rows--three">
                     {% for video in top_videos[:3] %}
-                    <a class="la-card" {% if video.video_id %}href="https://youtube.com/watch?v={{ video.video_id }}" target="_blank" rel="noopener"{% else %}href="/channels.html"{% endif %}>{% if video.thumbnail_url %}<img src="{{ video.thumbnail_url }}" alt="" loading="lazy" width="320" height="180">{% endif %}<span><h3>{{ video.editorial_title or video.title }}</h3><span>{{ video.creator }}</span></span></a>
+                    <a class="la-card" {% if video.video_id %}href="https://youtube.com/watch?v={{ video.video_id }}" target="_blank" rel="noopener"{% else %}href="/channels.html"{% endif %}>{% if video.thumbnail_url %}<img src="{{ video.thumbnail_url }}" alt="" loading="lazy" width="320" height="180">{% endif %}<div><h3>{{ video.editorial_title or video.title }}</h3><span>{{ video.creator }}</span></div></a>
                     {% endfor %}
                 </div>
                 <a class="la-more" href="/channels.html">View All Videos &rarr;</a>
