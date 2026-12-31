@@ -21,9 +21,12 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 17px
 .la-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--brown); min-height: 64px; padding: 6px 16px; }
 .look-a .la-brand { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--gold); text-decoration: none; font: 800 21px/1.1 var(--font-heading); }
 .la-brand img { width: 48px; height: 48px; flex: none; }
-.la-menu-btn { min-height: 48px; padding: 0 16px; border: 2px solid var(--tan); border-radius: 8px; background: none; color: #fff; font-weight: 700 !important; }
-.la-nav { display: none; flex-basis: 100%; margin-top: 6px; }
-.la-nav.la-open { display: block; }
+.la-menu-btn { display: none; min-height: 48px; padding: 0 16px; border: 2px solid var(--tan); border-radius: 8px; background: none; color: #fff; font-weight: 700 !important; }
+/* Without JavaScript the links simply show; la-js (set in the head) turns on the Menu button */
+.la-nav { display: block; flex-basis: 100%; margin-top: 6px; }
+.la-js .la-menu-btn { display: inline-block; }
+.la-js .la-nav { display: none; }
+.la-js .la-nav.la-open { display: block; }
 .look-a .la-nav a { display: flex; align-items: center; min-height: 56px; color: #fff; font-size: 19px; text-decoration: none; border-top: 1px solid #5a3a28; }
 
 /* Buttons and boxes */
@@ -111,20 +114,22 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 17px
 
 /* Footer */
 .la-foot { background: var(--brown); color: #fff; margin-top: 44px; padding: 24px 20px 30px; }
-.la-foot nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; max-width: 720px; margin: 0 auto; }
+.la-foot nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; max-width: 720px; margin: 0 auto; }
 .look-a .la-foot nav a, .la-foot nav button { display: flex; align-items: center; min-height: 50px; padding: 0; border: 0; background: none; color: #fff; font-size: 17px; line-height: 1.35; text-align: left; text-decoration: underline; }
 .la-foot p { max-width: 720px; margin: 14px auto 0; font-size: 15px; }
 
 /* Feedback form: opened from the footer, no floating button */
 .look-a .feedback-fab { display: none !important; }
+.la-foot .la-feedback { display: none !important; }
+.la-js .la-foot .la-feedback { display: flex !important; }
 .feedback-modal h1 { font-size: 27px; }
 .look-a .feedback-modal-close { width: 48px !important; height: 48px !important; top: 8px !important; right: 8px !important; }
 
 @media (min-width: 760px) {
     .la-bar { flex-wrap: nowrap; padding: 8px clamp(14px, 2.4vw, 28px); }
     .look-a .la-brand { font-size: clamp(17px, 2.4vw, 22px); white-space: nowrap; }
-    .la-menu-btn { display: none; }
-    .la-nav, .la-nav.la-open { display: flex; flex-basis: auto; margin: 0; }
+    .la-menu-btn, .la-js .la-menu-btn { display: none; }
+    .la-nav, .la-nav.la-open, .la-js .la-nav, .la-js .la-nav.la-open { display: flex; flex-basis: auto; margin: 0; }
     .look-a .la-nav a { min-height: 48px; padding: 0 clamp(6px, 1.1vw, 14px); border: 0; font-size: clamp(14px, 1.75vw, 16px); font-weight: 700; white-space: nowrap; }
     .la-text { font-size: 20px; }
     .look-a .la-head h1 { font-size: 42px; }
@@ -137,7 +142,7 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 17px
     .la-rows--three { grid-template-columns: repeat(3, 1fr); }
     .look-a .la-rows--three .la-card { grid-template-columns: minmax(0, 1fr); align-content: start; }
     .look-a .la-rows--three .la-card img { height: 170px; }
-    .la-foot nav { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+    .la-foot nav { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; }
     .la-foot p { max-width: 1000px; }
 }
 @media (min-width: 1000px) {
@@ -147,5 +152,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 17px
     .la-toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; margin-top: 30px; }
     .la-text { padding-top: 20px; }
     .look-a .la-hero img { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .look-a *, .look-a *::before, .look-a *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @media print { .la-bar, .la-toc, .la-calc, .la-mail, .la-foot, .related-content { display: none; } }
