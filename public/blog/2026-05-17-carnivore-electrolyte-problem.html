@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com https://carnivore-report-api-production.iambrew.workers.dev; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Electrolyte Problem Nobody Warns You About</title>
     <meta name="description" content="The electrolyte protocol for carnivore beginners: how much sodium, which magnesium to take, and how to get potassium safely through food.">
     <meta name="keywords" content="electrolytes, sodium, magnesium, potassium, fatigue, cramps">
-    <link rel="stylesheet" href="../css/global.css">
-
-    <!-- Google Fonts -->
+    <script>document.documentElement.className += " la-js";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
     <link rel="canonical" href="https://carnivoreweekly.com/blog/2026-05-17-carnivore-electrolyte-problem.html">
     <meta property="og:title" content="The Electrolyte Problem Nobody Warns You About">
     <meta property="og:description" content="The electrolyte protocol for carnivore beginners: how much sodium, which magnesium to take, and how to get potassium safely through food.">
@@ -106,205 +104,55 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-    <style>
-        /* 2026 Brand Colors - Comprehensive Styling */
-
-        /* Global link styling */
-        a { color: #d4a574 !important;
-            text-decoration: underline;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: #ffd700;
-            text-decoration: underline;
-        }
-
-        /* Navigation menu styling - override main stylesheet for light backgrounds */
-        .nav-menu-2026,
-        nav.nav-menu-2026 {
-            background: #2c1810 !important;
-            padding: 15px 0 !important;
-            display: flex !important;
-            justify-content: center !important;
-            gap: 50px !important;
-        }
-
-        body .nav-menu-2026 a,
-        nav.nav-menu-2026 a {
-            color: #d4a574 !important;
-            border-bottom-color: #d4a574 !important;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            padding: 5px 10px !important;
-            border-bottom: 3px solid transparent !important;
-            transition: all 0.3s ease !important;
-        }
-
-        body .nav-menu-2026 a:hover,
-        nav.nav-menu-2026 a:hover {
-            color: #ffd700 !important;
-            border-bottom-color: #ffd700 !important;
-        }
-
-        /* Site Title - styled like H1 but semantically correct */
-        header .site-title {
-            color: #d4a574 !important;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 0;
-            font-family: 'Libre Baskerville', serif;
-        }
-
-        /* Headings - ensure visual hierarchy */
-        h1, h2, h3, h4, h5, h6 { color: #6A1B1B !important;
-        }
-
-        /* Override stylesheet for light theme background */
-        .post-content {
-            color: #1a120b !important;
-        }
-
-        .post-content p {
-            color: #1a120b !important;
-        }
-
-        .post-content li {
-            color: #1a120b !important;
-        }
-
-        article {
-            color: #1a120b !important;
-        }
-
-        /* Post header styling */
-        .post-header {
-            margin-bottom: 40px;
-            border-bottom: 2px solid #8b4513;
-            padding-bottom: 20px;
-        }
-
-
-        /* Post meta information */
-        .post-meta {
-            color: #d4a574 !important;
-            font-size: 14px;
-        }
-
-        /* Share Buttons */
-        .share-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 30px 0;
-            padding: 16px 0;
-            border-top: 1px solid #e0e0e0;
-        }
-        .share-bar__label {
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .share-bar a,
-        .share-bar button {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none !important;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-            border: 1px solid #d0d0d0;
-            background: #fff;
-            color: #333 !important;
-        }
-        .share-bar a:hover,
-        .share-bar button:hover {
-            background: #f5f5f0;
-            color: #1a1a1a !important;
-        }
-        .share-bar .share-icon {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-        .share-bar__copied {
-            font-size: 13px;
-            color: #2d5016;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        .share-bar__copied.visible {
-            opacity: 1;
-        }
-    </style>
-
-    <!-- Blog Post Styles -->
-    <link rel="stylesheet" href="../css/blog-post.css">
 </head>
-<body>
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-
-    <!-- Site Header -->
-    <header class="header-2026">
-        <div class="container-2026">
-            <img src="../images/logo.png" alt="Carnivore Weekly Logo" class="logo" width="900" height="491">
-            <p class="site-title">CARNIVORE WEEKLY</p>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Premium Cuts of Carnivore Content</p>
-        </div>
+<body class="look-a">
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
-
-    <!-- Navigation Menu -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols &amp; Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-
-    </nav>
-
-    <!-- Layout Wrapper -->
-    <div class="layout-wrapper-2026">
-        <main class="main-content-2026">
-            <a id="main-content"></a>
-            <a href="/blog/" class="back-to-blog">← Back to Blog</a>
-
-            <!-- Post Header -->
-            <article>
-                <div class="post-header">
-                    <h1 class="post-title page-header">The Electrolyte Problem Nobody Warns You About</h1>
-                    <div class="post-meta">
-                        <span>2026-05-17</span>
-                        <span>by Sarah Whitfield</span>
-                    </div>
-
-                </div>
-
-                <!-- Post Content -->
-                <div class="post-content">
-                <p style="font-size: 12px; color: #999; margin: 0 0 16px 0; font-style: italic; font-family: 'Inter', sans-serif;">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html" style="color: #999; text-decoration: underline;">Details</a></p>
+    <main id="main-content">
+        <article>
+            <div class="la-head">
+                <h1>The Electrolyte Problem Nobody Warns You About</h1>
+                <p class="la-meta">by Sarah Whitfield, <time datetime="2026-05-17">May 17, 2026</time></p>
+                <p class="la-disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="/privacy.html">Details</a></p>
+            </div>
+            <div class="la-cols">
                 
-                <img class="post-inline-image" src="/images/blog/2026-05-17-carnivore-electrolyte-problem.jpg" alt="The Electrolyte Problem Nobody Warns You About" width="1152" height="896" loading="lazy">
+                <details class="la-toc">
+                    <summary>In this article</summary>
+                    <nav aria-label="In this article">
+                        <a href="#section-1">The Cramps Showed Up on Day Four and I Wasn't Ready</a>
+                        <a href="#section-2">Why Electrolytes Get Depleted So Fast</a>
+                        <a href="#section-3">Before Any of This: The One Question to Settle</a>
+                        <a href="#section-4">Sodium: More Than You're Used To, and Best Judged by Taste</a>
+                        <a href="#section-5">Magnesium: The Most Overlooked Piece</a>
+                        <a href="#section-6">Potassium: This One Comes Off the Plate</a>
+                        <a href="#section-7">A Practical Place to Start</a>
+                        
+                    </nav>
+                </details>
                 
-                <h2>The Cramps Showed Up on Day Four and I Wasn't Ready</h2>
+                <div class="la-text">
+                    <!-- Post Content -->
+                    <div class="post-content">
+                    
+<img class="la-pic" src="/images/blog/2026-05-17-carnivore-electrolyte-problem.jpg" alt="The Electrolyte Problem Nobody Warns You About" width="1152" height="896">
+<h2 id="section-1">The Cramps Showed Up on Day Four and I Wasn't Ready</h2>
 
 <p>That's what a coaching client told me when she reached out in her first week on carnivore. Her legs woke her up at 3 AM with cramping bad enough that she nearly quit the diet entirely. She didn't need motivation. She needed <a href="/wiki/#electrolytes" class="wiki-link">electrolytes</a> and she needed them explained properly.</p>
 
 <p>"Eat more <a href="/wiki/#salt" class="wiki-link">salt</a>" is what most beginners get told. It's not wrong, but it's incomplete. And the gap between what people are told and what they actually need is why cramps and fatigue are the most common complaint in the first 30 days of carnivore.</p>
 
-<h2>Why Electrolytes Get Depleted So Fast</h2>
+<h2 id="section-2">Why Electrolytes Get Depleted So Fast</h2>
 
 <p>When you cut carbohydrates, insulin drops. Insulin does a lot of things, and one of them is signal the kidneys to retain sodium. When insulin falls, the kidneys start excreting sodium more aggressively. Sodium brings water with it. That's the "water weight" people lose fast in the first week.</p>
 
@@ -316,11 +164,11 @@
 
 <p><a href="/wiki/#organ-meats" class="wiki-link">Heart</a> palpitations get their own paragraph rather than a place on that list. A racing or skipping heartbeat is not something to answer by adding minerals, because too much potassium and too little potassium both cause it and they feel the same. Ring your doctor and tell them you've recently changed how you eat. If it turns up with chest pain, breathlessness or fainting, that's urgent care today.</p>
 
-<h2>Before Any of This: The One Question to Settle</h2>
+<h2 id="section-3">Before Any of This: The One Question to Settle</h2>
 
 <p>Sodium and potassium are the two minerals where the right answer depends on things a blog post cannot see. If you take a daily pill for your blood pressure or your heart, a water pill, or anything to do with your kidneys, ask your doctor or your pharmacist before you increase either one. That includes salt substitutes like Lite Salt or No Salt and it includes electrolyte packets, because some of those medicines already hold potassium in your body and extra on top is the problem rather than the help. Have the same conversation if a blood test has ever come back with a note about your sodium, your potassium or your kidney function, or if anyone has ever told you to watch your salt. If you're not sure whether that's you, that's a reason to ask rather than to assume it isn't.</p>
 
-<h2>Sodium: More Than You're Used To, and Best Judged by Taste</h2>
+<h2 id="section-4">Sodium: More Than You're Used To, and Best Judged by Taste</h2>
 
 <p>Standard sodium guidance was built around high-carbohydrate diets, where insulin keeps the kidneys holding on to sodium without you doing anything. Cut the carbohydrate and that retention signal weakens, so more goes out than you're used to. That's the mechanism, and it's the genuinely useful thing to understand here.</p>
 
@@ -330,7 +178,7 @@
 
 <p>One thing I've taken out of this page on purpose. It used to say that if you feel dizzy standing up you should add more salt before you assume something else is wrong. That's backwards. Dizziness on standing has plenty of causes, several of them worth a look, and it is a common reason a blood pressure medication needs adjusting after a diet change. Mention it to your doctor rather than salting past it.</p>
 
-<h2>Magnesium: The Most Overlooked Piece</h2>
+<h2 id="section-5">Magnesium: The Most Overlooked Piece</h2>
 
 <p>Magnesium is where most beginners go wrong, partly because they don't think about it at all, and partly because when they do try to supplement, they pick the wrong form.</p>
 
@@ -342,7 +190,7 @@
 
 <p>Beef and salmon carry some magnesium, though probably not all you need, so this is the one mineral where a supplement is often a reasonable idea rather than a reflex.</p>
 
-<h2>Potassium: This One Comes Off the Plate</h2>
+<h2 id="section-6">Potassium: This One Comes Off the Plate</h2>
 
 <p>Potassium is the one where I want you to be careful, and the reason is specific rather than vague. Too much and too little both affect heart rhythm, and they feel the same from the inside. That's why I'm not going to print a daily potassium target on this page, and it's why the 99 mg on a supplement label doesn't settle anything either: that number is a serving size the industry chose for itself, not a dose measured against your blood. A target invites you to close the gap, and closing a potassium gap with a supplement or a salt substitute is the move that goes wrong.</p>
 
@@ -352,7 +200,7 @@
 
 <p>I used to recommend a measured amount of cream of tartar here as a low-risk way to top up potassium, and I've removed it. Cream of tartar is potassium in a baking wrapper, which is the most misleading packaging a supplement can have, and a teaspoon measure of it is a dose whatever the tub says. If you take an ACE inhibitor, an ARB, or a potassium-sparing diuretic, or your kidney function has ever been flagged, that is exactly the kind of thing your body was already holding onto for you.</p>
 
-<h2>A Practical Place to Start</h2>
+<h2 id="section-7">A Practical Place to Start</h2>
 
 <ul>
 <li>Season your food until it tastes right to you, at every meal, and let your taste for salt climb over the first fortnight.</li>
@@ -372,226 +220,54 @@
 <p>And if it isn't, that's information rather than failure. Cramps that don't settle, dizziness on standing, or a heartbeat that feels wrong are all worth a proper look, and none of them are worth more salt.</p>
 
 <blockquote>I'm not a doctor. I've researched this deeply and worked with a lot of people through their first month, but I'm not your doctor. If you take medication for your blood pressure, your heart or your kidneys, or a water pill, or anyone has ever told you to watch your salt, sodium and potassium are theirs to set rather than mine. Everything here is educational. Your situation might be different.</blockquote>
-                </div>
-                <!-- END Post Content -->
-
-        <!-- Calculator CTA (post body) -->
-        <div class="calc-cta-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-left: 4px solid #2d5016; border-radius: 8px; padding: 28px 24px; margin: 40px 0;">
-            <h3 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.25rem; color: #2c1810; margin: 0 0 10px 0;">Not sure how much you should be eating?</h3>
-            <p style="font-size: 1.05rem; line-height: 1.6; color: #4a3f35; margin: 0 0 18px 0;">Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
-            <a href="/calculator.html#calculator-start" style="display: inline-block; padding: 14px 28px; background: #2d5016; color: #fff; font-weight: 600; font-size: 1rem; border-radius: 6px; text-decoration: none;" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-05-17-carnivore-electrolyte-problem'})}catch(e){}">Get My Free Targets</a>
-        </div>
-
-        <!-- Post Footer -->
-        
-        <div class="post-footer">
-            <div class="tags">
-                
-                <span class="tag">electrolytes</span>
-                
-                <span class="tag">sodium</span>
-                
-                <span class="tag">magnesium</span>
-                
-                <span class="tag">potassium</span>
-                
-                <span class="tag">fatigue</span>
-                
-                <span class="tag">cramps</span>
-                
-            </div>
-        </div>
-        
-
-        <!-- Share Buttons -->
-        <div class="share-bar">
-            <span class="share-bar__label">Share</span>
-            <a href="https://twitter.com/intent/tweet?text=The%20Electrolyte%20Problem%20Nobody%20Warns%20You%20About&url=https://carnivoreweekly.com/blog/2026-05-17-carnivore-electrolyte-problem.html" target="_blank" rel="noopener" aria-label="Share on X (Twitter)" onclick="trackShare('twitter')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                X
-            </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=https://carnivoreweekly.com/blog/2026-05-17-carnivore-electrolyte-problem.html" target="_blank" rel="noopener" aria-label="Share on Facebook" onclick="trackShare('facebook')">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                Facebook
-            </a>
-            <button onclick="copyPostLink(this)" aria-label="Copy link to clipboard">
-                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Copy Link
-            </button>
-            <span class="share-bar__copied" aria-live="polite"></span>
-        </div>
-        <script>
-        function trackShare(method){
-            try{if(typeof gtag!=='undefined')gtag('event','share',{method:method,content_type:'blog_post',item_id:'2026-05-17-carnivore-electrolyte-problem'});}catch(e){}
-        }
-        function copyPostLink(btn){
-            var url='https://carnivoreweekly.com/blog/2026-05-17-carnivore-electrolyte-problem.html';
-            navigator.clipboard.writeText(url).then(function(){
-                trackShare('copy_link');
-                var msg=btn.parentElement.querySelector('.share-bar__copied');
-                msg.textContent='Copied!';
-                msg.classList.add('visible');
-                setTimeout(function(){msg.classList.remove('visible');msg.textContent='';},2000);
-            });
-        }
-        </script>
-
-        <!-- Post Reactions - Bottom -->
-        <div class="post-reactions post-reactions--bottom" data-post-slug="2026-05-17-carnivore-electrolyte-problem" style="background: #f5f5f0; padding: 16px 20px; border-radius: 8px; margin: 30px 0; text-align: center; border: 1px solid #e0e0e0;">
-            <div class="reactions-header" style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                <p style="font-size: 14px; color: #4a4a4a; font-weight: 600; margin: 0;">Was this helpful?</p>
-                <div class="reactions-buttons" style="display: flex; gap: 10px; align-items: center;">
-                    <button class="reaction-btn reaction-btn--up" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #51cf66; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👍</span>
-                        <span class="reaction-count" data-type="up" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                    <button class="reaction-btn reaction-btn--down" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: white; border: 1.5px solid #ff6b6b; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s ease;">
-                        <span>👎</span>
-                        <span class="reaction-count" data-type="down" style="font-weight: 600; color: #1a1a1a; font-size: 14px;">0</span>
-                    </button>
-                </div>
-            </div>
-            <div class="reactions-thanks" style="display: none; margin-top: 10px;">
-                <p class="thanks-message" style="font-size: 14px; color: #2d5016; font-weight: 600; margin: 0;">Thanks for your feedback!</p>
-            </div>
-        </div>
-        <script src="/js/post-reactions.js" defer></script>
-
-        <!-- Interaction Block: Topic Vote + Calculator CTA -->
-        <div class="interaction-block" style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede4 100%); border: 1px solid #d4c9a8; border-radius: 8px; padding: 28px 24px; margin: 40px 0; text-align: center;">
-            <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.25rem; color: #1a1a1a; margin: 0 0 8px 0;">What should we cover next?</h3>
-            <p style="font-size: 0.95rem; color: #4a4a4a; margin: 0 0 20px 0; line-height: 1.5;">Help us choose future guides. Pick a topic or tell us what you're working on.</p>
-            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto;">
-                <button type="button" class="interaction-btn interaction-btn--vote" style="display: inline-block; padding: 12px 24px; background: #2d5016; color: #fff; font-weight: 600; font-size: 0.95rem; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s;" onclick="try{gtag('event','interaction_topic_vote',{event_category:'engagement',content_id:'2026-05-17-carnivore-electrolyte-problem'})}catch(e){};var b=document.getElementById('feedback-button');if(b){b.click()}else{window.location='/#feedback'}">Tell Us What to Cover</button>
-                <a href="/calculator.html#calculator-start" class="interaction-btn interaction-btn--calc" style="display: inline-block; padding: 12px 24px; background: #fff; color: #2d5016; font-weight: 600; font-size: 0.95rem; border-radius: 6px; text-decoration: none; border: 2px solid #2d5016; transition: all 0.2s;" onclick="try{gtag('event','interaction_calculator_cta',{event_category:'engagement',content_id:'2026-05-17-carnivore-electrolyte-problem'})}catch(e){}">Run the Free Calculator</a>
-            </div>
-        </div>
-
-        <!-- Footer -->
-
-<!-- Related Posts -->
-
-<section class="related-content" style="margin: var(--space-12) 0;">
-    <h3 class="related-content-title">Related Articles</h3>
-    <div class="related-content-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
-        
-        <a href="/blog/2026-03-31-electrolytes-carnivore-protocol-dosing-sodium-magnesium.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Carnivore Electrolyte Protocol: Sodium, Potassium, Magnesium</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Most carnivore eaters are thinking about electrolytes wrong. What actually changes on carnivore, how...</p>
-        </a>
-        
-        <a href="/blog/2026-01-04-electrolyte-deficiency-part-1.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Electrolytes on Carnivore: Why You&#39;re Probably Low</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Electrolyte deficiency is trending hard. Here&#39;s what 12 YouTube creators are saying, why Reddit thre...</p>
-        </a>
-        
-        <a href="/blog/2026-07-21-carnivore-3am-wakeups.html" class="related-content-card" style="text-decoration: none;">
-            <span class="related-content-type related-content-type--blog">article</span>
-            <h4 style="margin: var(--space-2) 0 var(--space-1);">Waking Up at 3am on Carnivore? Here&#39;s Why and What Helps</h4>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Wide awake at 3am after starting carnivore? It&#39;s usually a cortisol rise and a magnesium dip during ...</p>
-        </a>
-        
-    </div>
-</section>
-
-
-            </article>
-        </main>
-    </div>
-    <!-- END Layout Wrapper -->
-
-    <!-- Site Footer - Direct child of body for full-width -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
-
-                <!-- About Section -->
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Carnivore Weekly</h3>
-                    <p style="color: var(--color-cream); font-size: var(--text-sm); line-height: var(--leading-relaxed);">
-                        Evidence-based insights, real community stories, and practical protocols for the meat-based movement.
-                    </p>
-                </div>
-
-                <!-- Navigation -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Explore</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/">Home</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/channels.html">Weekly Watch</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/wiki/">Protocols & Basics</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/blog/">Insights</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">Calculator</a></li>
-                    </ul>
-                </div>
-
-                <!-- Resources -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/archive.html">Archive</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/the-lab.html">The Lab</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/privacy.html">Privacy</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/about/#team">Contact the Team</a></li>
-                    </ul>
-                </div>
-
-                <!-- Tools -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Tools</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">CW Macro Calculator</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/shop.html">Printable Guides Shop</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
-                    </ul>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4); margin-top: var(--space-6);">Partners</h4>
-                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-                        <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">ButcherBox</a>
-                        <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" style="display: inline-block; font-size: var(--text-sm);">LMNT</a>
                     </div>
-                    <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3);">
-                        Products we personally use and recommend.
-                    </p>
+                    <!-- END Post Content -->
+                    
+                    <section class="la-calc">
+                        <h2>Not sure how much you should be eating?</h2>
+                        <p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
+                        <a class="la-btn" href="/calculator.html?src=blog-2026-05-17-carnivore-electrolyte-problem#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'2026-05-17-carnivore-electrolyte-problem'});gtag('event','blog_calculator_cta_click',{article:location.pathname,cta_text:this.textContent})}catch(e){}">Get My Free Targets</a>
+                        <small>Email required &middot; Unsubscribe anytime</small>
+                    </section>
+                    <div class="la-mail">
+                        <p><strong>New to carnivore?</strong> Get Your First Weeks on Carnivore, our free email series.</p>
+                        <a class="la-btn la-btn--dark" href="/starter-plan.html">Start Free</a>
+                    </div>
+                    
+                    <section class="related-content">
+                        <h2>Related Articles</h2>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-03-31-electrolytes-carnivore-protocol-dosing-sodium-magnesium.html"><h3>Carnivore Electrolyte Protocol: Sodium, Potassium, Magnesium</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-01-04-electrolyte-deficiency-part-1.html"><h3>Electrolytes on Carnivore: Why You&#39;re Probably Low</h3></a>
+                        
+                        <a class="la-card la-card--text" href="/blog/2026-07-21-carnivore-3am-wakeups.html"><h3>Waking Up at 3am on Carnivore? Here&#39;s Why and What Helps</h3></a>
+                        
+                    </section>
+                    
                 </div>
             </div>
-
-            <!-- Affiliate Disclosure -->
-            <div class="affiliate-footer-disclosure">
-                <strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use.
-                When you purchase through our links, we may earn a commission at no extra cost to you.
-                This supports our free content. We only recommend products that align with our values.
-            </div>
-
-            <!-- Copyright -->
-            <div style="text-align: center; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: var(--color-cream); font-size: var(--text-sm); margin: 0;">
-                    &copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.
-                </p>
-            </div>
-        </div>
+        </article>
+    </main>
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-
-    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/look-a.js"></script>
     <script src="/js/engagement-tracking.js"></script>
-    <script src="/js/calculator-cta.js" defer></script>
-    <script src="/js/newsletter-inject.js" defer></script>
-    <script src="/js/starter-plan-inject.js" defer></script>
     <script src="/js/ketodial-inject.js" defer></script>
-    <!-- Feedback Modal Component (replaces the retired Google Form) -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
-    </script>
 </body>
+
 </html>
