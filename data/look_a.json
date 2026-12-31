@@ -1,6 +1,7 @@
 {
-  "_readme": "Look A, the phone and iPad layout (Brew picked it 2026-12-30). 'articles' and 'home' switch it on or off. 'hold_lists' names lists in data/first_question_cta.json whose posts keep the old layout while their test runs. After the Jan 5 2027 read (XR-18, XR-19) change it to [\"stage_ab_posts\"]. After Jan 29 2027 change it to []. Then run generate_blog_pages.py --site cw and generate.py --type pages. Translated pages and calculator.html never use this layout.",
+  "_readme": "Look A, the phone and iPad layout (Brew picked it 2026-12-30). 'articles' and 'home' switch it on or off. 'hold_lists' names lists in data/first_question_cta.json whose posts keep the old layout while their test runs. After the Jan 5 2027 read (XR-18, XR-19) change it to [\"stage_ab_posts\"]. After Jan 29 2027 change it to []. 'hold_slugs' names single posts that keep the old layout: the macro calculator article is in a Google ranking test, so empty this list after its Jan 24 2027 read. Then run generate_blog_pages.py --site cw and generate.py --type pages. Translated pages and calculator.html never use this layout.",
   "articles": true,
   "home": true,
-  "hold_lists": ["posts", "stage_ab_posts"]
+  "hold_lists": ["posts", "stage_ab_posts"],
+  "hold_slugs": ["2026-02-26-best-macro-calculator-carnivore-keto-low-carb"]
 }

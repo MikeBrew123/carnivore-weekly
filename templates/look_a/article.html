@@ -36,7 +36,7 @@
                     <section class="la-calc">
                         <h2>Not sure how much you should be eating?</h2>
                         <p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal. Free, and it takes about two minutes.</p>
-                        <a class="la-btn" href="/calculator.html#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'{{ slug }}'})}catch(e){}">Get My Free Targets</a>
+                        <a class="la-btn" href="/calculator.html?src=blog-{{ slug }}#calculator-start" onclick="try{gtag('event','calculator_cta_post_body',{event_category:'engagement',content_id:'{{ slug }}'});gtag('event','blog_calculator_cta_click',{article:location.pathname,cta_text:this.textContent})}catch(e){}">Get My Free Targets</a>
                         <small>Email required &middot; Unsubscribe anytime</small>
                     </section>
                     <div class="la-mail">

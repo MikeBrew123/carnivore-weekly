@@ -85,7 +85,7 @@ def load_look_a():
             cfg = json.load(fh)
     except FileNotFoundError:
         return False, set()
-    held = set()
+    held = set(cfg.get("hold_slugs", []))
     for key in cfg.get("hold_lists", []):
         held |= load_first_question_posts(key)
     return bool(cfg.get("articles")), held

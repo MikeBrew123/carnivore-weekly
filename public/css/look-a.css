@@ -113,6 +113,10 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .look-a .la-wrap h2 { font-size: 1.75rem; margin: 40px 0 14px; }
 .la-rows { display: grid; gap: 14px; }
 .la-sub { margin: 0 0 14px; }
+.la-recent { list-style: none; margin: 14px 0 0; padding: 0; }
+.look-a .la-recent a { display: flex; align-items: center; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 1.125rem; line-height: 1.4; text-decoration: none; }
+.look-a .la-recent a:hover { text-decoration: underline; }
+@media (min-width: 760px) { .la-recent { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 .la-round { font-size: 1.125rem; }
 .la-round p, .la-round ul { margin: 0 0 16px; }
 .look-a .la-round details h2, .la-round h3 { font-size: 1.375rem; margin: 24px 0 8px; }

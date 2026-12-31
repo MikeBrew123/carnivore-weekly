@@ -82,6 +82,12 @@
         });
     }
 
+    // Same impression event the old calculator box sent; the Command Center reads it
+    var calcHead = document.querySelector('.la-calc h2');
+    if (calcHead && typeof gtag === 'function') {
+        gtag('event', 'blog_calculator_cta_impression', { article: window.location.pathname, cta_headline: calcHead.textContent });
+    }
+
     // Same impression event the starter series box sent on today's articles
     if (document.querySelector('.la-mail a[href="/starter-plan.html"]') && typeof gtag === 'function') {
         gtag('event', 'starter_plan_cta_impression', { article: window.location.pathname });

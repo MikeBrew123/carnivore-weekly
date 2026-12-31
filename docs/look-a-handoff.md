@@ -97,3 +97,16 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - Home card pictures: `look_a_card_image` in `scripts/generate.py` makes a 640px copy once per picture (needs Pillow, which the publish jobs install). If a copy cannot be made the card uses the full picture.
 - When testing, block Google Analytics and all form sends. Use example.com addresses.
 - A checker will flag single linked words inside headings as small tap targets. They are ordinary text links.
+
+## Brew's decisions, 2026-12-31 (these replace the older launch lines above)
+- 06:01: "Yes, launch today". Then: "This should be a sitewide change not just the home page.. ensure its working from the mini so this computer is free".
+- 06:04: "The Site should use a Global CSS so its easy to update all pages.. remember the Templates must also get updated or it will all fall appart".
+- Done: Recent Articles list on the home page (44 internal pages linked, was 27), `blog_calculator_cta_impression` and `blog_calculator_cta_click` restored with the `?src=blog-<slug>` link, macro calculator article held by `hold_slugs` until its Jan 24 read.
+
+### Site-wide build, still to do
+- Pages: blog list, wiki, channels, archive, about, the-lab, starter-plan, shop, privacy, terms, 404, bonus, coach, bride-protocol, gift.
+- One shared stylesheet, `public/css/look-a.css`, for every page. No colours, fonts or sizes copied into single pages. `global.css` stays only for the pages still on the old look (held posts, calculator, translations) and goes when the last of them moves.
+- One shared bar and footer from `templates/look_a/`. Hand-kept pages must get them from the same source, not from pasted copies.
+- Update the templates and generators, not only the output: `blog_index_template.html`, `channels_template.html`, `archive_template.html`, `newsletter_template.html` only if it feeds a web page, and whatever writes `wiki/index.html`. Prove the look survives a generator run.
+- Layout only: wording, prices, offers, forms, links, tracking, search tags and disclosures stay the same.
+- Not touched: calculator.html (read Jan 19), the 30 question-test posts, translations (Apr 20), customer-only pages, redirects.
