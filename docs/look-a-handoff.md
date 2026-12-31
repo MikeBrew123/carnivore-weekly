@@ -15,7 +15,7 @@
 | Blog list | `templates/blog_index_template.html` (about 1,000 lines of its own inline CSS) | `public/blog/index.html`, by the blog generator |
 | Shop | `public/shop.html`, edited directly, no template found | none |
 | Translated posts | `templates/blog_post_translated.html`. Leave alone (XR-19) | `scripts/generate_translated_pages.py` |
-| Calculator | `public/calculator.html`. Leave alone until Jan 19 | none |
+| Calculator | `public/calculator.html`. Own branch, launches Jan 5 | none |
 
 Shared Look A parts: `templates/look_a/` (head, bar, foot), `public/css/look-a.css`, `public/js/look-a.js`, `public/images/logo-bar.webp`.
 Switch: `data/look_a.json`, read by both generators.
@@ -103,7 +103,7 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - 06:04: "The Site should use a Global CSS so its easy to update all pages.. remember the Templates must also get updated or it will all fall appart".
 - Done: Recent Articles list on the home page (44 internal pages linked, was 27), `blog_calculator_cta_impression` and `blog_calculator_cta_click` restored with the `?src=blog-<slug>` link, macro calculator article held by `hold_slugs` until its Jan 24 read.
 
-### Site-wide build, still to do
+### Site-wide build (done 2026-12-31, see "State of the build" at the end)
 - Pages: blog list, wiki, channels, archive, about, the-lab, starter-plan, shop, privacy, terms, 404, bonus, coach, bride-protocol, gift.
 - One shared stylesheet, `public/css/look-a.css`, for every page. No colours, fonts or sizes copied into single pages. `global.css` stays only for the pages still on the old look (held posts, calculator, translations) and goes when the last of them moves.
 - One shared bar and footer from `templates/look_a/`. Hand-kept pages must get them from the same source, not from pasted copies.
@@ -125,3 +125,21 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - Never --no-verify, force push, or changes to git hooks or config. If a hook or permission blocks a step, report it.
 - Test the new pages the way run 2 above did, look at real screenshots of each page type at 390, 820 and 1280, then refresh the phone preview in ~/look-a-preview on the Mini.
 - Report what passed with real numbers, what was not tested, and what is still wrong, on pull request 263.
+
+## State of the build, 2026-12-31
+- **Site branch** `feat/look-a-phone-first` (pull request 263): every page on the list above is built. The shared parts are `public/css/look-a.css`, `public/js/look-a.js`, `templates/look_a/bar.html`, `templates/look_a/foot.html`. Hand-kept pages get the bar and footer from `scripts/sync_look_a_shell.py`; `--check` says if any page is out of date.
+- **Calculator branch** `feat/look-a-calculator`, its own draft pull request, sits on top of the site branch. Launch the site first, the calculator on January 5.
+- **Page list with pass or fail:** `docs/look-a-page-review.md`.
+
+### Launching the site
+1. The branch holds templates, builders and hand-kept pages. The generated pages (articles, blog list, channels, archive, home, sitemap) are left out on purpose and must be built when it launches.
+2. Order matters: `generate.py` for pages, archive and channels first, then `generate_blog_pages.py --site cw`. The other way round leaves old dates in the sitemap.
+3. Save a copy of every page first and compare afterwards. Run each builder twice; the second run must change nothing.
+4. Undo: revert the launch commit. Rehearsed on a local copy for both branches; every file came back exactly.
+
+### Things to know
+- Writing `:is(h1, .some-class)` in the shared stylesheet makes the rule as strong as the class, and it then beats every page's own heading spacing. This removed the space around article headings during the build. Keep tags and classes in separate selectors.
+- Article lead pictures are 3:2, cropped to the centre (Brew's decision). A handful of stock photos of people lose part of the face. New pictures should leave room above the head.
+- The small brand line at the top of six pages is now "Carnivore Weekly" instead of "CARNIVORE WEEKLY". Google sees a heading that differs in capitals only.
+- The wiki links to the papers themselves (pull request 179, approved 2026-11-19).
+- The wiki's own security line used to block Google Analytics. It now has the same list as the 404 page.
