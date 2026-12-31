@@ -63,13 +63,24 @@ Chromium and Playwright WebKit 2413, all 305 pages at 11 widths (320 to 1440), f
 - Articles send `starter_plan_cta_impression` again.
 - `validate.py` structure and alt-text checks now give the same counts as main.
 
+## Overnight test, 2026-12-31 (run 2, fresh eyes, on the Mac mini)
+Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKit 2413, all 305 pages at 11 widths, forms in both engines with sending blocked, the Jan 6 setting, Lighthouse, Nu checker 26.12.17 run locally (validator.w3.org still offline). Fixed and pushed:
+- Home cards use 640px copies of the article pictures, made by `generate.py` into `public/images/cards/` (not committed; the publish job makes and commits them). Home page 526 KiB, was 1,256 (main 563).
+- Phone tables: 15px text and tighter cells, so all 8 article tables fit from 390 wide. At 320 and 360, 3 still scroll inside themselves, now with an edge shadow.
+- Two old posts close one div too many; on wide screens the calculator, starter and related boxes fell into the contents column. Look A drops closing divs that close nothing.
+- Safari let Tab step out of the feedback and refund forms (run 1 said it stayed inside; true in Chrome only). Tab is now moved by hand.
+- "Read the whole roundup" dropped the cursor to the page top once opened; it now moves to the revealed text.
+- Printed table headers were white on white. Now dark.
+- Under 360 wide the logo, name and Menu fit on one 64px row (were two rows).
+- Starter box is a div (Nu warning on every article); one old post's class-styled calculator link gets a 48px tap area.
+- Run 1's back-button jump on the protein post no longer happens (it came from the stray div).
+
 ## Left
-1. Real iPhone and iPad. No simulator on the Mini either (no Xcode).
-2. Home page weight: about 1.25 MB against 0.56 MB on main, because the 7 card pictures are the full 1200px article pictures. Lighthouse still scores it higher (96 against 92). A fix needs small copies made by the generator.
-3. Tracking that ends on Look A articles: the injected calculator box (`blog_calculator_cta_impression`, `blog_calculator_cta_click`; XR-07 closed 12-18 but the Command Center still reads them), newsletter box, share, reactions and topic vote. `calculator_cta_post_body` stays.
-4. The home page links to 28 internal pages instead of 105.
+1. Real iPhone and iPad. No simulator on the Mini (no Xcode).
+2. Tracking that ends on Look A articles: the injected calculator box (`blog_calculator_cta_impression`, `blog_calculator_cta_click`, its `?src=blog-<slug>` link; the Command Center still reads the two events), `newsletter_inline_impression`, share, reactions, topic vote, `interaction_calculator_cta`. `calculator_cta_post_body` and `starter_plan_cta_impression` stay. Brew's call.
+3. The home page links to 27 internal pages instead of 112 (all still linked from the blog list). Brew's call.
+4. Brew's yes on the wording and the brand changes (round logo, dark red links), then on launch.
 5. Blog list and shop, if Brew wants them.
-6. Brew's yes on the wording, then on launch.
 
 ## Launch dates
 - **Jan 6 at the earliest**, after the Jan 5 read is recorded: set `hold_lists` to `["stage_ab_posts"]`, run both generators, merge. Home and 320 articles, including the meal plan guide.
@@ -83,5 +94,6 @@ Chromium and Playwright WebKit 2413, all 305 pages at 11 widths (320 to 1440), f
 - Always pass `--site cw` to the blog generator.
 - Today's articles have a security rule (`connect-src`) that stops the newsletter and feedback boxes from sending. Look A allows the feedback address. The live articles are not fixed here. That is a separate decision, because it touches held posts.
 - The home page takes its data from Supabase when credentials are present and from `data/blog_posts.json` otherwise. Only the second way was tested.
+- Home card pictures: `look_a_card_image` in `scripts/generate.py` makes a 640px copy once per picture (needs Pillow, which the publish jobs install). If a copy cannot be made the card uses the full picture.
 - When testing, block Google Analytics and all form sends. Use example.com addresses.
 - A checker will flag single linked words inside headings as small tap targets. They are ordinary text links.
