@@ -6,7 +6,7 @@
     "published",
     "later"
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-30",
   "queue": [
     {
       "order": 1,
@@ -279,6 +279,102 @@
       "pair_with": "P3",
       "status": "drafted",
       "slug": "is-smoked-salmon-healthy"
+    },
+    {
+      "order": 18,
+      "id": "P20",
+      "working_title": "Is Frozen Fish as Healthy as Fresh?",
+      "writer": "sarah",
+      "category": "health",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: is frozen fish healthy, is frozen fish as good as fresh, is frozen fish better than fresh, is frozen fish considered processed food. Plain verdict on nutrition, freshness, added salt or breading on the label, and cost. Brew-approved in the main chat 2026-12-30 (candidate E1, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. Safe thawing from FDA or USDA; raw fish is out of scope.",
+      "must_not_cannibalize": [
+        "P14 (owns fresh and frozen fish dinners: link only, no recipes)",
+        "P18 (owns farmed vs wild: link only)",
+        "P16 (owns white fish verdicts: link only)"
+      ],
+      "pair_with": "P14",
+      "status": "queued"
+    },
+    {
+      "order": 19,
+      "id": "P21",
+      "working_title": "Eating Fish vs Fish Oil: Do You Need the Capsules?",
+      "writer": "sarah",
+      "category": "health",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: fish oil vs eating fish, is fish oil as good as eating fish, is taking fish oil the same as eating fish. Food-first comparison: what a fish meal gives that a capsule does not, and what the evidence says about each for the heart. Brew-approved in the main chat 2026-12-30 (candidate E2, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. No capsule amounts at all; readers on statins, blood thinners or other medicine, or already told to take fish oil, ask their doctor or pharmacist; never tell anyone to start or stop fish oil or a medicine.",
+      "must_not_cannibalize": [
+        "P4 (owns omega-3 per serving ranking: one line and a link)",
+        "P5 (owns how much fish per week: link only)",
+        "P8 (cholesterol: link only)"
+      ],
+      "pair_with": "P4",
+      "status": "queued"
+    },
+    {
+      "order": 20,
+      "id": "P22",
+      "working_title": "Pescatarian on a Budget After 50",
+      "writer": "marcus",
+      "category": "nutrition",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: pescatarian meals on a budget, pescatarian meal plan on a budget, how to be pescatarian on a budget, cheap pescatarian meals. How to shop: canned, frozen, eggs, beans, store brands, and which fish give the most protein for the money. Brew-approved in the main chat 2026-12-30 (candidate E3, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. Prices only from a dated public source such as BLS or USDA, otherwise compare in words; canned food sodium note.",
+      "must_not_cannibalize": [
+        "P2 (owns the 7-day plan: no sample week, link only)",
+        "P13 (owns canned fish recipes: link only)",
+        "P6 (owns protein ranking: link only)",
+        "P1 (never a standalone food or grocery list)"
+      ],
+      "pair_with": "P13",
+      "status": "queued"
+    },
+    {
+      "order": 21,
+      "id": "P23",
+      "working_title": "How to Cook Fish Without Smelling Up the House",
+      "writer": "marcus",
+      "category": "nutrition",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: how to cook fish without smelling up the house, how to cook fish without fishy taste. Method only: buying, storing, cooking style, ventilation, clean-up. Brew-approved in the main chat 2026-12-30 (candidate E4, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. Safe cooking temperature from FDA or USDA.",
+      "must_not_cannibalize": [
+        "P14 (owns dinner recipes: link only, no recipes here)",
+        "P13 (owns canned fish recipes: link only)"
+      ],
+      "pair_with": "P14",
+      "status": "queued"
+    },
+    {
+      "order": 22,
+      "id": "P24",
+      "working_title": "Are Fish Sticks Healthy?",
+      "writer": "marcus",
+      "category": "nutrition",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: are fish sticks healthy, are fish sticks good for you, are fish sticks real fish. Honest read of the label: how much fish, breading, sodium, protein, and how to choose a better box. Brew-approved in the main chat 2026-12-30 (candidate E5, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. No brand claims unless read from the maker's current label.",
+      "must_not_cannibalize": [
+        "P16 (owns cod and white fish: link only)",
+        "P20 (owns frozen vs fresh: link only once published)",
+        "P17 (weight loss: link only)"
+      ],
+      "pair_with": "P16",
+      "status": "queued"
+    },
+    {
+      "order": 23,
+      "id": "P25",
+      "working_title": "Is Salmon Skin Good for You?",
+      "writer": "sarah",
+      "category": "health",
+      "keyword_evidence": "Google autocomplete en/US 2026-12-30: is salmon skin good for you, is salmon skin healthy to eat, is salmon skin ok to eat. Short verdict: what the skin adds, when to leave it, how to crisp it. Brew-approved in the main chat 2026-12-30 (candidate E6, PescoDial-Topic-Candidates-2026-12-30). No volume figures pulled.",
+      "safety_note": "Every figure from a live primary source (USDA FoodData Central, FDA, EPA, NIH ODS) at writing time, never from memory; fish allergy note; no supplement doses. Contaminant statements from EPA or FDA only.",
+      "must_not_cannibalize": [
+        "P18 (owns contaminants in farmed vs wild: link only)",
+        "L1 (mercury: link only)",
+        "P4 (omega-3 ranking: link only)"
+      ],
+      "pair_with": "P18",
+      "status": "queued"
     }
   ],
   "later": [
