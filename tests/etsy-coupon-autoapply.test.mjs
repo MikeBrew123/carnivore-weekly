@@ -158,7 +158,7 @@ async function walk(page, query) {
   await page.selectOption('select[name="exercise"]', '1-2');
   await page.locator('#root input[name="goal"][value="maintain"]').check();
   await page.selectOption('select[name="diet"]', 'carnivore');
-  await page.getByRole('button', { name: /See Your Results/i }).click();
+  await page.getByRole('button', { name: /See My Macros/i }).click();
   await page.waitForFunction(() => /Your Personalized/.test(document.getElementById('root').innerText), null, { timeout: 20000 });
   await page.waitForTimeout(800); // let the stored-code check settle
 }
