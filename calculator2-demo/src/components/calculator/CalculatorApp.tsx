@@ -768,9 +768,9 @@ export default function CalculatorApp({
   // ATOMIC REHYDRATION GUARD: Show loading until Zustand has hydrated
   if (!isHydrated || paymentState.isLoading) {
     return (
-      <div style={{ width: '100%', backgroundColor: '#F2F0E6', paddingTop: '64px', paddingBottom: '64px', minHeight: '100vh' }}>
+      <div style={{ width: '100%', backgroundColor: 'var(--cream)', paddingTop: '64px', paddingBottom: '64px', minHeight: '100vh' }}>
         <div style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ color: '#666', fontFamily: "'Merriweather', Georgia, serif" }}>Loading...</p>
+          <p style={{ color: 'var(--soft)', fontFamily: "'Merriweather', Georgia, serif" }}>Loading...</p>
         </div>
       </div>
     )
@@ -784,7 +784,7 @@ export default function CalculatorApp({
   // Show payment success screen (but not if user has proceeded to Step 4)
   if (isPaymentSuccess && currentStep !== 4) {
     return (
-      <div id="payment-success" style={{ width: '100%', backgroundColor: '#F2F0E6', paddingTop: '64px', paddingBottom: '64px', paddingLeft: '16px', paddingRight: '16px', minHeight: '100vh', boxSizing: 'border-box' }}>
+      <div id="payment-success" style={{ width: '100%', backgroundColor: 'var(--cream)', paddingTop: '64px', paddingBottom: '64px', paddingLeft: '16px', paddingRight: '16px', minHeight: '100vh', boxSizing: 'border-box' }}>
         <div style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', width: '100%' }}>
           <div style={{
             fontSize: '64px',
@@ -794,14 +794,14 @@ export default function CalculatorApp({
           <h1 style={{
             fontSize: '32px',
             fontWeight: 'bold',
-            color: '#ffd700',
+            color: 'var(--ink)',
             marginBottom: '8px',
             fontFamily: "'Playfair Display', Georgia, serif",
           }}>Payment received. One step left.</h1>
 
           <p style={{
             fontSize: '16px',
-            color: '#a0a0a0',
+            color: 'var(--soft)',
             marginBottom: '32px',
             fontFamily: "'Merriweather', Georgia, serif",
           }}>
@@ -813,8 +813,8 @@ export default function CalculatorApp({
           </p>
 
           <div style={{
-            backgroundColor: '#1a1a1a',
-            border: '1px solid #333',
+            backgroundColor: '#fff',
+            border: '1px solid var(--line)',
             borderRadius: '8px',
             padding: '24px',
             marginBottom: '32px',
@@ -825,7 +825,7 @@ export default function CalculatorApp({
             <h2 style={{
               fontSize: '20px',
               fontWeight: 'bold',
-              color: '#ffd700',
+              color: 'var(--ink)',
               marginBottom: '16px',
               fontFamily: "'Playfair Display', Georgia, serif",
             }}>What's Next?</h2>
@@ -837,9 +837,9 @@ export default function CalculatorApp({
             <ul style={{
               listStyle: 'none',
               padding: 0,
-              color: '#f5f5f5',
+              color: 'var(--ink)',
               fontFamily: "'Merriweather', Georgia, serif",
-              fontSize: '14px',
+              fontSize: '16px',
             }}>
               {[
                 'Next: the health profile, a few short questions',
@@ -848,7 +848,7 @@ export default function CalculatorApp({
                 'The emailed link brings you back whenever you\'re ready',
               ].map((item, i, all) => (
                 <li key={item} style={{ marginBottom: i === all.length - 1 ? 0 : '12px', display: 'flex', gap: '12px' }}>
-                  <span style={{ color: '#ffd700', fontWeight: 'bold' }}>✓</span>
+                  <span style={{ color: 'var(--ink)', fontWeight: 'bold' }}>✓</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -968,11 +968,11 @@ export default function CalculatorApp({
               style={{
                 marginTop: '20px',
                 backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                border: '1px solid #ef4444',
+                border: '1px solid #b91c1c',
                 borderRadius: '8px',
                 padding: '14px 16px',
-                color: '#ef8a8a',
-                fontSize: '14px',
+                color: '#b91c1c',
+                fontSize: '16px',
                 lineHeight: 1.6,
                 textAlign: 'left',
                 fontFamily: "'Merriweather', Georgia, serif",
@@ -989,7 +989,7 @@ export default function CalculatorApp({
   // Show "View Report" button if report is ready
   if (reportHtml) {
     return (
-      <div style={{ width: '100%', backgroundColor: '#F2F0E6', paddingTop: '64px', paddingBottom: '64px', paddingLeft: '16px', paddingRight: '16px', minHeight: '100vh' }}>
+      <div style={{ width: '100%', backgroundColor: 'var(--cream)', paddingTop: '64px', paddingBottom: '64px', paddingLeft: '16px', paddingRight: '16px', minHeight: '100vh' }}>
         <div style={{
           maxWidth: '500px',
           margin: '0 auto',
@@ -1005,14 +1005,14 @@ export default function CalculatorApp({
             <h1 style={{
               fontSize: '32px',
               fontWeight: 'bold',
-              color: '#ffd700',
+              color: 'var(--ink)',
               marginBottom: '8px',
               fontFamily: "'Playfair Display', Georgia, serif",
             }}>Your Protocol is Ready!</h1>
 
             <p style={{
               fontSize: '16px',
-              color: '#666',
+              color: 'var(--soft)',
               marginBottom: '40px',
               fontFamily: "'Merriweather', Georgia, serif",
             }}>
@@ -1172,8 +1172,8 @@ export default function CalculatorApp({
                 that access is limited, and let the code stay the authority
                 (audit 2026-09-10). */}
             <p style={{
-              fontSize: '13px',
-              color: '#6b6b6b',
+              fontSize: '15px',
+              color: 'var(--soft)',
               fontFamily: "'Merriweather', Georgia, serif",
               marginTop: '12px',
               maxWidth: '440px',
@@ -1184,8 +1184,8 @@ export default function CalculatorApp({
 
             {isEmailingSent && (
               <p style={{
-                fontSize: '13px',
-                color: '#999',
+                fontSize: '15px',
+                color: 'var(--soft)',
                 fontFamily: "'Merriweather', Georgia, serif",
                 fontStyle: 'italic',
                 marginTop: '12px',
@@ -1203,9 +1203,9 @@ export default function CalculatorApp({
               }}
               style={{
                 backgroundColor: 'transparent',
-                color: '#999',
+                color: 'var(--soft)',
                 fontFamily: "'Merriweather', Georgia, serif",
-                fontSize: '13px',
+                fontSize: '15px',
                 fontWeight: '400',
                 padding: '8px 16px',
                 borderRadius: '6px',
@@ -1215,10 +1215,10 @@ export default function CalculatorApp({
                 textDecoration: 'underline',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = '#666'
+                e.currentTarget.style.color = 'var(--soft)'
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = '#999'
+                e.currentTarget.style.color = 'var(--soft)'
               }}
             >
               ✓ Done
@@ -1298,13 +1298,13 @@ export default function CalculatorApp({
         ) : (
           // Show upgrade prompt if accessing step 4 without payment
           <div style={{ textAlign: 'center', paddingTop: '48px', paddingBottom: '48px' }}>
-            <p style={{ color: '#f5f5f5', marginBottom: '24px', fontSize: '18px', fontFamily: "'Merriweather', Georgia, serif" }}>
+            <p style={{ color: 'var(--ink)', marginBottom: '24px', fontSize: '18px', fontFamily: "'Merriweather', Georgia, serif" }}>
               Please upgrade to access the full health profile.
             </p>
             {/* Same feedback as the Step 3 buttons: code note above, busy label,
                 refusal or error below (Gemini audit, 2026-12-12). */}
             {checkout.couponNote && (
-              <p role="status" data-testid="coupon-note" style={{ color: '#f5f5f5', margin: '0 auto 16px', maxWidth: '520px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+              <p role="status" data-testid="coupon-note" style={{ color: 'var(--ink)', margin: '0 auto 16px', maxWidth: '520px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
                 {checkout.couponNote.kind === 'saved' ? '✓ ' : ''}{checkout.couponNote.text}
               </p>
             )}
@@ -1339,7 +1339,7 @@ export default function CalculatorApp({
               {checkout.busySurface === 'step4_locked_prompt' ? 'Opening secure checkout...' : 'Upgrade Now'}
             </button>
             {checkout.error?.surface === 'step4_locked_prompt' && (
-              <p role="alert" style={{ color: '#f5f5f5', marginTop: '16px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
+              <p role="alert" style={{ color: 'var(--ink)', marginTop: '16px', fontSize: '15px', fontFamily: "'Merriweather', Georgia, serif" }}>
                 {checkout.error.text}
               </p>
             )}
@@ -1352,7 +1352,7 @@ export default function CalculatorApp({
 
   return (
     <>
-      <div id="calculator-app" style={{ width: '100%', backgroundColor: '#F2F0E6', paddingTop: '32px', paddingBottom: '32px', paddingLeft: '16px', paddingRight: '16px', boxSizing: 'border-box' }}>
+      <div id="calculator-app" style={{ width: '100%', backgroundColor: 'var(--cream)', paddingTop: '32px', paddingBottom: '32px', paddingLeft: '16px', paddingRight: '16px', boxSizing: 'border-box' }}>
         {/* calculator-start anchor lives in static HTML (calculator.html) to avoid duplicate IDs */}
         <div style={{ maxWidth: '1400px', margin: '0 auto', boxSizing: 'border-box' }}>
           {/* Form container with sidebar */}

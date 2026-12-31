@@ -29,7 +29,7 @@ export default function SelectField({
         htmlFor={props.id || props.name}
         style={{
           display: 'block',
-          color: '#a0a0a0',
+          color: 'var(--ink)',
           fontFamily: "'Merriweather', Georgia, serif",
           fontSize: '16px',
           fontWeight: '500',
@@ -37,24 +37,23 @@ export default function SelectField({
         }}
       >
         {label}
-        {props.required && <span style={{ color: '#ef4444', marginLeft: '4px' }}>*</span>}
+        {props.required && <span style={{ color: '#b91c1c', marginLeft: '4px' }}>*</span>}
       </label>
 
       <select
         {...props}
         style={{
           width: '100%',
-          backgroundColor: '#0f0f0f',
-          border: error ? '1px solid #ef4444' : '1px solid #333',
+          backgroundColor: '#fff',
+          border: error ? '1px solid #b91c1c' : '1px solid var(--soft)',
           borderRadius: '8px',
           padding: '12px 16px',
           fontSize: '18px',
           fontFamily: "'Merriweather', Georgia, serif",
-          color: '#f5f5f5',
+          color: 'var(--ink)',
           transition: 'border-color 0.2s, box-shadow 0.2s',
-          outline: 'none',
           appearance: 'none',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23ffd700' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%231a120b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
           backgroundPosition: 'right 0.5rem center',
           backgroundRepeat: 'no-repeat',
           backgroundSize: '1.5em 1.5em',
@@ -62,13 +61,11 @@ export default function SelectField({
           cursor: 'pointer'
         }}
         onFocus={(e) => {
-          e.currentTarget.style.borderColor = '#ffd700';
-          e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 215, 0, 0.2)';
+          e.currentTarget.style.borderColor = 'var(--ink)';
           props.onFocus?.(e);
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = error ? '#ef4444' : '#333';
-          e.currentTarget.style.boxShadow = 'none';
+          e.currentTarget.style.borderColor = error ? '#b91c1c' : 'var(--soft)';
           props.onBlur?.(e);
         }}
         className={className}
@@ -90,12 +87,12 @@ export default function SelectField({
       </select>
 
       {error && (
-        <p style={{ color: '#ef4444', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '6px' }}>
+        <p style={{ color: '#b91c1c', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '6px' }}>
           {error}
         </p>
       )}
       {helpText && !error && (
-        <p style={{ color: '#666', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '6px' }}>
+        <p style={{ color: 'var(--soft)', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '6px' }}>
           {helpText}
         </p>
       )}

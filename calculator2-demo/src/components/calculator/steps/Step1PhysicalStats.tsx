@@ -231,7 +231,7 @@ export default function Step1PhysicalStats({
   const heightFieldA11y = (invalid: boolean) => ({
     'aria-invalid': invalid || undefined,
     'aria-describedby': heightError ? 'height-error' : undefined,
-    style: invalid ? { border: '1px solid #ef4444' } : undefined,
+    style: invalid ? { border: '1px solid #b91c1c' } : undefined,
   })
 
   // Some webviews drop smooth programmatic scrolls (see CalculatorApp's
@@ -325,8 +325,8 @@ export default function Step1PhysicalStats({
   return (
     <div className="space-y-10" ref={formRef} onFocusCapture={handleFocusCapture}>
       <div className="mb-10">
-        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: '#ffd700', fontWeight: '600', marginBottom: '8px' }}>Let's Start with Your Basics</h2>
-        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: '#f5f5f5' }}>These measurements help us calculate your personalized macros.</p>
+        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: 'var(--ink)', fontWeight: '600', marginBottom: '8px' }}>Let's Start with Your Basics</h2>
+        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: 'var(--ink)' }}>These measurements help us calculate your personalized macros.</p>
       </div>
 
       {/* Email */}
@@ -357,7 +357,7 @@ export default function Step1PhysicalStats({
             role="status"
             style={{
               marginTop: '8px', fontFamily: "'Merriweather', Georgia, serif",
-              fontSize: '14px', color: '#ffd700',
+              fontSize: '16px', color: 'var(--ink)',
             }}
           >
             Did you mean{' '}
@@ -369,7 +369,7 @@ export default function Step1PhysicalStats({
               }}
               style={{
                 background: 'none', border: 'none', padding: 0,
-                color: '#ffd700', font: 'inherit', textDecoration: 'underline',
+                color: 'var(--ink)', font: 'inherit', textDecoration: 'underline',
                 cursor: 'pointer',
               }}
             >
@@ -420,10 +420,10 @@ export default function Step1PhysicalStats({
           <span id="height-label" style={{
             fontFamily: "'Merriweather', Georgia, serif",
             fontSize: '16px',
-            color: '#FFFFFF',
+            color: 'var(--ink)',
             fontWeight: '500',
           }}>
-            Height<span style={{ color: '#ef4444', marginLeft: '4px' }}>*</span>
+            Height<span style={{ color: '#b91c1c', marginLeft: '4px' }}>*</span>
           </span>
 
           {/* Unit control: switches height AND weight, converting what was entered */}
@@ -435,8 +435,8 @@ export default function Step1PhysicalStats({
               flexShrink: 0,
               gap: '2px',
               padding: '3px',
-              backgroundColor: '#0f0f0f',
-              border: '1px solid #333',
+              backgroundColor: '#fff',
+              border: '1px solid var(--soft)',
               borderRadius: '10px',
             }}
           >
@@ -461,7 +461,7 @@ export default function Step1PhysicalStats({
                     cursor: 'pointer',
                     transition: 'background-color 0.2s, color 0.2s, box-shadow 0.2s',
                     backgroundColor: active ? '#ffd700' : 'transparent',
-                    color: active ? '#1a120b' : '#d4d4d4',
+                    color: active ? '#1a120b' : 'var(--ink)',
                     boxShadow: active ? '0 2px 8px rgba(255, 215, 0, 0.25)' : 'none',
                   }}
                 >
@@ -555,7 +555,7 @@ export default function Step1PhysicalStats({
         )}
 
         {heightError && (
-          <p id="height-error" className="text-red-500 text-sm mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif" }}>
+          <p id="height-error" className="text-red-700 text-base mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif" }}>
             {heightError}
           </p>
         )}

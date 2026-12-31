@@ -71,7 +71,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
       transition={{ duration: 0.5 }}
       style={{
         // Cream background page (matches FormContainer)
-        backgroundColor: '#F2F0E6',
+        backgroundColor: 'var(--cream)',
         minHeight: '100vh',
         padding: '40px 20px',
         display: 'flex',
@@ -84,8 +84,8 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
         {/* Dark card background with gold accents - brand aesthetic */}
         <div
           style={{
-            backgroundColor: '#1a1a1a',
-            border: '1px solid #333',
+            backgroundColor: '#fff',
+            border: '1px solid var(--line)',
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
@@ -101,7 +101,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <h2
               style={{
                 // Brand: Gold color (#ffd700) in Playfair Display (serif heading font)
-                color: '#ffd700',
+                color: 'var(--ink)',
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: '32px',
                 fontWeight: 700,
@@ -114,9 +114,9 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <p
               style={{
                 // Brand: Light tan text on dark background for readability
-                color: '#d4a574',
+                color: 'var(--soft)',
                 fontFamily: "'Merriweather', Georgia, serif",
-                fontSize: '14px',
+                fontSize: '16px',
                 margin: 0,
                 fontWeight: 400,
               }}
@@ -144,9 +144,9 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
               <span
                 style={{
                   // Brand: Merriweather serif, light tan text
-                  color: '#d4a574',
+                  color: 'var(--soft)',
                   fontFamily: "'Merriweather', Georgia, serif",
-                  fontSize: '12px',
+                  fontSize: '15px',
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.5px',
@@ -157,9 +157,9 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
               <span
                 style={{
                   // Brand: Gold accent for percentage
-                  color: '#ffd700',
+                  color: 'var(--ink)',
                   fontFamily: "'Merriweather', Georgia, serif",
-                  fontSize: '14px',
+                  fontSize: '16px',
                   fontWeight: 700,
                 }}
               >
@@ -171,7 +171,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <div
               style={{
                 height: '8px',
-                backgroundColor: '#333',
+                backgroundColor: 'var(--line)',
                 borderRadius: '4px',
                 overflow: 'hidden',
                 marginBottom: '0.75rem',
@@ -196,13 +196,13 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: '11px',
+                fontSize: '15px',
               }}
             >
-              <span style={{ color: '#999' }}>
+              <span style={{ color: 'var(--soft)' }}>
                 Estimated time remaining: {estimatedTimeRemaining}s
               </span>
-              <span style={{ color: '#999' }}>
+              <span style={{ color: 'var(--soft)' }}>
                 {completedSections} of {REPORT_SECTIONS.length} sections
               </span>
             </div>
@@ -216,17 +216,17 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             style={{
               marginBottom: '1.5rem',
               padding: '1.5rem',
-              backgroundColor: 'rgba(255, 215, 0, 0.05)',
+              backgroundColor: 'var(--cream)',
               borderRadius: '8px',
-              border: '1px solid rgba(255, 215, 0, 0.1)',
+              border: '1px solid var(--line)',
             }}
           >
             <p
               style={{
                 // Section label - tan accent color with serif
-                color: '#d4a574',
+                color: 'var(--soft)',
                 fontFamily: "'Merriweather', Georgia, serif",
-                fontSize: '12px',
+                fontSize: '15px',
                 fontWeight: 700,
                 margin: '0 0 1rem 0',
                 textTransform: 'uppercase',
@@ -240,7 +240,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                 gap: '0.75rem',
               }}
             >
@@ -275,19 +275,19 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontWeight: 700,
-                      fontSize: '12px',
+                      fontSize: '15px',
                       backgroundColor:
                         index < completedSections
                           ? '#ffd700' // Completed: Gold background
                           : index === completedSections
                             ? '#ffd700' // Current: Gold background (spinner animates)
-                            : '#444', // Pending: Dark gray
+                            : 'var(--line)', // Pending
                       color:
                         index < completedSections
                           ? '#1a1a1a' // Completed: Dark text on gold
                           : index === completedSections
                             ? '#1a1a1a' // Current: Dark spinner
-                            : '#999', // Pending: Gray text
+                            : 'var(--ink)', // Pending
                       transition: 'all 0.3s ease',
                     }}
                   >
@@ -296,7 +296,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
                       <motion.span
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        style={{ fontSize: '14px', lineHeight: 1 }}
+                        style={{ fontSize: '16px', lineHeight: 1 }}
                       >
                         ✓
                       </motion.span>
@@ -316,7 +316,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
                       />
                     ) : (
                       // Pending section: Numbered indicator
-                      <span style={{ fontSize: '11px' }}>{index + 1}</span>
+                      <span style={{ fontSize: '15px' }}>{index + 1}</span>
                     )}
                   </motion.div>
 
@@ -325,9 +325,9 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
                     style={{
                       // Brand typography: Merriweather serif
                       fontFamily: "'Merriweather', Georgia, serif",
-                      fontSize: '12px',
+                      fontSize: '15px',
                       fontWeight: index < completedSections ? 400 : 500,
-                      color: index < completedSections ? '#999' : '#d4a574',
+                      color: index < completedSections ? 'var(--soft)' : 'var(--ink)',
                       textDecoration: index < completedSections ? 'line-through' : 'none',
                       transition: 'all 0.3s ease',
                     }}
@@ -352,9 +352,9 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <p
               style={{
                 // Brand: Light tan text with serif
-                color: '#d4a574',
+                color: 'var(--soft)',
                 fontFamily: "'Merriweather', Georgia, serif",
-                fontSize: '13px',
+                fontSize: '15px',
                 margin: 0,
                 lineHeight: 1.6,
               }}

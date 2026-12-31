@@ -126,12 +126,12 @@ export default function Step4HealthProfile({
       {/* The "$29 unlocks your full protocol" callout was removed 2026-12-11 (Brew):
           this step renders only for buyers who have already paid. */}
       <div>
-        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#d4a574', marginBottom: '8px', fontFamily: "'Playfair Display', Georgia, serif" }}>
+        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--ink)', marginBottom: '8px', fontFamily: "'Playfair Display', Georgia, serif" }}>
           Tell us more about you
         </h2>
-        <p style={{ color: '#666666' }}>
+        <p style={{ color: 'var(--soft)' }}>
           {/* Since 2026-10-20 report/init emails the finished plan automatically. */}
-          We emailed your return link to <strong style={{ color: '#d4a574' }}>{data.email}</strong>.
+          We emailed your return link to <strong style={{ color: 'var(--ink)' }}>{data.email}</strong>.
           {' '}We'll also email your finished plan there.
         </p>
       </div>
@@ -186,7 +186,7 @@ export default function Step4HealthProfile({
       {!checklistStops && <>
       {/* SECTION 1: Contact Information */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>📋 Contact Information</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>📋 Contact Information</h3>
         <div className="space-y-4">
           <FormField
             id="email"
@@ -225,7 +225,7 @@ export default function Step4HealthProfile({
 
       {/* SECTION 2: Health & Medical */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🏥 Health & Medical</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🏥 Health & Medical</h3>
         <div className="space-y-6">
           {/* Medications Textarea */}
           <TextArea
@@ -307,7 +307,7 @@ export default function Step4HealthProfile({
 
       {/* SECTION 3: Dietary Restrictions */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🍖 Dietary Restrictions</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🍖 Dietary Restrictions</h3>
         <div className="space-y-4">
           <TextArea
             id="allergies"
@@ -347,7 +347,7 @@ export default function Step4HealthProfile({
 
       {/* SECTION 4: Diet History */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>📖 Your Diet Journey</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>📖 Your Diet Journey</h3>
         <div className="space-y-4">
           <TextArea
             id="previousDiets"
@@ -387,7 +387,7 @@ export default function Step4HealthProfile({
 
       {/* SECTION 5: Lifestyle & Preferences */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🏠 Lifestyle & Preferences</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🏠 Lifestyle & Preferences</h3>
         <div className="space-y-4">
           <SelectField
             name="cookingSkill"
@@ -460,7 +460,7 @@ export default function Step4HealthProfile({
 
       {/* SECTION 6: Goals & Challenges */}
       <section className="border-t pt-6">
-        <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#d4a574', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🎯 Your Goals</h3>
+        <h3 style={{ fontSize: '18px', fontWeight: '600', color: 'var(--ink)', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>🎯 Your Goals</h3>
         <div className="space-y-4">
           <div style={{ paddingLeft: '8px' }}>
             <CheckboxGroup
@@ -525,7 +525,7 @@ export default function Step4HealthProfile({
 
       {/* Submit Section */}
       <section className="border-t pt-8 space-y-4">
-        <p className="text-sm text-gray-600">
+        <p className="text-base text-gray-700">
           Your information is secure and will be used only to generate your personalized nutrition protocol.
         </p>
 
@@ -580,11 +580,11 @@ export default function Step4HealthProfile({
             role="alert"
             style={{
               backgroundColor: 'rgba(239, 68, 68, 0.08)',
-              border: '1px solid #ef4444',
+              border: '1px solid #b91c1c',
               borderRadius: '8px',
               padding: '14px 16px',
               color: '#b91c1c',
-              fontSize: '14px',
+              fontSize: '16px',
               lineHeight: 1.6,
               fontFamily: "'Merriweather', Georgia, serif",
             }}
@@ -606,8 +606,8 @@ export default function Step4HealthProfile({
             style={{
               flex: '0 0 30%',
               backgroundColor: 'transparent',
-              border: '2px solid #ffd700',
-              color: '#ffd700',
+              border: '2px solid var(--ink)',
+              color: 'var(--ink)',
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: '16px',
               fontWeight: '600',
@@ -682,7 +682,7 @@ export default function Step4HealthProfile({
               }
             }}
             style={{
-              background: 'none', border: 'none', color: '#8b7355', fontSize: '14px',
+              background: 'none', border: 'none', color: 'var(--soft)', fontSize: '16px',
               textDecoration: 'underline', cursor: 'pointer', padding: '8px', marginTop: '4px',
               fontFamily: "'Playfair Display', Georgia, serif"
             }}

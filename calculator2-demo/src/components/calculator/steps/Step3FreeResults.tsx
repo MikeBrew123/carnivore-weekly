@@ -132,15 +132,15 @@ const getDietConfig = (diet: string) => dietConfig[diet] || dietConfig['carnivor
 
 // ── Shared styles ──
 const sectionCard = {
-  backgroundColor: '#1a1a1a',
-  border: '1px solid #333',
+  backgroundColor: '#fff',
+  border: '1px solid var(--line)',
   borderRadius: '8px',
   padding: '24px',
 }
 const goldHeading = {
   fontFamily: "'Playfair Display', Georgia, serif",
   fontWeight: '600' as const,
-  color: '#ffd700',
+  color: 'var(--ink)',
 }
 const bodyFont = {
   fontFamily: "'Merriweather', Georgia, serif",
@@ -253,12 +253,12 @@ export default function Step3FreeResults({
           <h2 className="text-2xl" style={{ ...goldHeading, fontWeight: '700', marginBottom: '8px' }}>
             This calculator is for adults
           </h2>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#f5f5f5', lineHeight: 1.7 }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--ink)', lineHeight: 1.7 }}>
             {ADULT_ONLY_MESSAGE} We have not calculated a target from these answers.
           </p>
           <button
             onClick={onBack}
-            style={{ background: 'none', border: 'none', color: '#ffd700', fontWeight: 600, cursor: 'pointer', padding: 0, textDecoration: 'underline', fontSize: '16px' }}
+            style={{ background: 'none', border: 'none', color: 'var(--link)', fontWeight: 600, cursor: 'pointer', padding: 0, textDecoration: 'underline', fontSize: '16px' }}
           >
             Go back and edit
           </button>
@@ -267,7 +267,7 @@ export default function Step3FreeResults({
     }
     return (
       <div className="space-y-6">
-        <p className="text-gray-600">Loading your results...</p>
+        <p className="text-gray-700">Loading your results...</p>
       </div>
     )
   }
@@ -287,40 +287,40 @@ export default function Step3FreeResults({
           <h2 className="text-2xl md:text-3xl" style={{ ...goldHeading, fontWeight: '700', marginBottom: '8px' }}>
             Your Estimated Daily Needs
           </h2>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#a0a0a0', marginBottom: '10px' }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--soft)', marginBottom: '10px' }}>
             Based on your profile and goals
           </p>
         </div>
 
         <div style={sectionCard}>
-          <p style={{ ...bodyFont, fontSize: '14px', color: '#a0a0a0', margin: '0 0 6px' }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--soft)', margin: '0 0 6px' }}>
             Estimated calories to maintain your current weight
           </p>
           <p style={{ ...goldHeading, fontSize: '40px', margin: 0, lineHeight: 1.1 }}>{macros.tdee}</p>
-          <p style={{ ...bodyFont, fontSize: '14px', color: '#a0a0a0', margin: '4px 0 0' }}>calories per day</p>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--soft)', margin: '4px 0 0' }}>calories per day</p>
         </div>
 
         <div style={{ ...sectionCard, borderColor: '#d4a574' }}>
           <h3 style={{ ...goldHeading, fontSize: '18px', margin: '0 0 12px' }}>
             We can't build a fat-loss target from these numbers
           </h3>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#f5f5f5', lineHeight: 1.7, margin: '0 0 12px' }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--ink)', lineHeight: 1.7, margin: '0 0 12px' }}>
             Your estimated maintenance is already at or below the lower limit we use for
             self-guided plans ({macros.selfServiceFloor} calories a day). Subtracting from it
             automatically would not give you a number worth following.
           </p>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#f5f5f5', lineHeight: 1.7, margin: 0 }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--ink)', lineHeight: 1.7, margin: 0 }}>
             A registered dietitian or your doctor can set a target for you properly, taking
             your history and any medications into account. That is the right next step here,
             and it is not something this calculator should guess at.
           </p>
         </div>
 
-        <p style={{ ...bodyFont, fontSize: '14px', color: '#a0a0a0' }}>
+        <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--soft)' }}>
           Wrong details?{' '}
           <button
             onClick={onBack}
-            style={{ background: 'none', border: 'none', color: '#ffd700', fontWeight: 600, cursor: 'pointer', padding: 0, textDecoration: 'underline', fontSize: '14px' }}
+            style={{ background: 'none', border: 'none', color: 'var(--link)', fontWeight: 600, cursor: 'pointer', padding: 0, textDecoration: 'underline', fontSize: '16px' }}
           >
             Go back and edit
           </button>
@@ -411,13 +411,13 @@ export default function Step3FreeResults({
         </h2>
         {/* Phase 1: the six-row profile card became this one line, so the macros
             and the first $29 button sit higher on a phone. */}
-        <p style={{ ...bodyFont, fontSize: '15px', color: '#d0d0d0', margin: '0 0 6px', lineHeight: '1.5' }}>
+        <p style={{ ...bodyFont, fontSize: '15px', color: 'var(--ink)', margin: '0 0 6px', lineHeight: '1.5' }}>
           {summaryParts.join(' · ')}
         </p>
         {/* Restart affordances must be findable WITHOUT scrolling past the
             upsell — returning users land here and the bottom link alone was
             repeatedly missed (Nancy, ISSUE-046 follow-up) */}
-        <p style={{ ...bodyFont, fontSize: '14px', color: '#a0a0a0', margin: 0 }}>
+        <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--soft)', margin: 0 }}>
           Wrong diet type or details?{' '}
           <button
             onClick={() => {
@@ -442,7 +442,7 @@ export default function Step3FreeResults({
               }
             }}
             style={{
-              background: 'none', border: 'none', color: '#ffd700', fontSize: '14px', fontWeight: 600,
+              background: 'none', border: 'none', color: 'var(--link)', fontSize: '16px', fontWeight: 600,
               textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer', padding: 0,
               fontFamily: "'Merriweather', Georgia, serif"
             }}
@@ -453,7 +453,7 @@ export default function Step3FreeResults({
           <button
             onClick={onBack}
             style={{
-              background: 'none', border: 'none', color: '#ffd700', fontSize: '14px', fontWeight: 600,
+              background: 'none', border: 'none', color: 'var(--link)', fontSize: '16px', fontWeight: 600,
               textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer', padding: 0,
               fontFamily: "'Merriweather', Georgia, serif"
             }}
@@ -473,10 +473,10 @@ export default function Step3FreeResults({
           it had been achieved. Not a medical claim, and not the reader's fault. */}
       {macros.floorApplied && (
         <div style={{ ...sectionCard, borderColor: '#d4a574', padding: '20px 24px' }}>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#f5f5f5', lineHeight: 1.7, margin: '0 0 10px' }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--ink)', lineHeight: 1.7, margin: '0 0 10px' }}>
             Your selected {macros.requestedDeficitPct}% deficit would put you below the lower
             limit we use for self-guided plans, so we've capped your target at{' '}
-            <strong style={{ color: '#ffd700' }}>{macros.calories} calories a day</strong>.
+            <strong style={{ color: 'var(--ink)' }}>{macros.calories} calories a day</strong>.
             {' '}That is {Math.max(macros.tdee - (macros.calories || 0), 0)}{' '}
             {Math.max(macros.tdee - (macros.calories || 0), 0) === 1 ? 'calorie' : 'calories'} below your
             estimated maintenance of {macros.tdee}
@@ -486,7 +486,7 @@ export default function Step3FreeResults({
                 ? `, so it lands close to the ${macros.requestedDeficitPct}% you picked.`
                 : `, about ${macros.effectiveDeficitPct}% rather than the ${macros.requestedDeficitPct}% you picked.`}
           </p>
-          <p style={{ ...bodyFont, fontSize: '16px', color: '#f5f5f5', lineHeight: 1.7, margin: 0 }}>
+          <p style={{ ...bodyFont, fontSize: '16px', color: 'var(--ink)', lineHeight: 1.7, margin: 0 }}>
             Eating below this is something to work out with a doctor or registered dietitian
             rather than an automated calculator.
           </p>
@@ -498,7 +498,7 @@ export default function Step3FreeResults({
           "Your macros are ready. Now get your 30-day plan."
           ════════════════════════════════════════════ */}
       <div ref={bridgeCardRef} style={{
-        background: 'linear-gradient(160deg, #1e1008 0%, #120a02 100%)',
+        background: 'var(--brown)',
         borderRadius: '12px',
         border: '1px solid rgba(255,215,0,0.2)',
         padding: '28px 24px',
@@ -506,10 +506,10 @@ export default function Step3FreeResults({
       }}>
         <div style={{ height: '2px', background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.35) 30%, rgba(255,215,0,0.35) 70%, transparent)', marginBottom: '24px', marginTop: '-12px' }} />
 
-        <p style={{ ...bodyFont, color: '#f59e0b', fontSize: '13px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 8px 0' }}>
+        <p style={{ ...bodyFont, color: 'var(--tan)', fontSize: '15px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 8px 0' }}>
           {outbound?.label || 'Your Next 30 Days'}
         </p>
-        <h3 style={{ ...goldHeading, fontSize: '22px', fontWeight: '700', margin: '0 0 10px 0', lineHeight: '1.3' }}>
+        <h3 style={{ ...goldHeading, color: '#ffd700', fontSize: '22px', fontWeight: '700', margin: '0 0 10px 0', lineHeight: '1.3' }}>
           {bridgeCopy.headline}
         </h3>
         <p style={{ ...bodyFont, color: '#f4e4d4', fontSize: '17px', lineHeight: '1.5', margin: '0 0 20px 0' }}>
@@ -582,7 +582,7 @@ export default function Step3FreeResults({
         {/* Trust and support lines on the $29 cards: 15px at 0.6 opacity, the same
             colour as each card's body copy (about 5.9:1 here). They were 12px at 0.4
             (about 3.3:1), readable pitch, unreadable reassurance (mobile audit 2026-09-10). */}
-        <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.6)', fontSize: '15px', lineHeight: '1.6', margin: 0 }}>
+        <p style={{ ...bodyFont, color: 'rgba(255,250,240,0.9)', fontSize: '15px', lineHeight: '1.6', margin: 0 }}>
           {alreadyPaid ? 'Already unlocked — no additional charge.' : (outbound?.footnote || "Print it. One time, no subscription. Money back within 30 days if it doesn't help.")}
         </p>
       </div>
@@ -592,9 +592,9 @@ export default function Step3FreeResults({
           Uses actual macro numbers, no fictional persona
           ════════════════════════════════════════════ */}
       <div style={{
-        background: 'linear-gradient(160deg, #151008 0%, #0f0a04 100%)',
+        background: 'var(--cream)',
         borderRadius: '14px',
-        border: '1px solid rgba(255,215,0,0.15)',
+        border: '1px solid var(--line)',
         overflow: 'hidden',
       }}>
         <div style={{ height: '2px', background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.4) 30%, rgba(255,215,0,0.4) 70%, transparent)' }} />
@@ -603,27 +603,27 @@ export default function Step3FreeResults({
           <p style={{ ...goldHeading, fontSize: '18px', fontWeight: '700', margin: '0 0 6px 0' }}>
             What's in Your Custom {config.label} Plan
           </p>
-          <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.6)', fontSize: '15px', margin: '0 0 20px 0', lineHeight: '1.5' }}>
+          <p style={{ ...bodyFont, color: 'var(--soft)', fontSize: '15px', margin: '0 0 20px 0', lineHeight: '1.5' }}>
             Built from your quiz answers. Here's what you'll get:
           </p>
 
           {/* Visible: user's actual macro targets */}
           <div style={{
-            background: 'rgba(255,215,0,0.06)',
-            border: '1px solid rgba(255,215,0,0.12)',
+            background: '#fff',
+            border: '1px solid var(--tan)',
             borderRadius: '10px',
             padding: '14px 16px',
             marginBottom: '12px',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <p style={{ ...bodyFont, color: '#f4e4d4', fontSize: '14px', fontWeight: '600', margin: 0 }}>
+              <p style={{ ...bodyFont, color: 'var(--ink)', fontSize: '16px', fontWeight: '600', margin: 0 }}>
                 Your Macro Targets
               </p>
-              <span style={{ ...bodyFont, color: 'rgba(34,197,94,0.8)', fontSize: '11px', fontWeight: '600', textTransform: 'uppercase' as const, letterSpacing: '0.08em' }}>
+              <span style={{ ...bodyFont, color: '#166534', fontSize: '15px', fontWeight: '600', textTransform: 'uppercase' as const, letterSpacing: '0.08em' }}>
                 Included
               </span>
             </div>
-            <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.65)', fontSize: '13px', margin: '6px 0 0 0' }}>
+            <p style={{ ...bodyFont, color: 'var(--soft)', fontSize: '15px', margin: '6px 0 0 0' }}>
               {macros.calories} cal · {macros.protein}g protein · {macros.fat}g fat · {macros.carbs}g carbs
             </p>
           </div>
@@ -666,22 +666,22 @@ export default function Step3FreeResults({
             },
           ].map((section, i) => (
             <div key={i} style={{
-              background: 'rgba(255,215,0,0.03)',
-              border: '1px solid rgba(255,215,0,0.08)',
+              background: '#fff',
+              border: '1px solid var(--line)',
               borderRadius: '10px',
               padding: '14px 16px',
               marginBottom: i < 5 ? '8px' : 0,
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '14px' }}>{section.icon}</span>
-                  <p style={{ ...bodyFont, color: '#f4e4d4', fontSize: '14px', fontWeight: '600', margin: 0 }}>
+                  <span style={{ fontSize: '16px' }}>{section.icon}</span>
+                  <p style={{ ...bodyFont, color: 'var(--ink)', fontSize: '16px', fontWeight: '600', margin: 0 }}>
                     {section.title}
                   </p>
                 </div>
-                <span style={{ fontSize: '12px', color: 'rgba(255,215,0,0.5)' }}>🔒</span>
+                <span style={{ fontSize: '15px', color: 'var(--soft)' }}>🔒</span>
               </div>
-              <p style={{ ...bodyFont, color: 'rgba(244,228,212,0.6)', fontSize: '15px', margin: '6px 0 0 26px', lineHeight: '1.5' }}>
+              <p style={{ ...bodyFont, color: 'var(--soft)', fontSize: '15px', margin: '6px 0 0 26px', lineHeight: '1.5' }}>
                 {section.desc}
               </p>
             </div>
@@ -697,15 +697,15 @@ export default function Step3FreeResults({
         <h3 style={{ ...goldHeading, fontSize: '18px', marginBottom: '16px' }}>
           Your Sample {config.label} Day
         </h3>
-        <p style={{ fontSize: '14px', color: '#a0a0a0', marginBottom: '16px', ...bodyFont }}>
+        <p style={{ fontSize: '16px', color: 'var(--soft)', marginBottom: '16px', ...bodyFont }}>
           A full day built to your {macros.calories} calorie target. That is {sampleDay.total} calories across {sampleDay.meals.length} meals:
         </p>
 
         {/* Meal 1 — visible */}
         <div style={{ marginBottom: '16px', paddingLeft: '16px', borderLeft: '3px solid #d4a574' }}>
-          <p style={{ fontSize: '13px', color: '#d4a574', fontWeight: '600', marginBottom: '4px', fontFamily: "'Playfair Display', Georgia, serif" }}>{sampleDay.meals[0].label}</p>
-          <p style={{ fontSize: '15px', color: '#f5f5f5', ...bodyFont }}>{sampleDay.meals[0].description}</p>
-          <p style={{ fontSize: '12px', color: '#666', marginTop: '4px', ...bodyFont }}>~{sampleDay.meals[0].calories} calories</p>
+          <p style={{ fontSize: '15px', color: 'var(--soft)', fontWeight: '600', marginBottom: '4px', fontFamily: "'Playfair Display', Georgia, serif" }}>{sampleDay.meals[0].label}</p>
+          <p style={{ fontSize: '15px', color: 'var(--ink)', ...bodyFont }}>{sampleDay.meals[0].description}</p>
+          <p style={{ fontSize: '15px', color: 'var(--soft)', marginTop: '4px', ...bodyFont }}>~{sampleDay.meals[0].calories} calories</p>
         </div>
 
         {/* Blurred meals — every one scaled to the same target as meal 1 */}
@@ -720,9 +720,9 @@ export default function Step3FreeResults({
                   marginBottom: idx === sampleDay.meals.length - 2 ? 0 : '16px',
                 }}
               >
-                <p style={{ fontSize: '13px', color: '#d4a574', fontWeight: '600', marginBottom: '4px', fontFamily: "'Playfair Display', Georgia, serif" }}>{meal.label}</p>
-                <p style={{ fontSize: '15px', color: '#f5f5f5', ...bodyFont }}>{meal.description}</p>
-                <p style={{ fontSize: '12px', color: '#666', marginTop: '4px', ...bodyFont }}>~{meal.calories} calories</p>
+                <p style={{ fontSize: '15px', color: 'var(--soft)', fontWeight: '600', marginBottom: '4px', fontFamily: "'Playfair Display', Georgia, serif" }}>{meal.label}</p>
+                <p style={{ fontSize: '15px', color: 'var(--ink)', ...bodyFont }}>{meal.description}</p>
+                <p style={{ fontSize: '15px', color: 'var(--soft)', marginTop: '4px', ...bodyFont }}>~{meal.calories} calories</p>
               </div>
             ))}
           </div>
@@ -743,15 +743,15 @@ export default function Step3FreeResults({
             style={{
               position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-              backgroundColor: 'rgba(0, 0, 0, 0.4)', borderRadius: '8px', zIndex: 10, cursor: 'pointer'
+              padding: '12px', textAlign: 'center', backgroundColor: 'rgba(255, 255, 255, 0.86)', borderRadius: '8px', zIndex: 10, cursor: 'pointer'
             }}
           >
             <span style={{ fontSize: '28px', marginBottom: '8px' }}>🔒</span>
-            <p style={{ color: '#ffd700', fontWeight: 600, fontSize: '16px', margin: 0 }}>Your full 30-day meal plan is ready</p>
+            <p style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '16px', margin: 0 }}>Your full 30-day meal plan is ready</p>
             {/* Was "4 more meals + snack timing...", which undersold a 30-day plan and
                 was not always 4 (Gemini audit, 2026-12-12). */}
-            <p style={{ color: '#a3a3a3', fontSize: '13px', marginTop: '6px' }}>Every meal for 30 days, plus weekly grocery lists</p>
-            <p style={{ color: 'rgba(245, 158, 11, 0.7)', fontSize: '12px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked, tap to continue' : 'Tap to see everything in your plan'}</p>
+            <p style={{ color: 'var(--soft)', fontSize: '15px', marginTop: '6px' }}>Every meal for 30 days, plus weekly grocery lists</p>
+            <p style={{ color: 'var(--link)', textDecoration: 'underline', fontSize: '15px', marginTop: '4px' }}>{alreadyPaid ? 'Already unlocked, tap to continue' : 'Tap to see everything in your plan'}</p>
           </div>
         </div>
       </div>
@@ -763,8 +763,8 @@ export default function Step3FreeResults({
       <style>{`
         .cw-upgrade-card { animation: cwGlow 5s ease-in-out infinite; }
         @keyframes cwGlow {
-          0%, 100% { box-shadow: 0 0 0 1px rgba(255,215,0,0.2), 0 0 40px rgba(255,215,0,0.06), 0 24px 60px rgba(0,0,0,0.55); }
-          50%       { box-shadow: 0 0 0 1px rgba(255,215,0,0.35), 0 0 60px rgba(255,215,0,0.13), 0 24px 60px rgba(0,0,0,0.55); }
+          0%, 100% { box-shadow: 0 0 0 1px rgba(212,165,116,0.4); }
+          50%       { box-shadow: 0 0 0 3px rgba(212,165,116,0.6); }
         }
         .cw-upgrade-item + .cw-upgrade-item { border-top: 1px solid rgba(255,215,0,0.08); padding-top: 14px; margin-top: 14px; }
         .cw-upgrade-btn:hover { background: linear-gradient(135deg,#ffe84d,#ffd700,#e8b800) !important; transform: translateY(-2px) !important; box-shadow: 0 8px 32px rgba(255,215,0,0.35) !important; }
@@ -772,18 +772,18 @@ export default function Step3FreeResults({
       <div
         ref={finalCardRef}
         className="cw-upgrade-card"
-        style={{ background: 'linear-gradient(160deg,#1e1008 0%,#120a02 55%,#0c0701 100%)', borderRadius: '16px', padding: '0', border: '1px solid rgba(255,215,0,0.28)', overflow: 'hidden', position: 'relative' }}
+        style={{ background: 'var(--brown)', borderRadius: '16px', padding: '0', border: '1px solid rgba(255,215,0,0.28)', overflow: 'hidden', position: 'relative' }}
       >
         <div style={{ height: '3px', background: 'linear-gradient(90deg,transparent,#ffd700 25%,#ffd700 75%,transparent)' }} />
 
         <div style={{ padding: '28px 28px 28px' }}>
-          <p style={{ color: '#f59e0b', fontSize: '12px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 6px 0', textAlign: 'center', ...bodyFont }}>
+          <p style={{ color: 'var(--tan)', fontSize: '15px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase' as const, margin: '0 0 6px 0', textAlign: 'center', ...bodyFont }}>
             Built From Your Results
           </p>
           <p style={{ color: '#ffd700', fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: '700', margin: '0 0 8px 0', textAlign: 'center', lineHeight: '1.25', letterSpacing: '-0.02em' }}>
             {isFatLoss ? 'Know what to eat, and what to do if the scale stalls.' : 'Know what to eat for all 30 days.'}
           </p>
-          <p style={{ color: 'rgba(244,228,212,0.6)', fontSize: '13.5px', textAlign: 'center', margin: '0 0 22px 0', ...bodyFont, lineHeight: '1.6' }}>
+          <p style={{ color: 'rgba(255,250,240,0.9)', fontSize: '15px', textAlign: 'center', margin: '0 0 22px 0', ...bodyFont, lineHeight: '1.6' }}>
             Your plan is built from the answers you just gave. It lays out {config.final.mealsPhrase} for 30 days, writes your grocery lists, and {isFatLoss ? 'tells you what to check, in order, if your weight stops moving.' : 'gives you a simple way to track how you actually feel.'}
           </p>
 
@@ -793,13 +793,13 @@ export default function Step3FreeResults({
           <div style={{ marginBottom: '24px' }}>
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
-              <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
+              <p style={{ color: 'rgba(255,250,240,0.95)', fontSize: '16px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
                 <strong style={{ color: '#f4e4d4' }}>Eat to your numbers.</strong> 30 days of {config.final.mealsBullet} built around your {macros.protein}g protein target, with a grocery list for each week.
               </p>
             </div>
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
-              <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
+              <p style={{ color: 'rgba(255,250,240,0.95)', fontSize: '16px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
                 {isFatLoss
                   ? <><strong style={{ color: '#f4e4d4' }}>Get past a stall.</strong> Four things to check, in order, if your weight stops moving after week two, {config.final.stallTail}</>
                   : <><strong style={{ color: '#f4e4d4' }}>Know what's normal.</strong> What people commonly report in each of the first four weeks, plus a 30-day tracker for energy, sleep and digestion.</>}
@@ -807,7 +807,7 @@ export default function Step3FreeResults({
             </div>
             <div className="cw-upgrade-item" style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: '#ffd700', fontSize: '9px', marginTop: '6px', flexShrink: 0 }}>✦</span>
-              <p style={{ color: 'rgba(244,228,212,0.82)', fontSize: '14px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
+              <p style={{ color: 'rgba(255,250,240,0.95)', fontSize: '16px', margin: 0, lineHeight: '1.65', ...bodyFont }}>
                 <strong style={{ color: '#f4e4d4' }}>Keep your doctor in the loop.</strong> A conversation guide to take to your appointment, plus which labs to ask for now and again at 8 weeks.
               </p>
             </div>
@@ -816,7 +816,7 @@ export default function Step3FreeResults({
           {/* Price + CTA */}
           <div style={{ textAlign: 'center', marginBottom: '20px' }}>
             <p style={{ color: '#ffd700', fontSize: '26px', fontWeight: '700', margin: '0 0 4px 0', fontFamily: "'Playfair Display', Georgia, serif", letterSpacing: '-0.02em' }}>{alreadyPaid ? 'Already unlocked' : '$29, one time'}</p>
-            <p style={{ color: 'rgba(244,228,212,0.6)', fontSize: '15px', lineHeight: '1.6', margin: 0, ...bodyFont }}>{alreadyPaid ? 'Your purchase covers this — continue below.' : 'No subscription · 30-day money-back guarantee'}</p>
+            <p style={{ color: 'rgba(255,250,240,0.9)', fontSize: '15px', lineHeight: '1.6', margin: 0, ...bodyFont }}>{alreadyPaid ? 'Your purchase covers this — continue below.' : 'No subscription · 30-day money-back guarantee'}</p>
           </div>
 
           {couponNoteView()}
@@ -856,14 +856,14 @@ export default function Step3FreeResults({
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: '8px' }}>
             <span style={{ fontSize: '15px', flexShrink: 0, marginTop: '1px' }}>🛡️</span>
-            <p style={{ color: 'rgba(244,228,212,0.6)', fontSize: '15px', margin: 0, lineHeight: '1.55', ...bodyFont }}>
+            <p style={{ color: 'rgba(255,250,240,0.9)', fontSize: '15px', margin: 0, lineHeight: '1.55', ...bodyFont }}>
               Take a full 30 days to use it. If it doesn't help, one email gets you a complete refund, same day.
             </p>
           </div>
           {/* Fine print (Brew, 2026-12-13): readers who declare a medicine or
               condition get a limited report (no stall section, maintenance
               calories), so the card says so instead of promising everything. */}
-          <p data-testid="offer-health-fine-print" style={{ color: 'rgba(244,228,212,0.45)', fontSize: '12px', textAlign: 'center', margin: '16px 0 0 0', lineHeight: '1.5', ...bodyFont }}>
+          <p data-testid="offer-health-fine-print" style={{ color: 'rgba(255,250,240,0.85)', fontSize: '15px', textAlign: 'center', margin: '16px 0 0 0', lineHeight: '1.5', ...bodyFont }}>
             Serious health conditions restrict our advice and may limit parts of the full report. Always consult a professional.
           </p>
         </div>
@@ -903,15 +903,15 @@ export default function Step3FreeResults({
             }, 150)
           }
         }}
-        onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#555'; e.currentTarget.style.color = 'rgba(244,228,212,0.9)' }}
-        onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#333'; e.currentTarget.style.color = 'rgba(244,228,212,0.6)' }}
+        onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--ink)'; e.currentTarget.style.color = 'var(--soft)' }}
+        onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--line)'; e.currentTarget.style.color = 'var(--soft)' }}
         style={{
           display: 'block',
           margin: '24px auto 0',
           background: 'transparent',
-          border: '1px solid #333',
-          color: 'rgba(244,228,212,0.6)',
-          fontSize: '13.5px',
+          border: '1px solid var(--line)',
+          color: 'var(--soft)',
+          fontSize: '15px',
           padding: '10px 22px',
           borderRadius: '999px',
           cursor: 'pointer',

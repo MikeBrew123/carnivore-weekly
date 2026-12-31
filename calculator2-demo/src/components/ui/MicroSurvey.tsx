@@ -40,17 +40,17 @@ export default function MicroSurvey() {
   }
 
   return (
-    <div style={{ backgroundColor: '#141414', border: '1px solid #2a2a2a', borderRadius: '12px', padding: '20px 22px', marginTop: '20px' }}>
+    <div style={{ backgroundColor: '#fff', border: '1px solid var(--line)', borderRadius: '12px', padding: '20px 22px', marginTop: '20px' }}>
       {done ? (
-        <p style={{ color: 'rgba(244,228,212,0.75)', fontSize: '14px', margin: 0, textAlign: 'center', fontFamily: "'Merriweather', Georgia, serif" }}>
+        <p style={{ color: 'var(--soft)', fontSize: '16px', margin: 0, textAlign: 'center', fontFamily: "'Merriweather', Georgia, serif" }}>
           Thanks. That helps us build a better plan for you.
         </p>
       ) : (
         <>
-          <p style={{ color: '#e8dcc8', fontSize: '15px', fontWeight: 600, margin: '0 0 4px 0', textAlign: 'center', fontFamily: "'Playfair Display', Georgia, serif" }}>
+          <p style={{ color: 'var(--ink)', fontSize: '15px', fontWeight: 600, margin: '0 0 4px 0', textAlign: 'center', fontFamily: "'Playfair Display', Georgia, serif" }}>
             One quick question
           </p>
-          <p style={{ color: 'rgba(244,228,212,0.55)', fontSize: '13.5px', margin: '0 0 16px 0', textAlign: 'center', fontFamily: "'Merriweather', Georgia, serif" }}>
+          <p style={{ color: 'var(--soft)', fontSize: '15px', margin: '0 0 16px 0', textAlign: 'center', fontFamily: "'Merriweather', Georgia, serif" }}>
             What are you trying to figure out next?
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
@@ -60,18 +60,18 @@ export default function MicroSurvey() {
                 type="button"
                 onClick={() => handleSelect(o.value)}
                 style={{
-                  background: '#1e1e1e',
-                  border: '1px solid #3a3a3a',
-                  color: 'rgba(244,228,212,0.85)',
-                  fontSize: '13.5px',
+                  background: '#fff',
+                  border: '1px solid var(--soft)',
+                  color: 'var(--ink)',
+                  fontSize: '15px',
                   padding: '9px 14px',
                   borderRadius: '999px',
                   cursor: 'pointer',
                   fontFamily: "'Merriweather', Georgia, serif",
                   transition: 'all 0.15s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ffd700'; e.currentTarget.style.color = '#ffd700' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#3a3a3a'; e.currentTarget.style.color = 'rgba(244,228,212,0.85)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--ink)'; e.currentTarget.style.color = 'var(--ink)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--soft)'; e.currentTarget.style.color = 'var(--ink)' }}
               >
                 {o.label}
               </button>

@@ -24,8 +24,25 @@ def test_templates_include_the_shared_parts():
 
 
 def test_no_page_carries_its_own_styles():
-    paths = [f"public/{p}" for p in shell.HAND_KEPT] + [f"templates/{t}" for t in TEMPLATES]
+    # calculator.html has its own rule in the next test
+    kept = [p for p in shell.HAND_KEPT if p != "calculator.html"]
+    paths = [f"public/{p}" for p in kept] + [f"templates/{t}" for t in TEMPLATES]
     for path in paths:
         html = (ROOT / path).read_text()
         assert "<style" not in html and "/css/global.css" not in html, path
         assert not re.search(r"<[a-z][^>]*\sstyle=", html), path
+
+
+def test_calculator_page_styles_only_how_the_form_behaves():
+    """Its one style block keeps the form in place (link landing, clipping, layers). Those rules
+    must not reach other pages, so they stay here. Colours and type belong in look-a.css."""
+    html = (ROOT / "public/calculator.html").read_text()
+    blocks = re.findall(r"<style[^>]*>(.*?)</style>", html, re.S)
+    assert len(blocks) == 1 and "/css/global.css" not in html
+    rules = re.sub(r"/\*.*?\*/", "", blocks[0], flags=re.S)
+    assert not re.search(r"(?<![-\w])(color|background|font|border|box-shadow)[-\w]*\s*:", rules)
+    # Two parts start hidden and are shown by script
+    inline = {
+        s.replace(" ", "").rstrip(";") for s in re.findall(r"<[a-z][^>]*\sstyle=\"([^\"]*)\"", html)
+    }
+    assert inline == {"display:none"}

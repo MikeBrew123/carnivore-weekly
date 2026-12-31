@@ -143,3 +143,7 @@ Tested from the pages first, then rechecked run 1. Chromium and Playwright WebKi
 - The small brand line at the top of six pages is now "Carnivore Weekly" instead of "CARNIVORE WEEKLY". Google sees a heading that differs in capitals only.
 - The wiki links to the papers themselves (pull request 179, approved 2026-11-19).
 - The wiki's own security line used to block Google Analytics. It now has the same list as the 404 page.
+
+## Calculator approval
+- 2026-12-31: Brew looked at the calculator preview and said "Looks good", when asked how it looks on their phone. The design is approved.
+- Still to do: launch on January 5 by merging pull request 264, not before. Merging puts it live. An iPad check has not been reported.

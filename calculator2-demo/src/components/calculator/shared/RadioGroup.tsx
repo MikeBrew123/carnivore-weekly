@@ -32,20 +32,20 @@ export default function RadioGroup({
       <legend
         style={{
           display: 'block',
-          color: '#FFFFFF',
+          color: 'var(--ink)',
           fontFamily: "'Merriweather', Georgia, serif",
           fontSize: '16px',
           fontWeight: '500',
-          marginBottom: '12px'
+          marginBottom: '1px'
         }}
       >
         {label}
-        {required && <span style={{ color: '#ef4444', marginLeft: '4px' }}>*</span>}
+        {required && <span style={{ color: '#b91c1c', marginLeft: '4px' }}>*</span>}
       </legend>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         {options.map((option) => (
-          <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', cursor: 'pointer', gap: '12px' }}>
+          <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', cursor: 'pointer', gap: '12px', padding: '11px 0' }}>
             <input
               type="radio"
               name={name}
@@ -54,11 +54,11 @@ export default function RadioGroup({
               onChange={(e) => onChange(e.target.value)}
               required={required}
               style={{
-                marginTop: '4px',
-                width: '18px',
-                height: '18px',
+                marginTop: '1px',
+                width: '24px',
+                height: '24px',
                 cursor: 'pointer',
-                accentColor: '#ffd700'
+                accentColor: 'var(--brown)'
               }}
             />
             <div style={{ flex: 1 }}>
@@ -66,14 +66,14 @@ export default function RadioGroup({
                 style={{
                   fontSize: '16px',
                   fontWeight: '500',
-                  color: '#f5f5f5',
+                  color: 'var(--ink)',
                   fontFamily: "'Merriweather', Georgia, serif"
                 }}
               >
                 {option.label}
               </span>
               {option.description && (
-                <p style={{ fontSize: '14px', color: '#a0a0a0', marginTop: '4px', fontFamily: "'Merriweather', Georgia, serif" }}>
+                <p style={{ fontSize: '16px', color: 'var(--soft)', marginTop: '4px', fontFamily: "'Merriweather', Georgia, serif" }}>
                   {option.description}
                 </p>
               )}
@@ -83,12 +83,12 @@ export default function RadioGroup({
       </div>
 
       {error && (
-        <p style={{ color: '#ef4444', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '8px' }}>
+        <p style={{ color: '#b91c1c', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '8px' }}>
           {error}
         </p>
       )}
       {helpText && !error && (
-        <p style={{ color: '#666', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '8px' }}>
+        <p style={{ color: 'var(--soft)', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '8px' }}>
           {helpText}
         </p>
       )}

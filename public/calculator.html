@@ -46,861 +46,35 @@
         });
     </script>
 
+    <!-- look-a:head -->
+    <script>document.documentElement.className += " la-js";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/css/global.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
+    <!-- /look-a:head -->
     <!-- Calculator bundle CSS is injected by the lazy loader at the bottom of the page
          together with the JS (LCP fix) — keep the hash in sync with the loader. -->
 
+    <!-- How the form behaves. How it looks is in /css/look-a.css ("Macro calculator"). -->
     <style>
-        /* Calculator page hero styles - Premium sizing matching brand standards */
-        .hero-2026 {
-            position: relative;
-            height: 500px;
-            margin-bottom: 40px;
-            overflow: hidden;
-            border-radius: 12px;
-        }
-
-        .hero-2026 .hero-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-2026 .hero-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(26, 18, 11, 0.95), transparent);
-            padding: 40px;
-            color: #f4e4d4;
-        }
-
-        .hero-2026 h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5em;
-            margin: 0 0 15px 0;
-            color: #ffd700;
-        }
-
-        .hero-2026 p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.1em;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        /* Override global 740px constraint - calculator page needs full width */
-        .main-content-2026 {
-            max-width: 1200px;
-        }
-
-        /* Main content container - MATCHES HOMEPAGE 1200px */
-        .calculator-main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-            /* BOMBPROOF GRID: Calculator, FAQ as independent rows */
-            display: grid;
-            grid-template-rows: auto auto;
-            gap: 0;
-        }
-
-        /* ============================================
-           CALCULATOR HERO - Match homepage hero size
-           ============================================ */
-        .calculator-hero {
-            background: #1a120b;
-            color: #f4e4d4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;  /* Remove top/bottom padding */
-            width: 100%;
-            max-width: none;
-            margin: 0 0 48px 0;
-        }
-
-        .calculator-hero .hero-inner {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            max-width: 1200px;
-            padding: 24px 0;
-        }
-
-        .calculator-hero .hero-content {
-            flex: 1;
-            text-align: left;
-        }
-
-        .calculator-hero .hero-title-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .calculator-hero .hero-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
-        }
-
-        .calculator-hero .hero-cart-icon {
-            height: 60px;
-            width: auto;
-        }
-
-        .calculator-hero .hero-subtitle {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.25rem;
-            color: #f4e4d4;
-            margin-bottom: 32px;
-            line-height: 1.6;
-            max-width: 600px;
-        }
-
-        .calculator-hero .hero-features {
-            display: flex;
-            justify-content: flex-start;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-bottom: 32px;
-        }
-
-        .calculator-hero .hero-feature {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 0.95rem;
-            color: #d4a574;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .calculator-hero .hero-feature .icon {
-            font-size: 1.2rem;
-        }
-
-        .calculator-hero .hero-cta {
-            display: inline-block;
-            background: #ffd700;
-            color: #1a120b;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            padding: 16px 40px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
-        }
-
-        .calculator-hero .hero-cta:hover {
-            background: #e6c200;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
-        }
-
-        .calculator-hero .social-proof {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 0.9rem;
-            color: #a0a0a0;
-            margin-top: 24px;
-            font-style: italic;
-        }
-
-        .calculator-hero .social-proof .star {
-            color: #ffd700;
-        }
-
-        /* Pyramid carousel in hero - sized to match text height */
-        .calculator-hero .pyramid-carousel {
-            flex: 0 0 auto;
-            position: relative;
-            height: 350px;  /* Match text content height */
-            width: 655px;   /* Width based on 1.87:1 aspect ratio */
-            opacity: 1;
-            align-self: center;  /* Vertically center in hero */
-        }
-
-        .calculator-hero .pyramid-carousel .pyramid-img {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;  /* Fill container completely */
-            transition: opacity 1s ease-in-out;
-        }
-
-        /* Tablet - stack hero vertically */
-        @media (max-width: 1024px) {
-            .calculator-hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 50px 40px;
-                gap: 40px;
-            }
-
-            .calculator-hero .hero-inner {
-                flex-direction: column;
-            }
-
-            .calculator-hero .hero-content {
-                flex: none;
-                width: 100%;
-                text-align: center;
-            }
-
-            .calculator-hero .hero-subtitle {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .calculator-hero .hero-features {
-                justify-content: center;
-            }
-
-            .calculator-hero .pyramid-carousel {
-                flex: none;
-                width: 280px;
-                height: 280px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .calculator-hero {
-                padding: 40px 20px;
-                /* width:100% plus this padding made the hero 40px wider than the
-                   phone, and body overflow-x:hidden cut the right edge off the
-                   headline, subtitle and trust points (mobile audit 2026-09-10). */
-                box-sizing: border-box;
-            }
-
-            .calculator-hero .hero-title {
-                font-size: 2rem;
-            }
-
-            .calculator-hero .hero-subtitle {
-                font-size: 1rem;
-            }
-
-            .calculator-hero .hero-features {
-                flex-direction: column;
-                gap: 12px;
-                align-items: center;
-            }
-
-            .calculator-hero .hero-cta {
-                font-size: 1rem;
-                padding: 14px 32px;
-            }
-
-            .calculator-hero .pyramid-carousel {
-                width: 220px;
-                height: 220px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .calculator-hero .pyramid-carousel {
-                display: none;
-            }
-            /* Phase 1 (2026-12-11): the calculator now sits right under the hero.
-               Spacing only, no wording: less padding and the three badges on one
-               or two lines instead of stacked, so the form starts near the fold. */
-            .calculator-hero {
-                padding: 24px 16px 20px;
-                margin-bottom: 0;
-            }
-            .calculator-hero .hero-features {
-                flex-direction: row;
-                justify-content: center;
-                gap: 6px 18px;
-                margin-bottom: 0;
-            }
-            .calculator-slot {
-                padding-top: 14px;
-            }
-            .calc-trust-line {
-                margin-bottom: 10px;
-            }
-        }
-
-        /* ============================================
-           BOMBPROOF CALCULATOR SLOT
-           Structurally independent from intro text.
-           Changes to intro-copy cannot collapse this.
-           ============================================ */
-        .calculator-slot {
-            /* Grid item - takes its own row. Was pinned to row 2 under the intro;
-               since 2026-12-11 (Phase 1) source order decides, calculator first. */
-            grid-row: auto;
-            /* Full width of parent container */
-            width: 100%;
-            /* Create stacking context for proper z-index */
-            position: relative;
-            z-index: 1;
-            /* NO contain property - it clips position:fixed children (modals) */
-            /* Minimum height prevents collapse */
-            min-height: 400px;
-            /* Visual breathing room - reduced top padding for tighter intro connection */
-            padding: 24px 0 40px 0;
-            margin: 0;
-        }
-
-        /* React mount point inside calculator slot */
-        .calculator-slot #root {
-            /* No inherited styles from intro-copy */
-            all: unset;
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            overflow-x: hidden;
-            /* Calculator widget constrained to 650px, centered in wider container */
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
-        /* Ensure React container doesn't nest padding */
-        .calculator-slot #root > div {
-            /* Override FormContainer's extra padding when embedded */
-            padding: 0 !important;
-            min-height: auto !important;
-        }
-
-        /* ============================================
-           DISCLAIMER PRESENTATION (2026-09-12)
-           The full medical disclaimer used to sit above the calculator and
-           was the first thing a visitor read. It now sits directly below the
-           calculator (#medical-disclaimer, wording unchanged); a single quiet
-           trust line stays above it. Nothing else about the calculator moved.
-           ============================================ */
-        .calc-trust-line {
-            max-width: 650px;
-            margin: 0 auto 16px auto;
-            text-align: center;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            color: #5c4632;
-        }
-
-        .calc-trust-line a {
-            color: #8b4513;
-            font-weight: 600;
-            text-decoration: underline;
-        }
-
-        .calc-disclaimer {
-            max-width: 650px;
-            margin: 32px auto 0 auto;
-            background: rgba(139, 69, 19, 0.06);
-            border: 1px solid #d4a574;
-            border-left: 5px solid #8b4513;
-            border-radius: 8px;
-            padding: 20px 24px;
-            box-sizing: border-box;
-            /* Clear the sticky header when the trust line jumps here */
-            scroll-margin-top: 90px;
-        }
-
-        .calc-disclaimer p {
-            margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 17px;
-            line-height: 1.7;
-            color: #33271d;
-        }
-
-        .calc-disclaimer strong {
-            color: #7a3d0f;
-        }
-
-        @media (max-width: 768px) {
-            .calc-trust-line {
-                font-size: 15px;
-                margin-bottom: 14px;
-                padding: 0 4px;
-            }
-
-            .calc-disclaimer {
-                margin-top: 24px;
-                padding: 16px 14px;
-                max-width: 100%;
-            }
-
-            .calc-disclaimer p {
-                font-size: 16px;
-                line-height: 1.65;
-            }
-        }
-
-        /* Problem section with generous white space */
-        .problem-section {
-            background: rgba(44, 24, 16, 0.15);
-            border-left: 5px solid #8b4513;
-            padding: 40px;
-            margin-bottom: 40px;
-            border-radius: 8px;
-        }
-
-        .problem-section p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 18px;
-            line-height: 1.75;
-            color: #1a120b;
-            margin-bottom: 20px;
-        }
-
-        .problem-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        .problem-section strong {
-            color: #8b4513;
-            font-weight: 700;
-        }
-
-        /* Apology section */
-        .apology-section {
-            background: rgba(44, 24, 16, 0.15);
-            border-left: 5px solid #8b4513;
-            padding: 30px 40px;
-            margin-bottom: 40px;
-            border-radius: 8px;
-        }
-
-        .apology-section p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 18px;
-            line-height: 1.75;
-            color: #1a120b;
-            font-style: italic;
-            margin: 0;
-        }
-
-        /* Intro copy section with floating button */
-        .intro-copy {
-            background: rgba(212, 165, 116, 0.12);
-            border-left: 5px solid #d4a574;
-            padding: 32px;  /* Match homepage roundup section */
-            margin-bottom: 16px;
-            border-radius: 8px;
-            overflow: auto;
-        }
-
-        .intro-copy p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 18px;
-            line-height: 1.75;
-            color: #1a120b;
-            margin: 0 0 20px 0;
-        }
-
-        .intro-copy p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* CTA Button - Floats right on desktop, stacked on mobile */
-        .cta-button-calculator {
-            background: #ffd700;
-            color: #1a120b;
-            padding: 20px 48px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.3em;
-            font-family: 'Playfair Display', serif;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
-            border: none;
-            cursor: pointer;
-            text-align: center;
-            letter-spacing: 0.5px;
-            float: right;
-            margin: 0 0 30px 30px;
-            white-space: nowrap;
-        }
-
-        .cta-button-calculator:hover {
-            background: #e6c200;
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.5);
-        }
-
-        .cta-button-calculator:active {
-            transform: translateY(-1px);
-        }
-
-        /* Info section with proper spacing and structure */
-        .info-section-calculator {
-            background: rgba(212, 165, 116, 0.15);
-            border-left: 5px solid #d4a574;
-            padding: 40px;
-            margin-bottom: 40px;
-            border-radius: 8px;
-        }
-
-        .info-section-calculator h3 {
-            font-family: 'Playfair Display', serif;
-            color: #8b4513;
-            font-size: 1.6em;
-            margin-top: 32px;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #d4a574;
-        }
-
-        .info-section-calculator h3:first-child {
-            margin-top: 0;
-        }
-
-        .info-section-calculator p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #1a120b;
-            line-height: 1.75;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-
-        .info-section-calculator ul {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #1a120b;
-            margin: 25px 0 25px 30px;
-            font-size: 18px;
-            line-height: 1.75;
-        }
-
-        .info-section-calculator li {
-            margin-bottom: 15px;
-        }
-
-        .info-section-calculator strong {
-            color: #8b4513;
-            font-weight: 700;
-        }
-
-        /* Calendar App section - soft-conversion framework */
-        .calendar-section {
-            border-left: 5px solid #d4a574;
-            padding-left: 30px;
-            margin-left: 0;
-            margin-bottom: 40px;
-            padding-top: 0;
-            padding-bottom: 0;
-            padding-right: 0;
-            background: transparent;
-        }
-
-        .calendar-section h3 {
-            font-family: 'Playfair Display', serif;
-            color: #8b4513;
-            font-size: 1.6em;
-            margin-top: 0;
-            margin-bottom: 20px;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .calendar-section p {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #1a120b;
-            font-size: 18px;
-            line-height: 1.75;
-            margin-bottom: 20px;
-        }
-
-        .calendar-section p:last-of-type {
-            margin-bottom: 0;
-        }
-
-        .calendar-section em {
-            color: #d4a574;
-            font-style: italic;
-        }
-
-        .calendar-section strong {
-            color: #8b4513;
-            font-weight: 700;
-        }
-
-        /* Mobile responsive */
-        @media (max-width: 768px) {
-            .calculator-main {
-                padding: 0 20px;
-            }
-
-            .hero-2026 {
-                height: 350px;
-            }
-
-            .hero-2026 h2 {
-                font-size: 1.8em;
-            }
-
-            .hero-2026 .hero-content {
-                padding: 20px;
-            }
-
-            .intro-copy,
-            .info-section-calculator {
-                padding: 25px;
-                margin-bottom: 30px;
-            }
-
-            .calendar-section {
-                padding-left: 20px;
-                margin-bottom: 30px;
-            }
-
-            .info-section-calculator h3,
-            .calendar-section h3 {
-                font-size: 1.3em;
-            }
-
-            .cta-button-calculator {
-                float: none;
-                display: block;
-                font-size: 1.1em;
-                padding: 18px 40px;
-                margin: 30px auto;
-                width: 90%;
-                max-width: 280px;
-            }
-
-            .info-section-calculator ul {
-                margin: 20px 0 20px 25px;
-                font-size: 15px;
-            }
-
-            .problem-section p,
-            .apology-section p,
-            .info-section-calculator p,
-            .calendar-section p {
-                font-size: 15px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .calculator-main {
-                padding: 0 15px;
-            }
-
-            .hero-2026 {
-                height: 300px;
-                margin-bottom: 30px;
-            }
-
-            .hero-2026 h2 {
-                font-size: 1.5em;
-            }
-
-            .intro-copy,
-            .info-section-calculator {
-                padding: 20px;
-                margin-bottom: 25px;
-            }
-
-            .calendar-section {
-                padding-left: 15px;
-                margin-bottom: 25px;
-                border-left: 4px solid #d4a574;
-            }
-
-            .info-section-calculator h3,
-            .calendar-section h3 {
-                font-size: 1.2em;
-                margin-bottom: 15px;
-            }
-
-            .cta-button-calculator {
-                float: none;
-                display: block;
-                font-size: 1em;
-                padding: 16px 32px;
-                margin: 25px auto;
-                width: 90%;
-            }
-        }
-
-        /* Calculator Mobile Fix - Full width edge-to-edge on mobile */
-        @media (max-width: 768px) {
-            /* Remove body margin that causes right offset */
-            body {
-                margin: 0;
-                padding: 0;
-                overflow-x: hidden;
-            }
-
-            /* Full width, no padding, no margin */
-            .layout-wrapper-2026 {
-                padding: 0;
-                margin: 0;
-                max-width: 100vw;
-                width: 100%;
-                overflow-x: hidden;
-            }
-
-            /* Full width, no side padding */
-            .calculator-main {
-                padding: 0;
-                margin: 0;
-                width: 100%;
-                max-width: 100%;
-            }
-
-            /* Full width intro section with text padding */
-            .intro-copy {
-                border-left: 0; /* Remove decorative border on mobile */
-                padding: 16px 12px; /* Add breathing room for text */
-                margin: 0;
-                width: 100%;
-                max-width: 100%;
-                min-width: 0; /* Grid items default to min-width:auto, which silently overrides width:100% on content that resists shrinking */
-                box-sizing: border-box; /* Include padding in width calculation */
-            }
-
-            /* Email capture card: margin:auto opts this grid item out of default
-               stretch sizing, so it needs an explicit width instead of relying on
-               the grid cell */
-            #calculator-capture {
-                width: 100%;
-                max-width: 100%;
-                min-width: 0;
-                box-sizing: border-box;
-                padding: 1.75rem 1.25rem;
-            }
-
-            /* Stack email input above the submit button instead of cramming both
-               into one row (input has flex:1 but a button with white-space:nowrap
-               plus the input's own default min-content width don't fit together
-               on a narrow screen) */
-            #calculator-capture-form {
-                flex-wrap: wrap;
-            }
-
-            #calculator-capture-form input,
-            #calculator-capture-form button {
-                flex: 1 1 100%;
-                min-width: 0;
-                box-sizing: border-box;
-            }
-
-            /* BOMBPROOF: Calculator slot mobile styles */
-            .calculator-slot {
-                padding: 20px 0;
-                min-height: 350px;
-                max-width: 100vw;
-                overflow-x: hidden;
-            }
-
-            /* Make calculator container truly full width */
-            .calculator-slot #root,
-            #root {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-sizing: border-box !important;
-                overflow-x: hidden !important;
-            }
-
-            /* Ensure calculator box fills screen width completely */
-            .calculator-slot #root > div,
-            #root > div {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-sizing: border-box !important;
-            }
-
-            /* How It Works section mobile styles */
-            .how-it-works {
-                padding: 20px 12px !important;
-                margin: 30px 0 !important;
-            }
-
-            .how-it-works h2 {
-                font-size: 22px !important;
-            }
-
-            .how-it-works h3 {
-                font-size: 18px !important;
-            }
-
-            /* FAQ section mobile styles */
-            .calculator-faq {
-                padding: 20px 12px !important;
-                margin-top: 40px !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                min-width: 0 !important;
-                box-sizing: border-box !important;
-            }
-
-            .calculator-faq h2 {
-                font-size: 24px !important;
-            }
-
-            .calculator-faq h3 {
-                font-size: 18px !important;
-            }
-
-            /* Responsive images - stack on mobile */
-            .intro-copy img[src*="GroceryCartMeat"],
-            .how-it-works img[src*="GirlReadingReport"] {
-                float: none !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 0 20px 0 !important;
-                display: block;
-            }
-
-        }
-
-        /* Protein targets comparison table */
-        .protein-table { width: 100%; border-collapse: collapse; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; }
-        .protein-table th, .protein-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #d4a574; }
-        .protein-table th { background: #8b4513; color: #f4e4d4; font-weight: 600; border-bottom: 2px solid #6b3410; }
-        .protein-table tr:nth-child(odd) { background: #f4e4d4; }
-        .protein-table tr:nth-child(even) { background: #faf6f0; }
-        .protein-table td:first-child { font-weight: 600; color: #8b4513; }
-        @media (max-width: 768px) {
-            .protein-table, .protein-table thead, .protein-table tbody, .protein-table th, .protein-table td, .protein-table tr { display: block; }
-            .protein-table thead { display: none; }
-            .protein-table tr { margin-bottom: 16px; border: 1px solid #d4a574; border-radius: 8px; overflow: hidden; }
-            .protein-table td { padding: 12px 16px; border-bottom: 1px solid #d4a574; position: relative; padding-left: 50%; }
-            .protein-table td:last-child { border-bottom: none; }
-            .protein-table td::before { content: attr(data-label); position: absolute; left: 16px; font-weight: 600; color: #8b4513; }
-            .protein-table td:first-child { background: #8b4513; color: #f4e4d4; font-weight: 700; padding-left: 16px; font-size: 18px; }
-            .protein-table td:first-child::before { display: none; }
-        }
+        /* The form mounts in here. NO contain property: it clips the payment window.
+           The minimum height stops the page jumping while the form loads. */
+        .calculator-slot { position: relative; z-index: 1; min-height: 400px; }
+        .calculator-slot #root { all: unset; display: block; box-sizing: border-box; width: 100%; max-width: 650px; margin: 0 auto; overflow-x: hidden; }
+        .calculator-slot #root > div { padding: 0 !important; min-height: auto !important; }
         /* Article links use #calculator-start. On a slow connection the form mounts
            after the jump, and scroll anchoring then pushed readers past it. */
         html { overflow-anchor: none; }
-        /* No floating feedback button here (Brew, 2026-12-30): it covered the form
-           and the results. "Send feedback" in the footer opens the same form.
-           The footer keeps room for the Start Calculator pill on phones. */
-        .feedback-fab { display: none !important; }
-        .footer-feedback { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
-        /* Above the phone menu button, which hid the form's close X. */
+        /* Above the bar, which hid the form's close X. */
         .feedback-modal { z-index: 100000 !important; }
         /* Clip, not hidden: a hidden wrapper can still be scrolled sideways by
            focus, which slid the form off the left edge after repeated errors. */
         @supports (overflow-x: clip) {
-            body, .layout-wrapper-2026, .calculator-slot, .calculator-slot #root#root { overflow-x: clip !important; overflow-y: visible !important; }
+            body, .calculator-slot, .calculator-slot #root#root { overflow-x: clip !important; overflow-y: visible !important; }
         }
-        @media (max-width: 768px) {
-            .site-footer { padding-bottom: 110px; }
-        }
+        /* Room for the Start Calculator button on phones */
+        @media (max-width: 768px) { .la-foot { padding-bottom: 110px; } }
     </style>
 
     <!-- Schema Markup: WebApplication -->
@@ -1131,30 +305,24 @@
          WebApplication schema (Block 1) covers the free calculator. Re-add Product
          when Stripe review count >= 5 and we can populate aggregateRating honestly. -->
 </head>
-<body>
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-    <!-- HEADER -->
-    <header class="header-2026" aria-label="Carnivore Weekly">
-        <div class="container-2026">
-            <img width="900" height="491" src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo">
-            <p class="site-title" style="color: #ffd700; font-family: 'Playfair Display', serif; font-size: 4em; margin: 15px 0 10px 0; font-weight: 900; letter-spacing: 4px; text-shadow: 3px 3px 6px rgba(0,0,0,0.7);">CARNIVORE WEEKLY</p>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Stop Guessing. Start Calculating.</p>
-            <p class="update-date">Personalized Macro Protocol for Carnivore, Keto, Low-Carb & Pescatarian Diets</p>
-        </div>
+<body class="look-a la-calcpage">
+    <!-- look-a:bar -->
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
-
-    <!-- NAVIGATION -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols &amp; Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-    </nav>
+    <!-- /look-a:bar -->
 
     <!-- CALCULATOR HERO - Split layout: Text left, Pyramids right -->
-    <section class="calculator-hero">
+    <section class="calculator-hero" aria-label="About this calculator">
         <div class="hero-inner">
             <!-- Text content on the left -->
             <div class="hero-content">
@@ -1201,8 +369,8 @@
     </section>
 
     <!-- MAIN LAYOUT -->
-    <div class="layout-wrapper-2026">
-        <main class="main-content-2026">
+    <div class="la-calcwrap">
+        <main id="main-content">
             <!-- MAIN CONTENT -->
             <div class="calculator-main">
 
@@ -1231,21 +399,21 @@
                 </div>
 
                 <!-- SEO INTRO SECTION - Critical for search rankings -->
-                <section class="intro-copy">
-                    <h2 style="font-size: 30px; font-weight: bold; color: #8b4513; margin-bottom: 8px; font-family: 'Playfair Display', Georgia, serif; line-height: 1.3;">Calculate Your Daily Protein, Fat, and Calorie Targets</h2>
-                    <p style="font-size: 20px; color: #8b4513; margin-bottom: 24px; font-family: 'Playfair Display', Georgia, serif; line-height: 1.3;">Personalized Protein & Fat Targets for Carnivore, Keto, Low-Carb & Pescatarian Diets</p>
+                <section class="intro-copy la-prose">
+                    <h2>Calculate Your Daily Protein, Fat, and Calorie Targets</h2>
+                    <p class="c-sub">Personalized Protein & Fat Targets for Carnivore, Keto, Low-Carb & Pescatarian Diets</p>
 
-                    <div style="overflow: auto;">
+                    <div class="c-pic">
                         <picture>
                             <source type="image/webp" srcset="/images/GroceryCartMeat.webp">
-                            <img src="/images/GroceryCartMeat.png" alt="Shopping cart full of meat" style="float: left; width: 360px; max-width: 50%; height: auto; margin: 0 24px 16px 0; border-radius: 8px;" width="2816" height="1504" loading="lazy">
+                            <img src="/images/GroceryCartMeat.png" alt="Shopping cart full of meat" width="2816" height="1504" loading="lazy">
                         </picture>
-                        <p style="margin: 0;">
+                        <p>
                             You've been doing this for weeks. Beef and butter, salt and water. And you feel okay. Not great. Not the boundless energy people keep talking about. Tired by 3pm, weird sleep, and the scale barely moved.
                         </p>
                     </div>
 
-                    <p style="clear: both;">
+                    <p>
                         That's not a willpower problem. It's a math problem.
                     </p>
 
@@ -1253,64 +421,64 @@
                         Most carnivore eaters are undereating protein by 20-30g a day and overshooting fat by 40-60g. Just enough to keep your body in a holding pattern where it never fully commits to burning fat or building anything. You feel fine but not fixed.
                     </p>
 
-                    <p style="margin-bottom: 0;">
+                    <p>
                         This calculator takes your body, your goal, and your activity level and gives you actual numbers. Not ranges. Not "eat until full." Takes 90 seconds.
                     </p>
 
                     <!-- SOCIAL PROOF -->
-                    <blockquote style="border-left: 4px solid #d4a574; margin: 32px 0 0 0; padding: 16px 24px; background: rgba(212,165,116,0.08); border-radius: 0 8px 8px 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.7; color: #444; font-style: italic;">
+                    <blockquote>
                         "Here's a pattern I see a lot: six weeks in, sure you're doing everything right, eating 80g of protein when your target is closer to 130g. Bring it up over two weeks and the afternoon crashes usually go. Same food, just more of it."
-                        <cite style="display: block; margin-top: 10px; font-style: normal; font-weight: 600; color: #8b4513; font-size: 15px;">Sarah, your carnivore guide at Carnivore Weekly</cite>
+                        <cite>Sarah, your carnivore guide at Carnivore Weekly</cite>
                     </blockquote>
 
-                    <p style="margin-top: 24px; margin-bottom: 0;">
-                        <a href="#calculator-start" style="color: #8b4513; font-weight: 600;">Skip to Calculator</a> | <a href="#faq-section" style="color: #8b4513; font-weight: 600;">Jump to FAQ</a>
+                    <p>
+                        <a href="#calculator-start">Skip to Calculator</a> | <a href="#faq-section">Jump to FAQ</a>
                     </p>
                 </section>
 
 
                 <!-- TEACHING BLOCKS — moved below the calculator 2026-08-05 (R1 reorder, docs/calculator-page-analysis-2026-08-03.md). Content unchanged. -->
                 <!-- How It Works Section -->
-                    <div class="how-it-works" style="background: rgba(139, 69, 19, 0.05); border-left: 4px solid #8b4513; padding: 30px; margin: 0 0 40px 0; border-radius: 4px; overflow: auto;">
+                    <div class="how-it-works la-prose">
                         <picture>
                             <source type="image/webp" srcset="/images/GirlReadingReport.webp">
-                            <img src="/images/GirlReadingReport.png" alt="Woman reading Full Carnivore Playbook" style="float: right; width: 320px; max-width: 45%; height: auto; margin: 0 0 16px 30px; border-radius: 8px;" width="2048" height="2048" loading="lazy">
+                            <img src="/images/GirlReadingReport.png" alt="Woman reading Full Carnivore Playbook" width="2048" height="2048" loading="lazy">
                         </picture>
 
-                        <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: #8b4513; margin-top: 0; margin-bottom: 24px;">How the Calculator Works</h2>
+                        <h2>How the Calculator Works</h2>
 
-                        <div style="margin-bottom: 24px;">
-                            <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #8b4513; margin-bottom: 10px;">Step 1: Enter Your Stats</h3>
-                            <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                        <div>
+                            <h3>Step 1: Enter Your Stats</h3>
+                            <p>
                                 Your age, weight, height, and sex determine your metabolic rate, which drives how many calories you need. Not a generic chart number. Your real baseline, calculated using the Mifflin-St Jeor equation.
                             </p>
                         </div>
 
-                        <div style="margin-bottom: 24px;">
-                            <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #8b4513; margin-bottom: 10px;">Step 2: Set Your Goal & Activity Level</h3>
-                            <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                                Fat loss and muscle gain need completely different <a href="/blog/2025-12-22-mtor-muscle.html" style="color: #8b4513; text-decoration: underline;">protein targets</a>, and activity level shifts your numbers more than most people expect. If you've been eating the same macros for months regardless of your goal, this step shows you why nothing's moving. Whether you're <a href="/blog/2025-12-22-mtor-muscle.html" style="color: #8b4513; text-decoration: underline;">building muscle on carnivore</a> or focused on <a href="/blog/2025-12-19-psmf-fat-loss.html" style="color: #8b4513; text-decoration: underline;">fat loss</a>, the targets are different.
+                        <div>
+                            <h3>Step 2: Set Your Goal & Activity Level</h3>
+                            <p>
+                                Fat loss and muscle gain need completely different <a href="/blog/2025-12-22-mtor-muscle.html">protein targets</a>, and activity level shifts your numbers more than most people expect. If you've been eating the same macros for months regardless of your goal, this step shows you why nothing's moving. Whether you're <a href="/blog/2025-12-22-mtor-muscle.html">building muscle on carnivore</a> or focused on <a href="/blog/2025-12-19-psmf-fat-loss.html">fat loss</a>, the targets are different.
                             </p>
                         </div>
 
-                        <div style="margin-bottom: 0;">
-                            <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #8b4513; margin-bottom: 10px;">Step 3: Get Your Personalized Targets</h3>
-                            <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                                You'll get a daily protein target, fat target, and calorie number built for your body. Most people discover their protein has been off by 20-30g and their fat is way higher than it needs to be. That gap is usually the whole story behind the stall. Want to understand more about <a href="/wiki/#weight-stall" style="color: #8b4513; text-decoration: underline;">breaking through weight loss plateaus</a>? Our wiki breaks it down.
+                        <div>
+                            <h3>Step 3: Get Your Personalized Targets</h3>
+                            <p>
+                                You'll get a daily protein target, fat target, and calorie number built for your body. Most people discover their protein has been off by 20-30g and their fat is way higher than it needs to be. That gap is usually the whole story behind the stall. Want to understand more about <a href="/wiki/#weight-stall">breaking through weight loss plateaus</a>? Our wiki breaks it down.
                             </p>
                         </div>
                     </div>
 
                     <!-- PROTEIN TARGETS BY GOAL - GEO/SEO Comparison Table -->
-                    <section class="protein-targets-table" style="background: rgba(139, 69, 19, 0.05); border-left: 4px solid #8b4513; padding: 30px; margin: 40px 0; border-radius: 4px;">
-                        <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: #8b4513; margin-top: 0; margin-bottom: 16px;">Protein Targets by Goal</h2>
+                    <section class="protein-targets-table la-prose">
+                        <h2>Protein Targets by Goal</h2>
 
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin-bottom: 24px;">
+                        <p>
                             Our calculator uses approximately 2g of protein per kilogram of body weight (about 0.9g per pound). If you enter a goal weight, protein is based on your goal weight rather than your current weight. This is a well-established baseline that works across goals. If your BMI is 30 or higher, we base protein on a healthy reference weight for your height instead, so your target stays realistic. You don't need extra protein just because you're carrying more weight. The table below shows how your goal shifts the final number, using a 180 lb goal weight as an example.
                         </p>
 
-                        <div style="overflow-x: auto;">
-                            <table class="protein-table">
+                        <div class="c-table">
+                            <table>
                                 <thead>
                                     <tr>
                                         <th>Goal</th>
@@ -1348,154 +516,154 @@
                             </table>
                         </div>
 
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; color: #666; margin-top: 16px; margin-bottom: 0; font-style: italic;">
-                            Protein baseline (based on healthy reference weight at BMI 30+) from the 2g/kg recommendation supported by <a href="https://pubmed.ncbi.nlm.nih.gov/?term=layman+protein" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Donald Layman's</a> research. Calorie adjustments via Mifflin-St Jeor equation. Your goal changes your calorie target, which shifts the protein-to-fat ratio.
+                        <p>
+                            Protein baseline (based on healthy reference weight at BMI 30+) from the 2g/kg recommendation supported by <a href="https://pubmed.ncbi.nlm.nih.gov/?term=layman+protein" rel="noopener" target="_blank">Dr. Donald Layman's</a> research. Calorie adjustments via Mifflin-St Jeor equation. Your goal changes your calorie target, which shifts the protein-to-fat ratio.
                         </p>
                     </section>
 
                     <!-- UPGRADE PITCH — shown before calculator so users know what they're working toward -->
-                    <section id="upgrade-section" style="background: #1a120b; border-radius: 12px; padding: 40px; margin-bottom: 40px; color: #f4e4d4;">
-                        <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #ffd700; margin-top: 0; margin-bottom: 14px;">What the Full Carnivore Playbook Includes</h2>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.75; color: #f4e4d4; margin-bottom: 14px;">
+                    <section id="upgrade-section" class="c-offer la-prose">
+                        <h2>What the Full Carnivore Playbook Includes</h2>
+                        <p>
                             Knowing your protein and fat target doesn't tell you what to eat on day 14 when you're tired of ribeye, or what to say when your doctor asks about your LDL. That gap between numbers and results is where most people quit.
                         </p>
-                        <ul style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.75; color: #f4e4d4; margin-bottom: 20px; padding-left: 20px;">
-                            <li style="margin-bottom: 8px;">A 30-day meal plan matched to your exact macros</li>
-                            <li style="margin-bottom: 8px;">A doctor conversation script for your next bloodwork appointment</li>
-                            <li style="margin-bottom: 8px;">Week-by-week adaptation guide (plateau protocol with fat-loss plans)</li>
+                        <ul>
+                            <li>A 30-day meal plan matched to your exact macros</li>
+                            <li>A doctor conversation script for your next bloodwork appointment</li>
+                            <li>Week-by-week adaptation guide (plateau protocol with fat-loss plans)</li>
                         </ul>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
-                            <img src="/images/report-mockups/physician-guide.jpg" alt="Printed physician consultation guide from the Complete Carnivore Protocol, with opening script and advanced bloodwork markers" loading="lazy" width="800" height="597" style="width: 100%; height: auto; border-radius: 8px; display: block;">
-                            <img src="/images/report-mockups/stall-breaker-protocol.jpg" alt="Stall breaker protocol pages from the Complete Carnivore Protocol report" loading="lazy" width="800" height="597" style="width: 100%; height: auto; border-radius: 8px; display: block;">
-                            <img src="/images/report-mockups/kryptonite-kitchen.jpg" alt="Personalized meal plan pages from the Complete Carnivore Protocol on a kitchen counter" loading="lazy" width="800" height="597" style="width: 100%; height: auto; border-radius: 8px; display: block;">
+                        <div class="c-shots">
+                            <img src="/images/report-mockups/physician-guide.jpg" alt="Printed physician consultation guide from the Complete Carnivore Protocol, with opening script and advanced bloodwork markers" loading="lazy" width="800" height="597">
+                            <img src="/images/report-mockups/stall-breaker-protocol.jpg" alt="Stall breaker protocol pages from the Complete Carnivore Protocol report" loading="lazy" width="800" height="597">
+                            <img src="/images/report-mockups/kryptonite-kitchen.jpg" alt="Personalized meal plan pages from the Complete Carnivore Protocol on a kitchen counter" loading="lazy" width="800" height="597">
                         </div>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; color: #ffd700; font-weight: 700; margin-bottom: 4px;">$29 USD one-time. Download your report and it's yours to keep. Unlocks at the end of the calculator above.</p>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: #a89080; margin: 0;">30-day money-back guarantee.</p>
+                        <p>$29 USD one-time. Download your report and it's yours to keep. Unlocks at the end of the calculator above.</p>
+                        <p>30-day money-back guarantee.</p>
                     </section>
 
                 <!-- FAQ Section -->
-                <section id="faq-section" class="calculator-faq" style="background: rgba(212, 165, 116, 0.08); border-radius: 8px; padding: 40px; margin-top: 60px;">
-                    <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; color: #8b4513; margin-bottom: 30px; text-align: center;">Frequently Asked Questions</h2>
+                <section id="faq-section" class="calculator-faq la-prose">
+                    <h2>Frequently Asked Questions</h2>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Is this a carnivore TDEE calculator?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                    <div>
+                        <h3>Is this a carnivore TDEE calculator?</h3>
+                        <p>
                             Yes. It estimates your Total Daily Energy Expenditure (TDEE) using the Mifflin-St Jeor equation, then adjusts for your activity level and goal to set your daily calorie target. On top of that it gives you carnivore-specific protein and fat targets and your ideal fat-to-protein ratio, so you get more than a plain TDEE number.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">What is the carnivore diet?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            The carnivore diet is a meat-based eating approach popularized by Dr. Shawn Baker, author of <a href="https://amzn.to/45oH3yx" rel="sponsored noopener" target="_blank" style="color: #8b4513;">"The Carnivore Diet,"</a> and Dr. Paul Saladino, who wrote <a href="https://amzn.to/4pV2sH3" rel="sponsored noopener" target="_blank" style="color: #8b4513;">"The Carnivore Code."</a> You eat animal products only: beef, pork, chicken, fish, eggs, and some dairy. No vegetables, fruits, or grains. Many carnivore followers eat nose-to-tail, including organ meats like liver for maximum nutrients.
+                    <div>
+                        <h3>What is the carnivore diet?</h3>
+                        <p>
+                            The carnivore diet is a meat-based eating approach popularized by Dr. Shawn Baker, author of <a href="https://amzn.to/45oH3yx" rel="sponsored noopener" target="_blank">"The Carnivore Diet,"</a> and Dr. Paul Saladino, who wrote <a href="https://amzn.to/4pV2sH3" rel="sponsored noopener" target="_blank">"The Carnivore Code."</a> You eat animal products only: beef, pork, chicken, fish, eggs, and some dairy. No vegetables, fruits, or grains. Many carnivore followers eat nose-to-tail, including organ meats like liver for maximum nutrients.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">How much protein do I need on carnivore?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=layman+protein" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Donald Layman's</a> research supports roughly 2g of protein per kilogram of body weight (about 0.9g per pound) as a strong baseline for most adults. If your BMI is 30 or higher, we base protein on a healthy reference weight for your height instead, so your target stays realistic. You don't need extra protein just because you're carrying more weight. Fat loss? You'll need that protein to preserve muscle while cutting calories. Maintenance? The same baseline keeps you covered. Most people undereat protein by 20-30g daily. Apps like <a href="https://cronometer.com" rel="noopener" target="_blank" style="color: #8b4513;">Cronometer</a> can help you track if you're hitting your target. Our calculator figures out your personalized number in 90 seconds.
+                    <div>
+                        <h3>How much protein do I need on carnivore?</h3>
+                        <p>
+                            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=layman+protein" rel="noopener" target="_blank">Dr. Donald Layman's</a> research supports roughly 2g of protein per kilogram of body weight (about 0.9g per pound) as a strong baseline for most adults. If your BMI is 30 or higher, we base protein on a healthy reference weight for your height instead, so your target stays realistic. You don't need extra protein just because you're carrying more weight. Fat loss? You'll need that protein to preserve muscle while cutting calories. Maintenance? The same baseline keeps you covered. Most people undereat protein by 20-30g daily. Apps like <a href="https://cronometer.com" rel="noopener" target="_blank">Cronometer</a> can help you track if you're hitting your target. Our calculator figures out your personalized number in 90 seconds.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">How do I calculate carnivore macros?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            The standard approach uses the Mifflin-St Jeor equation to estimate your base metabolism, then adjusts for activity. Protein is set at roughly 2g per kilogram of your body weight. If you enter a goal weight, protein is based on your goal weight rather than your current weight. If your BMI is 30 or higher, we base protein on a healthy reference weight for your height instead, so your target stays realistic. You don't need extra protein just because you're carrying more weight. Fat fills the remaining calories. Your goal (fat loss, maintenance, or muscle gain) determines the calorie target, which shifts how much fat you eat. Our free calculator handles this math automatically. If you want to track manually, <a href="https://cronometer.com" rel="noopener" target="_blank" style="color: #8b4513;">Cronometer</a> makes it simple.
+                    <div>
+                        <h3>How do I calculate carnivore macros?</h3>
+                        <p>
+                            The standard approach uses the Mifflin-St Jeor equation to estimate your base metabolism, then adjusts for activity. Protein is set at roughly 2g per kilogram of your body weight. If you enter a goal weight, protein is based on your goal weight rather than your current weight. If your BMI is 30 or higher, we base protein on a healthy reference weight for your height instead, so your target stays realistic. You don't need extra protein just because you're carrying more weight. Fat fills the remaining calories. Your goal (fat loss, maintenance, or muscle gain) determines the calorie target, which shifts how much fat you eat. Our free calculator handles this math automatically. If you want to track manually, <a href="https://cronometer.com" rel="noopener" target="_blank">Cronometer</a> makes it simple.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Do I need to track calories on carnivore?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Not always. The <a href="https://www.reddit.com/r/carnivore/" rel="noopener" target="_blank" style="color: #8b4513;">r/carnivore</a> community on Reddit shows many people thrive eating to satiety without tracking. But tracking helps if you've stalled, want muscle gain, or feel exhausted. Apps like <a href="https://cronometer.com" rel="noopener" target="_blank" style="color: #8b4513;">Cronometer</a> or <a href="https://www.myfitnesspal.com" rel="noopener" target="_blank" style="color: #8b4513;">MyFitnessPal</a> make it painless. I'd say: try intuitive eating for 30 days first. If results stall, knowing your numbers removes the guesswork.
+                    <div>
+                        <h3>Do I need to track calories on carnivore?</h3>
+                        <p>
+                            Not always. The <a href="https://www.reddit.com/r/carnivore/" rel="noopener" target="_blank">r/carnivore</a> community on Reddit shows many people thrive eating to satiety without tracking. But tracking helps if you've stalled, want muscle gain, or feel exhausted. Apps like <a href="https://cronometer.com" rel="noopener" target="_blank">Cronometer</a> or <a href="https://www.myfitnesspal.com" rel="noopener" target="_blank">MyFitnessPal</a> make it painless. I'd say: try intuitive eating for 30 days first. If results stall, knowing your numbers removes the guesswork.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">What's the difference between carnivore and keto?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Keto allows 20-50g carbs from vegetables, nuts, and low-carb foods. Carnivore eliminates all plants. <a href="https://www.youtube.com/@KenDBerryMD" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Ken Berry</a>, a popular keto advocate, often discusses both approaches. <a href="https://meatrx.com" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Shawn Baker</a> focuses strictly on carnivore. Both achieve ketosis, but carnivore is simpler: just meat, eggs, and animal products. Carnivore also tends to prioritize higher protein than traditional keto.
+                    <div>
+                        <h3>What's the difference between carnivore and keto?</h3>
+                        <p>
+                            Keto allows 20-50g carbs from vegetables, nuts, and low-carb foods. Carnivore eliminates all plants. <a href="https://www.youtube.com/@KenDBerryMD" rel="noopener" target="_blank">Dr. Ken Berry</a>, a popular keto advocate, often discusses both approaches. <a href="https://meatrx.com" rel="noopener" target="_blank">Dr. Shawn Baker</a> focuses strictly on carnivore. Both achieve ketosis, but carnivore is simpler: just meat, eggs, and animal products. Carnivore also tends to prioritize higher protein than traditional keto.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Is the carnivore calculator free?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                    <div>
+                        <h3>Is the carnivore calculator free?</h3>
+                        <p>
                             Yes, completely free. For most adults you get your protein target, fat target, and daily calories the moment you finish the three steps. The $29 upgrade unlocks your full personalized protocol inside the calculator. It includes a 30-day meal plan built to your exact macros, a doctor conversation script for when your bloodwork raises questions, and a week-by-week adaptation guide, plus a plateau protocol with fat-loss plans only. If you've ever nodded along to cholesterol advice you weren't sure applied to you, that script alone is worth it. But the free version gives you exactly what you need to start.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Can I use this calculator for keto or low-carb diets?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Absolutely. This works for keto, carnivore, pescatarian, or what <a href="https://heartandsoil.co" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Paul Saladino</a> calls "animal-based" eating. The protein math is the same across all diets: roughly 2g per kilogram of body weight. What changes is the food list and carb allowance. Carnivore keeps carbs at zero. Keto allows 20-50g from low-carb vegetables. The calculator adjusts automatically based on which diet you select.
+                    <div>
+                        <h3>Can I use this calculator for keto or low-carb diets?</h3>
+                        <p>
+                            Absolutely. This works for keto, carnivore, pescatarian, or what <a href="https://heartandsoil.co" rel="noopener" target="_blank">Dr. Paul Saladino</a> calls "animal-based" eating. The protein math is the same across all diets: roughly 2g per kilogram of body weight. What changes is the food list and carb allowance. Carnivore keeps carbs at zero. Keto allows 20-50g from low-carb vegetables. The calculator adjusts automatically based on which diet you select.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Is this an animal-based diet calculator (Paul Saladino style)?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                    <div>
+                        <h3>Is this an animal-based diet calculator (Paul Saladino style)?</h3>
+                        <p>
                             Yes, it works well as an animal-based macro calculator. Animal-based eating, the approach Dr. Paul Saladino popularized, builds on meat, organs, eggs, and dairy with carbs from fruit and honey. Your protein and calorie targets come out the same way: the calculator sets protein from your body weight and goal, then you fill the remaining calories with fat and, if you eat animal-based, your fruit and honey carbs. Pick the keto or low-carb setting to leave room for those carbs, or carnivore if you keep them minimal.
                         </p>
                     </div>
 
                     <!-- Saladino attribution: standing rule, any use of his name credits him as a founder and links to his own site. Do not remove. -->
-                    <div style="margin-bottom: 30px; padding: 18px 22px; background: #faf6f0; border-left: 3px solid #8b4513; border-radius: 4px;">
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.7; color: #444; margin: 0;">
-                            <strong style="color: #8b4513;">Credit where it is due.</strong> Animal-based eating is not our idea. It comes from <a href="https://www.paulsaladinomd.com/" rel="noopener" target="_blank" style="color: #8b4513;">Dr. Paul Saladino</a>, the founding figure behind the approach and the author of <em>The Carnivore Code</em>, and we are fans of his work. This calculator is our own free tool, built by Carnivore Weekly. Dr. Saladino has no involvement with it, no affiliation with us, and does not endorse it. If you want animal-based eating from the source, read him at <a href="https://www.paulsaladinomd.com/" rel="noopener" target="_blank" style="color: #8b4513;">paulsaladinomd.com</a>.
+                    <div>
+                        <p>
+                            <strong>Credit where it is due.</strong> Animal-based eating is not our idea. It comes from <a href="https://www.paulsaladinomd.com/" rel="noopener" target="_blank">Dr. Paul Saladino</a>, the founding figure behind the approach and the author of <em>The Carnivore Code</em>, and we are fans of his work. This calculator is our own free tool, built by Carnivore Weekly. Dr. Saladino has no involvement with it, no affiliation with us, and does not endorse it. If you want animal-based eating from the source, read him at <a href="https://www.paulsaladinomd.com/" rel="noopener" target="_blank">paulsaladinomd.com</a>.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">How many calories should I eat on carnivore?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                    <div>
+                        <h3>How many calories should I eat on carnivore?</h3>
+                        <p>
                             It depends on your goal, but most people start near maintenance and adjust from there. Fat loss calls for a moderate deficit, muscle gain a moderate surplus, and maintenance holds steady. Because carnivore meals run high in protein and fat, appetite tends to self-regulate more than on a mixed diet, which is why a lot of people find calories easier to manage here. Our calculator sets your personalized calorie target based on your weight, activity level, and goal in under a minute.
                         </p>
                     </div>
 
-                    <div style="margin-bottom: 0;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">What fat to protein ratio should I use on carnivore?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
+                    <div>
+                        <h3>What fat to protein ratio should I use on carnivore?</h3>
+                        <p>
                             There's no single ratio that fits everyone. Most carnivore eaters land somewhere between 1:1 and 2:1 fat to protein by weight, and where you fall depends on your goal. Fat loss usually means leaning toward more protein relative to fat, while maintenance and muscle gain can carry more fat. A flat ratio you saw in a forum post rarely matches your body. Our calculator works out your fat and protein targets to the gram based on your specific numbers.
                         </p>
                     </div>
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Is the carnivore diet safe for my heart and cholesterol?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Nobody can promise that yet. There are no long-term studies of carnivore eating that track heart attacks or strokes, so it hasn't been shown to be safe for your heart. What has been reported is that <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12085909/" target="_blank" rel="noopener" style="color: #8b4513;">LDL and total cholesterol often go up</a>, and that matters. Other markers sometimes improve, but that doesn't cancel out a rise in LDL, and <a href="https://carnivoreweekly.com/blog/2026-07-24-carnivore-ldl-arteries.html" style="color: #8b4513;">whether it harms arteries</a> is still an open question. A good thing to ask your doctor is whether to check your bloodwork before you start and again a few months in. If you take any medicine or have a heart condition, talk to your doctor before you change how you eat.
+                    <div>
+                        <h3>Is the carnivore diet safe for my heart and cholesterol?</h3>
+                        <p>
+                            Nobody can promise that yet. There are no long-term studies of carnivore eating that track heart attacks or strokes, so it hasn't been shown to be safe for your heart. What has been reported is that <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12085909/" target="_blank" rel="noopener">LDL and total cholesterol often go up</a>, and that matters. Other markers sometimes improve, but that doesn't cancel out a rise in LDL, and <a href="https://carnivoreweekly.com/blog/2026-07-24-carnivore-ldl-arteries.html">whether it harms arteries</a> is still an open question. A good thing to ask your doctor is whether to check your bloodwork before you start and again a few months in. If you take any medicine or have a heart condition, talk to your doctor before you change how you eat.
                         </p>
                     </div>
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Won't I get constipated without fiber?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Some people do, especially in the first few weeks, and others get loose stools instead. Going less often isn't the same as constipation, though. With no fiber there's <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12975388/" target="_blank" rel="noopener" style="color: #8b4513;">less waste to move</a>, so fewer trips can be normal if stools are soft and pass easily. Straining and hard, dry stools are the real signs. Drinking enough water and not eating only lean cuts help many people. Low fiber is also one of the shortfalls <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12845189/" target="_blank" rel="noopener" style="color: #8b4513;">researchers flag</a> on this diet, so mention it to your doctor. If you take medicine or have a bowel condition, check with them first, and get seen quickly for blood, fever or severe pain.
+                    <div>
+                        <h3>Won't I get constipated without fiber?</h3>
+                        <p>
+                            Some people do, especially in the first few weeks, and others get loose stools instead. Going less often isn't the same as constipation, though. With no fiber there's <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12975388/" target="_blank" rel="noopener">less waste to move</a>, so fewer trips can be normal if stools are soft and pass easily. Straining and hard, dry stools are the real signs. Drinking enough water and not eating only lean cuts help many people. Low fiber is also one of the shortfalls <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12845189/" target="_blank" rel="noopener">researchers flag</a> on this diet, so mention it to your doctor. If you take medicine or have a bowel condition, check with them first, and get seen quickly for blood, fever or severe pain.
                         </p>
                     </div>
-                    <div style="margin-bottom: 30px;">
-                        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #8b4513; margin-bottom: 12px;">Is there any research on the carnivore diet?</h3>
-                        <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; line-height: 1.75; color: #333; margin: 0;">
-                            Very little, and it's honest to say so. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12845189/" target="_blank" rel="noopener" style="color: #8b4513;">A 2026 review in the journal Nutrients</a> found only a small number of human studies, mostly case reports, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8684475/" target="_blank" rel="noopener" style="color: #8b4513;">surveys</a> and modelling. There were no randomized trials and no long-term data on heart attacks, strokes or deaths. Those reports describe weight loss, feeling fuller and some changes in blood markers. The same review flagged possible risks: low vitamin C, vitamin D, calcium, magnesium, iodine and fiber, and higher LDL and total cholesterol. Research on keto and low-carb diets can't simply be borrowed for carnivore. If you have a health condition or take medicine, ask your doctor to weigh this for you.
+                    <div>
+                        <h3>Is there any research on the carnivore diet?</h3>
+                        <p>
+                            Very little, and it's honest to say so. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12845189/" target="_blank" rel="noopener">A 2026 review in the journal Nutrients</a> found only a small number of human studies, mostly case reports, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8684475/" target="_blank" rel="noopener">surveys</a> and modelling. There were no randomized trials and no long-term data on heart attacks, strokes or deaths. Those reports describe weight loss, feeling fuller and some changes in blood markers. The same review flagged possible risks: low vitamin C, vitamin D, calcium, magnesium, iodine and fiber, and higher LDL and total cholesterol. Research on keto and low-carb diets can't simply be borrowed for carnivore. If you have a health condition or take medicine, ask your doctor to weigh this for you.
                         </p>
                     </div>
                 </section>
 
                 <!-- Email Capture — post-calculator CTA -->
-                <section id="calculator-capture" style="max-width: 520px; margin: 48px auto 0; background: linear-gradient(135deg, #4a0404, #1a1a1a); border-radius: 12px; padding: 2.5rem; text-align: center; color: #fff;">
-                    <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2.5px; color: rgba(255,255,255,0.5); margin: 0 0 0.5rem;">Free email series</p>
-                    <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: #ffbf00; margin: 0 0 0.6rem;">Now you have your numbers. Want the plan?</h3>
-                    <p style="font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.6; margin: 0 0 1.5rem;">Simple meals, grocery list, and first-week rules. Short emails across your first weeks on carnivore.</p>
-                    <form id="calculator-capture-form" style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
-                        <input type="email" name="email" required placeholder="your@email.com" aria-label="Email address" style="flex: 1; padding: 0.875rem 1rem; font-size: 1rem; border: 2px solid transparent; border-radius: 8px; background: rgba(255,255,255,0.95); color: #1a1a1a;">
-                        <button type="submit" style="padding: 0.875rem 1.75rem; font-size: 1rem; font-weight: 700; background: #ffbf00; color: #1a1a1a; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Start Free</button>
+                <section id="calculator-capture" class="la-mail">
+                    <p>Free email series</p>
+                    <h3>Now you have your numbers. Want the plan?</h3>
+                    <p>Simple meals, grocery list, and first-week rules. Short emails across your first weeks on carnivore.</p>
+                    <form id="calculator-capture-form" class="la-form la-form--row">
+                        <input type="email" name="email" required placeholder="your@email.com" aria-label="Email address">
+                        <button type="submit" class="la-btn">Start Free</button>
                     </form>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); margin: 0;">No spam. Unsubscribe anytime.</p>
-                    <div id="calculator-capture-success" style="display: none; text-align: center;">
-                        <p style="color: #ffbf00; font-weight: 700; font-size: 1.1rem; margin: 0 0 0.5rem;">You're in!</p>
-                        <p style="color: rgba(255,255,255,0.85); margin: 0;">Check your inbox for your first email.</p>
+                    <p>No spam. Unsubscribe anytime.</p>
+                    <div id="calculator-capture-success" style="display: none;">
+                        <p>You're in!</p>
+                        <p>Check your inbox for your first email.</p>
                     </div>
                 </section>
-                <p style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; color: #666; text-align: center; margin: 24px 0 0 0;">Prefer paper? <a href="https://www.etsy.com/listing/4495083368?utm_source=calculator&utm_medium=cta&utm_campaign=etsy-bundle" rel="sponsored noopener" target="_blank" style="color: #8b4513;">Printable cheat sheet + 14-day tracker on Etsy - $7.99</a></p>
+                <p>Prefer paper? <a href="https://www.etsy.com/listing/4495083368?utm_source=calculator&utm_medium=cta&utm_campaign=etsy-bundle" rel="sponsored noopener" target="_blank">Printable cheat sheet + 14-day tracker on Etsy - $7.99</a></p>
             </div>
         </main>
     </div>
@@ -1555,73 +723,26 @@
     })();
     </script>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
-
-                <!-- About Section -->
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Carnivore Weekly</h3>
-                    <p style="color: var(--color-cream); font-size: var(--text-sm); line-height: var(--leading-relaxed);">
-                        Evidence-based insights, real community stories, and practical protocols for the meat-based movement.
-                    </p>
-                </div>
-
-                <!-- Navigation -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Explore</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/">Home</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/channels.html">Weekly Watch</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/wiki/">Protocols & Basics</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/blog/">Insights</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/calculator.html">Calculator</a></li>
-                    </ul>
-                </div>
-
-                <!-- Resources -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: var(--text-sm);">
-                        <li style="margin-bottom: var(--space-2);"><a href="/archive.html">Archive</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/the-lab.html">The Lab</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/privacy.html">Privacy</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="/terms.html">Terms</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></li>
-                        <li style="margin-bottom: var(--space-2);"><a href="javascript:void(0)" data-open-refund-modal>Request a Refund</a></li>
-                        <li><button type="button" class="footer-feedback" onclick="document.getElementById('feedback-button')?.click()">Send feedback</button></li>
-                    </ul>
-                </div>
-
-                <!-- Partners -->
-                <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--color-white); margin-bottom: var(--space-4);">Our Partners</h4>
-                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-                        <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored noopener" target="_blank" style="display: inline-block; font-size: var(--text-sm);">ButcherBox</a>
-                        <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored noopener" target="_blank" style="display: inline-block; font-size: var(--text-sm);">LMNT</a>
-                    </div>
-                    <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3);">
-                        Products we personally use and recommend.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Affiliate Disclosure -->
-            <div class="affiliate-footer-disclosure">
-                <strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use.
-                When you purchase through our links, we may earn a commission at no extra cost to you.
-                This supports our free content. We only recommend products that align with our values.
-            </div>
-
-            <!-- Copyright -->
-            <div style="text-align: center; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: var(--color-cream); font-size: var(--text-sm); margin: 0;">
-                    &copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.
-                </p>
-            </div>
-        </div>
+    <!-- look-a:foot -->
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="#" data-open-refund-modal>Request a Refund</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
+    <!-- /look-a:foot -->
+    <script src="/js/look-a.js" defer></script>
     <!-- Calculator bundle loader (LCP fix, carnivore-weekly-2q4). The calculator sits
          below the fold, so the 109KB React bundle no longer competes with first paint.
          MUST load eagerly on Stripe returns (?payment=...) and hash deep-links — the
@@ -1629,8 +750,8 @@
          in CalculatorApp.tsx). Keep the src in sync with the Vite bundle hash above. -->
     <script>
         (function () {
-            var SRC = '/assets/calculator2/assets/index-P1Zje-sj.js';
-            var CSS = '/assets/calculator2/assets/index-Cj7H_50e.css';
+            var SRC = '/assets/calculator2/assets/index-fVOCAYbo.js';
+            var CSS = '/assets/calculator2/assets/index-yIz1y1tk.css';
             var loaded = false;
             function loadCalc() {
                 if (loaded) return;
@@ -1666,7 +787,6 @@
             setTimeout(loadCalc, 5000); // idle fallback: always load eventually
         })();
     </script>
-    <script src="/js/mobile-nav.js"></script>
 
     <!-- Window-scroll helper. Scrolls the window explicitly (immune to any
          ancestor becoming a scroll container), and verifies the smooth
@@ -1775,7 +895,7 @@
     </script>
 
     <!-- Mobile Floating CTA: Jump to Calculator -->
-    <div id="mobile-calc-cta" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:999; padding:12px 24px; background:linear-gradient(135deg,#ffd700,#e6c200); color:#1a120b; font-family:'Playfair Display',Georgia,serif; font-size:15px; font-weight:700; border-radius:30px; box-shadow:0 4px 20px rgba(0,0,0,0.25); cursor:pointer; white-space:nowrap;">
+    <div id="mobile-calc-cta" style="display:none;">
         ↓ Start Calculator
     </div>
     <script>
@@ -1865,20 +985,6 @@
             }
         });
     })();
-    </script>
-
-    <!-- Feedback Modal Component -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
     </script>
 
     <!-- Refund Request Modal Component -->
