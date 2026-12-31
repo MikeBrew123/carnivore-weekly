@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com{% if look_a %} https://carnivore-report-api-production.iambrew.workers.dev{% endif %}; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title | safe }}</title>
     <meta name="description" content="{{ meta_description | safe }}">
     <meta name="keywords" content="{{ keywords | safe }}">
-    <link rel="stylesheet" href="../css/global.css">
+{% if look_a %}{% include "look_a/head.html" %}
+{% else %}    <link rel="stylesheet" href="../css/global.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-    <link rel="canonical" href="https://carnivoreweekly.com/blog/{{ slug }}.html">
+{% endif %}    <link rel="canonical" href="https://carnivoreweekly.com/blog/{{ slug }}.html">
     <meta property="og:title" content="{{ title | safe }}">
     <meta property="og:description" content="{{ meta_description | safe }}">
     <meta property="og:type" content="article">
@@ -129,7 +130,7 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-    <style>
+{% if not look_a %}    <style>
         /* 2026 Brand Colors - Comprehensive Styling */
 
         /* Global link styling */
@@ -273,8 +274,9 @@
 
     <!-- Blog Post Styles -->
     <link rel="stylesheet" href="../css/blog-post.css">
-</head>
-<body>
+{% endif %}</head>
+{% if look_a %}{% include "look_a/article.html" %}
+{% else %}<body>
     <!-- Skip Navigation -->
     <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
 
@@ -531,5 +533,5 @@
                 document.body.appendChild(script);
             });
     </script>
-</body>
+</body>{% endif %}
 </html>

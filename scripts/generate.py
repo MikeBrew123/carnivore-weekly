@@ -1031,6 +1031,11 @@ class UnifiedGenerator:
             "roundup_image_height": roundup_image_height,
         }
 
+        # Look A phone and iPad layout for the CW home page (data/look_a.json)
+        look_a_path = self.project_root / "data" / "look_a.json"
+        if self.site == "cw" and look_a_path.exists():
+            template_vars["look_a"] = bool(json.loads(look_a_path.read_text()).get("home"))
+
         # Render template
         try:
             html_content = template.render(**template_vars)
