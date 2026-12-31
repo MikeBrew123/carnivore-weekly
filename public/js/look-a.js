@@ -44,18 +44,43 @@
         }
         wasOpen = now;
     }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['style'] });
-    document.addEventListener('keydown', function (e) {
-        var d = e.key === 'Tab' && openDialog();
-        if (!d) { return; }
-        var f = Array.prototype.filter.call(
+    // Tab is moved by hand, because Safari by default skips links and buttons and
+    // would otherwise step out of the form from its last text field.
+    function tabStops(d) {
+        return Array.prototype.filter.call(
             d.querySelectorAll('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])'),
-            function (el) { return !el.disabled && el.offsetParent !== null; });
+            function (el) {
+                if (el.disabled || el.offsetParent === null) { return false; }
+                if (el.type !== 'radio') { return true; }
+                // One stop per group of choices: the chosen one, or the first
+                var group = d.querySelectorAll('input[type="radio"][name="' + el.name + '"]');
+                var chosen = Array.prototype.filter.call(group, function (r) { return r.checked; })[0];
+                return el === (chosen || group[0]);
+            });
+    }
+    document.addEventListener('keydown', function (e) {
+        var d = e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey && openDialog();
+        if (!d) { return; }
+        var f = tabStops(d);
         if (!f.length) { return; }
-        var first = f[0], last = f[f.length - 1];
-        if (!d.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        var i = f.indexOf(document.activeElement);
+        if (i === -1 && d.contains(document.activeElement) && document.activeElement.type === 'radio') {
+            i = f.indexOf(f.filter(function (el) { return el.name === document.activeElement.name; })[0]);
+        }
+        e.preventDefault();
+        if (i === -1) { f[e.shiftKey ? f.length - 1 : 0].focus(); return; }
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     });
+
+    // Roundup: once "Read the whole roundup" opens, its button goes away, so the
+    // cursor moves to the text it revealed instead of falling back to the page top.
+    var round = document.querySelector('.la-round details');
+    if (round) {
+        round.addEventListener('toggle', function () {
+            var rest = round.querySelector('.la-round-rest');
+            if (round.open && rest) { rest.focus({ preventScroll: true }); }
+        });
+    }
 
     // Same impression event the starter series box sent on today's articles
     if (document.querySelector('.la-mail a[href="/starter-plan.html"]') && typeof gtag === 'function') {

@@ -94,6 +94,9 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .look-a .cta-box--ketodial h3 { margin: 4px 0 8px !important; }
 .look-a .btn--ketodial { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; border-radius: 8px; background: #0369a1; color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
 
+/* One older post has a class-styled calculator link; give it a full tap area */
+.look-a .post-content .cta-button { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+
 /* Older posts with their own dark box inside the text */
 .post-content [style*="background:#2c1810"] { color: #fff; }
 .post-content [style*="background:#2c1810"] > :last-child { margin-bottom: 0 !important; }
@@ -167,6 +170,13 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
     .la-text { padding-top: 20px; }
     .look-a .la-hero img { aspect-ratio: 4 / 3; }
 }
+/* Small phones: logo, name and Menu button on one row */
+@media (max-width: 359px) {
+    .la-bar { padding: 6px 12px; }
+    .la-brand img { width: 40px; height: 40px; }
+    .look-a .la-brand { gap: 8px; font-size: 1.125rem; }
+    .la-menu-btn { padding: 0 12px; }
+}
 /* Very narrow screens, such as a small phone at 200% zoom */
 @media (max-width: 299px) {
     .la-bar { padding: 6px 8px; }
@@ -180,4 +190,8 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 @media (prefers-reduced-motion: reduce) {
     .look-a *, .look-a *::before, .look-a *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-@media print { .la-bar, .la-toc, .la-calc, .la-mail, .la-foot, .related-content { display: none; } }
+@media print {
+    .la-bar, .la-toc, .la-calc, .la-mail, .la-foot, .related-content { display: none; }
+    /* Printers drop backgrounds, which would leave white header text on white */
+    .look-a .post-content th { background: none; color: var(--ink); }
+}

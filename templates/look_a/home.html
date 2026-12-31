@@ -40,7 +40,7 @@
                 {{ roundup[0] }}{% if roundup|length > 1 %}</p>
                 <details>
                     <summary><span class="la-more">Read the whole roundup</span></summary>
-                    {{ roundup[1] }}
+                    <div class="la-round-rest" tabindex="-1">{{ roundup[1] }}</div>
                 </details>{% endif %}
             </section>
 
