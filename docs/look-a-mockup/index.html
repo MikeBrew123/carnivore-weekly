@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Look A mockup (design source)</title>
+<!-- Design source only. Open from disk. The built version is templates/look_a/ and public/css/look-a.css. Video pictures are placeholders. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a120b;--brown:#2c1810;--gold:#ffd700;--tan:#d4a574;--cream:#F2F0E6;--link:#6b1414;--soft:#5a4636}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Merriweather,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.18;margin:0;text-wrap:balance}
+img{max-width:100%;display:block}a{color:var(--link)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #b8860b;outline-offset:2px}[hidden]{display:none!important}
+/* switcher, not part of the design */
+.seg{display:flex;gap:8px}.seg+.seg{margin-top:8px!important}
+.seg button{flex:1;min-height:46px;padding:4px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#up{display:block;width:calc(100% - 32px);max-width:520px;min-height:54px;margin:28px auto;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:700}
+/* summary */
+.cap{font-size:15px;color:var(--soft);margin:10px 0 0}.big button{display:block;width:100%}
+/* the site */
+.bar{display:flex;align-items:center;gap:10px;background:var(--brown);min-height:64px;padding:6px 16px}
+.bar img{width:48px;height:48px}.bar strong{font:800 21px/1.1 "Playfair Display",serif;color:var(--gold);flex:1}
+.bar nav{display:none}.mbtn{min-height:48px;padding:0 16px;border:2px solid var(--tan);border-radius:8px;background:none;color:#fff;font-weight:700}
+.sheet{background:var(--brown);padding:0 16px 16px}.sheet a{display:flex;align-items:center;min-height:56px;color:#fff;font-size:19px;text-decoration:none;border-top:1px solid #5a3a28}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:12px 24px;border-radius:8px;background:var(--gold);color:var(--ink);font:700 19px/1.25 Merriweather,serif;text-decoration:none;text-align:center;border:0;width:100%}
+.meta{color:var(--soft);font-size:16px;margin:10px 0 0}.disc{font-size:14px;line-height:1.5;color:var(--soft);margin:12px 0 0}
+.art{font-size:19px;line-height:1.65}.art h1{font-size:33px;font-weight:800;padding-top:22px}.art .txt h2{font-size:27px;margin:38px 0 10px}.art .txt p{margin:0 0 20px}
+.art .txt li{margin-bottom:14px}.art .txt ul{padding-left:24px}.art blockquote{margin:28px 0;padding:18px 20px;background:#e6e1d0;border-radius:8px}.art blockquote p:last-child{margin:0!important}
+.inpic,.lead1{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:4px 0 24px}
+.toc{border:2px solid #cfc5ac;border-radius:10px;margin:20px 0 22px;background:#fff;font-size:17px;line-height:1.4}.toc summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}.toc summary::after{content:"+";font-size:26px}.toc[open] summary::after{content:"\2212"}
+.toc a{display:flex;align-items:center;min-height:50px;padding:8px 16px;border-top:1px solid #e3dcc9;color:var(--ink)}
+.calc{background:var(--brown);color:#fff;border-radius:12px;padding:26px 22px;margin:34px 0}.calc h2{font-size:27px;color:var(--gold);margin:0!important}.calc p{margin:12px 0 18px!important}.calc small{display:block;margin-top:12px;font-size:15px;text-align:center}
+.mail{background:#fff;border:2px solid #cfc5ac;border-radius:12px;padding:22px;margin:0 0 34px}.mail p{margin:0 0 14px}.dark{background:var(--brown)!important;color:#fff!important}
+.sec{font-size:28px;margin:40px 0 14px}
+.rows{display:grid;gap:14px}.rows>a{display:grid;grid-template-columns:112px minmax(0,1fr);background:#fff;border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none;min-height:112px;align-items:center}
+.rows img{width:100%;height:100%;object-fit:cover;align-self:stretch}.rows span{padding:14px 16px;font-size:16px;line-height:1.5}.rows h3{font-size:21px;margin-bottom:4px}
+.rows>a.no{grid-template-columns:minmax(0,1fr)}
+.more{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;border:2px solid var(--ink);border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;text-align:center;padding:8px 14px}
+.hero h1{font-size:36px;font-weight:800}.hero p{font-size:19px;margin:12px 0 20px}.hero .k{font-size:17px;font-weight:700;margin:0 0 8px;color:var(--soft)}.hero small{display:block;font-size:16px;margin-top:14px;text-align:center}
+.two{display:grid;gap:14px}.part{background:#fff;border-radius:12px;padding:20px}.part h3{font-size:22px}.part p{margin:6px 0 14px}
+.foot{background:var(--brown);color:#fff;margin-top:44px;padding:24px 20px 30px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:720px;margin:0 auto}.foot a{display:flex;align-items:center;min-height:50px;color:#fff}.foot p{max-width:720px;margin:14px auto 0;font-size:15px}
+.tabs{display:none}
+/* look A: words first */
+.A .hero{padding-top:22px}.A .hero .pic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:20px}.A .lead1{display:none}
+/* look B: picture first, bottom buttons */
+.home .wrap.hero{max-width:none}.B .hero{display:flex;flex-direction:column}.B .hero .k{color:var(--gold);margin-top:20px}.B .hero .btn{max-width:520px}
+@media(min-width:760px){
+ .bar{padding:8px 28px}.bar nav{display:flex;gap:4px}.bar nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}.A .mbtn{display:none}
+ .bar strong{font-size:clamp(17px,2.4vw,22px);white-space:nowrap}.bar{padding-inline:clamp(14px,2.4vw,28px)!important}.bar nav a{padding:0 clamp(6px,1.1vw,14px)!important;font-size:clamp(14px,1.75vw,16px)!important}
+ .home .wrap:not(.hero){max-width:1060px;padding:0 32px}.A .wrap.hero{max-width:1060px;padding:32px 32px 0}.rows{grid-template-columns:1fr 1fr}.rows.three{grid-template-columns:repeat(3,1fr)}.rows.three>a{grid-template-columns:minmax(0,1fr);align-content:start}.rows.three img{height:170px}
+ .two{grid-template-columns:1fr 1fr}.hero h1{font-size:46px}
+ .A .hero{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:center}.A .hero .pic{margin:0;aspect-ratio:1;height:100%}
+ .art{font-size:20px}.art h1{font-size:42px}.art .txt h2{font-size:31px}.shots{gap:20px}
+ .foot nav{grid-template-columns:repeat(3,1fr);max-width:1000px}.foot p{max-width:1000px}
+ .phones{max-width:860px}
+}
+@media(min-width:1000px){
+ .art .cols{display:grid;grid-template-columns:270px minmax(0,680px);gap:0 48px;justify-content:center;padding:0 32px;max-width:none}.art .toc{position:sticky;top:16px;align-self:start;margin-top:30px}.art .txt{padding-top:20px}
+ .A .art .head{max-width:1062px;padding:0 32px}
+ .A .hero .pic{aspect-ratio:4/3}
+}
+@media(max-width:420px){#sum .shots{gap:8px}.shots figcaption{font-size:14px}.shots img{border-width:2px;border-radius:9px}}
+</style></head><body>
+<p><button type="button" data-v="art">Article</button> <button type="button" data-v="home">Home page</button></p>
+<div id="site" class="A">
+<div class="bar"><img src="../../public/images/logo-bar.webp" alt=""><strong>Carnivore Weekly</strong><nav><a href="#">Home</a><a href="#">Weekly Watch</a><a href="#">Protocols &amp; Basics</a><a href="#">Insights</a><a href="#">Calculator</a></nav><button type="button" class="mbtn" id="menuA" data-menu aria-expanded="false">Menu</button></div>
+<div class="sheet" id="sheet" hidden><a href="#">Home</a><a href="#">Weekly Watch</a><a href="#">Protocols &amp; Basics</a><a href="#">Insights</a><a href="#">Calculator</a></div>
+
+<article class="art" id="art">
+<div class="wrap head"><h1>Brisket on Carnivore: Point or Flat for Weight Loss</h1><p class="meta">by Marcus Cole, December 28, 2026</p><p class="disc">This post may contain affiliate links. For educational purposes only, not medical advice. <a href="#">Details</a></p><img class="lead1" src="../../public/images/blog/2026-12-28-brisket-point-or-flat-weight-loss-carnivore.jpg" alt=""></div>
+<div class="wrap cols"><details class="toc" id="toc"><summary>In this article</summary><a href="#s1" data-s="s1">The numbers: point vs flat</a><a href="#s2" data-s="s2">How each cut fits the fat rule</a><a href="#s3" data-s="s3">Portion size per meal</a><a href="#s4" data-s="s4">Trimming: where the real lever is</a><a href="#s5" data-s="s5">Store-bought rubs: read the label</a><a href="#s6" data-s="s6">Barbecue sauce: skip it</a><a href="#s7" data-s="s7">Your brisket protocol for this week</a></details>
+<div class="txt">
+<p><strong>Yes, brisket works for weight loss on carnivore.</strong> The cut you pick matters, though. The flat is lean and protein-heavy. The point is rich and fatty. Same animal, same smoker, very different numbers on your plate.</p>
+<p>If fat loss is the goal, the flat is your everyday cut and the point is the one you portion with more care. Neither is off limits.</p>
+<img class="inpic" src="../../public/images/blog/2026-12-28-brisket-point-or-flat-weight-loss-carnivore.jpg" alt="" width="1152" height="896">
+<h2 id="s1">The numbers: point vs flat</h2>
+<p>These are approximate values for cooked brisket. Treat them as a guide.</p>
+<ul><li><strong>Trimmed flat, 4 oz cooked:</strong> about 30-33 g protein and 8-10 g fat. Call it roughly 210 calories.</li>
+<li><strong>Point, 4 oz cooked:</strong> about 24-27 g protein and 20-25 g fat. Call it roughly 300 calories.</li></ul>
+<p>The math doesn't lie. Using middle values (32 g protein and 9 g fat for the flat, 25 g and 22 g for the point), the point gives you about 7 g less protein and 13 g more fat in the same 4 oz. That's about 90 extra calories, almost all of it from fat.</p>
+<p>If you want a starting point for your own daily numbers, the free <a href="#">macro calculator</a> runs protein off your goal weight and gives you a target to build meals around.</p>
+<p>This is not for everyone. Talk to your doctor first if you have high blood pressure, <a href="#">kidney</a> or heart problems, diabetes, are pregnant, or take medicine.</p>
+<h2 id="s2">How each cut fits the fat rule</h2>
+<p>Our house rule is simple. <strong>Protein is the anchor, fat is the lever.</strong> Most people on carnivore find about 1:1 fat to protein by grams is a good satiety baseline. When you're cutting, you trim added fat first, like <a href="#">butter</a> and tallow. You never cut the protein.</p>
+<p>Run the two cuts against that rule:</p>
+<ul><li><strong>The point</strong> sits at about 22 g fat to 25 g protein. That's close to 1:1 already. It needs no butter on top.</li>
+<li><strong>The flat</strong> sits at about 9 g fat to 32 g protein. That's far leaner than 1:1. It's the cut that gives you room to adjust.</li></ul>
+<p>This is why it works for weight loss. If you're losing steadily and feel full, the point is fine as is. If you've stalled, the flat lets you drop fat without touching protein. For the full logic, read our post on <a href="#">how the fat to protein ratio affects stalls and fat loss</a>.</p>
+<h2 id="s3">Portion size per meal</h2>
+<p>Aim for <strong>30-40 g of protein per meal</strong>. That beats one giant plate, especially after 50. Here's what that looks like in brisket:</p>
+<ul><li><strong>Flat, 4 oz:</strong> about 32 g protein, 9 g fat. Right in the range.</li>
+<li><strong>Flat, 5 oz:</strong> about 40 g protein, 11 g fat. Top of the range.</li>
+<li><strong>Point, 5 oz:</strong> about 31 g protein, 28 g fat. You need a little more point to reach the same protein.</li>
+<li><strong>Point, 6 oz:</strong> about 38 g protein, 33 g fat. Filling, and close to 1:1.</li></ul>
+<p>My favourite plate is a mix. <strong>3 oz flat plus 2 oz point</strong> gives about 37 g protein and 18 g fat. That's about 0.5:1 fat to protein, which leaves room for a couple of eggs if you're still hungry.</p>
+<p>How much meat across a whole day? Most readers land at 0.8-1.0 g of protein per pound of goal weight. A woman with a 140 lb goal would aim for about 112-140 g a day. Three plates of 3 oz flat plus 2 oz point (about 37 g each) come to about 110 g, just under the bottom of that range, so a fourth small portion or a few eggs rounds it out. Our guide on <a href="#">how much meat to eat a day after 50</a> walks through it.</p>
+<h2 id="s4">Trimming: where the real lever is</h2>
+<p>Much of the fat in brisket sits in the cap and the seam between the two muscles. You control a lot of that with a knife.</p>
+<p>Here's the protocol:</p>
+<ul><li><strong>Before cooking,</strong> trim the fat cap to about 1/4 inch.</li>
+<li><strong>After cooking,</strong> pull off any thick fat left on the slice before it hits your plate.</li>
+<li><strong>Save the rendered fat</strong> in a jar. It's tallow. Use it on lean days, skip it on cutting days.</li>
+<li><strong>Weigh your plate</strong> for one week. Just long enough to learn what 4 or 5 oz looks like.</li></ul>
+<p>Stop overthinking it. If you're losing weight and feel good, eat the brisket and move on. Only start trimming harder once you've had a genuine <a href="#">stall</a>. That means 3-4 weeks with no movement on the scale or the tape measure.</p>
+<h2 id="s5">Store-bought rubs: read the label</h2>
+<p>This is where brisket quietly stops being carnivore. A lot of commercial rubs list sugar as the first or second ingredient.</p>
+<p>Look for these words on the label:</p>
+<ul><li>Sugar, brown sugar, cane sugar or turbinado</li>
+<li>Dextrose, maltodextrin or corn syrup solids</li>
+<li>Honey powder or molasses powder</li></ul>
+<p>The fix is <a href="#">cheap</a>. <a href="#">Salt</a> and coarse black pepper, about half and half, is the classic Texas brisket rub. Many carnivore folks use salt alone. Either way, you know exactly what's on the meat.</p>
+<h2 id="s6">Barbecue sauce: skip it</h2>
+<p>Bottled barbecue sauce is often mostly sugar. Many popular brands carry somewhere around 10-16 g of sugar in a 2-tablespoon serving, and most people use more than 2 tablespoons.</p>
+<p>The carnivore answer isn't a better sauce. It's no sauce. Not a "lighter" sauce, and not a "sugar-free" bottle either. Swaps keep the sweet taste habit going, and that habit is what makes the next craving louder. Well-smoked brisket with salt doesn't need a coat of anything.</p>
+<p>Eating at a family cookout? Ask for your slices before the sauce goes on. Our <a href="#">family BBQ survival guide</a> has more on handling the backyard table.</p>
+<h2 id="s7">Your brisket protocol for this week</h2>
+<ul><li><strong>Step 1:</strong> Buy a whole packer, or ask the butcher for the flat if you want the leaner cut only.</li>
+<li><strong>Step 2:</strong> Trim the cap to 1/4 inch. Season with salt, or salt and pepper.</li>
+<li><strong>Step 3:</strong> Portion 4-5 oz of flat, or a 3 oz flat plus 2 oz point mix, per meal.</li>
+<li><strong>Step 4:</strong> Eat to comfortable fullness. Don't count calories for your first 8 weeks.</li>
+<li><strong>Step 5:</strong> If you stall for 3-4 weeks, lean on the flat and drop added tallow and butter before anything else.</li></ul>
+<p>Next, you do this: cook one brisket, weigh three portions, and note how full you feel 3 hours later.</p>
+<blockquote><strong>Not a doctor:</strong> I'm not a doctor and I have no medical credentials. I'm a guy in Whistler who weighs his brisket and writes down what happens. Everything here is based on what works in practice. Your mileage may vary.</blockquote>
+<section class="calc"><h2>Not sure how much you should be eating?</h2><p>Answer a few questions and get protein, fat, and calorie targets matched to your age, weight, and goal.</p><a class="btn" href="#">Get My Free Targets</a><small>Free results in about two minutes. Email required.</small></section>
+<section class="mail"><p><strong>New to carnivore?</strong> Get Your First Weeks on Carnivore, our free email series.</p><a class="btn dark" href="#">Start Free</a></section>
+<h2>Related Articles</h2><div class="rows" style="grid-template-columns:minmax(0,1fr)"><a class="no" href="#"><span><h3>Fasting + Carnivore: Protocols That Actually Work</h3></span></a><a class="no" href="#"><span><h3>Ground Beef Only: The Cheapest Carnivore Strategy</h3></span></a><a class="no" href="#"><span><h3>PSMF and Carnivore: Does Extreme Fat Loss Work?</h3></span></a></div>
+</div></div></article>
+
+<div class="home" id="home">
+<section class="wrap hero"><div><p class="k">Starting carnivore or keto after 45</p><h1>Know what to eat, and how much</h1><p>We'll help you find real numbers for your body, so you're not guessing at every meal.</p><a class="btn" href="#">Get Your Free Numbers</a><small>No hype · Free calculator · Real food</small></div><img class="pic" src="../../public/images/hero-steak-800w.jpg" alt="Seared ribeye steak"></section>
+<section class="wrap"><h2 class="sec">Start Here</h2><div class="rows three">
+<a href="#"><img src="../../public/images/blog/2026-02-09-carnivore-food-list-complete.jpg" alt=""><span><h3>What can I actually eat?</h3>A clear list of carnivore and keto foods, no guesswork.</span></a>
+<a href="#"><img src="../../public/images/blog/2026-02-09-carnivore-meal-plan-complete-guide.jpg" alt=""><span><h3>What does a week look like?</h3>See real daily meals so you know what to cook and when.</span></a>
+<a href="#"><img src="../../public/images/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.jpg" alt=""><span><h3>How much should I actually eat?</h3>Get your personal calorie and protein targets in minutes.</span></a></div>
+<h2 class="sec">Featured Insights</h2><div class="rows">
+<a href="#"><img src="../../public/images/blog/2026-04-18-youre-basically-carnivore-already.jpg" alt=""><span><h3>Coming Off Carnivore After 50 Without Regaining It</h3>By Sarah</span></a>
+<a href="#"><img src="../../public/images/roundup-2026-05-16.jpg" alt=""><span><h3>Weekly Water Fasts After 55: Why Most Women Shouldn't</h3>By Sarah</span></a>
+<a href="#"><img src="../../public/images/blog/2026-12-28-brisket-point-or-flat-weight-loss-carnivore.jpg" alt=""><span><h3>Brisket on Carnivore: Point or Flat for Weight Loss</h3>By Marcus</span></a>
+<a href="#"><img src="../../public/images/blog/2026-12-27-butter-tallow-coconut-oil-high-ldl-carnivore.jpg" alt=""><span><h3>Butter, Tallow or Coconut Oil When Your LDL Is High</h3>By Sarah</span></a></div><a class="more" href="#">See all articles</a>
+<h2 class="sec">This Week's Roundup</h2><p class="meta" style="margin:0 0 8px">Chloe, Community Scout. Week of December 30, 2026</p><p style="margin:0;font-size:18px">Okay so this was definitely a "what do I do with all this leftover meat" kind of week, and apparently the YouTube algorithm knew it. Carnivore Revolution dropped a video on <a href="#">three ways to make ground beef less boring</a> and it absolutely took off, over 65k views in a few days. The comments were full of people sharing their own tricks, and honestly "wrap it in bacon" is advice that never gets old. It's giving post-holiday energy where everyone's staring at their freezer trying to get creative.</p><a class="more" href="#">Read the whole roundup</a>
+<h2 class="sec">Content of the Week</h2><div class="rows three">
+<a href="#"><img src="../../public/images/lifestyle-cooking-400w.jpg" alt=""><span><h3>400+ lb Paralyzed Cheater on Carnivore</h3>Kurly Kangaroo</span></a>
+<a href="#"><img src="../../public/images/lifestyle-cooking-400w.jpg" alt=""><span><h3>Caramel Popcorn Keto &amp; Carnivore (I'M SHOCKED)</h3>Emmathecarnivore</span></a>
+<a href="#"><img src="../../public/images/lifestyle-cooking-400w.jpg" alt=""><span><h3>Think Ground Beef Is Boring? 3 Zero-Carb Ways to Make It Delicious</h3>Carnivore Revolution</span></a></div><a class="more" href="#">More videos on Weekly Watch</a>
+<h2 class="sec">Our Toolkit</h2><p style="margin:0 0 14px">Products we personally use and recommend</p><div class="two">
+<div class="part"><h3>ButcherBox</h3><p>Grass-fed beef, heritage pork, wild-caught seafood. What we use.</p><a class="more" href="#">Get Started</a></div><div class="part"><h3>LMNT</h3><p>No sugar, no junk. Just sodium, potassium, magnesium.</p><a class="more" href="#">Try LMNT</a></div></div>
+<section class="mail" style="margin:40px 0 0"><h2 style="font-size:27px">Get the Weekly Roundup</h2><p style="margin:8px 0 14px">Curated videos, science updates, and community wins. Every Sunday.</p><a class="btn dark" href="#">Subscribe</a><p style="margin:12px 0 0;font-size:15px;text-align:center">No spam. Unsubscribe anytime.</p></section></section></div>
+
+<footer class="foot"><nav><a href="#">Send feedback</a><a href="#">Archive</a><a href="#">The Lab</a><a href="#">Printable Guides Shop</a><a href="#">Privacy</a><a href="#">Terms</a></nav><p>Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you.</p></footer>
+</div>
+<script>
+const $=i=>document.getElementById(i);$('home').hidden=true;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{for(const p of['art','home'])$(p).hidden=p!==b.dataset.v});
+$('menuA').onclick=()=>$('sheet').hidden=!$('sheet').hidden;
+$('toc').open=matchMedia('(min-width:1000px)').matches;
+</script></body></html>
