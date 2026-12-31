@@ -74,7 +74,9 @@
             body, .calculator-slot, .calculator-slot #root#root { overflow-x: clip !important; overflow-y: visible !important; }
         }
         /* Room for the Start Calculator button on phones */
-        @media (max-width: 768px) { .la-foot { padding-bottom: 110px; } }
+        .la-foot { padding-bottom: 8px; }
+        .calc-address { margin: 0; padding: 0 max(20px, calc((100% - 1000px) / 2)) 30px; background: var(--brown); color: #fff; font-size: 0.8125rem; text-align: left; }
+        @media (max-width: 768px) { .calc-address { padding-bottom: 110px; } }
     </style>
 
     <!-- Schema Markup: WebApplication -->
@@ -742,6 +744,8 @@
         <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
     <!-- /look-a:foot -->
+    <!-- Mailing address for the sign-up on this page only (Brew, 2026-12-31: "keep it small") -->
+    <p class="calc-address">Carnivore Weekly, 1505 Spring Creek, Whistler, BC, Canada</p>
     <script src="/js/look-a.js" defer></script>
     <!-- Calculator bundle loader (LCP fix, carnivore-weekly-2q4). The calculator sits
          below the fold, so the 109KB React bundle no longer competes with first paint.
