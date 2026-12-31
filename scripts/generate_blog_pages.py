@@ -79,19 +79,20 @@ LOOK_A_PATH = Path(__file__).resolve().parent.parent / "data" / "look_a.json"
 
 
 def load_look_a():
-    """Look A switch (data/look_a.json) as (articles on, slugs that keep the old layout)."""
+    """Look A switch (data/look_a.json) as (articles on, slugs that keep the old layout,
+    slugs whose lead picture is cropped from the top)."""
     try:
         with open(LOOK_A_PATH) as fh:
             cfg = json.load(fh)
     except FileNotFoundError:
-        return False, set()
+        return False, set(), set()
     held = set(cfg.get("hold_slugs", []))
     for key in cfg.get("hold_lists", []):
         held |= load_first_question_posts(key)
-    return bool(cfg.get("articles")), held
+    return bool(cfg.get("articles")), held, set(cfg.get("top_pictures", []))
 
 
-def look_a_content(content, title, image, dims):
+def look_a_content(content, title, image, dims, from_top=False):
     """Post body for Look A: ids on the h2s for the contents list, and the picture after
     the second opening paragraph (or before the first h2, if that comes sooner).
     Returns (html, [{"id", "text"}, ...])."""
@@ -124,7 +125,7 @@ def look_a_content(content, title, image, dims):
     if image:
         alt = (title or "").replace('"', "&quot;")
         pic = (
-            f'<img class="la-pic" src="{image}" alt="{alt}" '
+            f'<img class="la-pic{" la-pic--top" if from_top else ""}" src="{image}" alt="{alt}" '
             f'width="{dims[0]}" height="{dims[1]}">'
         )
         first_h2 = content.find("<h2")
@@ -427,7 +428,7 @@ def find_related_posts(current_post, all_posts, n=3):
 EARLY_CTAS = load_early_ctas()
 FIRST_QUESTION_POSTS = load_first_question_posts()
 STAGE_AB_POSTS = load_first_question_posts("stage_ab_posts") & FIRST_QUESTION_POSTS
-LOOK_A_ARTICLES, LOOK_A_HELD = load_look_a()
+LOOK_A_ARTICLES, LOOK_A_HELD, LOOK_A_TOP_PICTURES = load_look_a()
 
 
 def generate_blog_posts(env, posts, validator=None):
@@ -506,6 +507,7 @@ def generate_blog_posts(env, posts, validator=None):
                 post.get("image_alt") or post.get("title"),
                 post.get("image"),
                 (post_image_width, post_image_height),
+                from_top=post.get("slug") in LOOK_A_TOP_PICTURES,
             )
         rendered = template.render(
             look_a=look_a,
