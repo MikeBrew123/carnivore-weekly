@@ -62,7 +62,7 @@ export async function sendCheckinReminder(
           <p style="font-size: 16px; line-height: 1.6; color: #1e293b;">Your weekly check-in is ready. It takes about 2 minutes, and ${b.coachName} will have your response within a day.</p>
           <a href="https://coach.ketodial.com/app/checkin" style="display: inline-block; background: ${b.accent}; color: #fff; font-weight: 700; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-size: 16px; margin: 16px 0;">Submit check-in</a>
           <p style="font-size: 14px; color: #64748b; margin-top: 24px;">${b.product} is a check-in tool, not medical advice.</p>
-          <p style="font-size: 12px; color: #94a3b8; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px;">${b.product} &middot; 1505 Spring Creek, Whistler, BC, Canada</p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px;">${b.product} &middot; 7235 Fitzsimmons Rd North, Whistler, BC V8E 0E3, Canada</p>
         </div>
       `,
     })
@@ -99,7 +99,7 @@ export async function sendCoachRepliedNotification(
           <p style="font-size: 16px; line-height: 1.6; color: #1e293b;">${b.coachName} reviewed your check-in and has a response for you.</p>
           <a href="https://coach.ketodial.com/app/thread" style="display: inline-block; background: ${b.accent}; color: #fff; font-weight: 700; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-size: 16px; margin: 16px 0;">Read response</a>
           <p style="font-size: 14px; color: #64748b; margin-top: 24px;">${b.product} is a check-in tool, not medical advice.</p>
-          <p style="font-size: 12px; color: #94a3b8; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px;">${b.product} &middot; 1505 Spring Creek, Whistler, BC, Canada</p>
+          <p style="font-size: 12px; color: #94a3b8; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px;">${b.product} &middot; 7235 Fitzsimmons Rd North, Whistler, BC V8E 0E3, Canada</p>
         </div>
       `,
     })
@@ -158,7 +158,7 @@ export async function sendCohortWelcome(
           <p style="font-size:16px;line-height:1.6;margin-top:26px;"><strong>If you take medication</strong>, especially for blood pressure or blood sugar, please tell your doctor you're changing how you eat before we start. Cutting carbs can change how those medicines behave within days, sometimes faster than people expect. It's worth a phone call this week. This is the one thing I ask of everyone before day one, and I'd much rather you were looked after than surprised.</p>
 
           <p style="font-size:16px;line-height:1.6;margin-top:24px;">See you on the ${opts.startDate.replace(/^(\d+)/, '$1th').split(' ')[0]}.<br>${coachSignOff('carnivoreweekly')}</p>
-          <p style="font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px;">Carnivore Weekly &middot; 1505 Spring Creek, Whistler, BC, Canada<br>Coaching, not medical care.</p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px;">Carnivore Weekly &middot; 7235 Fitzsimmons Rd North, Whistler, BC V8E 0E3, Canada<br>Coaching, not medical care.</p>
         </div>
       `,
     })
@@ -199,7 +199,7 @@ export async function sendSignInLink(
           <a href="${loginUrl}" style="display:inline-block;background:${b.accent};color:#fff;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none;font-size:16px;margin:14px 0;">Sign me in</a>
           <p style="font-size:14px;line-height:1.6;color:#475569;">The link works once, and it doesn't last forever. If it's gone stale, ask for a fresh one at <a href="https://coach.ketodial.com/login${site ? `?site=${encodeURIComponent(site)}` : ''}" style="color:#0369a1;">coach.ketodial.com</a>. There's no password to remember.</p>
           <p style="font-size:14px;line-height:1.6;color:#475569;">If you didn't ask for this, just ignore it. Nothing happens until someone taps the button.</p>
-          <p style="font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px;">${b.product} &middot; 1505 Spring Creek, Whistler, BC, Canada</p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px;">${b.product} &middot; 7235 Fitzsimmons Rd North, Whistler, BC V8E 0E3, Canada</p>
         </div>
       `,
     })

@@ -30,7 +30,7 @@ from pathlib import Path
 
 SITE = "https://www.pescodial.com/"
 CALC_URL = SITE + "#calc"
-POSTAL_ADDRESS = "1505 Spring Creek, Whistler, BC, Canada"
+POSTAL_ADDRESS = "7235 Fitzsimmons Rd North, Whistler, BC V8E 0E3, Canada"
 DRIP_UNSUBSCRIBE = "{$unsubscribe}"
 NEWSLETTER_UNSUBSCRIBE = "{{unsubscribe_url}}"
 
