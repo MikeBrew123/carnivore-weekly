@@ -75,6 +75,49 @@ def load_first_question_posts(key="posts"):
         return set()
 
 
+ORGAN_LINK = re.compile(
+    r'<a href="/wiki/#organ-meats" class="wiki-link">(kidneys?|livers?|hearts?)</a>', re.I
+)
+ORGAN_FOOD = re.compile(
+    r"\b(organs?|offal|beef|lamb|pork|chicken|bison|cod|suet|tallow|sweetbreads?|tongue|bone broth|"
+    r"steaks?|ground|roast|eat(s|ing)?|ate|cook(s|ed|ing)?|ounces?|oz|grams?|servings?|recipe|pate|"
+    r"butcher|nose[- ]to[- ]tail|fat|eggs|sardines|salmon|oysters|capsules|retinol|vitamin a|copper)\b",
+    re.I,
+)
+ORGAN_BODY = re.compile(
+    r"\b(disease|failure|function|problems?|condition|conditions|trouble|stones?|markers?|enzymes?|"
+    r"diagnosis|impairment|damage|attack|rate|rhythm|rhythms|racing|doctor|medication|medicine|"
+    r"blood pressure|transplant|palpitations?|symptoms|glycogen|ketones?|glucose|bile|muscles?|"
+    r"kidney or|cardiologist|surgeons?|health|risk|injury|panel)\b",
+    re.I,
+)
+
+
+ORGAN_OWNED = re.compile(
+    r"(\b(your|their|her|his|my|the|fatty|racing|max|a|glycogen in the|muscles and)\s*$)|"
+    r"\b(glycogen|ketone|diuretic|heart rate)\b",
+    re.I,
+)
+
+
+def fix_organ_links(html):
+    """The word kidney, liver or heart links to organ meats only where it means food. In the body
+    sense, kidney goes to the kidney topic and the others lose the link (Brew, 2026-12-31)."""
+
+    def swap(m):
+        near = re.sub(r"<[^>]*>?", " ", html[max(0, m.start() - 90) : m.start()])[-60:]
+        after = re.sub(r"<[^>]*>?", " ", html[m.end() : m.end() + 90])[:45]
+        body_next = ORGAN_BODY.search(after[:28]) or ORGAN_OWNED.search(near)
+        if not body_next and ORGAN_FOOD.search(near + " | " + after):
+            return m[0]
+        word = m[1]
+        if word.lower().startswith("kidney"):
+            return f'<a href="/wiki/#kidney-health" class="wiki-link">{word}</a>'
+        return word
+
+    return ORGAN_LINK.sub(swap, html)
+
+
 # Brew 2026-12-31: "Yes, use Guide". Old stored titles still say coach; every page shows these.
 GUIDE_TITLES = {"sarah": "Your Carnivore Guide", "marcus": "Your Training Guide"}
 
@@ -484,6 +527,8 @@ def generate_blog_posts(env, posts, validator=None):
 
         # Apply auto-linking to blog content (max 5 links per post)
         content = insert_wiki_links(content, max_links=5)
+        if SITE_FILTER != "cw" or post.get("slug") not in LOOK_A_HELD | GUIDE_HELD:
+            content = fix_organ_links(content)
 
         # Early calculator line for posts whose readers match the buyer (data/early_calc_cta.json)
         early_lead = EARLY_CTAS.get(post.get("slug"))
