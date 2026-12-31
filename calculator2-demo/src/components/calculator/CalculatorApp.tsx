@@ -5,6 +5,7 @@ import { useFormStore } from '../../stores/formStore'
 import { usePaymentState } from '../../hooks/usePaymentState'
 import { acquisitionGaParams } from '../../lib/acquisitionSource'
 import ProgressIndicator from './ProgressIndicator'
+import QuestionCountdown from './QuestionCountdown'
 import FormContainer from './FormContainer'
 import Step1PhysicalStats from './steps/Step1PhysicalStats'
 import Step2FitnessDiet from './steps/Step2FitnessDiet'
@@ -1361,11 +1362,16 @@ export default function CalculatorApp({
             hideSidebar={true}
           >
             {/* Progress indicator - inside form container, above form */}
-            <ProgressIndicator
-              currentStep={currentStep}
-              totalSteps={isPremium ? 4 : 3}
-              stepLabels={isPremium ? STEP_LABELS : STEP_LABELS.slice(0, 3)}
-            />
+            {/* Questions first (Steps 1 and 2) get a countdown; the dots return with the results */}
+            {currentStep <= 2 ? (
+              <QuestionCountdown data={formData} />
+            ) : (
+              <ProgressIndicator
+                currentStep={currentStep}
+                totalSteps={isPremium ? 4 : 3}
+                stepLabels={isPremium ? STEP_LABELS : STEP_LABELS.slice(0, 3)}
+              />
+            )}
             {renderStep()}
           </FormContainer>
         </div>
