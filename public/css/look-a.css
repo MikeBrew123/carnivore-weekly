@@ -1,6 +1,6 @@
 /* Look A: phone and iPad layout (Brew's pick, 2026-12-30).
    The one stylesheet for every page on this layout. Those pages do not load global.css or
-   blog-post.css, so nothing here can reach calculator.html, held posts or translations.
+   blog-post.css, so nothing here can reach held posts or translations.
    Change colours, fonts and sizes here, never inside a page. The menu and footer come
    from templates/look_a/; scripts/sync_look_a_shell.py copies them into hand-kept pages. */
 :root {
@@ -330,6 +330,59 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
     .g-head { grid-column: 1; }
     .g-formwrap { grid-column: 1; }
     .g-preview { grid-column: 2; grid-row: 1 / span 2; padding-top: 32px; }
+}
+
+/* Macro calculator: the page around the form. The form itself is calculator2-demo. */
+.la-calcpage .calculator-hero { max-width: 1062px; margin: 0 auto; padding: 18px 16px 4px; }
+.la-calcpage .hero-title { font-size: 1.5625rem; font-weight: 800; }
+.la-calcpage .hero-subtitle { margin: 8px 0 0; }
+.la-calcpage .hero-features { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--soft); font-size: 1rem; }
+.la-calcpage .pyramid-carousel { display: none; position: relative; aspect-ratio: 2816 / 1504; }
+.look-a .pyramid-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1s; }
+.look-a .pyramid-1 { opacity: 1; }
+.la-calcpage .calculator-slot { padding: 8px 0 8px; }
+.la-calcpage #calculator-app { padding: 0 !important; }
+.la-calcpage .calculator-slot #root { padding: 0 10px; max-width: 690px; font-variant-numeric: lining-nums; }
+.la-calcpage .calculator-slot #root input::placeholder, .la-calcpage .calculator-slot #root textarea::placeholder { color: #6b5a4a; opacity: 1; }
+.la-calcpage .calc-trust-line { margin: 0 auto 10px; padding: 0 16px; text-align: center; font-size: 1rem; }
+.la-calcpage .calc-disclaimer { max-width: 670px; margin: 20px auto 0; padding: 0 20px; color: var(--soft); font-size: 1rem; }
+.calculator-main > :is(section, .how-it-works) { max-width: 720px; margin: 40px auto 0; padding: 0 20px; }
+.look-a .calculator-main h2 { font-size: 1.6875rem; margin: 0 0 10px; }
+.look-a .calculator-main h3 { font-size: 1.3125rem; margin: 26px 0 8px; }
+/* The form's own stylesheet resets every heading, link and list on the page; put them back */
+.la-calcpage .calculator-main > :is(section, .how-it-works) :is(h2, h3) { font-weight: 700; }
+.la-calcpage :is(.calculator-main > section, .calculator-main > .how-it-works, .calculator-main > p, .calc-trust-line, .la-foot) a { text-decoration: underline; }
+.la-calcpage .calculator-main > section ul { list-style: disc; }
+.calculator-main .c-sub { color: var(--soft); font-size: 1.1875rem; }
+.look-a .calculator-main :is(.c-pic, .how-it-works) > picture img { width: 100%; border-radius: 10px; margin: 6px 0 20px; }
+.calculator-main blockquote cite { display: block; margin-top: 10px; font-style: normal; font-weight: 700; }
+.calculator-main #faq-section > div { border-top: 1px solid var(--line); }
+.calculator-main > .c-offer { max-width: 680px; padding: 26px 22px; border-radius: 12px; background: var(--brown); color: #fff; }
+.look-a .c-offer h2 { color: var(--gold); }
+.calculator-main > .c-offer li::marker { color: var(--gold); }
+.c-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.look-a .c-shots img { border-radius: 8px; }
+@media (max-width: 599px) {
+    .c-shots > :first-child { grid-column: 1 / -1; }
+    .calculator-main .c-table :is(th, td) { padding: 8px 5px; }
+}
+.look-a .c-offer p:last-child { margin: 0; }
+.calculator-main > .la-mail { max-width: 680px; padding: 22px; }
+.look-a .calculator-main .la-mail h3 { margin: 0 0 8px; font-size: 1.5rem; }
+.calculator-main > p { max-width: 720px; margin: 24px auto 0; padding: 0 20px; text-align: center; }
+#mobile-calc-cta { position: fixed; bottom: 20px; left: 50%; z-index: 999; transform: translateX(-50%); padding: 12px 24px; border-radius: 30px; background: var(--gold); color: var(--ink); font: 700 1.0625rem/1.5 var(--font-heading); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); cursor: pointer; white-space: nowrap; }
+@media (min-width: 760px) {
+    .la-calcpage .calculator-hero { padding: 32px 32px 8px; }
+    .la-calcpage .hero-title { font-size: 2.375rem; }
+    .la-calcpage .hero-subtitle { font-size: 1.1875rem; }
+    .look-a .calculator-main h2 { font-size: 1.9375rem; }
+    .look-a .calculator-main .c-pic > picture img { float: left; width: 50%; margin: 6px 24px 12px 0; }
+    .look-a .calculator-main .how-it-works > picture img { float: right; width: 40%; margin: 0 0 16px 28px; }
+    .c-pic { overflow: auto; }
+}
+@media (min-width: 1000px) {
+    .la-calcpage .hero-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 36px; align-items: center; }
+    .la-calcpage .pyramid-carousel { display: block; }
 }
 
 /* Footer */

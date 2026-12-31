@@ -57,7 +57,7 @@ export default function GoalConflictResolver({
     >
       <h4
         id="goal-conflict-heading"
-        style={{ margin: '0 0 8px', fontSize: '16px', fontWeight: 700, color: '#d4a574' }}
+        style={{ margin: '0 0 8px', fontSize: '16px', fontWeight: 700, color: 'var(--ink)' }}
       >
         {resolved ? 'Thanks, that’s sorted' : 'One quick question'}
       </h4>
@@ -107,7 +107,7 @@ export default function GoalConflictResolver({
       </div>
 
       {!resolved && (
-        <p style={{ margin: '10px 0 0', fontSize: '13px', opacity: 0.8 }}>
+        <p style={{ margin: '10px 0 0', fontSize: '15px', opacity: 0.8 }}>
           Pick one to continue. We’ll keep everything else you selected.
         </p>
       )}

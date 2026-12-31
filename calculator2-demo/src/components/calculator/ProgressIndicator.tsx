@@ -25,7 +25,7 @@ export default function ProgressIndicator({
           left: '0',
           right: '0',
           height: '2px',
-          backgroundColor: '#333',
+          backgroundColor: 'var(--line)',
           zIndex: 0
         }} />
 
@@ -35,18 +35,18 @@ export default function ProgressIndicator({
           const isComplete = stepNumber < currentStep
           const isStep4 = stepNumber === 4
 
-          let dotBg = '#444'  // Default (future steps)
+          let dotBg = 'var(--tan)'  // Default (future steps)
           let dotRing = 'none'
 
           if (isComplete) {
-            dotBg = '#228B22'  // Green for completed
+            dotBg = '#166534'  // Green for completed
           } else if (isActive) {
             dotBg = '#ffd700'  // Gold fill for current
-            dotRing = '3px solid #ffd700'
+            dotRing = '3px solid var(--ink)'
           }
 
           // Step 4 gets amber tint when locked (not active, not complete)
-          const labelColor = isActive ? '#ffd700' : isComplete ? '#228B22' : (isStep4 ? 'rgba(245, 158, 11, 0.8)' : '#999')
+          const labelColor = isActive ? 'var(--ink)' : isComplete ? '#166534' : 'var(--soft)'
 
           return (
             <div
@@ -76,8 +76,8 @@ export default function ProgressIndicator({
               {/* Label underneath dot */}
               <p
                 style={{
-                  fontSize: '11px',
-                  fontWeight: '500',
+                  fontSize: '14px',
+                  fontWeight: isActive ? '700' : '500',
                   textAlign: 'center',
                   color: labelColor,
                   fontFamily: "'Merriweather', Georgia, serif",

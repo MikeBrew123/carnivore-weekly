@@ -21,14 +21,14 @@ export default function FormField({
 
   // Determine border color: error (red) > valid (green) > default (gray)
   const getBorderColor = () => {
-    if (error) return '#ef4444'
-    if (isValid) return '#22c55e' // green-500
-    return '#333'
+    if (error) return '#b91c1c'
+    if (isValid) return '#166534'
+    return 'var(--soft)'
   }
 
   // Determine glow: focus (gold) > valid (green) > error (red) > none
   const getBoxShadow = () => {
-    if (isFocused) return '0 0 0 3px rgba(255, 215, 0, 0.2)'
+    if (isFocused) return '0 0 0 3px rgba(26, 18, 11, 0.25)'
     if (isValid) return '0 0 0 2px rgba(34, 197, 94, 0.15)' // subtle green glow
     if (error) return '0 0 0 2px rgba(239, 68, 68, 0.15)' // subtle red glow
     return 'none'
@@ -39,10 +39,10 @@ export default function FormField({
       <label
         htmlFor={props.id || props.name}
         className="block font-medium mb-2"
-        style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', color: '#FFFFFF', marginTop: '4px' }}
+        style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', color: 'var(--ink)', marginTop: '4px' }}
       >
         {label}
-        {props.required && <span className="text-red-500 ml-1">*</span>}
+        {props.required && <span className="text-red-700 ml-1">*</span>}
       </label>
 
       <div className="relative">
@@ -51,13 +51,13 @@ export default function FormField({
           className={`w-full rounded-lg transition-all duration-200 outline-none ${className}`}
           style={{
             width: '100%',
-            backgroundColor: '#0f0f0f',
+            backgroundColor: '#fff',
             border: `1px solid ${getBorderColor()}`,
             borderRadius: '8px',
             padding: '14px 16px',
             fontSize: '18px',
             fontFamily: "'Merriweather', Georgia, serif",
-            color: '#f5f5f5',
+            color: 'var(--ink)',
             boxShadow: getBoxShadow(),
             minHeight: '48px',
             flexShrink: 0,
@@ -75,19 +75,19 @@ export default function FormField({
           placeholder={props.placeholder}
         />
         {icon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-700">
             {icon}
           </div>
         )}
       </div>
 
       {error && (
-        <p className="text-red-500 text-sm mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif" }}>
+        <p className="text-red-700 text-base mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif" }}>
           {error}
         </p>
       )}
       {helpText && !error && (
-        <p className="text-sm mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif", color: '#d1cdc7' }}>
+        <p className="text-base mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif", color: 'var(--soft)' }}>
           {helpText}
         </p>
       )}

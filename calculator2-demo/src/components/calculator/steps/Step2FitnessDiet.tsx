@@ -63,8 +63,8 @@ export default function Step2FitnessDiet({
   return (
     <div className="space-y-8">
       <div className="mb-8">
-        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: '#ffd700', fontWeight: '600', marginBottom: '8px' }}>Your Activity & Goals</h2>
-        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: '#f5f5f5' }}>These help us tailor your macros to your lifestyle.</p>
+        <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', color: 'var(--ink)', fontWeight: '600', marginBottom: '8px' }}>Your Activity & Goals</h2>
+        <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '18px', color: 'var(--ink)' }}>These help us tailor your macros to your lifestyle.</p>
       </div>
 
       {/* Lifestyle Activity Level */}
@@ -175,15 +175,15 @@ export default function Step2FitnessDiet({
             />
           )}
 
-          <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', color: '#a3a3a3', marginTop: '8px', lineHeight: '1.5' }}>
+          <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', color: 'var(--soft)', marginTop: '8px', lineHeight: '1.5' }}>
             {suggested
               ? `We set your protein off this number, not your current weight. Most people your height land somewhere between ${suggested.low} and ${suggested.high} lbs. Leave it blank and we will use your current weight.`
               : 'We set your protein off this number, not your current weight. Leave it blank and we will use your current weight.'}
           </p>
 
           {goalBelowRange && (
-            <div style={{ backgroundColor: '#0f0f0f', border: '1px solid #665500', borderRadius: '8px', padding: '12px', marginTop: '10px' }}>
-              <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', color: '#f5f5f5', margin: 0, lineHeight: '1.5' }}>
+            <div style={{ backgroundColor: '#fff', border: '1px solid var(--tan)', borderRadius: '8px', padding: '12px', marginTop: '10px' }}>
+              <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', color: 'var(--ink)', margin: 0, lineHeight: '1.5' }}>
                 That is below the healthy range for your height. We will keep your protein at the floor for that range so you are not under-eating it, and this is worth a conversation with your doctor.
               </p>
             </div>
@@ -192,8 +192,8 @@ export default function Step2FitnessDiet({
       )}
 
       {data.goal === 'maintain' && (
-        <div style={{ backgroundColor: '#0f0f0f', border: '1px solid #333', borderRadius: '8px', padding: '16px' }}>
-          <p style={{ fontSize: '14px', color: '#f5f5f5', fontFamily: "'Merriweather', Georgia, serif" }}>
+        <div style={{ backgroundColor: '#fff', border: '1px solid var(--line)', borderRadius: '8px', padding: '16px' }}>
+          <p style={{ fontSize: '16px', color: 'var(--ink)', fontFamily: "'Merriweather', Georgia, serif" }}>
             ℹ️ At maintenance, you'll eat at your TDEE (Total Daily Energy Expenditure).
           </p>
         </div>
@@ -225,8 +225,8 @@ export default function Step2FitnessDiet({
           style={{
             flex: 1,
             backgroundColor: 'transparent',
-            border: '2px solid #ffd700',
-            color: '#ffd700',
+            border: '2px solid var(--ink)',
+            color: 'var(--ink)',
             fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: '16px',
             fontWeight: '600',

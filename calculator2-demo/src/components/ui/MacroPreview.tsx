@@ -20,10 +20,10 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
   }
 
   const fatShare = macros.calories > 0 ? Math.round((macros.fat * 9 / macros.calories) * 100) : 0
-  const card = { backgroundColor: '#0f0f0f', borderRadius: '8px', padding: '12px 10px', textAlign: 'center' as const, border: '1px solid #333' }
-  const label = { fontSize: '13px', color: '#a0a0a0', margin: '0 0 4px', fontFamily: "'Merriweather', Georgia, serif" }
-  const value = { fontSize: '24px', fontWeight: 'bold', color: '#ffd700', margin: 0, lineHeight: 1.2, fontFamily: "'Playfair Display', Georgia, serif" }
-  const unit = { fontSize: '12px', color: '#8a8a8a', margin: '2px 0 0', fontFamily: "'Merriweather', Georgia, serif" }
+  const card = { backgroundColor: '#fff', borderRadius: '8px', padding: '12px 10px', textAlign: 'center' as const, border: '1px solid var(--line)' }
+  const label = { fontSize: '15px', color: 'var(--soft)', margin: '0 0 4px', fontFamily: "'Merriweather', Georgia, serif" }
+  const value = { fontSize: '24px', fontWeight: 'bold', color: 'var(--ink)', margin: 0, lineHeight: 1.2, fontFamily: "'Playfair Display', Georgia, serif" }
+  const unit = { fontSize: '15px', color: 'var(--soft)', margin: '2px 0 0', fontFamily: "'Merriweather', Georgia, serif" }
 
   const itemVariants = {
     hidden: { opacity: 0, y: 10 },
@@ -33,13 +33,13 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
   return (
     <motion.div
       style={{
-        backgroundColor: '#1a1a1a',
+        backgroundColor: '#fff',
         borderRadius: '12px',
         padding: '18px 14px',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
-        border: '1px solid #333',
+        border: '1px solid var(--line)',
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)'
       }}
       className="cw-macro-preview"
@@ -47,7 +47,7 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
       initial="hidden"
       animate="visible"
     >
-      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#ffd700', textAlign: 'center', margin: 0, fontSize: '20px', fontWeight: '600' }}>Your Macros Preview</h3>
+      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", color: 'var(--ink)', textAlign: 'center', margin: 0, fontSize: '20px', fontWeight: '600' }}>Your Macros Preview</h3>
 
       {/* Phase 1 (2026-12-11): two columns at every width. On a phone the old
           one-column stack was six cards tall and pushed the first $29 button about
@@ -66,14 +66,14 @@ export default function MacroPreview({ macros, loading }: MacroPreviewProps) {
           <p style={unit}>TDEE</p>
         </motion.div>
 
-        <motion.div style={{ ...card, borderLeft: '4px solid #22c55e' }} variants={itemVariants}>
+        <motion.div style={{ ...card, borderLeft: '4px solid #166534' }} variants={itemVariants}>
           <p style={label}>🥩 Protein</p>
-          <p style={{ ...value, color: '#22c55e' }}>{macros.protein}g</p>
+          <p style={{ ...value, color: '#166534' }}>{macros.protein}g</p>
         </motion.div>
 
         <motion.div style={{ ...card, borderLeft: '4px solid #f59e0b' }} variants={itemVariants}>
           <p style={label}>🧈 Fat</p>
-          <p style={{ ...value, color: '#f59e0b' }}>{macros.fat}g</p>
+          <p style={{ ...value, color: '#8a4b08' }}>{macros.fat}g</p>
           <p style={unit}>{fatShare}% of calories</p>
         </motion.div>
 

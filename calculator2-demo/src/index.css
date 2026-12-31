@@ -4,6 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Look A colours. calculator.html already has these from look-a.css; this copy is only for the bare app page. */
+:where(:root) {
+  --ink: #1a120b; --brown: #2c1810; --tan: #d4a574; --cream: #F2F0E6;
+  --link: #6b1414; --soft: #5a4636; --line: #cfc5ac;
+}
+
 @layer base {
   body {
     background-color: #F2F0E6;
@@ -13,7 +19,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', Georgia, serif;
-    color: #ffd700;
+    color: var(--ink);
+    font-variant-numeric: lining-nums;
   }
 }
 

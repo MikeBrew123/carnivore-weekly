@@ -28,6 +28,7 @@ HAND_KEPT = {
     "about/index.html": {"site_h1": True},
     "bonus.html": {},
     "bride-protocol.html": {},
+    "calculator.html": {"look_a_refund": True},
     "coach.html": {},
     "privacy.html": {"site_h1": True},
     "shop.html": {},

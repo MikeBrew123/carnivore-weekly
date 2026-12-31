@@ -26,17 +26,17 @@ export default function TextArea({
           htmlFor={props.id || props.name}
           style={{
             display: 'block',
-            color: '#a0a0a0',
+            color: 'var(--ink)',
             fontFamily: "'Merriweather', Georgia, serif",
             fontSize: '16px',
             fontWeight: '500'
           }}
         >
           {label}
-          {props.required && <span style={{ color: '#ef4444', marginLeft: '4px' }}>*</span>}
+          {props.required && <span style={{ color: '#b91c1c', marginLeft: '4px' }}>*</span>}
         </label>
         {characterCount && maxLength && (
-          <span style={{ fontSize: '12px', color: '#666', fontFamily: "'Merriweather', Georgia, serif" }}>
+          <span style={{ fontSize: '15px', color: 'var(--soft)', fontFamily: "'Merriweather', Georgia, serif" }}>
             {characterLength}/{maxLength}
           </span>
         )}
@@ -48,25 +48,25 @@ export default function TextArea({
         maxLength={maxLength}
         style={{
           width: '100%',
-          backgroundColor: '#0f0f0f',
-          border: error ? '1px solid #ef4444' : '1px solid #333',
+          backgroundColor: '#fff',
+          border: error ? '1px solid #b91c1c' : '1px solid var(--soft)',
           borderRadius: '8px',
           padding: '12px 16px',
           fontSize: '16px',
           fontFamily: "'Merriweather', Georgia, serif",
-          color: '#f5f5f5',
+          color: 'var(--ink)',
           transition: 'border-color 0.2s, box-shadow 0.2s',
           outline: 'none',
           resize: 'none',
           minHeight: '120px'
         }}
         onFocus={(e) => {
-          e.currentTarget.style.borderColor = '#ffd700';
-          e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 215, 0, 0.2)';
+          e.currentTarget.style.borderColor = 'var(--ink)';
+          e.currentTarget.style.boxShadow = '0 0 0 3px rgba(26, 18, 11, 0.25)';
           props.onFocus?.(e);
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = error ? '#ef4444' : '#333';
+          e.currentTarget.style.borderColor = error ? '#b91c1c' : 'var(--soft)';
           e.currentTarget.style.boxShadow = 'none';
           props.onBlur?.(e);
         }}
@@ -74,12 +74,12 @@ export default function TextArea({
       />
 
       {error && (
-        <p style={{ color: '#ef4444', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '6px' }}>
+        <p style={{ color: '#b91c1c', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '6px' }}>
           {error}
         </p>
       )}
       {helpText && !error && (
-        <p style={{ color: '#666', fontFamily: "'Merriweather', Georgia, serif", fontSize: '14px', marginTop: '6px' }}>
+        <p style={{ color: 'var(--soft)', fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', marginTop: '6px' }}>
           {helpText}
         </p>
       )}
