@@ -219,12 +219,10 @@ export default function Step2FitnessDiet({
       </div>
 
       {/* The next tap is what subscribes them (CalculatorApp, step 3), so say so
-          here and on the button, and name the sender (Brew, 2026-12-31). */}
+          here and on the button. Keep it short (Brew, 2026-12-31). */}
       <p style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: '16px', lineHeight: 1.6, color: 'var(--ink)', margin: '28px 0 0' }}>
-        This signs you up for our starter emails, weekly newsletter and the odd offer. Unsubscribe anytime and keep your macros.{' '}
-        <span style={{ display: 'block', marginTop: '8px' }}>
-          Sent by Carnivore Weekly, or our sister site for your diet. Whistler, BC &middot; <a href="mailto:support@carnivoreweekly.com" style={{ color: 'inherit', textDecoration: 'underline' }}>Email us</a> &middot; <a href="/privacy.html" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy</a>
-        </span>
+        This signs you up for our newsletter, starter emails and the odd offer. Unsubscribe anytime and keep your macros.{' '}
+        <a href="/privacy.html" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy</a>
       </p>
 
       {/* Navigation Buttons */}
