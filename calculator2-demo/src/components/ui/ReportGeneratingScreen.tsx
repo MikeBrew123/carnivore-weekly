@@ -240,7 +240,7 @@ export default function ReportGeneratingScreen({ isComplete = false }: ReportGen
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                 gap: '0.75rem',
               }}
             >
