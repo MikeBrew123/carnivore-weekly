@@ -8,7 +8,7 @@
                 <p>We'll help you find real numbers for your body, so you're not guessing at every meal.</p>
                 <a class="la-btn" href="/calculator.html?src=homepage-hero#calculator-start" onclick="try{gtag('event','homepage_hero_calculator_cta',{event_category:'engagement'})}catch(e){}">Get Your Free Numbers</a>
                 <small>No hype &middot; Free calculator &middot; Real food</small>
-                <small>Over 190 readers have already run their numbers with our free calculator.</small>
+                <small>Over 700 readers have already run their numbers with our free calculator.</small>
             </div>
             <picture>
                 <source type="image/webp" srcset="/images/hero-steak-400w.webp 400w, /images/hero-steak-800w.webp 800w, /images/hero-steak-1200w.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw">
@@ -30,12 +30,23 @@
                 <a class="la-card" href="/blog/{{ post.slug }}.html">{% set c = la_card_image(post.image or '/images/blog/' ~ post.slug ~ '.jpg') %}<img src="{{ c.src }}" alt="{{ post.title }}" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><h3>{{ post.title }}</h3><span>By {{ post.author|title }}</span></div></a>
                 {% endfor %}
             </div>
+            <section class="la-mail la-home-mail">
+                <h2>Get the Weekly Roundup</h2>
+                <p>Curated videos, science updates, and community wins. Every Sunday.</p>
+                <form data-form="newsletter" id="homepage-newsletter-form">
+                    <label for="homepage-email">Email address</label>
+                    <input type="email" id="homepage-email" name="email" autocomplete="email" placeholder="your@email.com" required>
+                    <button type="submit" class="la-btn la-btn--dark">Subscribe</button>
+                </form>
+                <p>No spam. Unsubscribe anytime.</p>
+            </section>
+
             {# Keeps newer articles linked from the home page. Newest first; more_blog_posts is already sorted #}
             {% set recent = newest_blog_posts[4:] + more_blog_posts[:19] %}
             {% if recent %}
             <h2>Recent Articles</h2>
             <ul class="la-recent">
-                {% for post in recent %}
+                {% for post in recent[:6] %}
                 <li><a href="/blog/{{ post.slug }}.html">{{ post.title }}</a></li>
                 {% endfor %}
             </ul>
@@ -48,11 +59,12 @@
                 {% endfor %}
             </ul>
             {% endif %}
-            {% if more_blog_posts[19:] %}
+            {% set older = recent[6:] + more_blog_posts[19:] %}
+            {% if older %}
             <details class="la-fold">
                 <summary>More Insights</summary>
                 <ul class="la-recent">
-                    {% for post in more_blog_posts[19:] %}
+                    {% for post in older %}
                     <li><a href="/blog/{{ post.slug }}.html">{{ post.title }}</a></li>
                     {% endfor %}
                 </ul>
@@ -118,17 +130,6 @@
                 <div class="la-part"><img src="/butcherbox-ad.jpeg" alt="ButcherBox premium steaks" loading="lazy" width="1200" height="430"><p class="la-tag">Partner &middot; ButcherBox</p><h3>Quality Meat Delivered</h3><p>Grass-fed beef, heritage pork, wild-caught seafood. What we use.</p><a class="la-more" href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" data-partner="butcherbox" data-placement="homepage_toolkit">Get Started</a></div>
                 <div class="la-part"><img src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte packets" loading="lazy" width="1176" height="1176"><p class="la-tag">Partner &middot; LMNT</p><h3>Electrolytes Done Right</h3><p>No sugar, no junk. Just sodium, potassium, magnesium.</p><a class="la-more" href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" data-partner="lmnt" data-placement="homepage_toolkit">Try LMNT</a></div>
             </div>
-
-            <section class="la-mail la-home-mail">
-                <h2>Get the Weekly Roundup</h2>
-                <p>Curated videos, science updates, and community wins. Every Sunday.</p>
-                <form data-form="newsletter" id="homepage-newsletter-form">
-                    <label for="homepage-email">Email address</label>
-                    <input type="email" id="homepage-email" name="email" autocomplete="email" placeholder="your@email.com" required>
-                    <button type="submit" class="la-btn la-btn--dark">Subscribe</button>
-                </form>
-                <p>No spam. Unsubscribe anytime.</p>
-            </section>
         </div>
     </main>
 {% set look_a_home = true %}{% include "look_a/foot.html" %}

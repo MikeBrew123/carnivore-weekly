@@ -489,6 +489,8 @@ def markdown_links_to_html(text):
 
 def humanize_text(text):
     """Apply humanization rules to remove AI tells"""
+    import re
+
     # Convert any stray markdown links to HTML
     text = markdown_links_to_html(text)
 
@@ -522,8 +524,12 @@ def humanize_text(text):
     for old, new in replacements.items():
         text = text.replace(old, new)
 
-    # Remove em-dashes (replace with period + space for new sentence)
-    text = text.replace("—", ". ")
+    # Remove em-dashes. A comma reads right mid-sentence; a period left broken
+    # sentences with lowercase starts on the home page (fixed 2026-12-31)
+    text = re.sub(r"\s*—\s*", ", ", text)
+
+    # Markdown emphasis shows up as literal asterisks in the page
+    text = re.sub(r"\*+([^*\n]+)\*+", r"\1", text)
 
     # Fix double periods
     while ".." in text:
@@ -533,6 +539,18 @@ def humanize_text(text):
     text = text.replace(".  ", ". ")
 
     return text
+
+
+# Sarah is a guide, never a coach, and no writer has clients (Brew, 2026-10-20)
+COACH_CLAIM = r"\b(coaching|my clients?|clients? (of mine|I)|(I|I've|I have) coach(ed)?|as a coach)\b"
+
+
+def shorten_take(text, limit=2):
+    """Drop sentences that claim coaching or clients, then keep the first two."""
+    import re
+
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z\"'<])", " ".join(text.split()))
+    return " ".join([p for p in parts if not re.search(COACH_CLAIM, p, re.I)][:limit])
 
 
 def generate_commentary(video, writer, previous_commentaries=None):
@@ -546,7 +564,8 @@ def generate_commentary(video, writer, previous_commentaries=None):
 
 {writer_context}
 
-Write a 3-4 sentence editorial commentary for this video.
+Write exactly 2 short sentences (45 words at most) of editorial commentary for this video.
+Never mention coaching, clients or people you have coached.
 
 HUMANIZATION REQUIREMENTS (CRITICAL):
 - NO AI tells: "delve", "landscape", "robust", "utilize", "facilitate", "leverage"
@@ -630,7 +649,7 @@ or sentence patterns:
     commentary = response.content[0].text.strip()
 
     # Post-processing humanization pass
-    commentary = humanize_text(commentary)
+    commentary = shorten_take(humanize_text(commentary))
 
     return commentary
 

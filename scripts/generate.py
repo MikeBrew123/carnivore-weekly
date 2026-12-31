@@ -435,6 +435,9 @@ class UnifiedGenerator:
         # Support both flat structure (from new analyzer) and nested structure
         weekly_summary = analysis.get("weekly_summary", data.get("weekly_summary", ""))
 
+        # Old dash clean-up left "off,  over"; close the gap wherever the text came from
+        weekly_summary = re.sub(r" *, {2,}", ", ", weekly_summary)
+
         # ISSUE-038 guard: strip any /blog/ link the editorial cites that isn't a
         # live CW post on disk (KD posts / hallucinated slugs 404 and block publish).
         weekly_summary, _dead_links = sanitize_cw_blog_links(
