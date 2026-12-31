@@ -502,7 +502,10 @@ def generate_blog_posts(env, posts, validator=None):
         toc = []
         if look_a:
             content, toc = look_a_content(
-                content, post.get("title"), post.get("image"), (post_image_width, post_image_height)
+                content,
+                post.get("image_alt") or post.get("title"),
+                post.get("image"),
+                (post_image_width, post_image_height),
             )
         rendered = template.render(
             look_a=look_a,
@@ -516,6 +519,7 @@ def generate_blog_posts(env, posts, validator=None):
             slug=post.get("slug"),
             content=content,
             post_image=post.get("image"),
+            image_alt=post.get("image_alt") or post.get("title"),
             post_image_width=post_image_width,
             post_image_height=post_image_height,
             tags=post.get("tags", []),
@@ -848,6 +852,10 @@ def main():
     else:
         generate_blog_index(env, posts)
         generate_rss_feed(env, posts)
+        # Hand-kept pages (about, wiki, shop...) carry the same menu and footer
+        import sync_look_a_shell
+
+        sync_look_a_shell.main()
         update_sitemap(posts)
 
     print("\n" + "=" * 50)

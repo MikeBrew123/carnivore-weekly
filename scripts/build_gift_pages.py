@@ -11,11 +11,16 @@ Outputs:
   pescodial/templates/pages/gift.html, gift-redeem.html                   (PD, extends base.html;
                                                                            run generate_pd_site.py after)
 
-Run: python3 scripts/build_gift_pages.py
+Run: python3 scripts/build_gift_pages.py            (all three brands)
+     python3 scripts/build_gift_pages.py --site cw  (one brand)
+
+The Carnivore Weekly gift page uses the shared Look A menu, footer and stylesheet
+(templates/look_a/, public/css/look-a.css). Its redeem page and the other brands keep css() below.
 """
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -322,10 +327,8 @@ def redeem_main(site, c):
 </script>"""
 
 
-def standalone(site, title, desc, main, path, noindex):
+def head_tags(site, title, desc, path, noindex):
     b = BRANDS[site]
-    ga = (f"""<script async src="https://www.googletagmanager.com/gtag/js?id={b['ga']}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{b['ga']}');</script>""")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -340,7 +343,39 @@ def standalone(site, title, desc, main, path, noindex):
 <meta property="og:url" content="{b['origin']}{path}">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.ico">
-{ga}
+<script async src="https://www.googletagmanager.com/gtag/js?id={b['ga']}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{b['ga']}');</script>"""
+
+
+def look_a_page(title, desc, main, path):
+    """Carnivore Weekly page on the shared Look A shell."""
+    from sync_look_a_shell import render_part
+
+    for old, new in (
+        ('class="g-btn"', 'class="g-btn la-btn"'),
+        ('class="g-form"', 'class="g-form la-form"'),
+        ('class="g-thanks"', 'class="g-thanks la-box"'),
+    ):
+        main = main.replace(old, new)
+    return f"""{head_tags('cw', title, desc, path, False)}
+{render_part('head')}
+</head>
+<body class="look-a">
+{render_part('bar')}
+<main id="main-content" class="la-page la-page--wide">
+{main}
+<p class="la-note">{e(BRANDS['cw']['name'])}. The plan is general information, not medical advice.</p>
+</main>
+{render_part('foot', {'look_a_gift': True})}
+<script src="/js/look-a.js"></script>
+</body>
+</html>
+"""
+
+
+def standalone(site, title, desc, main, path, noindex):
+    b = BRANDS[site]
+    return f"""{head_tags(site, title, desc, path, noindex)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{b['fonts']}" rel="stylesheet">
@@ -371,7 +406,9 @@ def pd_template(title, desc, main, noindex):
 def main():
     copy = load_copy()
     out = []
-    for site in ("cw", "kd", "pd"):
+    args = sys.argv[1:]
+    sites = [args[args.index("--site") + 1]] if "--site" in args else ["cw", "kd", "pd"]
+    for site in sites:
         c = copy[site]
         l = c["landing"]
         g_title = f"{l['headline']} | {BRANDS[site]['name']}"
@@ -385,8 +422,10 @@ def main():
             }
         else:
             base = ROOT / ("public" if site == "cw" else "ketodial/public")
+            gift = gift_main(site, c)
             files = {
-                base / "gift/index.html": standalone(site, g_title, g_desc, gift_main(site, c), "/gift/", False),
+                base / "gift/index.html": look_a_page(g_title, g_desc, gift, "/gift/")
+                if site == "cw" else standalone(site, g_title, g_desc, gift, "/gift/", False),
                 base / "gift/redeem/index.html": standalone(site, r_title, r_desc, redeem_main(site, c), "/gift/redeem/", True),
             }
         for p, text in files.items():

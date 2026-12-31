@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com data:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com data:; connect-src 'self' https://carnivore-report-api-production.iambrew.workers.dev https://*.supabase.co https://www.google-analytics.com https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carnivore Diet Protocols &amp; Basics - Carnivore Weekly</title>
@@ -37,271 +37,6 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/global.css">
-    <style>
-        /* Page-specific styles */
-        /* Table of Contents */
-        .toc {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 40px;
-            border: 2px solid #8b4513;
-        }
-
-        .toc h2 {
-            font-family: 'Playfair Display', serif;
-            color: #8b4513;
-            margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 3px solid #d4a574;
-            padding-bottom: 10px;
-        }
-
-        .toc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .toc-item {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #d4a574;
-            transition: all 0.3s;
-        }
-
-        .toc-item:hover {
-            border-color: #ffd700;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
-        }
-
-        .toc-item a {
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .toc-item-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3em;
-            color: #8b4513;
-            margin-bottom: 8px;
-        }
-
-        .toc-item-desc {
-            font-size: 0.95em;
-            color: #666;
-        }
-
-        /* Topic sections */
-        .topic {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 40px;
-            margin-bottom: 40px;
-            border-radius: 12px;
-            border: 3px solid #8b4513;
-        }
-
-        .topic h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2em;
-            color: #8b4513;
-            margin-bottom: 15px;
-            border-bottom: 3px solid #d4a574;
-            padding-bottom: 15px;
-        }
-
-        .topic-content {
-            color: #2c1810;
-            line-height: 1.8;
-        }
-
-        .topic-content h2.section-title {
-            font-size: 1.6em;
-            color: #6d3819;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #d4a574;
-            padding-bottom: 10px;
-        }
-
-        .topic-content h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3em;
-            color: #8b4513;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .topic-content p {
-            margin-bottom: 15px;
-        }
-
-        .topic-content ul, .topic-content ol {
-            margin-left: 25px;
-            margin-bottom: 15px;
-        }
-
-        .topic-content li {
-            margin-bottom: 8px;
-        }
-
-        .topic-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        .topic-content table th {
-            background: #8b4513;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .topic-content table th strong {
-            color: #ffd700;
-            font-weight: 700;
-        }
-
-        .topic-content table td {
-            border: 1px solid #d4a574;
-            padding: 12px;
-            vertical-align: top;
-        }
-
-        .topic-content table tr:nth-child(even) {
-            background: rgba(212, 165, 116, 0.1);
-        }
-
-        .topic-content hr {
-            border: none;
-            border-top: 2px solid #d4a574;
-            margin: 25px 0;
-        }
-
-        .topic-content blockquote {
-            border-left: 4px solid #ffd700;
-            padding-left: 20px;
-            margin: 20px 0;
-            font-style: italic;
-            color: #666;
-        }
-
-        .topic-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding: 15px;
-            background: rgba(255, 237, 78, 0.1);
-            border-left: 4px solid #ffd700;
-            border-radius: 5px;
-        }
-
-        .last-updated {
-            color: #666;
-            font-size: 0.9em;
-            font-style: italic;
-        }
-
-        .related-videos {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(212, 165, 116, 0.1);
-            border-radius: 8px;
-            border: 2px solid #d4a574;
-        }
-
-        .related-videos h4 {
-            font-family: 'Playfair Display', serif;
-            color: #8b4513;
-            margin-bottom: 10px;
-        }
-
-        /* Back to top */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #ffd700;
-            color: #1a120b;
-            padding: 15px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
-            transition: all 0.3s;
-        }
-
-        .back-to-top:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
-        }
-
-        /* Mobile optimizations for 375px viewports */
-        @media (max-width: 600px) {
-            .toc {
-                padding: 20px;
-                margin-bottom: 30px;
-            }
-
-            .toc h2 {
-                font-size: 1.4em;
-                margin-bottom: 15px;
-            }
-
-            .toc-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .toc-item {
-                padding: 12px;
-            }
-
-            .toc-item-title {
-                font-size: 1.1em;
-            }
-
-            .toc-item-desc {
-                font-size: 0.85em;
-            }
-
-            .topic {
-                padding: 15px;
-                margin-bottom: 20px;
-            }
-
-            .topic h3 {
-                font-size: 1.3em;
-                margin-bottom: 12px;
-            }
-
-            .topic p {
-                font-size: 0.95em;
-                line-height: 1.6;
-            }
-        }
-
-        /* Mobile responsive */
-        @media (max-width: 768px) {
-            .topic {
-                padding: 20px;
-            }
-
-            .toc-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 
     <!-- Schema.org Organization markup for Knowledge Graph -->
     <script type="application/ld+json">
@@ -549,67 +284,46 @@
       ]
     }
     </script>
+
+    <!-- look-a:head -->
+    <script>document.documentElement.className += " la-js";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
+    <!-- /look-a:head -->
 </head>
-<body>
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-
-    <!-- HEADER -->
-    <header class="header-2026">
-            <a id="main-content"></a>
-<div class="container-2026">
-            <img width="900" height="491" src="/images/logo.png" alt="Carnivore Weekly Logo" class="logo">
-            <h1>Carnivore Diet Protocols & Basics</h1>
-            <p class="subtitle">The Meat-Eater's Digest</p>
-            <p class="tagline">Premium Editorial for 2026</p>
-            <p class="update-date">Research-Backed Wiki</p>
-        </div>
+<body class="look-a">
+    <!-- look-a:bar -->
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
     </header>
-
-    <!-- NAVIGATION -->
-    <nav class="nav-menu-2026">
-        <a href="/index.html">Home</a>
-        <a href="/channels.html">Weekly Watch</a>
-        <a href="/wiki/">Protocols &amp; Basics</a>
-        <a href="/blog/">Insights</a>
-        <a href="/calculator.html">Calculator</a>
-
-    </nav>
-
-    <!-- Fixed Side Feedback Button -->
-    <a href="#feedback" onclick="var b=document.getElementById('feedback-button');if(b){b.click();return false}return true" class="feedback-btn feedback-side feedback-btn-small">
-        💬 Feedback
-    </a>
-
-    <div class="container">
+    <!-- /look-a:bar -->
+    <main id="main-content" class="la-page">
+        <p class="la-kicker">Research-Backed Wiki</p>
+        <h1>Carnivore Diet Protocols &amp; Basics</h1>
 
         <!-- Table of Contents -->
-        <div class="toc" id="top">
-            <h2>📚 Quick Navigation</h2>
-            <p style="margin-bottom: 20px; color: #666;">Jump to any topic below for research-backed answers</p>
+        <nav id="top" aria-labelledby="quick-nav">
+            <h2 id="quick-nav">📚 Quick Navigation</h2>
+            <p>Jump to any topic below for research-backed answers</p>
 
             <!-- Wiki Search Box -->
-            <div style="background: rgba(212, 165, 116, 0.1); border: 2px solid #d4a574; border-radius: 12px; padding: 20px; margin-bottom: 30px;">
-                <input
-                    type="text"
-                    id="wiki-search"
-                    placeholder="🔍 Filter topics (e.g., 'cholesterol', 'dairy', 'coffee')"
-                    style="
-                        width: 100%;
-                        padding: 12px 16px;
-                        font-size: 16px;
-                        border: 2px solid #d4a574;
-                        border-radius: 8px;
-                        background: #f4e4d4;
-                        color: #2c1810;
-                        font-family: 'Merriweather', serif;
-                    "
-                    oninput="filterWikiTopics()"
-                >
-                <p style="margin-top: 10px; font-size: 0.85em; color: #666;">Start typing to filter topics below. Press Escape to clear.</p>
+            <div class="la-form">
+                <input type="search" id="wiki-search" aria-label="Filter topics" autocomplete="off" placeholder="🔍 Filter topics (e.g., 'cholesterol', 'dairy', 'coffee')" oninput="filterWikiTopics()">
+                <p class="la-note">Start typing to filter topics below. Press Escape to clear.</p>
             </div>
 
-            <div class="toc-grid">
+            <div class="la-topics">
                 <div class="toc-item">
                     <a href="#cholesterol">
                         <div class="toc-item-title">🧬 The Cholesterol Panic</div>
@@ -820,7 +534,7 @@
                     </a>
                 </div>
             </div>
-        </div>
+        </nav>
 
 
         <!-- 🧬 The Cholesterol Panic (LDL & Statins) -->
@@ -829,10 +543,10 @@
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 28, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> LDL cholesterol can rise sharply on a carnivore or ketogenic diet, especially in the “Lean Mass Hyper-Responder” (LMHR) group. However, current evidence shows that this rise may not correlate with increased plaque formation or cardiovascular risk in metabolically healthy individuals.  
@@ -941,9 +655,9 @@ Even small carbohydrate additions (e.g., 100g/day) can dramatically <strong>redu
 <em>Like our GPT? Try our full AI-powered academic search for free at [consensus.app](https://consensus.app/).</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -958,10 +672,10 @@ Even small carbohydrate additions (e.g., 100g/day) can dramatically <strong>redu
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 28, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Plateaus are normal. They’re usually due to metabolic adaptation, hidden calorie creep (extra fat or dairy), or low activity. Adjusting intake, cycling fasting, and optimizing electrolytes can restart fat loss.  
 <strong>Red Box:</strong> Mainstream advice often blames “calories in vs. calories out” exclusively, missing the hormonal and metabolic adaptations unique to low-carb physiology.
@@ -1073,16 +787,16 @@ Over time, “macro creep” (extra butter, cheese, or snacks) silently adds cal
             </div>
 
             <!-- Calculator callout for weight stall -->
-            <div style="margin: 25px 0; padding: 20px; background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(139, 69, 19, 0.1)); border-left: 4px solid #d4a574; border-radius: 8px;">
-                <p style="margin: 0; font-size: 1.05em; color: #2c1810; line-height: 1.7;">
-                    <strong style="color: #8b4513;">📊 Not sure if you're eating the right amounts?</strong>
-                    Our <a href="/calculator.html" style="color: #8b4513; text-decoration: underline; font-weight: 600;">free calculator</a> shows your personalized protein and fat targets based on your goals. Takes 30 seconds.
+            <div class="la-box la-box--sand">
+                <p>
+                    <strong>📊 Not sure if you're eating the right amounts?</strong>
+                    Our <a href="/calculator.html">free calculator</a> shows your personalized protein and fat targets based on your goals. Takes 30 seconds.
                 </p>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -1097,10 +811,10 @@ Over time, “macro creep” (extra butter, cheese, or snacks) silently adds cal
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 28, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Fiber is not essential for bowel regularity or gut health. Many studies show reducing fiber relieves constipation and bloating.  
 <strong>Red Box:</strong> Mainstream dietetics continues to promote high-fiber intake as essential for digestive and cardiovascular health.
@@ -1155,9 +869,9 @@ Clinical evidence shows that fiber increases stool bulk but not motility, and ca
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -1172,10 +886,10 @@ Clinical evidence shows that fiber increases stool bulk but not motility, and ca
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> The transition from keto to carnivore triggers a temporary rebalancing of gut bacteria, bile acid metabolism, and hormonal signaling—typically resolving within 2–4 weeks as the body fully fat-adapts.
@@ -1338,9 +1052,9 @@ Clinical evidence shows that fiber increases stool bulk but not motility, and ca
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -1355,10 +1069,10 @@ Clinical evidence shows that fiber increases stool bulk but not motility, and ca
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Dairy can be beneficial in moderation, but for many, it causes weight stalls or inflammation. Butter and ghee are safe bets.  
 <strong>Red Box:</strong> Conventional guidance promotes low-fat dairy for heart health.
@@ -1408,15 +1122,15 @@ Dairy proteins (whey/casein) are highly insulinogenic, raising insulin without c
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=cPIYOqSF1aQ" target="_blank">If I Started Carnivore in 2026, I'd Do This - Steak and Butter Gal</a></li>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=cPIYOqSF1aQ" target="_blank">If I Started Carnivore in 2026, I'd Do This - Steak and Butter Gal</a></li>
                     </ul>
@@ -1432,10 +1146,10 @@ Dairy proteins (whey/casein) are highly insulinogenic, raising insulin without c
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> <strong>A2 dairy appears to be better tolerated</strong> for gut health and inflammation, while A1 dairy may trigger immune and gastrointestinal responses due to the bioactive peptide β-casomorphin-7 (BCM-7).
@@ -1561,9 +1275,9 @@ Dairy proteins (whey/casein) are highly insulinogenic, raising insulin without c
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -1578,10 +1292,10 @@ Dairy proteins (whey/casein) are highly insulinogenic, raising insulin without c
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Moderate coffee consumption (1–3 cups/day) is consistently associated with <strong>lower all-cause mortality, improved metabolic health, and reduced risk of type 2 diabetes and liver disease</strong>. Compounds like caffeine and chlorogenic acid appear to support insulin sensitivity and gut microbiota balance.
@@ -1714,15 +1428,15 @@ Coffee supports microbial diversity and SCFA production, reducing fatty liver an
 <em>Compiled using GPT-5 and peer-reviewed data from Consensus.app (2024–2025).</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=UzN38EgKBJo" target="_blank">The Best Source Of Vitamin B1 On The Planet - KenDBerryMD</a></li>
                     </ul>
                 </div>
@@ -1737,10 +1451,10 @@ Coffee supports microbial diversity and SCFA production, reducing fatty liver an
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Low-carbohydrate diets reduce vitamin C requirements because glucose and ascorbate compete for the same transporters. Meat provides enough vitamin C to prevent deficiency in the absence of high sugar intake.  
 <strong>Red Box:</strong> Mainstream nutrition holds that vitamin C is essential from fruits and vegetables to prevent scurvy.
@@ -1795,15 +1509,15 @@ Low carbohydrate diets reduce plasma glucose, allowing ascorbate uptake efficien
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=UzN38EgKBJo" target="_blank">The Best Source Of Vitamin B1 On The Planet - KenDBerryMD</a></li>
                     </ul>
                 </div>
@@ -1818,10 +1532,10 @@ Low carbohydrate diets reduce plasma glucose, allowing ascorbate uptake efficien
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Most digestive issues (diarrhea or constipation) on a carnivore diet are temporary and due to <strong>fat adaptation</strong> and <strong>gut microbiome remodeling</strong>.  
@@ -1910,15 +1624,15 @@ Low carbohydrate diets reduce plasma glucose, allowing ascorbate uptake efficien
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6ExSc9OdIIA" target="_blank">If I Started Carnivore in 2026, This is What I'd Do [FULL BLUEPRINT] - Anthony Chaffee MD</a></li>
                     </ul>
                 </div>
@@ -1933,10 +1647,10 @@ Low carbohydrate diets reduce plasma glucose, allowing ascorbate uptake efficien
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Most carnivore dieters need <strong>more salt, not less</strong>, due to reduced insulin and increased sodium excretion (“natriuresis”) in low-carb states.  
@@ -2021,8 +1735,8 @@ Low-carb = ↓ Insulin → ↓ Sodium Reabsorption → ↑ Natriuresis → Need 
 <blockquote>"Salt to taste ,  then add a pinch more."  </blockquote>
 Low-carb athletes or carnivore dieters often thrive on <strong>4–6 g of sodium/day</strong>, roughly <strong>2–3 teaspoons of salt</strong>, adjusted based on sweat loss and symptoms (fatigue, cramps).
 
-<a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" style="display: block; margin: 25px auto; text-align: center;">
-    <img width="1176" height="1176" src="/lmnt-box.avif" alt="LMNT electrolyte salt variety box" style="width: 100%; max-width: 500px; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+<a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" class="la-photo la-photo--small">
+    <img width="1176" height="1176" src="/lmnt-box.avif" alt="LMNT electrolyte salt variety box">
 </a>
 
 <hr>
@@ -2050,15 +1764,15 @@ Low-carb athletes or carnivore dieters often thrive on <strong>4–6 g of sodium
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6ExSc9OdIIA" target="_blank">If I Started Carnivore in 2026, This is What I'd Do [FULL BLUEPRINT] - Anthony Chaffee MD</a></li>
                     </ul>
                 </div>
@@ -2073,10 +1787,10 @@ Low-carb athletes or carnivore dieters often thrive on <strong>4–6 g of sodium
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Mined salts like Redmond Real Salt or Himalayan Pink Salt have <strong>negligible microplastic contamination</strong> and retain trace minerals—making them ideal for carnivore diets.
@@ -2210,9 +1924,9 @@ Although the health risk is <em>not yet fully understood</em>, the <strong>expos
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -2227,10 +1941,10 @@ Although the health risk is <em>not yet fully understood</em>, the <strong>expos
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Carnivores often experience leg cramps due to rapid sodium and magnesium loss when insulin levels drop, a phenomenon known as the <strong>“natriuresis of fasting.”</strong>  
 <strong>Red Box:</strong> Mainstream guidance attributes cramps to dehydration or low potassium intake but often ignores insulin-driven sodium regulation.
@@ -2275,8 +1989,8 @@ When insulin drops during carbohydrate restriction, kidneys excrete more sodium 
 <li>Consider <strong>electrolyte mixes</strong> formulated for low-carb diets.</li>
 </ul>
 
-<a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" style="display: block; margin: 25px auto; text-align: center;">
-    <img width="1176" height="1176" src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte sticks with fruit" style="width: 100%; max-width: 500px; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+<a href="https://elementallabs.refr.cc/default/u/michelbrew" target="_blank" rel="noopener" class="la-photo la-photo--small">
+    <img width="1176" height="1176" src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte sticks with fruit">
 </a>
 
 <hr>
@@ -2290,15 +2004,15 @@ When insulin drops during carbohydrate restriction, kidneys excrete more sodium 
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6ExSc9OdIIA" target="_blank">If I Started Carnivore in 2026, This is What I'd Do [FULL BLUEPRINT] - Anthony Chaffee MD</a></li>
                     </ul>
                 </div>
@@ -2313,10 +2027,10 @@ When insulin drops during carbohydrate restriction, kidneys excrete more sodium 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Alcohol tolerance drops on carnivore due to reduced glycogen stores and slower alcohol metabolism. Stick to clear spirits like vodka or tequila.  
 <strong>Red Box:</strong> Mainstream health guidelines emphasize moderation or abstinence due to increased cancer and cardiovascular risks.
@@ -2371,15 +2085,15 @@ Without glycogen, alcohol is metabolized slower because the liver prioritizes et
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=GyOQiuIKf0I" target="_blank">STOP Doing THIS! It's The FASTEST Way To Ruin Carnivore Results - Max German</a></li>
                     </ul>
                 </div>
@@ -2394,10 +2108,10 @@ Without glycogen, alcohol is metabolized slower because the liver prioritizes et
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Liver and organ meats are nutritional powerhouses, rich in vitamin A, B12, copper, and CoQ10, but not mandatory for good health.  
 <strong>Red Box:</strong> Mainstream nutrition warns of vitamin A toxicity and promotes moderation in organ consumption.
@@ -2452,15 +2166,15 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 </ul>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6ExSc9OdIIA" target="_blank">If I Started Carnivore in 2026, This is What I'd Do [FULL BLUEPRINT] - Anthony Chaffee MD</a></li>
                     </ul>
                 </div>
@@ -2472,10 +2186,10 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Organ meats are the most nutrient-dense foods on Earth—especially liver, which contains up to 10-100x the micronutrients found in muscle meat—but daily consumption isn't necessary due to potential vitamin A and copper toxicity.
@@ -2644,9 +2358,9 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -2659,10 +2373,10 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Most carnivore dieters already obtain substantial creatine from meat (3–5 g/day in 2 lbs of beef), but supplemental creatine can still enhance power, cognition, and recovery—especially during adaptation or training.
@@ -2795,9 +2509,9 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -2809,10 +2523,10 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> Strict carnivores argue that even small amounts of sugar stop fat adaptation, while "animal-based" advocates claim that honey and fruit support hormonal and thyroid health without harming ketosis or insulin control.
@@ -2946,9 +2660,9 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -2960,10 +2674,10 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> A carnivore or ketogenic-style diet can stabilize hormones, reduce inflammation, and improve body composition during menopause—but calcium, vitamin D, and electrolyte balance must be prioritized.
@@ -3100,9 +2814,9 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -3115,10 +2829,10 @@ Organ meats offer highly bioavailable nutrients often lacking in modern diets. A
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> You can thrive on a carnivore diet spending less than $10/day by prioritizing ground beef, eggs, butter, and organ meats.  
 <strong>Red Box:</strong> Mainstream nutrition sees meat-heavy diets as environmentally and economically unsustainable.
@@ -3169,22 +2883,22 @@ The majority of nutrients in ruminant meat come from fat and connective tissue, 
             </div>
 
             <!-- Calculator callout for budget -->
-            <div style="margin: 25px 0; padding: 20px; background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(139, 69, 19, 0.1)); border-left: 4px solid #d4a574; border-radius: 8px;">
-                <p style="margin: 0; font-size: 1.05em; color: #2c1810; line-height: 1.7;">
-                    <strong style="color: #8b4513;">💰 Planning your grocery budget?</strong>
-                    Use our <a href="/calculator.html" style="color: #8b4513; text-decoration: underline; font-weight: 600;">calculator</a> to see how much protein and fat you actually need. Helps avoid buying too much (or too little).
+            <div class="la-box la-box--sand">
+                <p>
+                    <strong>💰 Planning your grocery budget?</strong>
+                    Use our <a href="/calculator.html">calculator</a> to see how much protein and fat you actually need. Helps avoid buying too much (or too little).
                 </p>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=GyOQiuIKf0I" target="_blank">STOP Doing THIS! It's The FASTEST Way To Ruin Carnivore Results - Max German</a></li>
                     </ul>
                 </div>
@@ -3199,10 +2913,10 @@ The majority of nutrients in ruminant meat come from fat and connective tissue, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 30, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Most healthy adults can tolerate a carnivore diet short-term without clinical nutrient deficiencies when consuming nose-to-tail animal foods.  
 <strong>Red Box:</strong> Mainstream medicine warns of long-term risks ,  including increased LDL cholesterol, potential nutrient deficiencies, gut microbiome changes, and higher chronic disease risk due to exclusion of plant foods.
@@ -3330,15 +3044,15 @@ Critics emphasize <em>long-term absence of fiber, vitamin C, and plant polypheno
 <em>Try Consensus at [consensus.app](https://consensus.app/).</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
                 <div class="wiki-auto-video" data-injected="2025-12-30">
-                    <p style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;"><strong>Related videos this week:</strong></p>
-                    <ul style="margin: 10px 0; padding-left: 20px; background: #f5f5f5; border-radius: 8px; padding: 15px;">
+                    <p><strong>Related videos this week:</strong></p>
+                    <ul>
                 <li><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=GyOQiuIKf0I" target="_blank">STOP Doing THIS! It's The FASTEST Way To Ruin Carnivore Results - Max German</a></li>
                     </ul>
                 </div>
@@ -3353,10 +3067,10 @@ Critics emphasize <em>long-term absence of fiber, vitamin C, and plant polypheno
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 5, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 
 <strong>Green Box:</strong> In healthy individuals, high-protein diets like carnivore do <strong>not harm kidney function</strong>—the kidneys adapt through reversible hyperfiltration.
@@ -3497,9 +3211,9 @@ Systematic review of 72 studies found <strong>no long-term renal harm in healthy
 <em>Try Consensus at <a rel="noopener noreferrer" href="https://consensus.app/">consensus.app</a>.</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -3514,10 +3228,10 @@ Systematic review of 72 studies found <strong>no long-term renal harm in healthy
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 28, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <strong>Green Box:</strong> Most people on carnivore do not develop gout after adaptation; early uric acid rises are transient and linked to fat adaptation and ketone competition in the kidneys.  
 <strong>Red Box:</strong> Critics warn that high purine and meat intake can increase uric acid levels, potentially triggering gout attacks ,  especially in genetically predisposed or insulin-resistant individuals.
@@ -3630,9 +3344,9 @@ Ketone bodies (acetoacetate and β-hydroxybutyrate) share renal transporters wit
 <em>Try Consensus at [consensus.app](https://consensus.app/).</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -3647,10 +3361,10 @@ Ketone bodies (acetoacetate and β-hydroxybutyrate) share renal transporters wit
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: December 28, 2025</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">⚠️ Quick Summary</h2>
 Beer and the carnivore diet don’t mix well if you’re prone to gout.  
 Even small amounts of beer can <strong>keep uric acid elevated</strong>, triggering painful gout attacks.
@@ -3756,9 +3470,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <em>Try Consensus at [consensus.app](https://consensus.app/).</em>
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
                 <!-- Add video links manually when influencers cover this topic -->
@@ -3771,10 +3485,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p>When transitioning to a <strong>ketogenic or carnivore diet</strong>, athletes and tactical professionals often experience a temporary "flat" phase due to depleted glycogen and reduced sodium retention. Performance and explosive power return once <strong>sodium intake and protein ratios are adjusted</strong> to support <strong>ATP-PCr and glycolytic systems</strong>.</p>
 
@@ -3873,9 +3587,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> ⚙️ <em>Moderately Supported</em> — Evidence supports fat adaptation restoring anaerobic power when sodium and protein are optimized.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -3887,10 +3601,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p><strong>Shift workers, firefighters, and emergency responders face unique metabolic chaos — sleep deprivation, cortisol spikes, and inconsistent access to food.</strong></p>
 <p>A <strong>ketogenic or carnivore-style protocol</strong> offers resilience by stabilizing blood sugar, maintaining satiety, and allowing for long gaps between meals without energy crashes.</p>
@@ -3981,9 +3695,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> 🧩 <em>Strong Support</em> — Fat-adapted, protein-dominant nutrition improves cognitive endurance, reduces cortisol, and supports long shifts without metabolic breakdown.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -3995,10 +3709,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p><strong>A strict elimination phase (like the Lion Diet) resets inflammation and gut signaling — but the true test comes during reintroduction. One food at a time, one week at a time, tracking systemic reactions, is the only evidence-based way to personalize your Carnivore or Ketovore plan.</strong></p>
 <p><strong>🟥 Mainstream View:</strong> Rapid reintroduction or multi-food testing leads to misattribution of symptoms, as most intolerances are delayed (24–72 hours).</p>
@@ -4094,9 +3808,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> 🧩 <em>Widely Supported</em> — Gradual, single-food reintroduction following an elimination phase is the gold-standard for identifying food triggers and restoring tolerance.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -4108,10 +3822,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p><strong>You can eat socially without breaking ketosis or carnivore compliance.</strong></p>
 <p>The key is mastering how to <strong>ask for "plain" meats, avoid hidden seed oils</strong>, and maintain confidence under social pressure.</p>
@@ -4195,9 +3909,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> ⚔️ <em>Highly Contested</em> — The mainstream culinary industry still promotes PUFA oils as "heart-healthy," while mechanistic data shows clear oxidative and inflammatory risk at restaurant heat levels.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -4209,10 +3923,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p>Buying meat in bulk (¼ or ½ cow) can cut costs by <strong>30–40%</strong>, but without proper freezer logistics, you risk losing hundreds in spoiled meat.</p>
 <p>Understanding <strong>freezer size, temperature control, and inventory rotation</strong> ensures both safety and savings.</p>
@@ -4301,9 +4015,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> 🧊 <em>Widely Accepted</em> — Maintaining constant −18°C and rotation discipline maximizes both safety and ROI for bulk meat buyers.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -4315,10 +4029,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p><strong>Understanding your bloodwork is the difference between guessing and mastery.</strong></p>
 <p>Carnivore and low-carb dieters often see changes in cholesterol and glucose markers that confuse mainstream doctors.</p>
@@ -4430,9 +4144,9 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> 🧩 <em>Widely Supported</em> — ApoB, TG/HDL, and fasting insulin are more reliable indicators of cardiometabolic health than LDL-C alone.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
@@ -4444,10 +4158,10 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 
             <div class="topic-meta">
                 <span class="last-updated">📅 Last Updated: January 20, 2026</span>
-                <a href="#top" style="color: #8b4513; text-decoration: none; font-weight: bold;">↑ Back to Top</a>
+                <a class="la-text-link" href="#top">↑ Back to Top</a>
             </div>
 
-            <div class="topic-content">
+            <div class="topic-content la-prose">
                 <h2 class="section-title">🟩 Bottom Line (TL;DR)</h2>
 <p><strong>High-protein, high-fat diets can help preserve muscle and control appetite when discontinuing GLP-1 agonists (Ozempic, Wegovy, Mounjaro), preventing rebound weight gain and "food noise."</strong></p>
 <p><strong>🟥 Mainstream Warning:</strong> Stopping GLP-1 drugs abruptly often leads to increased hunger, fat regain, and muscle loss — especially if protein intake remains low.</p>
@@ -4526,26 +4240,38 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
 <strong>Consensus Score:</strong> 🧩 <em>Widely Supported</em> — Protein-focused refeeding and fat adaptation help prevent rebound hunger and fat regain after GLP-1 withdrawal.
             </div>
 
-            <div class="related-videos">
+            <div class="related-videos la-prose">
                 <h3>📺 Related Videos</h3>
-                <p style="color: #666; font-size: 0.95em; font-style: italic;">
+                <p class="la-note">
                     Videos covering this topic will be linked here when available.
                 </p>
             </div>
         </div>
 
-    </div>
+    
 
-    <a href="#top" class="back-to-top">↑ Back to Top</a>
-
-    <!-- FOOTER -->
-    <footer class="footer-2026">
-        <div class="container-2026">
-            <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
-            <p><a href="/privacy.html">Privacy</a> | <a href="/about.html">About</a> | <a href="/archive.html">Archive</a> | <a href="#feedback" onclick="var b=document.getElementById('feedback-button');if(b){b.click();return false}return true">Feedback</a> | <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a></p>
-        </div>
+    <a href="#top" class="la-text-link">↑ Back to Top</a>
+    </main>
+    <!-- look-a:foot -->
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
     </footer>
-
+    <!-- /look-a:foot -->
+    <script src="/js/look-a.js"></script>
+    <script src="/js/engagement-tracking.js"></script>
     <!-- Wiki Search & Filter Script -->
     <script>
         // Debounce timer for search tracking
@@ -4577,10 +4303,8 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
                 topics.forEach(topic => {
                     topic.style.display = 'block';
                 });
-                tocItems.forEach(item => {
-                    item.style.opacity = '1';
-                    item.style.pointerEvents = 'auto';
-                });
+                tocItems.forEach(item => item.classList.remove('is-match', 'is-dim'));
+                document.getElementById('wiki-no-results')?.remove();
                 return;
             }
 
@@ -4592,23 +4316,19 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
                 if (topicText.includes(query)) {
                     topic.style.display = 'block';
                     visibleCount++;
-                    // Highlight matching TOC item
+                    // Keep the matching line in the topic list
                     const tocItem = document.querySelector(`a[href="#${topicId}"]`).closest('.toc-item');
                     if (tocItem) {
-                        tocItem.style.opacity = '1';
-                        tocItem.style.pointerEvents = 'auto';
-                        tocItem.style.borderLeft = '4px solid #ffd700';
-                        tocItem.style.paddingLeft = '12px';
+                        tocItem.classList.add('is-match');
+                        tocItem.classList.remove('is-dim');
                     }
                 } else {
                     topic.style.display = 'none';
-                    // Dim matching TOC item
+                    // Hide the line for a topic that does not match
                     const tocItem = document.querySelector(`a[href="#${topicId}"]`).closest('.toc-item');
                     if (tocItem) {
-                        tocItem.style.opacity = '0.4';
-                        tocItem.style.pointerEvents = 'none';
-                        tocItem.style.borderLeft = 'none';
-                        tocItem.style.paddingLeft = '16px';
+                        tocItem.classList.add('is-dim');
+                        tocItem.classList.remove('is-match');
                     }
                 }
             });
@@ -4629,10 +4349,13 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
                 if (!noResults) {
                     noResults = document.createElement('div');
                     noResults.id = 'wiki-no-results';
-                    noResults.style.cssText = 'background: rgba(212, 165, 116, 0.2); border: 2px solid #d4a574; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; color: #8b4513; font-size: 1.1em;';
-                    noResults.innerHTML = '❌ No topics found matching "' + query + '"<br><small>Try searching for: cholesterol, dairy, weight loss, coffee, salt, electrolytes, etc.</small>';
-                    document.querySelector('.topic').parentNode.insertBefore(noResults, document.querySelector('.topic'));
+                    noResults.className = 'la-box';
+                    noResults.setAttribute('role', 'status');
+                    noResults.append('', document.createElement('br'), document.createElement('small'));
+                    noResults.lastChild.textContent = 'Try searching for: cholesterol, dairy, weight loss, coffee, salt, electrolytes, etc.';
+                    searchBox.closest('.la-form').after(noResults);
                 }
+                noResults.firstChild.data = '❌ No topics found matching "' + query + '"';
             } else if (noResults) {
                 noResults.remove();
             }
@@ -4652,24 +4375,6 @@ Adding alcohol (especially beer) creates a <strong>triple traffic jam</strong>, 
             // Make sure initial state shows all topics
             filterWikiTopics();
         });
-    </script>
-    <script src="/js/mobile-nav.js"></script>
-
-    <!-- Engagement Tracking (Internal Links, Scroll Depth, Outbound Clicks) -->
-    <script src="/js/engagement-tracking.js"></script>
-
-    <!-- Feedback Modal Component -->
-    <script>
-        fetch('/components/feedback-modal.html')
-            .then(response => response.text())
-            .then(html => {
-                const div = document.createElement('div');
-                div.innerHTML = html;
-                document.body.appendChild(div);
-                const script = document.createElement('script');
-                script.src = '/js/feedback-modal.js';
-                document.body.appendChild(script);
-            });
     </script>
 </body>
 </html>

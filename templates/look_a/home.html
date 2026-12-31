@@ -8,19 +8,20 @@
                 <p>We'll help you find real numbers for your body, so you're not guessing at every meal.</p>
                 <a class="la-btn" href="/calculator.html?src=homepage-hero#calculator-start" onclick="try{gtag('event','homepage_hero_calculator_cta',{event_category:'engagement'})}catch(e){}">Get Your Free Numbers</a>
                 <small>No hype &middot; Free calculator &middot; Real food</small>
+                <small>Over 190 readers have already run their numbers with our free calculator.</small>
             </div>
             <picture>
                 <source type="image/webp" srcset="/images/hero-steak-400w.webp 400w, /images/hero-steak-800w.webp 800w, /images/hero-steak-1200w.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw">
-                <img src="/images/hero-steak-800w.jpg" alt="Perfectly seared ribeye steak" width="800" height="450">
+                <img src="/images/hero-steak-1200w.jpg" alt="Perfectly seared ribeye steak" width="1200" height="675">
             </picture>
         </section>
 
         <div class="la-wrap">
             <h2>Start Here</h2>
             <div class="la-rows la-rows--three">
-                <a class="la-card" href="/blog/2026-02-09-carnivore-food-list-complete.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'food-list'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-09-carnivore-food-list-complete.jpg") %}<img src="{{ c.src }}" alt="A shopping checklist beside steak, salmon, butter and eggs" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><h3>What can I actually eat?</h3><span>A clear list of carnivore and keto foods, no guesswork.</span></div></a>
-                <a class="la-card" href="/blog/2026-02-09-carnivore-meal-plan-complete-guide.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'meal-plan'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-09-carnivore-meal-plan-complete-guide.jpg") %}<img src="{{ c.src }}" alt="A cooked steak on a wooden board beside an open notebook" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><h3>What does a week look like?</h3><span>See real daily meals so you know what to cook and when.</span></div></a>
-                <a class="la-card" href="/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'calculator-guide'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.jpg") %}<img src="{{ c.src }}" alt="A phone showing macro percentages beside salmon and steak" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><h3>How much should I actually eat?</h3><span>Get your personal calorie and protein targets in minutes.</span></div></a>
+                <a class="la-card" href="/blog/2026-02-09-carnivore-food-list-complete.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'food-list'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-09-carnivore-food-list-complete.jpg") %}<img src="{{ c.src }}" alt="A shopping checklist beside steak, salmon, butter and eggs" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><p class="la-tag">Food list</p><h3>What can I actually eat?</h3><span>A clear list of carnivore and keto foods, no guesswork.</span></div></a>
+                <a class="la-card" href="/blog/2026-02-09-carnivore-meal-plan-complete-guide.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'meal-plan'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-09-carnivore-meal-plan-complete-guide.jpg") %}<img src="{{ c.src }}" alt="A cooked steak on a wooden board beside an open notebook" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><p class="la-tag">Meal plan</p><h3>What does a week look like?</h3><span>See real daily meals so you know what to cook and when.</span></div></a>
+                <a class="la-card" href="/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.html" onclick="try{gtag('event','homepage_start_here_click',{event_category:'engagement',event_label:'calculator-guide'})}catch(e){}">{% set c = la_card_image("/images/blog/2026-02-26-best-macro-calculator-carnivore-keto-low-carb.jpg") %}<img src="{{ c.src }}" alt="A phone showing macro percentages beside salmon and steak" loading="lazy" width="{{ c.width }}" height="{{ c.height }}"><div><p class="la-tag">Calculator guide</p><h3>How much should I actually eat?</h3><span>Get your personal calorie and protein targets in minutes.</span></div></a>
             </div>
 
             <h2>Featured Insights</h2>
@@ -39,6 +40,24 @@
                 {% endfor %}
             </ul>
             {% endif %}
+            {% if popular_blog_posts %}
+            <h2>Most Popular</h2>
+            <ul class="la-recent">
+                {% for post in popular_blog_posts %}
+                <li><a href="/blog/{{ post.slug }}.html">{{ post.title }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if more_blog_posts[19:] %}
+            <details class="la-fold">
+                <summary>More Insights</summary>
+                <ul class="la-recent">
+                    {% for post in more_blog_posts[19:] %}
+                    <li><a href="/blog/{{ post.slug }}.html">{{ post.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
             <a class="la-more" href="/blog/">View All Insights &rarr;</a>
 
             {# The summary opens with a short "Week of" line that the byline already carries #}
@@ -47,28 +66,57 @@
             <section class="la-round" data-chloe-weekly="true" data-last-updated="{{ analysis_date }}">
                 <h2>This Week's Roundup</h2>
                 <p class="la-meta">Chloe, Community Scout. Week of {{ analysis_date }}</p>
+                <img class="la-photo" src="{{ roundup_image|default('/images/lifestyle-cooking-1200w.webp') }}" alt="This week's carnivore community roundup" loading="lazy" width="{{ roundup_image_width|default(360) }}" height="{{ roundup_image_height|default(240) }}">
                 {{ roundup[0] }}{% if roundup|length > 1 %}</p>
                 <details>
                     <summary><span class="la-more">Read the whole roundup</span></summary>
                     <div class="la-round-rest" tabindex="-1">{{ roundup[1] }}</div>
                 </details>{% endif %}
+                <p class="la-starter"><strong>New to carnivore?</strong> Sarah, your carnivore guide, put together a free email series, <a href="/starter-plan.html">Your First Weeks on Carnivore</a>, short notes covering what to eat, what to expect, and how to make it stick. <a href="/starter-plan.html">Get it here &rarr;</a></p>
+                {% if trending_topics %}
+                <p class="la-tag">Trending:</p>
+                <ul class="la-trend">
+                    {% for topic in trending_topics[:5] %}
+                    <li>{% if topic.wiki_links and topic.wiki_links|length > 0 %}<a href="/wiki/#{{ topic.wiki_links[0].anchor }}">{{ topic.topic }}</a>{% elif topic.blog_link %}<a href="{{ topic.blog_link }}">{{ topic.topic }}</a>{% else %}<span>{{ topic.topic }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
             </section>
 
             <section id="content-of-the-week">
                 <h2>Content of the Week</h2>
+                <p class="la-sub">Handpicked by our editorial team</p>
                 <div class="la-rows la-rows--three">
-                    {% for video in top_videos[:3] %}
-                    <a class="la-card" {% if video.video_id %}href="https://youtube.com/watch?v={{ video.video_id }}" target="_blank" rel="noopener"{% else %}href="/channels.html"{% endif %}>{% if video.thumbnail_url %}<img src="{{ video.thumbnail_url }}" alt="{{ video.title }}" loading="lazy" width="320" height="180">{% endif %}<div><h3>{{ video.editorial_title or video.title }}</h3><span>{{ video.creator }}</span></div></a>
+                    {% for video in top_videos[:6] %}
+                    <div class="la-video"><a class="la-card" {% if video.video_id %}href="https://youtube.com/watch?v={{ video.video_id }}" target="_blank" rel="noopener"{% else %}href="/channels.html"{% endif %}>{% if video.thumbnail_url %}<img src="{{ video.thumbnail_url }}" alt="{{ video.title }}" loading="lazy" width="320" height="180">{% endif %}<div><h3>{{ video.editorial_title or video.title }}</h3><span>{{ video.creator }}</span></div></a>
+                    {% set take = video.editorial_commentary or video.summary or video.why_notable %}{% if take %}<details class="la-fold"><summary>{% if video.editorial_commentary and video.curator %}{{ video.curator }}&rsquo;s take{% else %}Our take{% endif %}</summary><p>{{ take }}</p></details>{% endif %}</div>
                     {% endfor %}
                 </div>
                 <a class="la-more" href="/channels.html">View All Videos &rarr;</a>
             </section>
 
+            <h2>Carnivore Essentials</h2>
+            <p class="la-sub">The foundations of nose-to-tail eating</p>
+            <div class="la-rows la-rows--three">
+                <a class="la-card" href="/wiki/#organ-meats"><picture><source type="image/webp" srcset="/images/organ-meats-400w.webp"><img src="/images/organ-meats-800w.jpg" alt="Fresh organ meats on cutting board" loading="lazy" width="800" height="625"></picture><div><h3>Organ Meats</h3><span>Nature's multivitamin. Liver, heart, kidney packed with nutrients.</span><strong>Learn More &rarr;</strong></div></a>
+                <div class="la-card"><picture><source type="image/webp" srcset="/images/bone-broth-400w.webp"><img src="/images/bone-broth-800w.jpg" alt="Steaming bone broth in white mug" loading="lazy" width="800" height="868"></picture><div><h3>Bone Broth</h3><span>Collagen, minerals, and gut-healing gelatin in one cup.</span></div></div>
+                <a class="la-card" href="/blog/2026-01-05-ground-beef-budget.html"><picture><source type="image/webp" srcset="/images/ground-beef-400w.webp"><img src="/images/ground-beef-800w.jpg" alt="Fresh ground beef patties" loading="lazy" width="800" height="625"></picture><div><h3>Ground Beef</h3><span>Budget-friendly protein. The workhorse of carnivore eating.</span><strong>Budget Guide &rarr;</strong></div></a>
+                <a class="la-card" href="/calculator.html"><picture><source type="image/webp" srcset="/images/bacon-and-eggs-400w.webp"><img src="/images/bacon-and-eggs-800w.jpg" alt="Bacon and eggs in cast iron skillet" loading="lazy" width="800" height="597"></picture><div><h3>Bacon &amp; Eggs</h3><span>The classic breakfast. Fat, protein, and zero plants.</span><strong>Calculate Macros &rarr;</strong></div></a>
+                <a class="la-card" href="/wiki/#electrolytes"><picture><source type="image/webp" srcset="/images/saltelectrolytes-400w.webp"><img src="/images/saltelectrolytes-800w.jpg" alt="Sea salt and pink Himalayan salt in bowls" loading="lazy" width="800" height="868"></picture><div><h3>Salt &amp; Electrolytes</h3><span>Sodium, potassium, magnesium. Essential for adaptation.</span><strong>Electrolyte Guide &rarr;</strong></div></a>
+                <a class="la-card" href="/wiki/#dairy"><picture><source type="image/webp" srcset="/images/butter-block-400w.webp"><img src="/images/butter-block-800w.jpg" alt="Block of grass-fed butter on slate" loading="lazy" width="800" height="868"></picture><div><h3>Butter</h3><span>Grass-fed gold. Vitamin K2, CLA, and pure energy.</span><strong>Dairy Guide &rarr;</strong></div></a>
+            </div>
+
+            <section class="la-box la-box--sand">
+                <h2>Know Your Numbers</h2>
+                <p>Calculate your optimal macros for fat loss, maintenance, or muscle gain.</p>
+                <a class="la-btn" href="/calculator.html?src=homepage-cta">Open Calculator</a>
+            </section>
+
             <h2>Our Toolkit</h2>
             <p class="la-sub">Products we personally use and recommend</p>
             <div class="la-rows">
-                <div class="la-part"><h3>ButcherBox</h3><p>Grass-fed beef, heritage pork, wild-caught seafood. What we use.</p><a class="la-more" href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" data-partner="butcherbox" data-placement="homepage_toolkit">Get Started</a></div>
-                <div class="la-part"><h3>LMNT</h3><p>No sugar, no junk. Just sodium, potassium, magnesium.</p><a class="la-more" href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" data-partner="lmnt" data-placement="homepage_toolkit">Try LMNT</a></div>
+                <div class="la-part"><img src="/butcherbox-ad.jpeg" alt="ButcherBox premium steaks" loading="lazy" width="1200" height="430"><p class="la-tag">Partner &middot; ButcherBox</p><h3>Quality Meat Delivered</h3><p>Grass-fed beef, heritage pork, wild-caught seafood. What we use.</p><a class="la-more" href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored" data-partner="butcherbox" data-placement="homepage_toolkit">Get Started</a></div>
+                <div class="la-part"><img src="/lmnt-sticks-fruit.avif" alt="LMNT electrolyte packets" loading="lazy" width="1176" height="1176"><p class="la-tag">Partner &middot; LMNT</p><h3>Electrolytes Done Right</h3><p>No sugar, no junk. Just sodium, potassium, magnesium.</p><a class="la-more" href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored" data-partner="lmnt" data-placement="homepage_toolkit">Try LMNT</a></div>
             </div>
 
             <section class="la-mail la-home-mail">

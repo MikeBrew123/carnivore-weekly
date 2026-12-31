@@ -12,6 +12,22 @@
         if (e.key === 'Escape' && nav.classList.contains('la-open')) { setMenu(false); btn.focus(); }
     });
 
+    // Mark the page you are on
+    var here = window.location.pathname.replace(/index\.html$/, '');
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+        if (a.pathname.replace(/index\.html$/, '') === here) { a.setAttribute('aria-current', 'page'); }
+    });
+
+    // A table wide enough to scroll sideways can be reached and scrolled from a keyboard
+    function reachWideTables() {
+        Array.prototype.forEach.call(document.querySelectorAll('main table'), function (table) {
+            if (table.scrollWidth > table.clientWidth + 1) { table.tabIndex = 0; } else { table.removeAttribute('tabindex'); }
+        });
+    }
+    reachWideTables();
+    window.addEventListener('load', reachWideTables);
+    window.addEventListener('resize', reachWideTables);
+
     // Contents list: closed on phones, open beside the text on wide screens
     var toc = document.querySelector('.la-toc');
     if (toc) {

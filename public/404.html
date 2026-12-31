@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://carnivoreweekly.com https://*.google-analytics.com https://*.googletagmanager.com data:; connect-src 'self' https://carnivore-report-api-production.iambrew.workers.dev https://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://api.stripe.com; frame-src https://js.stripe.com https://www.youtube.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Page not found. Head back to Carnivore Weekly for carnivore diet research, macro calculators, weekly insights, and community-driven content.">
     <title>Page Not Found - Carnivore Weekly</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/global.css">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NR4JVKW2JV"></script>
@@ -19,77 +18,61 @@
         gtag('js', new Date());
         gtag('config', 'G-NR4JVKW2JV');
     </script>
-    <style>
-        .error-page {
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            font-family: 'Georgia', serif;
-            background: #1a1a1a;
-            color: #F2F0E6;
-        }
-        .error-page h1 {
-            font-size: 4rem;
-            color: #ffd700;
-            margin-bottom: 0.5rem;
-        }
-        .error-page h2 {
-            font-size: 1.5rem;
-            color: #F2F0E6;
-            margin-bottom: 1.5rem;
-            font-weight: 400;
-        }
-        .error-page p {
-            color: #999;
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-        .error-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .error-links a {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: #ffd700;
-            color: #1a1a1a;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .error-links a:hover {
-            background: #e6c200;
-        }
-        .error-links a.secondary {
-            background: transparent;
-            border: 2px solid #ffd700;
-            color: #ffd700;
-        }
-    </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Carnivore Weekly","url":"https://carnivoreweekly.com","publisher":{"@type":"Organization","name":"Carnivore Weekly"}}
 </script>
+
+    <!-- look-a:head -->
+    <script>document.documentElement.className += " la-js";</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/look-a.css">
+    <!-- /look-a:head -->
 </head>
-<body>
-    <a href="#main-content" class="skip-nav" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999;">Skip to main content</a>
-    <div class="error-page">
+<body class="look-a">
+    <!-- look-a:bar -->
+    <a href="#main-content" class="skip-nav la-skip">Skip to main content</a>
+    <header class="la-bar">
+        <a class="la-brand" href="/"><img src="/images/logo-bar.webp" alt="Carnivore Weekly Logo" width="48" height="48"><span>Carnivore Weekly</span></a>
+        <button type="button" class="la-menu-btn" aria-expanded="false" aria-controls="la-nav">Menu</button>
+        <nav class="la-nav nav-menu" id="la-nav" aria-label="Main">
+            <a href="/index.html">Home</a>
+            <a href="/channels.html">Weekly Watch</a>
+            <a href="/wiki/">Protocols &amp; Basics</a>
+            <a href="/blog/">Insights</a>
+            <a href="/calculator.html">Calculator</a>
+        </nav>
+    </header>
+    <!-- /look-a:bar -->
+    <main id="main-content" class="la-page">
         <h1>Page Not Found</h1>
         <h2>This page has gone off the menu.</h2>
         <p>The page you're looking for doesn't exist or has been moved. No worries — there's plenty of good stuff to explore.</p>
-        <div class="error-links">
-            <a href="/">Back to Home</a>
-            <a href="/blog/" class="secondary">Read Insights</a>
-            <a href="/calculator.html" class="secondary">Try the Calculator</a>
+        <div class="la-actions">
+            <a class="la-btn" href="/">Back to Home</a>
+            <a class="la-btn la-btn--dark" href="/blog/">Read Insights</a>
+            <a class="la-btn la-btn--dark" href="/calculator.html">Try the Calculator</a>
         </div>
-    </div>
+    </main>
+    <!-- look-a:foot -->
+    <footer class="la-foot" role="contentinfo">
+        <nav aria-label="Footer">
+            <button type="button" class="la-feedback">Send feedback</button>
+            <a href="/about/#team">Contact the Team</a>
+            <a href="/archive.html">Archive</a>
+            <a href="/the-lab.html">The Lab</a>
+            <a href="/shop.html">Printable Guides Shop</a>
+            <a href="https://ketodial.com/?utm_source=carnivoreweekly&utm_medium=footer&utm_campaign=kd_calc&utm_content=site_footer#calc" target="_blank" rel="noopener">Free Keto Macro Calculator</a>
+            <a href="https://butcherbox.pxf.io/Z6oVMR" rel="sponsored">ButcherBox</a>
+            <a href="https://elementallabs.refr.cc/default/u/michelbrew" rel="sponsored">LMNT</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+        </nav>
+        <p><strong>Affiliate Disclosure:</strong> Carnivore Weekly partners with brands we trust and personally use. When you purchase through our links, we may earn a commission at no extra cost to you. This supports our free content. We only recommend products that align with our values.</p>
+        <p>&copy; 2026 Carnivore Weekly. Evidence-based content for the carnivore community.</p>
+    </footer>
+    <!-- /look-a:foot -->
+    <script src="/js/look-a.js"></script>
 </body>
 </html>
