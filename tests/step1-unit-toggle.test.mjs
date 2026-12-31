@@ -19,7 +19,7 @@
  *   - tapping the already-selected "ft / in" cleared her height;
  *   - switching to "cm" (or back) cleared height AND weight;
  *   - the resulting "height" error was stored under a key no field renders;
- *   - 182 cm was stored as 5 ft 12 in, so "Inches must be between 0 and 11"
+ *   - 182 cm was stored as 5 ft 12 in, so "Please use 0 to 11 for inches"
  *     was raised against an inches field metric readers cannot see.
  *
  * The grey placeholders "5" and "10" then made the empty height look filled.
@@ -70,7 +70,7 @@ const hookShim = {
     build.onLoad({ filter: /.*/, namespace: 'react-shim' }, () => ({
       contents: "const R = require('react'); module.exports = { ...R, "
         + "useState: (i) => [typeof i === 'function' ? i() : i, () => {}], "
-        + 'useRef: (v) => ({ current: v }) };',
+        + 'useRef: (v) => ({ current: v }), useEffect: () => {} };',
       loader: 'js',
     }));
   },
@@ -288,12 +288,12 @@ function mountStep1(initialForm = {}, initialErrors = {}) {
   check('typing feet alone defaults inches to 0', c.s.form.heightInches === 0, show(c.s.form));
 }
 {
-  // The existing height policy, unchanged by this batch: inches 0-11 in
-  // imperial, 90-250 cm in metric. No separate feet range.
+  // Height policy: 4-7 feet (added 2026-12-30, Brew) with inches 0-11 in
+  // imperial, 90-250 cm in metric.
   const c = mountStep1({ ...FILLED, heightInches: 12 });
   c.tap('Continue to Next Step');
   check('invalid height: 12 inches is refused with a message at the height group',
-    c.s.continued === 0 && c.s.errors.heightInches === 'Inches must be between 0 and 11' && c.inside('height-group', 'height-error'),
+    c.s.continued === 0 && c.s.errors.heightInches === 'Please use 0 to 11 for inches' && c.inside('height-group', 'height-error'),
     JSON.stringify(c.s.errors));
 
   const m = mountStep1({ email: 'reader@example.com', sex: 'female', age: 58 });
@@ -302,14 +302,17 @@ function mountStep1(initialForm = {}, initialErrors = {}) {
   m.type('weightKg', 84);
   m.tap('Continue to Next Step');
   check('invalid height: 300 cm is refused with a message at the height group',
-    m.s.continued === 0 && m.s.errors.heightCm === 'Height must be between 90 and 250 cm' && m.inside('height-group', 'height-error'),
+    m.s.continued === 0 && m.s.errors.heightCm === 'Please use a height from 90 to 250 cm' && m.inside('height-group', 'height-error'),
     JSON.stringify(m.s.errors));
 
-  check('height policy unchanged: Step 1 adds no separate feet-range rule',
-    !/Feet must be between/.test(fs.readFileSync(STEP1, 'utf8')));
+  const f = mountStep1({ ...FILLED, heightFeet: 64 });
+  f.tap('Continue to Next Step');
+  check('invalid height: 64 feet is refused with a message at the height group',
+    f.s.continued === 0 && /4 to 7 for feet/.test(f.s.errors.heightFeet || '') && f.inside('height-group', 'height-error'),
+    JSON.stringify(f.s.errors));
 }
 {
-  const c = mountStep1(FILLED, { heightInches: 'Inches must be between 0 and 11', weight: 'Weight must be between 80 and 500 lbs' });
+  const c = mountStep1(FILLED, { heightInches: 'Please use 0 to 11 for inches', weight: 'Please use a weight from 80 to 500 lbs' });
   c.tap('cm');
   check('switching units clears messages that name the other unit system',
     !c.s.errors.heightInches && !c.s.errors.weight, JSON.stringify(c.s.errors));
@@ -321,8 +324,8 @@ function mountStep1(initialForm = {}, initialErrors = {}) {
 {
   const c = mountStep1({ sex: 'female', age: 58, heightFeet: 5, heightInches: 4, weight: 185 });
   c.tap('Continue to Next Step');
-  check('missing email: message reads "Email is required to continue"',
-    c.s.errors.email === 'Email is required to continue', String(c.s.errors.email));
+  check('missing email: message reads "Please add your email to see your free results"',
+    c.s.errors.email === 'Please add your email to see your free results', String(c.s.errors.email));
   check('Step 1 no longer says the email is needed to "receive your results"',
     !fs.readFileSync(STEP1, 'utf8').includes('receive your results'));
 }

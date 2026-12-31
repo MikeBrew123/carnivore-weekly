@@ -87,7 +87,7 @@ export default function FormField({
         </p>
       )}
       {helpText && !error && (
-        <p className="text-gray-500 text-sm mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif" }}>
+        <p className="text-sm mt-1.5" style={{ fontFamily: "'Merriweather', Georgia, serif", color: '#d1cdc7' }}>
           {helpText}
         </p>
       )}

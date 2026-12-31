@@ -113,10 +113,12 @@ if (helpMatch) {
   // truthfulness suite enforce an untruth (reviewer, 2026-09-10).
   check('Step 1 does NOT claim free results are emailed',
     !/email your results|send your results|results (are |will be )?emailed/i.test(help), help);
-  check('Step 1 says the email is what lets them continue',
-    /enter your email to continue|email to continue/i.test(help), help);
+  // The "enter your email to continue" sentence went on 2026-12-30 (Brew: to the
+  // point, never scary). The field is marked required, and its message says so.
+  check('Step 1 tells anyone who skips the email why it is needed',
+    step1.includes("newErrors.email = 'Please add your email to see your free results'"));
   check('Step 1 says the results appear in the calculator',
-    /appear here|in the calculator|on this page/i.test(help), help);
+    /(appear|show up) (right )?here|in the calculator|on this page/i.test(help), help);
   check('Step 1 discloses the starter email series', /starter series|starter email series/i.test(help), help);
   check('Step 1 says a regular email follows', /weekly|regular newsletter|newsletter/i.test(help), help);
   // Routing is diet-based and intentional: a CW visitor who picks keto or
@@ -124,7 +126,7 @@ if (helpMatch) {
   // newsletter with no starter series. The disclosure must not promise
   // Carnivore Weekly branding it may not send, or a series it may not start.
   check('Step 1 ties the emails to the diet chosen, not to CW branding',
-    /matched to the diet you choose/i.test(help), help);
+    /(matched to|for) the diet you (choose|pick)/i.test(help), help);
   check('Step 1 does not promise Carnivore Weekly branded email unconditionally',
     !/Carnivore Weekly email|weekly Carnivore Weekly/i.test(help), help);
   check('Step 1 hedges the starter series for the pescatarian branch',
