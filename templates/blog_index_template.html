@@ -96,7 +96,7 @@
                 <span class="la-tag">{% if featured_post.featured %}Featured{% else %}Latest{% endif %}</span>
                 <h2>{{ featured_post.title }}</h2>
                 <p>{{ featured_post.excerpt }}</p>
-                <p class="la-small">by {{ featured_post.author_title or featured_post.author | capitalize }}</p>
+                <p class="la-small">by {{ featured_post.author | capitalize }}{% if featured_post.author_title %}, {{ featured_post.author_title }}{% endif %}</p>
                 <a class="la-btn la-btn--dark" href="/blog/{{ featured_post.slug }}.html">Read Article</a>
             </div>
         </article>
@@ -157,14 +157,14 @@
                 <article class="la-item">
                     <img class="la-face" src="/images/writers/sarah.jpg" alt="Sarah" width="400" height="218" loading="lazy">
                     <h3>Sarah</h3>
-                    <p class="la-small"><strong>Writer and guide</strong></p>
+                    <p class="la-small"><strong>Your Carnivore Guide</strong></p>
                     <p>Evidence-based insights on carnivore health, hormones, and metabolic optimization. Sarah translates research into action.</p>
                     <div class="la-end"><button type="button" class="la-btn la-btn--dark filter-author-btn" data-filter="sarah">View Sarah's Posts</button></div>
                 </article>
                 <article class="la-item">
                     <img class="la-face" src="/images/writers/marcus.jpg" alt="Marcus" width="400" height="218" loading="lazy">
                     <h3>Marcus</h3>
-                    <p class="la-small"><strong>Performance Coach</strong></p>
+                    <p class="la-small"><strong>Your Training Guide</strong></p>
                     <p>Performance, body composition, and pushing limits. Marcus digs into the science of optimization and athletic carnivore.</p>
                     <div class="la-end"><button type="button" class="la-btn la-btn--dark filter-author-btn" data-filter="marcus">View Marcus's Posts</button></div>
                 </article>
