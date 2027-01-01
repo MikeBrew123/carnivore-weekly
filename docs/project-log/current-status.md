@@ -1,6 +1,8 @@
 # Current Status
 
-**Last Updated:** 2026-10-04 (PescoDial launched: paid plan, tracking, drip, CW invite)
+**Last Updated:** 2026-12-31 (new CW design and newsletter-first calculator live)
+
+**2026-12-31 · New design and newsletter-first calculator live.** PRs #263 (design), #264 (calculator), #266 (coach group paused), #267 to #275 (follow-ups). Sign-up path frozen for January: baseline of five numbers runs 2027-01-01 to 01-31 Pacific. PescoDial newsletter: token limit fix from 12-28 tested with three complete drafts, first real run Mon 2027-01-04; issue #223 stays open until it succeeds. Draft only: first-month budget article price and protein update (`draft/first-month-budget-prices`). KD and PD new-look branches are on hold, do not merge.
 
 **2026-10-13 · Calculator report mockups: kept as-is.** Real-page replacements (PR #127) rejected by Brew and closed; see decisions.md 2026-10-13. No site change.
 
