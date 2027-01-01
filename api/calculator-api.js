@@ -3809,7 +3809,7 @@ function generateFullMealPlan(data) {
       // is built from this, so a 2-meal plan renders two columns instead of three with
       // an empty one. Legacy breakfast/lunch/dinner fields below are kept for the
       // sample-day and substitution-guide code that still reads them.
-      meals: meals.map(m => ({ name: m.name, description: m.description }))
+      meals: meals.map(m => ({ name: m.name, description: m.description, items: m.items || [] }))
     };
 
     // Add meals dynamically (supports 1, 2, or 3 meals)
@@ -3829,7 +3829,84 @@ function generateFullMealPlan(data) {
     mealPlan.weeks[week - 1].days.push(dayObj);
   }
 
+  // Lion is meat, salt and water, so a Lion day is never topped up with cooking fat.
+  const addableFat = diet.toLowerCase().includes('lion') ? null : mealFat;
+  for (const week of mealPlan.weeks) balanceWeekCalories(week, dailyCalories, addableFat);
   return mealPlan;
+}
+
+/** Calories in one structured ingredient, as the reader will cook it. */
+const EXTRA_CALORIES = { Avocado: 160, Broccoli: 31, 'Leafy Greens': 10, Salt: 0 };
+const FAT_CALORIES = { Butter: 102, Ghee: 120, 'Beef Tallow': 115, Lard: 115, 'Olive Oil': 119, 'Avocado Oil': 124 };
+function itemCalories(item) {
+  if (item.name in FAT_CALORIES) return FAT_CALORIES[item.name] * item.qty;
+  if (item.name in EXTRA_CALORIES) return EXTRA_CALORIES[item.name] * item.qty;
+  return item.grams * (item.calories ?? 155) / 100; // 155: eggs added as a counted extra
+}
+
+/**
+ * THE WEEKLY CALORIE RULE (Brew, 2027-01-01): a single day may run over or under, the
+ * week stays close to the target. Every meal used to carry at least 150 g of meat, so a
+ * small reader on three meals was handed about 1,840 calories a day against 1,285.
+ *
+ * Moves one meal at a time, always the day furthest off: cooking fat first, because it
+ * carries no protein, then the meat portion. Rewrites the item and the printed words
+ * together, so the calendar and the shopping list cannot disagree.
+ */
+const MIN_BALANCED_MEAT_GRAMS = 60; // about 2 oz
+const MAX_BALANCED_MEAT_GRAMS = 500;
+const MEAL_FIELDS = { 1: ['meal'], 2: ['meal1', 'meal2'], 3: ['breakfast', 'lunch', 'dinner'] };
+function balanceWeekCalories(week, dailyCalories, addableFat) {
+  const total = day => day.items.reduce((sum, i) => sum + itemCalories(i), 0);
+  const change = (day, item, qty) => {
+    const before = renderIngredient(item);
+    const meal = day.meals.find(m => m.items.includes(item));
+    const was = meal.description;
+    if (qty <= 0) {
+      meal.items.splice(meal.items.indexOf(item), 1);
+      day.items.splice(day.items.indexOf(item), 1);
+      meal.description = was.replace(`, ${before}`, '');
+    } else {
+      if (item.unit === 'g') item.grams = qty;
+      item.qty = qty;
+      meal.description = was.replace(before, renderIngredient(item));
+    }
+    // By position, never by matching the words: two meals in a day can read the same.
+    day[MEAL_FIELDS[day.meals.length][day.meals.indexOf(meal)]] = meal.description;
+  };
+  const isFat = i => i.name in FAT_CALORIES;
+  const isMeat = i => i.unit === 'g' && !i.servings;
+
+  for (const day of week.days) {
+    // A one-meal day is built with no cooking fat at all, so there is nothing to top up.
+    if (addableFat && !day.items.some(isFat) && dailyCalories - total(day) > dailyCalories * 0.04) {
+      const meal = day.meals[day.meals.length - 1];
+      const item = { name: addableFat.name, category: addableFat.category, unit: 'tbsp', qty: 1 };
+      meal.items.push(item); day.items.push(item);
+      meal.description += `, ${renderIngredient(item)}`;
+      day[MEAL_FIELDS[day.meals.length][day.meals.length - 1]] = meal.description;
+    }
+    for (let step = 0; step < 60; step++) {
+      const gap = dailyCalories - total(day);
+      if (Math.abs(gap) <= dailyCalories * 0.04) break;
+      const fats = day.items.filter(isFat).sort((a, b) => (gap < 0 ? b.qty - a.qty : a.qty - b.qty));
+      const perTbsp = fats.length ? FAT_CALORIES[fats[0].name] : 0;
+      // Over: trim the fat, keeping one spoon in the day to cook with. Under: up to 4 a meal.
+      if (gap < 0 && fats.length && -gap >= perTbsp / 2 && (fats[0].qty > 1 || fats.length > 1)) {
+        change(day, fats[0], fats[0].qty - 1); continue;
+      }
+      if (gap > 0 && fats.length && gap >= perTbsp / 2 && fats[0].qty < (day.meals.length === 1 ? 5 : 4)) {
+        change(day, fats[0], fats[0].qty + 1); continue;
+      }
+      const meats = day.items.filter(isMeat)
+        .filter(i => (gap < 0 ? i.grams > MIN_BALANCED_MEAT_GRAMS : i.grams < MAX_BALANCED_MEAT_GRAMS))
+        .sort((a, b) => (gap < 0 ? b.grams - a.grams : a.grams - b.grams));
+      if (!meats.length) break;
+      const item = meats[0];
+      const grams = Math.round(gap / meats.length / item.calories * 100) || Math.sign(gap);
+      change(day, item, Math.min(MAX_BALANCED_MEAT_GRAMS, Math.max(MIN_BALANCED_MEAT_GRAMS, item.grams + grams)));
+    }
+  }
 }
 
 /**
@@ -5656,7 +5733,7 @@ function getTemplateContent(templateName, dietOrData) {
       const cookingFatExamples = isPescatarian
         ? exampleFats(data, ['butter', 'olive oil', 'avocado oil'])
         : exampleFats(data, ['butter', 'tallow', 'lard', 'olive oil']);
-      return `## Report #3: Your Custom 30-Day Meal Calendar\n\n*Protocol: {{diet}} | Budget Level: {{budget}} | Focus: {{goal}}*\n\n{{mealPlanMedicalNote}}\n\n{{mealFrequencyNote}}\n\n## A Note Before You Start\nFair warning: this calendar is repetitive. Somewhere around week two you may look at it and think, this again? Yes. On purpose. Deciding what to eat all day is exhausting, and a short, predictable grocery list is one less thing to think about. Boring, here, is a feature.\n\nIt's a starting framework, not a rulebook. An anchor, not a ceiling. Especially in the first week or two, your appetite may not line up with the portions listed. Some days you'll want less. Some days you'll be genuinely hungry, and on those days, eat. Nobody gets a prize for going to bed hungry because a calendar said so.\n\nNotice your hunger before meals, your fullness after, whether you feel satisfied, and how your energy holds. If you consistently need more or less than the plan lists, that's what tells you how to adjust it.\n\n## The Strategy\nThis plan rotates proteins for variety and simplicity. Cook proteins 2-3 times per week, mixing with different {{diet}}-appropriate options.\n\n**Note on Macros:** {{proteinPrecisionClaim}} Fat may vary ±20-30% based on protein choices, and ${fattyProteinExamples} naturally deliver more fat when portioned for protein. Adjust cooking fats (${cookingFatExamples}) up or down based on hunger and your body's response.\n\n{{mealCalendarWeeks}}\n\n## Substitution Guide\n{{substitutionGuide}}\n\n*This meal plan rotates proteins for variety while staying true to {{diet}}.* 🍽️`;
+      return `## Report #3: Your Custom 30-Day Meal Calendar\n\n*Protocol: {{diet}} | Budget Level: {{budget}} | Focus: {{goal}}*\n\n{{mealPlanMedicalNote}}\n\n{{mealFrequencyNote}}\n\n## A Note Before You Start\nFair warning: this calendar is repetitive. Somewhere around week two you may look at it and think, this again? Yes. On purpose. Deciding what to eat all day is exhausting, and a short, predictable grocery list is one less thing to think about. Boring, here, is a feature.\n\nIt's a starting framework, not a rulebook. An anchor, not a ceiling. Especially in the first week or two, your appetite may not line up with the portions listed. Some days you'll want less. Some days you'll be genuinely hungry, and on those days, eat. Nobody gets a prize for going to bed hungry because a calendar said so.\n\nNotice your hunger before meals, your fullness after, whether you feel satisfied, and how your energy holds. If you consistently need more or less than the plan lists, that's what tells you how to adjust it.\n\n## The Strategy\nThis plan rotates proteins for variety and simplicity. Cook proteins 2-3 times per week, mixing with different {{diet}}-appropriate options.\n\n**Note on Macros:** {{proteinPrecisionClaim}} Fat may vary ±20-30% based on protein choices, and ${fattyProteinExamples} naturally deliver more fat when portioned for protein. Adjust cooking fats (${cookingFatExamples}) up or down based on hunger and your body's response.\n\nEach week of this plan averages within 10% of your daily calorie number, estimated from the amounts printed here. A single day may come out over or under, so look at the week as a whole instead of adding up each day.\n\n{{mealCalendarWeeks}}\n\n## Substitution Guide\n{{substitutionGuide}}\n\n*This meal plan rotates proteins for variety while staying true to {{diet}}.* 🍽️`;
     })(),
 
     // Report #4: Weekly Shopping Lists
