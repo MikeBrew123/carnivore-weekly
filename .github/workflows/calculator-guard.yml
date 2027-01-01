@@ -23,6 +23,7 @@ on:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
       - 'api/medicine-warning.js'
+      - 'api/food-exclusions.js'
       - 'api/health-checklist.js'
       - 'tests/calorie-guidance.test.mjs'
       - 'tests/health-checklist.test.mjs'
@@ -68,6 +69,7 @@ on:
       - 'tests/report-diet-fidelity.test.mjs'
       - 'tests/report-keto-lowcarb-content.test.mjs'
       - 'tests/report-tracker-number.test.mjs'
+      - 'tests/report-allergies.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -119,6 +121,7 @@ on:
       - 'api/calculator-api.js'
       - 'api/medical-context.js'
       - 'api/medicine-warning.js'
+      - 'api/food-exclusions.js'
       - 'api/health-checklist.js'
       - 'tests/calorie-guidance.test.mjs'
       - 'tests/health-checklist.test.mjs'
@@ -164,6 +167,7 @@ on:
       - 'tests/report-diet-fidelity.test.mjs'
       - 'tests/report-keto-lowcarb-content.test.mjs'
       - 'tests/report-tracker-number.test.mjs'
+      - 'tests/report-allergies.test.mjs'
       - 'tests/pd-meal-plan.test.mjs'
       - 'tests/calorie-guardrail.test.mjs'
       - 'tests/sample-day-arithmetic.test.mjs'
@@ -493,6 +497,10 @@ jobs:
 
       - name: Every pointer to the progress tracker names its real number
         run: node tests/report-tracker-number.test.mjs
+
+      - name: No section offers a food the reader is allergic to or avoids
+        run: node tests/report-allergies.test.mjs
+
       # The P0 this batch fixed: dismissing the $29 modal used to leave an
       # invisible full-screen overlay that swallowed every subsequent click,
       # including the buy button. It serves public/ — the COMMITTED bundle, which

@@ -1106,3 +1106,10 @@ Attempts:
 - 2026-12-28 — max_tokens 4096 -> 16000, one fresh try on invalid JSON, and the log now prints stop_reason and output_tokens. Real draft run (no send) used 3,679 tokens, close to the old limit.
 If recurs: read stop_reason in the run log. `end_turn` means bad JSON, not a cut-off. Resending a missed issue is Brew's call.
 
+## ISSUE-117 — CW paid report offers foods the reader is allergic to
+🟡 RECURRING (Brew: "not the first time we have had to address this") — Last: 2027-01-01
+Pattern: each section did its own allergy check, so every earlier patch fixed one section and left the rest. Found: bacon for a pork allergy (a real November order), butter in every meal for a dairy allergy, mayo for an egg allergy, nuts and vegetables on a meat-only plan.
+Attempts:
+- 2026-09-08 — substitution line built from the reader's plan. Other sections untouched.
+- 2027-01-01 — one parser for every section, `api/food-exclusions.js`; model sections re-asked, then the line is removed; `enforceFoodExclusions()` reads the finished food sections back and stops a report whose lists name an excluded food. `tests/report-allergies.test.mjs`: 13 exclusions x 3 diets x 1/2/3 meals x both form fields, plus real buyers' wording. 9 protections each broken on purpose and caught.
+If recurs: a food name was typed straight into a template, or a reader used a word the parser has no family for. Add it to `FAMILIES`, never a check inside one section.

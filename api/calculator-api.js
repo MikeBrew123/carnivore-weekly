@@ -71,6 +71,10 @@ import {
   CHECKLIST_COPY,
 } from './health-checklist.js';
 import { resolveGoal, detectGoalConflict } from './goal-semantics.js';
+import {
+  parseFoodExclusions, isFoodExcluded, excludedFoodsIn, foodProblemsIn, removeExcludedFoods,
+  cookingFatsFor, exclusionWords, restaurantForReader,
+} from './food-exclusions.js';
 import { buildPescoWeek, buildPescoDishWeek, groceryFromWeek, groceryNamesFromWeek } from './pd-meal-plan.js';
 import { PD_FOODS } from './pd-foods.js';
 import { renderPescoSections, pdSectionText, wrapPdReportHTML, pdStyleLabel } from './pd-report.js';
@@ -2974,6 +2978,9 @@ const foodDatabase = {
  * Helper function: Check if a food should be filtered out based on allergies/restrictions
  */
 function shouldFilterOutFood(food, allergies, foodRestrictions) {
+  // The shared parser first (api/food-exclusions.js). The older checks below stay as a
+  // second net; they only ever remove more.
+  if (isFoodExcluded(food, parseFoodExclusions({ allergies, avoidFoods: foodRestrictions }))) return true;
   const foodName = food.name.toLowerCase();
   const category = (food.category || '').toLowerCase();
 
@@ -3524,6 +3531,9 @@ function generateFullMealPlan(data) {
 
   console.log(`[generateFullMealPlan] Per-meal targets: ${proteinPerMeal}g protein, ${fatPerMeal}g fat`);
 
+  // The cooking fat for every meal: butter unless the reader ruled it out.
+  const mealFat = cookingFatsFor(parseFoodExclusions({ allergies, avoidFoods: foodRestrictions }), diet)[0] || null;
+
   // Generate 30-day meal plan
   const mealPlan = {
     weeks: []
@@ -3606,7 +3616,7 @@ function generateFullMealPlan(data) {
       // Portions are protein-anchored, so meals built on leaner cuts land under the
       // calorie target. Close the gap with the cooking fat: scale the butter from the
       // fixed "1 tbsp" up to at most 4 tbsp (each ~102 cal / 11g fat).
-      const BUTTER_CAL_PER_TBSP = 102;
+      const BUTTER_CAL_PER_TBSP = mealFat ? mealFat.calPerTbsp : 102;
       // Returns BOTH the display string and the structured items behind it. Every
       // ingredient the reader is told to buy has to leave this function as data, not
       // only as prose: the grocery list is aggregated from these items and from
@@ -3616,13 +3626,16 @@ function generateFullMealPlan(data) {
       const butterizeExtras = (extras, mealProteinG, mealFatG) => {
         const items = [];
         for (const [needle, item] of NON_MEAT_EXTRAS) {
-          if (extras.includes(needle)) items.push({ ...item });
+          if (!extras.includes(needle)) continue;
+          // Butter becomes the fat this reader can have; any other excluded extra is dropped.
+          if (item.name === 'Butter') { if (mealFat) items.push({ ...item, name: mealFat.name, category: mealFat.category }); continue; }
+          if (!shouldFilterOutFood(item, allergies, foodRestrictions)) items.push({ ...item });
         }
-        if (!extras.includes('1 tbsp Butter')) return { text: extras, items };
+        if (!extras.includes('1 tbsp Butter') || !mealFat) return { text: extras, items };
         const mealCals = mealProteinG * 4 + mealFatG * 9;
         const tbsp = Math.min(4, Math.max(1, Math.round((calPerMeal - mealCals) / BUTTER_CAL_PER_TBSP)));
-        for (const it of items) if (it.name === 'Butter') it.qty = tbsp;
-        return { text: extras.replace('1 tbsp Butter', `${tbsp} tbsp Butter`), items };
+        for (const it of items) if (it.name === mealFat.name) it.qty = tbsp;
+        return { text: extras.replace('1 tbsp Butter', `${tbsp} tbsp ${mealFat.name}`), items };
       };
 
       // Helper: Generate meal description, splitting if portion > 500g
@@ -3909,7 +3922,7 @@ const GRAMS_PER_TBSP_BUTTER = 14;
  */
 function canonicalUnitFor(item) {
   if (item.category === 'Eggs') return 'each';   // you buy eggs by the egg
-  if (item.category === 'Dairy') return 'tbsp';  // butter accumulates per meal in tbsp
+  if (item.category === 'Dairy' || item.category === 'Fats') return 'tbsp';  // butter accumulates per meal in tbsp
   if (item.category === 'Produce') return item.unit; // avocado halves, cups of greens
   return 'g';                                    // meat and fish
 }
@@ -4027,10 +4040,10 @@ function generateGroceryListByWeek(data, mealPlan) {
 
     // Fats: butter aggregated in tbsp, shopped in pounds.
     const fats = all
-      .filter(i => i.category === 'Dairy')
+      .filter(i => i.category === 'Dairy' || i.category === 'Fats')
       .map(i => ({
         ...i,
-        quantity: lbs(Math.max(0.5, Math.ceil((i.qty / BUTTER_TBSP_PER_LB) * 2) / 2))
+        quantity: / Oil$/.test(i.name) ? '1 bottle' : lbs(Math.max(0.5, Math.ceil((i.qty / BUTTER_TBSP_PER_LB) * 2) / 2))
       }));
 
     const produce = all
@@ -4974,6 +4987,7 @@ async function generateAllReports(data, apiKey) {
     // Checking the finished text is the one thing none of them did, and the finished
     // text is the only artifact a customer ever sees. It covers the live-written
     // sections too: if the model breaks rule 11, generation fails rather than shipping.
+    enforceFoodExclusions(reports, data);
     const medCtx = deriveMedicalContext(data);
     for (const [num, body] of Object.entries(reports)) {
       assertReportCopyIsClean(`Report #${num}`, body, medCtx);
@@ -5014,8 +5028,39 @@ async function generateAllReports(data, apiKey) {
  * still fails closed when the model will not comply. The retry is a convenience for
  * the customer; the gate is the thing that guarantees correctness.
  */
-async function generateCheckedSection(apiKey, systemPrompt, userPrompt, maxTokens, label, medCtx) {
+/** Everything this reader's report must leave out: allergies, avoid list, medical exclusions. */
+function readerExclusions(data) {
+  return parseFoodExclusions({
+    allergies: data.allergies,
+    avoidFoods: withMedicalFoodExclusions((data.avoidFoods || data.foodRestrictions || '').toLowerCase(), deriveMedicalContext(data)),
+  });
+}
+
+/**
+ * THE LAST FOOD CHECK (Brew, 2027-01-01). Reads the finished food sections back. A meal,
+ * grocery or food-list row naming an excluded food stops the report; a loose sentence is
+ * taken out. Runs on every CW report, whichever function wrote the section.
+ */
+function enforceFoodExclusions(reports, data) {
+  const ex = readerExclusions(data);
+  if (!ex.any) return;
+  const sections = cwReportSectionPlan(data);
+  for (const key of ['foodGuide', 'mealCalendar', 'shoppingList', 'restaurant']) {
+    const n = sections.indexOf(key) + 1;
+    if (key !== 'restaurant') {
+      for (const line of String(reports[n]).split('\n')) {
+        if (!/^\s*(?:\||[-*] )/.test(line) || /^- (?:Lower|Higher)/.test(line)) continue;
+        const hit = excludedFoodsIn(line, ex.terms);
+        if (hit.length) throw new Error(`Report #${n} lists a food this reader ruled out`);
+      }
+    }
+    reports[n] = removeExcludedFoods(reports[n], ex, { keepNotes: true });
+  }
+}
+
+async function generateCheckedSection(apiKey, systemPrompt, userPrompt, maxTokens, label, medCtx, food = null) {
   let lastError = null;
+  let usable = null; // clean copy whose only fault is a food this reader ruled out
   for (let attempt = 1; attempt <= 3; attempt++) {
     const correction = lastError
       ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED: ${lastError}\n` +
@@ -5031,12 +5076,19 @@ async function generateCheckedSection(apiKey, systemPrompt, userPrompt, maxToken
       // at final assembly is re-asked here, where a retry still exists, instead of
       // failing a paid generation outright.
       assertReportCopyIsClean(label, text, medCtx);
-      return text;
+      const problems = food ? foodProblemsIn(text, food.ex, food) : [];
+      if (!problems.length) return text;
+      usable = text;
+      lastError = `it offers food this person cannot or will not eat, or that is not on their plan: ${problems.join(', ')}. ` +
+        'Leave those foods out completely, including inside sauces and dressings.';
+      console.warn(`[generateCheckedSection] ${label} attempt ${attempt} rejected: excluded food (${problems.length})`);
     } catch (err) {
       lastError = err.message;
       console.warn(`[generateCheckedSection] ${label} attempt ${attempt} rejected: ${err.message}`);
     }
   }
+  // Three tries and it still names an excluded food: take those lines out, never ship them.
+  if (usable) return removeExcludedFoods(usable, food.ex, food);
   throw new Error(`${label}: model would not produce acceptable copy after 3 attempts. Last: ${lastError}`);
 }
 
@@ -5045,6 +5097,11 @@ async function generateAIReports(data, apiKey) {
   // may not appear inside a treatment frame. Derived once, from the same function the
   // final assembly gate uses, so the retry and the final check judge identically.
   const medCtx = deriveMedicalContext(data);
+  const food = {
+    ex: readerExclusions(data),
+    meatOnly: ['carnivore', 'strict carnivore', 'lion'].includes(String(data.selectedProtocol || 'Carnivore').toLowerCase()),
+    ownWords: `${data.lifestyle || ''} ${data.biggestChallenge || ''} ${data.challenges || ''} ${data.additionalNotes || ''}`,
+  };
 
   // Report #1: Executive Summary
   const summaryPrompt = buildExecutiveSummaryPrompt(data);
@@ -5054,7 +5111,8 @@ async function generateAIReports(data, apiKey) {
     summaryPrompt,
     2000,
     'Report #1',
-    medCtx
+    medCtx,
+    food
   );
 
   // Report #6: Obstacle Override Protocol
@@ -5065,7 +5123,8 @@ async function generateAIReports(data, apiKey) {
     obstaclePrompt,
     2500,
     'Report #6',
-    medCtx
+    medCtx,
+    food
   );
 
   return {
@@ -5153,6 +5212,7 @@ function buildExecutiveSummarySystemPrompt(data) {
     }
   }
 
+  foodsToAvoid = [...new Set([...foodsToAvoid, ...exclusionWords(readerExclusions(data || {}))])].filter(Boolean);
   const avoidListFormatted = foodsToAvoid.length > 0
     ? `\n\n⚠️ CRITICAL - FOODS THIS USER CANNOT/WILL NOT EAT:\n${foodsToAvoid.map(f => `- ${f}`).join('\n')}\n\nDO NOT RECOMMEND ANY OF THESE FOODS. PERIOD. This is non-negotiable.`
     : '';
@@ -5258,6 +5318,9 @@ For "First Action Step", suggest:
 - Quality salt`;
   }
 
+  // The suggested foods above are defaults; take out the ones this reader ruled out.
+  dietSpecificGuidance = removeExcludedFoods(dietSpecificGuidance, readerExclusions(data));
+
   return `You are an expert nutritional and behavioral coach creating personalized Executive Summaries for diet protocols.
 
 ${dietSpecificGuidance}
@@ -5332,12 +5395,16 @@ function buildObstacleProtocolSystemPrompt(data) {
   // Deduplicate
   foodsToAvoid = [...new Set(foodsToAvoid)];
 
+  foodsToAvoid = [...new Set([...foodsToAvoid, ...exclusionWords(readerExclusions(data || {}))])].filter(Boolean);
   const avoidListFormatted = foodsToAvoid.length > 0
     ? `\n\n⚠️ CRITICAL - FOODS THIS USER CANNOT/WILL NOT EAT:\n${foodsToAvoid.map(f => `- ${f}`).join('\n')}\n\nDO NOT RECOMMEND ANY OF THESE FOODS WHATSOEVER.`
     : '';
 
   // Diet-specific guidance for AI
   let dietGuidance = '';
+  if (['carnivore', 'strict carnivore', 'lion'].includes(diet)) {
+    dietGuidance = `\n\nDIET PROTOCOL: ${diet === 'lion' ? 'LION (beef, salt and water only)' : 'CARNIVORE (animal foods only)'}\nNEVER suggest plant foods as food or snacks: no nuts, nut butter, vegetables, salad, pickles, olives, avocado or fruit.`;
+  }
   if (isPescatarian) {
     dietGuidance = `\n\nDIET PROTOCOL: PESCATARIAN\nThis user ONLY eats fish, seafood, eggs, and dairy. NO land animal meat.\nWhen suggesting food tactics, ONLY use: salmon, tuna, cod, mackerel, eggs, butter.\nNEVER mention: ribeye, ground beef, steak, chicken, bacon, pork, lamb, or jerky.`;
   }
@@ -5527,6 +5594,12 @@ function blockedFoodTags(data) {
   };
 }
 
+/** Printed at the top of the restaurant guide for anyone who declared an allergy. */
+const ALLERGY_DINING_NOTE =
+  '**You told us about a food allergy.** We left those foods out of the orders below, but we ' +
+  'can\'t see into a restaurant kitchen. Tell your server about your allergy every time, and ' +
+  'ask about sauces, shared grills and fryers.';
+
 function buildKetoLowCarbRestaurant(copy, data) {
   const blocked = blockedFoodTags(data);
   const noEggs = blocked.eggs;
@@ -5545,6 +5618,17 @@ function buildKetoLowCarbStallBreaker(copy) {
     .map(([title, body], i) => `### ${i + 1}. ${title}\n${body}`)
     .join('\n\n');
   return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n${checks}\n\n## Keep Going\n\n${copy.stallClose}`;
+}
+
+/** "fattier cuts like ribeye and ground beef", using only foods this reader can have. */
+function exampleFoods(data, lead, foods, fallback) {
+  const ex = readerExclusions(data);
+  const ok = foods.filter(f => !excludedFoodsIn(f, ex.terms).length && !isFoodExcluded(f, ex)).slice(0, 2);
+  return ok.length ? `${lead} ${ok.join(' and ')}` : fallback;
+}
+function exampleFats(data, fats) {
+  const ex = readerExclusions(data);
+  return fats.filter(f => !isFoodExcluded(f, ex)).slice(0, 2).join(', ') || 'whatever fat you tolerate';
 }
 
 /**
@@ -5567,11 +5651,11 @@ function getTemplateContent(templateName, dietOrData) {
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const isPescatarian = diet === 'pescatarian';
       const fattyProteinExamples = isPescatarian
-        ? 'fattier fish like salmon and mackerel'
-        : 'fattier cuts like ribeye and ground beef';
+        ? exampleFoods(data, 'fattier fish like', ['salmon', 'mackerel', 'sardines'], 'fattier cuts')
+        : exampleFoods(data, 'fattier cuts like', ['ribeye', 'ground beef', 'lamb chops', 'salmon', 'duck'], 'fattier cuts');
       const cookingFatExamples = isPescatarian
-        ? 'butter, olive oil'
-        : 'butter, tallow';
+        ? exampleFats(data, ['butter', 'olive oil', 'avocado oil'])
+        : exampleFats(data, ['butter', 'tallow', 'lard', 'olive oil']);
       return `## Report #3: Your Custom 30-Day Meal Calendar\n\n*Protocol: {{diet}} | Budget Level: {{budget}} | Focus: {{goal}}*\n\n{{mealPlanMedicalNote}}\n\n{{mealFrequencyNote}}\n\n## A Note Before You Start\nFair warning: this calendar is repetitive. Somewhere around week two you may look at it and think, this again? Yes. On purpose. Deciding what to eat all day is exhausting, and a short, predictable grocery list is one less thing to think about. Boring, here, is a feature.\n\nIt's a starting framework, not a rulebook. An anchor, not a ceiling. Especially in the first week or two, your appetite may not line up with the portions listed. Some days you'll want less. Some days you'll be genuinely hungry, and on those days, eat. Nobody gets a prize for going to bed hungry because a calendar said so.\n\nNotice your hunger before meals, your fullness after, whether you feel satisfied, and how your energy holds. If you consistently need more or less than the plan lists, that's what tells you how to adjust it.\n\n## The Strategy\nThis plan rotates proteins for variety and simplicity. Cook proteins 2-3 times per week, mixing with different {{diet}}-appropriate options.\n\n**Note on Macros:** {{proteinPrecisionClaim}} Fat may vary ±20-30% based on protein choices, and ${fattyProteinExamples} naturally deliver more fat when portioned for protein. Adjust cooking fats (${cookingFatExamples}) up or down based on hunger and your body's response.\n\n{{mealCalendarWeeks}}\n\n## Substitution Guide\n{{substitutionGuide}}\n\n*This meal plan rotates proteins for variety while staying true to {{diet}}.* 🍽️`;
     })(),
 
@@ -5601,7 +5685,7 @@ function getTemplateContent(templateName, dietOrData) {
     // Report #7: Restaurant & Travel Guide - DIET-AWARE
     restaurant: (() => {
       const klKey = ketoLowCarbKey(data);
-      if (klKey) return buildKetoLowCarbRestaurant(KETO_LOWCARB_COPY[klKey], data);
+      if (klKey) return restaurantForReader(buildKetoLowCarbRestaurant(KETO_LOWCARB_COPY[klKey], data), readerExclusions(data), data.selectedProtocol, ALLERGY_DINING_NOTE);
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const hasEggAllergy = (data.allergies || '').toLowerCase().includes('egg');
       const hasShellfishAllergy = (data.allergies || '').toLowerCase().includes('shellfish');
@@ -5643,14 +5727,15 @@ function getTemplateContent(templateName, dietOrData) {
         wendysOrder = "Dave's Single (no bun) + extra beef";
         chipotleOrder = 'Steak bowl, no rice, no beans';
         tacoBellOrder = 'Power Menu Bowl, no rice/beans';
-        steakhouseOrder = 'Ribeye + butter + vegetable';
-        mexicanOrder = 'Carne asada + guacamole';
+        steakhouseOrder = 'Ribeye + butter';
+        mexicanOrder = 'Carne asada, plain';
         asianOrder = 'Grilled beef or fish';
         goldenRule3 = 'A plain steak with butter is available almost everywhere.';
-        travelPacking = `* [ ] Beef jerky (check sugar content)\n* [ ] Macadamia nuts or pecans\n* [ ] Hard cheese\n* [ ] Sardines canned in oil\n* [ ] Salt packets`;
+        travelPacking = `* [ ] Beef jerky (check sugar content)\n* [ ] Hard cheese\n* [ ] Sardines canned in oil\n* [ ] Salt packets`;
       }
 
-      return `## Report #7: Dining Out & Travel Survival Guide\n\n*For {{firstName}} navigating the world on {{diet}}*\n\n## The Three Golden Rules\n\n### Rule #1: Be "That Person"\n- Your health comes first. Do not apologize for your dietary needs.\n\n### Rule #2: Beware the Seed Oils\n- Always ask: "What fat do you use for cooking?" Request butter, ghee, or olive oil.\n\n### Rule #3: When in Doubt, Order ${isPescatarian ? 'Fish' : 'Fish or Steak'}\n- ${goldenRule3}\n\n## Restaurant Strategy by Cuisine\n\n### ${isPescatarian ? 'Seafood Restaurant' : 'Steakhouse / Seafood Restaurant'}\n- Order: ${steakhouseOrder}\n- Customization: "Cooked in butter, no seed oils"\n\n### Diner\n- Order: ${dinerOrder}\n- Customization: "Cooked in butter, no seed oils"\n\n### Mexican\n- Order: ${mexicanOrder}\n- Customization: "No tortillas, no rice, cooked in butter"\n\n### Asian\n- Order: ${asianOrder}\n- Customization: "Cooked in butter, no sauce"\n\n## Fast Food Emergency Menu\n\n**McDonald's:** ${mcdonaldsOrder}\n**Wendy's:** ${wendysOrder}\n**Chipotle:** ${chipotleOrder}\n**Taco Bell:** ${tacoBellOrder}\n\n## Travel Packing\n${travelPacking}\n\n**Remember: Own your choices. Your health comes first.** 🍽️`;
+      const guide = `## Report #7: Dining Out & Travel Survival Guide\n\n*For {{firstName}} navigating the world on {{diet}}*\n\n## The Three Golden Rules\n\n### Rule #1: Be "That Person"\n- Your health comes first. Do not apologize for your dietary needs.\n\n### Rule #2: Beware the Seed Oils\n- Always ask: "What fat do you use for cooking?" Request butter, ghee, or ${isPescatarian ? 'olive oil' : 'tallow'}.\n\n### Rule #3: When in Doubt, Order ${isPescatarian ? 'Fish' : 'Fish or Steak'}\n- ${goldenRule3}\n\n## Restaurant Strategy by Cuisine\n\n### ${isPescatarian ? 'Seafood Restaurant' : 'Steakhouse / Seafood Restaurant'}\n- Order: ${steakhouseOrder}\n- Customization: "Cooked in butter, no seed oils"\n\n### Diner\n- Order: ${dinerOrder}\n- Customization: "Cooked in butter, no seed oils"\n\n### Mexican\n- Order: ${mexicanOrder}\n- Customization: "No tortillas, no rice, cooked in butter"\n\n### Asian\n- Order: ${asianOrder}\n- Customization: "Cooked in butter, no sauce"\n\n## Fast Food Emergency Menu\n\n**McDonald's:** ${mcdonaldsOrder}\n**Wendy's:** ${wendysOrder}\n**Chipotle:** ${chipotleOrder}\n**Taco Bell:** ${tacoBellOrder}\n\n## Travel Packing\n${travelPacking}\n\n**Remember: Own your choices. Your health comes first.** 🍽️`;
+      return restaurantForReader(guide, readerExclusions(data), diet, ALLERGY_DINING_NOTE);
     })(),
 
     // Report #8-13: Appendix Reports (Condensed)
@@ -5882,14 +5967,11 @@ function replacePlaceholders(template, data) {
   result = result.replace(/\{\{shoppingTips\}\}/g, shoppingTips);
   result = result.replace(/\{\{proTip\}\}/g, proTip);
 
-  // Cooking fat recommendation - respect dairy allergy
-  const hasDairyAllergy = (data.allergies || '').toLowerCase().includes('dairy');
-  let cookingFatRecommendation = '';
-  if (hasDairyAllergy) {
-    cookingFatRecommendation = diet === 'Pescatarian' ? 'Olive Oil, Coconut Oil, or Avocado Oil' : 'Tallow, Lard, or Coconut Oil';
-  } else {
-    cookingFatRecommendation = diet === 'Pescatarian' ? 'Butter, Ghee, or Olive Oil' : 'Butter or Ghee';
-  }
+  // Cooking fat: the first ones on the list this reader can have.
+  const readerFats = cookingFatsFor(readerExclusions(data), diet).map(f => f.name);
+  const hasDairyFat = readerFats.includes('Butter') || readerFats.includes('Ghee');
+  const cookingFatRecommendation = (hasDairyFat && diet !== 'Pescatarian'
+    ? readerFats.filter(f => f === 'Butter' || f === 'Ghee') : readerFats.slice(0, 3)).join(' or ') || 'A fat you tolerate';
   result = result.replace(/\{\{cookingFatRecommendation\}\}/g, cookingFatRecommendation);
 
   // ---------------------------------------------------------------------------
@@ -6041,6 +6123,8 @@ function replacePlaceholders(template, data) {
   if (medicalContext.excludedFoodTerms.length) {
     proteinText = proteinText.replace(/\s*and organ meats/i, '').replace(/,\s*organ meats/i, '');
   }
+  const doctorFoods = proteinText.split(/,\s*(?:and )?|\s+and\s+/).filter(f => f && !isFoodExcluded(f, readerExclusions(data)));
+  proteinText = doctorFoods.length > 2 ? `${doctorFoods.slice(0, -1).join(', ')}, and ${doctorFoods.at(-1)}` : doctorFoods.join(' and ') || 'animal foods';
   result = result.replace(/\{\{proteins\}\}/g, proteinText);
 
   // Nutrient fallbacks by diet
@@ -6416,8 +6500,7 @@ function generateDynamicFoodGuide(dietType, data) {
     // REMOVED: No more hardcoded shellfish fallback - if filtered out, they stay out
 
     // Build fats section - respect dairy allergy
-    const hasDairyAllergy = allergies.includes('dairy');
-    const fatsFallback = hasDairyAllergy ? '- Olive oil, coconut oil, avocado oil' : '- Butter, ghee, coconut oil';
+    const fatsFallback = cookingFatsFor(readerExclusions(data), standardizedDiet).slice(0, 3).map(f => `- ${f.name}`).join('\n') || '- A fat you tolerate';
     const fatsSection = availableFats.length > 0 ? availableFats.map(f => `- ${f.name}`).join('\n') : fatsFallback;
 
     // Build TIER 2 content - only include shellfish section if not allergic
@@ -6440,8 +6523,7 @@ function generateDynamicFoodGuide(dietType, data) {
     const eggsSection = eggs.length > 0 ? `\n\n### Eggs\n${eggs.map(p => `- ${p.name}`).join('\n')}` : '';
 
     // Build fats section - respect dairy allergy
-    const hasDairyAllergy = allergies.includes('dairy');
-    const ketoFatsFallback = hasDairyAllergy ? '- Olive oil, avocado oil, coconut oil' : '- Butter, ghee, avocado oil';
+    const ketoFatsFallback = cookingFatsFor(readerExclusions(data), standardizedDiet).slice(0, 3).map(f => `- ${f.name}`).join('\n') || '- A fat you tolerate';
     const ketoFatsSection = availableFats.length > 0 ? availableFats.map(f => `- ${f.name}`).join('\n') : ketoFatsFallback;
 
     tierContent = `## TIER 1: FOUNDATION (70-75%)\n\n### Proteins & Healthy Fats\n${meats.map(p => `- ${p.name}`).join('\n')}${eggsSection}\n\n---\n\n## TIER 2: REGULAR VARIETY (15-20%)\n\n### Low-Carb Vegetables\n${availableVegetables.length > 0 ? availableVegetables.map(v => `- ${v.name}`).join('\n') : '- Leafy greens, broccoli, cauliflower, asparagus, zucchini'}\n\n### Healthy Fats\n${ketoFatsSection}`;
@@ -6455,11 +6537,10 @@ function generateDynamicFoodGuide(dietType, data) {
     const eggsSection = eggs.length > 0 ? `\n\n### Eggs\n${eggs.map(p => `- ${p.name}`).join('\n')}` : '';
 
     // Build fats section - respect dairy allergy
-    const hasDairyAllergy = allergies.includes('dairy');
-    const lowCarbFatsFallback = hasDairyAllergy ? '- Olive oil, avocado oil, coconut oil' : '- Butter, ghee, olive oil';
+    const lowCarbFatsFallback = cookingFatsFor(readerExclusions(data), standardizedDiet).slice(0, 3).map(f => `- ${f.name}`).join('\n') || '- A fat you tolerate';
     const lowCarbFatsSection = availableFats.length > 0 ? availableFats.map(f => `- ${f.name}`).join('\n') : lowCarbFatsFallback;
 
-    tierContent = `## TIER 1: FOUNDATION (60-70%)\n\n### Proteins\n${meats.map(p => `- ${p.name}`).join('\n')}${eggsSection}\n\n---\n\n## TIER 2: REGULAR VARIETY (20-25%)\n\n### Low-Carb Vegetables\n${availableVegetables.length > 0 ? availableVegetables.map(v => `- ${v.name}`).join('\n') : '- Leafy greens, broccoli, cauliflower, asparagus, zucchini, bell peppers'}\n\n### Healthy Fats\n${lowCarbFatsSection}\n\n---\n\n## TIER 3: OCCASIONAL (5-10%)\n\n### Limited Carbs\n- Berries (small portions)\n- Nuts and seeds\n- Dark chocolate (85%+ cacao)`;
+    tierContent = `## TIER 1: FOUNDATION (60-70%)\n\n### Proteins\n${meats.map(p => `- ${p.name}`).join('\n')}${eggsSection}\n\n---\n\n## TIER 2: REGULAR VARIETY (20-25%)\n\n### Low-Carb Vegetables\n${availableVegetables.length > 0 ? availableVegetables.map(v => `- ${v.name}`).join('\n') : '- Leafy greens, broccoli, cauliflower, asparagus, zucchini, bell peppers'}\n\n### Healthy Fats\n${lowCarbFatsSection}\n\n---\n\n## TIER 3: OCCASIONAL (5-10%)\n\n### Limited Carbs\n- Berries (small portions)\n${isFoodExcluded('nuts', readerExclusions(data)) ? '' : '- Nuts and seeds\n'}- Dark chocolate (85%+ cacao)`;
 
   } else {
     // Default to Carnivore: all meats
@@ -6472,7 +6553,8 @@ function generateDynamicFoodGuide(dietType, data) {
   // Distinct FOODS, not distinct database rows: without this the first two rows for
   // carnivore are two grades of ground beef and Option 1 pairs a food with itself.
   const proteinSamples = distinctByBaseFood(availableProteins).slice(0, 3);
-  const fatSample = distinctByBaseFood(availableFats)[0]?.name || 'Butter';
+  const fatSample = distinctByBaseFood(availableFats)[0]?.name
+    || cookingFatsFor(readerExclusions(data), standardizedDiet)[0]?.name || 'Salt';
 
   let mealPatterns = '';
   if (standardizedDiet === 'Lion') {
@@ -6567,7 +6649,11 @@ function generateDynamicFoodGuide(dietType, data) {
     ? '\n\n> **IMAGE FOR ILLUSTRATION:** Since you have a shellfish allergy, strictly follow the Tier lists below which exclude all shellfish.\n'
     : '';
 
-  return `## Report #2: Your ${title} Food Guide\n\n**Prepared for:** {{firstName}}\n**Diet Protocol:** ${title}\n**Date:** {{currentDate}}\n\n---\n\n## ${emoji} Your ${title} Food Pyramid\n\n![${title} Food Pyramid](${pyramidImageUrl})${shellfishDisclaimer}\n\n${tierContent}\n\n---\n\n${mealPatterns}\n\n---\n\n## Budget Optimization\n\n${budgetText}\n\n---\n\n## Week-by-Week Adaptation\n\n${buildAdaptationOutlook()}\n\n---\n\n**Your personalized guide respects your dietary preferences and restrictions.**`;
+  const pictureNote = shellfishDisclaimer || (readerExclusions(data).allergy
+    ? '\n\n> **This picture is the general version.** It may show foods you told us you can\'t eat. Follow your lists below, which leave them out.\n'
+    : '');
+
+  return `## Report #2: Your ${title} Food Guide\n\n**Prepared for:** {{firstName}}\n**Diet Protocol:** ${title}\n**Date:** {{currentDate}}\n\n---\n\n## ${emoji} Your ${title} Food Pyramid\n\n![${title} Food Pyramid](${pyramidImageUrl})${pictureNote}\n\n${tierContent}\n\n---\n\n${mealPatterns}\n\n---\n\n## Budget Optimization\n\n${budgetText}\n\n---\n\n## Week-by-Week Adaptation\n\n${buildAdaptationOutlook()}\n\n---\n\n**Your personalized guide respects your dietary preferences and restrictions.**`;
 }
 
 // ============================================================================
