@@ -381,16 +381,16 @@
                      word for word. Combined search read with the 12-08 FAQ change: 2027-01-19. -->
                 <!-- BOMBPROOF CALCULATOR SLOT - Structurally independent from intro text -->
                 <div id="calculator-slot" class="calculator-slot">
-                    <!-- Lightweight trust cue only. The FULL disclaimer (same wording)
-                         now sits directly below the calculator at #medical-disclaimer. -->
-                    <p class="calc-trust-line">
-                        Educational tool, not medical advice.
-                        <a href="#medical-disclaimer">Read the full disclaimer</a>
-                    </p>
+                    <!-- Names the formula (Brew 2027-01-01). The full disclaimer is directly below the
+                         calculator at #medical-disclaimer, so it is not repeated here. -->
+                    <p class="calc-trust-line">Your daily calories are estimated with the Mifflin-St Jeor equation.</p>
 
                     <!-- Calculator React App Mount Point -->
                     <div id="calculator-start"></div>
                     <div id="root"></div>
+
+                    <!-- Opens in a new tab so nobody loses their answers or free results. Brew 2027-01-01. -->
+                    <p class="calc-sample"><a href="/sample-report.html" target="_blank" rel="noopener" onclick="try{gtag('event','sample_report_click',{event_category:'engagement',placement:'under_calculator'})}catch(e){}">See pages from a real sample report</a></p>
 
                     <!-- Medical Disclaimer (YMYL compliance). Wording unchanged; moved
                          below the calculator 2026-09-12 so the tool leads and the safety
@@ -539,6 +539,7 @@
                             <img src="/images/report-mockups/stall-breaker-protocol.jpg" alt="Stall breaker protocol pages from the Complete Carnivore Protocol report" loading="lazy" width="800" height="597">
                             <img src="/images/report-mockups/kryptonite-kitchen.jpg" alt="Personalized meal plan pages from the Complete Carnivore Protocol on a kitchen counter" loading="lazy" width="800" height="597">
                         </div>
+                        <p class="c-sample"><a href="/sample-report.html" target="_blank" rel="noopener" onclick="try{gtag('event','sample_report_click',{event_category:'engagement',placement:'offer'})}catch(e){}">See pages from a real sample report</a></p>
                         <p>$29 USD one-time. Download your report and it's yours to keep. Unlocks at the end of the calculator above.</p>
                         <p>30-day money-back guarantee.</p>
                     </section>
