@@ -2,6 +2,7 @@
 
 | Date | Decision | Why | Alternatives |
 |------|----------|-----|--------------|
+| 2027-01-01 | **CW PAID REPORT: ONE ALLERGY CHECK FOR EVERY SECTION (Brew 12:10 "Yes, fix it").** Allergies block the whole food family and ignore exceptions; the avoid list honours them ("most dairy, except butter"). Blocked butter is replaced by a fat the reader can have. Restaurant page tells allergy readers to tell the server. Meat-only plans no longer suggest nuts, vegetables or guacamole. | A November buyer with a pork allergy was told to order bacon. Section-by-section patches kept missing one (ISSUE-117). | Patch the restaurant page only |
 | 2026-12-31 | **KD AND PD NEW LOOK ON HOLD (Brew 16:16).** Private previews built and tested, not launched. Next try is one KetoDial home page, 2027-01-08. | Brew: the Carnivore Weekly version came out much better. | Launch as built |
 | 2026-12-31 | **SHORTS END ON THE NEWSLETTER OFFER; AMOUNTS ARE ANIMATED (Brew 14:50, 15:07).** New ending on all waiting Shorts. Numbers are drawn, first one is the meat-a-day Short. | One offer across site and video; easier to follow for ages 50 to 60. | Calculator ending; quick clips over numbers |
 | 2026-12-31 | **SIGN-UP PATH FROZEN FOR JANUARY.** Newsletter-first calculator stays as launched. | Clean baseline of five numbers. | Keep tuning |
