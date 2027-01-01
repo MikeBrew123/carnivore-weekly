@@ -31,6 +31,7 @@ HAND_KEPT = {
     "calculator.html": {"look_a_refund": True},
     "coach.html": {},
     "privacy.html": {"site_h1": True},
+    "sample-report.html": {},
     "shop.html": {},
     "starter-plan.html": {},
     "terms.html": {"site_h1": True},

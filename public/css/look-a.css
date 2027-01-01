@@ -360,13 +360,16 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
 .la-calcpage .calculator-slot #root { padding: 0 10px; max-width: 690px; font-variant-numeric: lining-nums; }
 .la-calcpage .calculator-slot #root input::placeholder, .la-calcpage .calculator-slot #root textarea::placeholder { color: #6b5a4a; opacity: 1; }
 .la-calcpage .calc-trust-line { margin: 0 auto 10px; padding: 0 16px; text-align: center; font-size: 1rem; }
+.la-calcpage .calc-sample { margin: 24px auto 0; padding: 0 20px; text-align: center; font-weight: 700; }
+.la-calcpage .calc-sample a { display: inline-block; padding: 12px 0; text-decoration: underline; }
+.look-a .c-offer .c-sample a { display: inline-block; padding: 10px 0; color: var(--gold); font-weight: 700; }
 .la-calcpage .calc-disclaimer { max-width: 670px; margin: 20px auto 0; padding: 0 20px; color: var(--soft); font-size: 1rem; }
 .calculator-main > :is(section, .how-it-works) { max-width: 720px; margin: 40px auto 0; padding: 0 20px; }
 .look-a .calculator-main h2 { font-size: 1.6875rem; margin: 0 0 10px; }
 .look-a .calculator-main h3 { font-size: 1.3125rem; margin: 26px 0 8px; }
 /* The form's own stylesheet resets every heading, link and list on the page; put them back */
 .la-calcpage .calculator-main > :is(section, .how-it-works) :is(h2, h3) { font-weight: 700; }
-.la-calcpage :is(.calculator-main > section, .calculator-main > .how-it-works, .calculator-main > p, .calc-trust-line, .la-foot) a { text-decoration: underline; }
+.la-calcpage :is(.calculator-main > section, .calculator-main > .how-it-works, .calculator-main > p, .la-foot) a { text-decoration: underline; }
 .la-calcpage .calculator-main > section ul { list-style: disc; }
 .calculator-main .c-sub { color: var(--soft); font-size: 1.1875rem; }
 .look-a .calculator-main :is(.c-pic, .how-it-works) > picture img { width: 100%; border-radius: 10px; margin: 6px 0 20px; }
@@ -466,4 +469,57 @@ body.look-a { margin: 0; background: var(--cream); color: var(--ink); font: 1.06
     .la-bar, .la-toc, .la-calc, .la-mail, .la-foot, .related-content { display: none; }
     /* Printers drop backgrounds, which would leave white header text on white */
     .look-a :is(.post-content, .la-prose) th { background: none; color: var(--ink); }
+}
+
+/* Sample report (sample-report.html): report pages on a desk, notes in the margin */
+.sr { --brown:#2c1810; --ink:#1a120b; --desk:#e9e4d3; --paper:#fff; --pen:#8a1c1c; --gold:#ffd700; --rule:#d9d2c0 }
+.sr * { box-sizing:border-box }
+.sr { background:var(--desk); color:var(--ink); font:18px/1.6 Merriweather,Georgia,serif }
+.sr .intro, .sr .end { max-width:960px; margin:0 auto; padding:40px 20px 28px }
+.sr h1 { font:800 clamp(32px,6vw,52px)/1.12 'Playfair Display',Georgia,serif; color:var(--brown); margin:0 0 18px; max-width:17ch; text-wrap:balance }
+.sr .intro p, .sr .end p { max-width:60ch; margin:0 0 14px }
+.sr .sheet { max-width:960px; margin:0 auto 44px; padding:0 20px }
+.sr .row { display:grid; grid-template-columns:minmax(0,1fr) 300px }
+.sr .paper { background:var(--paper); padding:4px 36px; overflow-wrap:anywhere }
+.sr .row:first-child .paper { padding-top:28px; border-radius:3px 3px 0 0 }
+.sr .row:last-child .paper { padding-bottom:26px; border-radius:0 0 3px 3px }
+.sr .paper h1, .sr .paper h2 { font:700 25px/1.25 'Playfair Display',Georgia,serif; color:var(--brown); margin:14px 0 12px }
+.sr .paper h3 { font:700 19px/1.3 Merriweather,Georgia,serif; margin:20px 0 8px; color:var(--brown) }
+.sr .paper p { margin:0 0 14px }
+.sr .paper ul, .sr .paper ol { margin:0 0 16px; padding-left:24px }
+.sr .paper li { margin:6px 0 }
+.sr .paper table { width:100%; border-collapse:collapse; margin:0; font-size:16px; line-height:1.45 }
+.sr .paper tr:first-child td { font-weight:700; border-bottom:2px solid var(--brown) }
+.sr .paper th { background:var(--brown); color:#fff; text-align:left; padding:10px }
+.sr .paper td { border-bottom:1px solid var(--rule); padding:10px; vertical-align:top; overflow-wrap:break-word }
+.sr .tight th:first-child, .sr .tight td:first-child { width:76px }
+.sr .tight th, .sr .tight td { width:auto }
+.sr .tight { table-layout:fixed }
+.sr .box { list-style:none; position:relative }
+.sr .box::before { content:''; position:absolute; left:-24px; top:7px; width:14px; height:14px; border:2px solid var(--brown); border-radius:2px }
+.sr mark { background:linear-gradient(transparent 12%,#ffe75c 12%,#ffe75c 90%,transparent 90%); color:inherit; padding:0 2px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.sr .more { border-top:1px solid var(--rule); padding-top:16px; margin-top:18px!important; color:#5a4a3c; font-size:16px }
+.sr .margin { padding:18px 0 0 22px }
+.sr .note { font:400 21px/1.36 Kalam,'Comic Sans MS',cursive; color:var(--pen); margin:0 0 18px; padding-left:16px; border-left:3px solid var(--pen) }
+.sr .row:first-child .margin { padding-top:84px }
+.sr .all { columns:2; column-gap:40px; padding-left:26px; margin:0 0 30px }
+.sr .all li { margin:0 0 9px; break-inside:avoid }
+.sr h2.sec { font:700 29px/1.2 'Playfair Display',Georgia,serif; color:var(--brown); margin:0 0 16px }
+.sr .btn { display:inline-block; background:var(--brown); color:#fff; font-weight:700; text-decoration:none; padding:17px 28px; border-radius:6px; margin:8px 0 18px }
+.sr .btn:focus-visible { outline:4px solid var(--gold); outline-offset:3px }
+.sr .btn:hover { background:#4a2a1c }
+.sr .small { font-size:16px; color:#4a3b2e }
+@media (max-width: 800px) {
+.sr .row { grid-template-columns:1fr }
+.sr .sheet { padding:0 10px }
+.sr .paper { padding-left:18px; padding-right:18px }
+.sr .margin { background:var(--paper); padding:2px 18px 10px }
+.sr .margin:empty { display:none }
+.sr .row:first-child .margin { padding-top:2px }
+.sr .note { margin:4px 0 12px; font-size:21px }
+.sr .all { columns:1 }
+.sr .paper table { font-size:16px }
+.sr .paper th, .sr .paper td { padding:9px 6px }
+.sr .tight th:first-child, .sr .tight td:first-child { width:58px }
+.sr .intro { padding-top:28px }
 }
