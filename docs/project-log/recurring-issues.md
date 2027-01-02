@@ -1119,4 +1119,5 @@ If recurs: a food name was typed straight into a template, or a reader used a wo
 Pattern: an alarm that waits for a reader to hit the failure. The old n8n unsubscribe flow held a cancelled database key; the only failure on record was our own test on 2027-01-01. The live endpoint showed "You've been unsubscribed" without checking the write. Separately, CW drip emails from 2026-06-07 to 07-03 carried a literal `{$unsubscribe}` (8 real readers, 35 emails, fixed 07-04 in 1aa0be47).
 Attempts:
 - 2027-01-02 — n8n flow archived (no reader found holding its link; R10: never revive it). Failed save now shows a 503 page and emails the owner. One-click POST and `List-Unsubscribe-Post` added. `unsubscribe-check.yml` clicks the live link daily for cw/kd/pd and reads the rows back.
+- 2027-01-02 — (Brew) a failed save now offers a follow-up email, queues the removal in KV (`unsub-pending:`), blocks sends with a Resend suppression (all brands while stuck) and retries on a 15 minute cron (`api/unsubscribe-followup.js`).
 If recurs: run `python3 scripts/check_unsubscribe.py`; it names the brand and the table. Worker logs `[unsubscribe] SAVE FAILED`.
