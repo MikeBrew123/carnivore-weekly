@@ -98,19 +98,21 @@ const BUNDLE_EXPAND = {
 // behaviour when unset.
 
 /** The site the customer is sent back to. Defaults to production. */
-function appBaseUrl(env, request) {
-  if (env && env.RETURN_URL_BASE) return env.RETURN_URL_BASE;
-  // getketodial.com pilot: send a buyer back to the address they bought from.
-  // Exact-match allowlist; every other origin (and the webhook) gets ketodial.com.
-  const origin = request && request.headers.get('Origin');
-  return PILOT_ORIGINS.has(origin) ? origin : 'https://ketodial.com';
+function appBaseUrl(env) {
+  return (env && env.RETURN_URL_BASE) || 'https://ketodial.com';
 }
 
-const PILOT_ORIGINS = new Set(['https://getketodial.com', 'https://www.getketodial.com']);
-
 /** Where Stripe returns the customer after checkout. */
-function returnUrl(env, request) {
-  return `${appBaseUrl(env, request)}/?success=true&session_id={CHECKOUT_SESSION_ID}`;
+function returnUrl(env) {
+  return `${appBaseUrl(env)}/?success=true&session_id={CHECKOUT_SESSION_ID}`;
+}
+
+// getketodial.com pilot: send a buyer back to the address they bought from.
+// Exact-match allowlist; every other origin (and the webhook) is left unchanged.
+const PILOT_ORIGINS = new Set(['https://getketodial.com', 'https://www.getketodial.com']);
+function pilotReturn(url, env, request) {
+  const origin = request && request.headers.get('Origin');
+  return PILOT_ORIGINS.has(origin) && !(env && env.RETURN_URL_BASE) ? url.replace(appBaseUrl(env), origin) : url;
 }
 
 /** The origin report links are built against. */
@@ -791,7 +793,7 @@ async function handleCheckout(request, env) {
     const sessionParams = new URLSearchParams();
     sessionParams.append('mode', 'payment');
     sessionParams.append('ui_mode', 'embedded');
-    sessionParams.append('return_url', returnUrl(env, request));
+    sessionParams.append('return_url', pilotReturn(returnUrl(env), env, request));
     // Stripe refuses discounts and allow_promotion_codes together, so a pre-applied
     // promo replaces the "add promotion code" box; every other checkout keeps it.
     const promoKey = typeof body.promo === 'string' ? body.promo.toUpperCase() : '';
@@ -929,7 +931,7 @@ async function redeemKdGift(code, offer, { email, name, token }, env, request) {
     }
   }
   console.log(`Gift ${code} redeemed (${granted.join(',')}) for session ${token.slice(0, 6)}…`);
-  return jsonResponse(200, { gift: true, return_url: `${appBaseUrl(env, request)}/?success=true&session_id=${ref}` });
+  return jsonResponse(200, { gift: true, return_url: pilotReturn(`${appBaseUrl(env)}/?success=true&session_id=${ref}`, env, request) });
 }
 
 /** A redeemed KD gift, shaped like the paid Stripe session the report paths expect. */
