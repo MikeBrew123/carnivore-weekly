@@ -2920,7 +2920,7 @@ const foodDatabase = {
 
     // Pork
     { name: 'Pork Chops', category: 'Pork', diet: ['Carnivore', 'Keto'], cost: ['tight', 'moderate'], calories: 242, protein: 27, fat: 14, carbs: 0 },
-    { name: 'Bacon', category: 'Pork', diet: ['Carnivore', 'Keto', 'Lion'], cost: ['tight', 'moderate'], calories: 541, protein: 37, fat: 43, carbs: 1 },
+    { name: 'Bacon', category: 'Pork', diet: ['Carnivore', 'Keto'], cost: ['tight', 'moderate'], calories: 541, protein: 37, fat: 43, carbs: 1 },
 
     // Fish
     { name: 'Salmon Fillet (wild)', category: 'Fish', diet: ['Pescatarian', 'Carnivore', 'Keto'], cost: ['moderate', 'premium'], calories: 280, protein: 25, fat: 20, carbs: 0 },
@@ -2941,7 +2941,7 @@ const foodDatabase = {
     { name: 'Mussels', category: 'Shellfish', diet: ['Pescatarian', 'Keto'], cost: ['tight', 'moderate'], calories: 86, protein: 12, fat: 2.2, carbs: 4 },
 
     // Poultry
-    { name: 'Eggs', category: 'Eggs', diet: ['Carnivore', 'Keto', 'Pescatarian', 'Lion'], cost: ['tight', 'moderate'], calories: 155, protein: 13, fat: 11, carbs: 1.1 },
+    { name: 'Eggs', category: 'Eggs', diet: ['Carnivore', 'Keto', 'Pescatarian'], cost: ['tight', 'moderate'], calories: 155, protein: 13, fat: 11, carbs: 1.1 },
     { name: 'Chicken Thighs', category: 'Poultry', diet: ['Carnivore', 'Keto'], cost: ['tight', 'moderate'], calories: 209, protein: 22, fat: 13, carbs: 0 },
     { name: 'Duck', category: 'Poultry', diet: ['Carnivore', 'Keto'], cost: ['moderate', 'premium'], calories: 337, protein: 19, fat: 29, carbs: 0 },
   ],
@@ -3358,7 +3358,7 @@ function untilThenFoodExample(data, ctx) {
   const numbers = twoNumbers(data.macros);
   if (!numbers) return '';
   const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
-  const avoid = withMedicalFoodExclusions((data.avoidFoods || data.foodRestrictions || '').toLowerCase(), ctx);
+  const avoid = withMedicalFoodExclusions(statedAvoids(data), ctx);
   const food = ['ribeye', 'ground beef', 'salmon', 'chicken thigh', 'eggs']
     .map(want => foodDatabase.proteins.find(p => p.name.toLowerCase().includes(want)
       && p.calories >= 150
@@ -3433,10 +3433,7 @@ function generateFullMealPlan(data) {
   // path: one mechanism, so a medical exclusion cannot be honoured in the meal plan
   // and forgotten in the grocery list. This removes items; it never swaps in a
   // "safer" quantity of the removed one.
-  const foodRestrictions = withMedicalFoodExclusions(
-    (data.avoidFoods || data.foodRestrictions || '').toLowerCase(),
-    deriveMedicalContext(data)
-  );
+  const foodRestrictions = withMedicalFoodExclusions(statedAvoids(data), deriveMedicalContext(data));
 
   console.log('[generateFullMealPlan] ===  MEAL PLAN GENERATION START ===');
   console.log('[generateFullMealPlan] Diet/Protocol:', diet);
@@ -3498,8 +3495,18 @@ function generateFullMealPlan(data) {
   // a cod-based day came out ~1,000 cal under target (ISSUE-069 follow-up). Keep them
   // out of the automatic rotation; the substitution guide still offers them as swaps.
   const MIN_ROTATION_CAL_DENSITY = 150; // calories per 100g
-  const rotationProteins = availableProteins.filter(p => p.calories >= MIN_ROTATION_CAL_DENSITY);
-  if (rotationProteins.length === 0) rotationProteins.push(...availableProteins);
+  // Organ meats are never scheduled (Brew, 2027-01-01). Portions are sized like steak, so
+  // liver came out at 246 g in one meal, past the 4 to 8 oz a WEEK we publish. It stays in
+  // the food guide for readers who can have it; the plan never sets an amount.
+  const mealProteins = availableProteins.filter(p => p.category !== 'Beef Organs');
+  if (mealProteins.length === 0) {
+    return {
+      weeks: [],
+      warning: `Your diet selection (${diet}) conflicts with your allergies/restrictions. Please review your selections.`
+    };
+  }
+  const rotationProteins = mealProteins.filter(p => p.calories >= MIN_ROTATION_CAL_DENSITY);
+  if (rotationProteins.length === 0) rotationProteins.push(...mealProteins);
 
   // Get macro targets for portion calculations
   // The macro set this reader is allowed to be fed from, not the raw calculated one.
@@ -3532,7 +3539,9 @@ function generateFullMealPlan(data) {
   console.log(`[generateFullMealPlan] Per-meal targets: ${proteinPerMeal}g protein, ${fatPerMeal}g fat`);
 
   // The cooking fat for every meal: butter unless the reader ruled it out.
-  const mealFat = cookingFatsFor(parseFoodExclusions({ allergies, avoidFoods: foodRestrictions }), diet)[0] || null;
+  // Lion is beef, salt and water, so its meals carry no cooking fat at all.
+  const mealFat = diet.toLowerCase().includes('lion') ? null
+    : cookingFatsFor(parseFoodExclusions({ allergies, avoidFoods: foodRestrictions }), diet)[0] || null;
 
   // Generate 30-day meal plan
   const mealPlan = {
@@ -3829,9 +3838,7 @@ function generateFullMealPlan(data) {
     mealPlan.weeks[week - 1].days.push(dayObj);
   }
 
-  // Lion is meat, salt and water, so a Lion day is never topped up with cooking fat.
-  const addableFat = diet.toLowerCase().includes('lion') ? null : mealFat;
-  for (const week of mealPlan.weeks) balanceWeekCalories(week, dailyCalories, addableFat);
+  for (const week of mealPlan.weeks) balanceWeekCalories(week, dailyCalories, mealFat);
   return mealPlan;
 }
 
@@ -3855,6 +3862,8 @@ function itemCalories(item) {
  */
 const MIN_BALANCED_MEAT_GRAMS = 60; // about 2 oz
 const MAX_BALANCED_MEAT_GRAMS = 500;
+// One meal is the whole day's food, and those portions already start as high as 570 g.
+const MAX_ONE_MEAL_MEAT_GRAMS = 600;
 const MEAL_FIELDS = { 1: ['meal'], 2: ['meal1', 'meal2'], 3: ['breakfast', 'lunch', 'dinner'] };
 function balanceWeekCalories(week, dailyCalories, addableFat) {
   const total = day => day.items.reduce((sum, i) => sum + itemCalories(i), 0);
@@ -3878,6 +3887,7 @@ function balanceWeekCalories(week, dailyCalories, addableFat) {
   const isMeat = i => i.unit === 'g' && !i.servings;
 
   for (const day of week.days) {
+    const maxMeat = day.meals.length === 1 ? MAX_ONE_MEAL_MEAT_GRAMS : MAX_BALANCED_MEAT_GRAMS;
     // A one-meal day is built with no cooking fat at all, so there is nothing to top up.
     if (addableFat && !day.items.some(isFat) && dailyCalories - total(day) > dailyCalories * 0.04) {
       const meal = day.meals[day.meals.length - 1];
@@ -3899,12 +3909,12 @@ function balanceWeekCalories(week, dailyCalories, addableFat) {
         change(day, fats[0], fats[0].qty + 1); continue;
       }
       const meats = day.items.filter(isMeat)
-        .filter(i => (gap < 0 ? i.grams > MIN_BALANCED_MEAT_GRAMS : i.grams < MAX_BALANCED_MEAT_GRAMS))
+        .filter(i => (gap < 0 ? i.grams > MIN_BALANCED_MEAT_GRAMS : i.grams < maxMeat))
         .sort((a, b) => (gap < 0 ? b.grams - a.grams : a.grams - b.grams));
       if (!meats.length) break;
       const item = meats[0];
       const grams = Math.round(gap / meats.length / item.calories * 100) || Math.sign(gap);
-      change(day, item, Math.min(MAX_BALANCED_MEAT_GRAMS, Math.max(MIN_BALANCED_MEAT_GRAMS, item.grams + grams)));
+      change(day, item, Math.min(maxMeat, Math.max(MIN_BALANCED_MEAT_GRAMS, item.grams + grams)));
     }
   }
 }
@@ -5109,8 +5119,31 @@ async function generateAllReports(data, apiKey) {
 function readerExclusions(data) {
   return parseFoodExclusions({
     allergies: data.allergies,
-    avoidFoods: withMedicalFoodExclusions((data.avoidFoods || data.foodRestrictions || '').toLowerCase(), deriveMedicalContext(data)),
+    avoidFoods: withMedicalFoodExclusions(statedAvoids(data), deriveMedicalContext(data)),
   });
+}
+
+/** Everything that is not beef. A Lion plan is beef, salt and water. */
+const LION_AVOIDS = 'eggs, dairy, pork, poultry, lamb, fish, shellfish';
+
+/**
+ * What the reader told us not to feed them, from all three places they can say it: the
+ * avoid box, the dairy question, and choosing Lion. Every food filter starts here.
+ *
+ * Until 2027-01-01 the dairy question was asked and never read, so "No dairy at all"
+ * still got butter every day, and Lion plans were given eggs, butter and bacon.
+ */
+function statedAvoids(data) {
+  const typed = (data.avoidFoods || data.foodRestrictions || '').toLowerCase();
+  const parts = [typed];
+  if (data.dairyTolerance === 'none') parts.push('dairy');
+  if (data.dairyTolerance === 'butter-only') {
+    // Typing "butter" in the avoid box beats the dropdown. When unsure, it is left out.
+    const typedNoButter = isFoodExcluded('butter', parseFoodExclusions({ avoidFoods: typed }));
+    parts.push(typedNoButter ? 'dairy' : 'dairy except butter');
+  }
+  if (/\blion\b/i.test(data.selectedProtocol || '')) parts.push(LION_AVOIDS);
+  return parts.filter(Boolean).join(', ');
 }
 
 /**
@@ -5662,7 +5695,7 @@ function ketoLowCarbKey(data) {
 
 /** Which allergen tags the reader's allergies or avoid-list rule out. Fails toward dropping. */
 function blockedFoodTags(data) {
-  const text = `${data.allergies || ''} ${data.avoidFoods || ''}`.toLowerCase();
+  const text = `${data.allergies || ''} ${statedAvoids(data)}`.toLowerCase();
   return {
     eggs: /\begg/.test(text),
     dairy: /dairy|milk|lactose|casein|cheese/.test(text),
@@ -5705,7 +5738,8 @@ function exampleFoods(data, lead, foods, fallback) {
 }
 function exampleFats(data, fats) {
   const ex = readerExclusions(data);
-  return fats.filter(f => !isFoodExcluded(f, ex)).slice(0, 2).join(', ') || 'whatever fat you tolerate';
+  const lion = /\blion\b/i.test(data.selectedProtocol || '');
+  return fats.filter(f => (!lion || f === 'tallow') && !isFoodExcluded(f, ex)).slice(0, 2).join(', ') || 'whatever fat you tolerate';
 }
 
 /**
@@ -5834,7 +5868,7 @@ function getTemplateContent(templateName, dietOrData) {
       const diet = (data.selectedProtocol || 'Carnivore').toLowerCase();
       const isPescatarian = diet === 'pescatarian';
       const naturalFatSource = isPescatarian ? "fish's natural fat" : "meat's natural fat";
-      const plainProteinAdvice = isPescatarian ? 'Switch to plain fish and eggs' : 'Switch to plain meats and dairy';
+      const plainProteinAdvice = isPescatarian ? 'Switch to plain fish and eggs' : isFoodExcluded('cheese', readerExclusions(data)) ? 'Switch to plain meats' : 'Switch to plain meats and dairy';
       const processedFoodCheck = isPescatarian ? 'processed fish, supplements, condiments' : 'processed meats, supplements, condiments';
       const trustMessage = isPescatarian ? 'Trust Pescatarian' : 'Trust Carnivore';
       return `## Report #{{stallReportNumber}}: The Stall-Breaker Protocol\n\n*What to do if weight loss stalls after Week 2*\n\n## Check These 4 Things (In Order)\n\n### 1. Real Stall or Normal Fluctuation?\n- It's been 7+ days with no weight loss?\n- You've been strict on {{diet}}?\n- You're drinking water and getting electrolytes?\n\nWait 10-14 days before making changes.\n\n### 2. Dairy Creep\nSmall amounts of cheese/cream add 1000+ calories.\n- Are you adding butter to everything? Using cream in coffee?\n- Solution: Track dairy for 3 days, reduce by 50%\n\n### 3. Too Much Fat\n{{diet}} is high-fat, but not unlimited.\n- How many grams of fat daily? Are you adding excessive cooking fat?\n- Solution: Reduce added fat by 20%, let ${naturalFatSource} be primary\n\n### 4. Hidden Carbs\n- Check labels on ${processedFoodCheck}\n- Solution: ${plainProteinAdvice}\n\n## Keep Going\n\nDon't quit {{diet}} • Don't add carbs • ${trustMessage}. Stalls are temporary`;
@@ -6035,7 +6069,7 @@ function replacePlaceholders(template, data) {
     }
   }
   // Do not send a reader shopping for a food their plan deliberately excluded.
-  if (medicalContext.excludedFoodTerms.length) {
+  if (isFoodExcluded('organ meats', readerExclusions(data))) {
     shoppingTips = shoppingTips.replace(
       /,?\s*organ meats are super cheap and nutrient-dense\.?/i,
       '.'
@@ -6085,7 +6119,7 @@ function replacePlaceholders(template, data) {
   // The acknowledgement block, and the electrolyte section that is gated on it.
   const potassiumSource = (data.selectedProtocol || 'Carnivore').toLowerCase() === 'pescatarian'
     ? 'fish and eggs'
-    : 'meat and eggs';
+    : isFoodExcluded('eggs', readerExclusions(data)) ? 'meat' : 'meat and eggs';
   result = result.replace(/\{\{medicalContextBanner\}\}/g, () => buildMedicalContextBanner(medicalContext));
   result = result.replace(/\{\{electrolyteProtocol\}\}/g, () => buildElectrolyteProtocol(medicalContext, { potassiumSource }));
   result = result.replace(/\{\{proteinTargetNote\}\}/g, () => buildProteinTargetNote(medicalContext));
@@ -6371,7 +6405,7 @@ function replacePlaceholders(template, data) {
     const { label, title, range } = weekHeading(week, days);
     groceryBlocks += `## \u{1F6D2} ${label} Shopping List\n\n*${title} \u00b7 ${range}*\n\n`;
     groceryBlocks += `### ${groceryProteinHeader}\n${proteinSection.trim()}\n`;
-    groceryBlocks += `### \u{1F95A} Dairy & Eggs\n${dairyEggsSection.trim()}\n`;
+    if (dairyEggsSection.trim()) groceryBlocks += `### \u{1F95A} Dairy & Eggs\n${dairyEggsSection.trim()}\n`;
     groceryBlocks += `### \u{1F9C2} Pantry\n${pantrySection.trim()}\n\n`;
   }
   result = result.replace(/\{\{groceryWeeks\}\}/g, groceryBlocks.trimEnd());
@@ -6495,10 +6529,7 @@ function generateDynamicFoodGuide(dietType, data) {
   // path: one mechanism, so a medical exclusion cannot be honoured in the meal plan
   // and forgotten in the grocery list. This removes items; it never swaps in a
   // "safer" quantity of the removed one.
-  const foodRestrictions = withMedicalFoodExclusions(
-    (data.avoidFoods || data.foodRestrictions || '').toLowerCase(),
-    deriveMedicalContext(data)
-  );
+  const foodRestrictions = withMedicalFoodExclusions(statedAvoids(data), deriveMedicalContext(data));
   const budget = data.budget || 'moderate';
 
   console.log(`[generateDynamicFoodGuide] Raw dietType: "${dietType}" → Normalized: "${dietNormalized}"`);
