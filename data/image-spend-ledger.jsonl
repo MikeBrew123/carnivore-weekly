@@ -465,3 +465,5 @@
 {"date": "2027-01-01", "ts": "2027-01-01T08:42:57-07:00", "site": "cw", "post": "facebook-2027-01-09-meatloaf", "image": "", "model": "claude-haiku-4-5-20251001", "quantity": 1, "cost_usd": 0.0006, "note": "scene prompt"}
 {"date": "2027-01-01", "ts": "2027-01-01T08:43:15-07:00", "site": "cw", "post": "facebook-2027-01-09-meatloaf", "image": "/images/blog/meatloaf-new.jpg", "model": "google/nano-banana-pro", "quantity": 1, "cost_usd": 0.139}
 {"date": "2027-01-01", "ts": "2027-01-01T08:43:15-07:00", "site": "cw", "post": "facebook-2027-01-09-meatloaf", "image": "", "model": "claude-sonnet-5-6", "quantity": 1, "cost_usd": 0.01, "note": "picture check"}
+{"date": "2027-01-02", "ts": "2027-01-02T04:39:21-07:00", "site": "kd", "post": "2027-01-05-keto-carb-cravings-when-it-gets-easier", "image": "", "model": "claude-sonnet-5-6", "quantity": 1, "cost_usd": 0.01, "note": "look through our photos"}
+{"date": "2027-01-02", "ts": "2027-01-02T04:39:23-07:00", "site": "kd", "post": "2027-01-08-low-carb-for-two-month-without-rice-pasta", "image": "", "model": "claude-sonnet-5-6", "quantity": 1, "cost_usd": 0.01, "note": "look through our photos"}
