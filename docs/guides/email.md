@@ -173,7 +173,7 @@ All on the Cloudflare Worker.
 |---|---|
 | `/api/v1/subscribe` | inserts into `drip_subscribers` |
 | `/api/v1/subscribe/newsletter` | inserts into `newsletter_subscribers` |
-| `/api/v1/unsubscribe` | unsubscribes; linked from every send |
+| `/api/v1/unsubscribe` | unsubscribes; linked from every send. GET, plus POST for the mail app's one-click button. A failed save shows a 503 page and emails the owner; `unsubscribe-check.yml` tests it daily |
 
 **Unsubscribe links are HMAC-signed** (`&sig=`, key `UNSUBSCRIBE_SECRET`). Build them
 with `scripts/unsubscribe_link.py` (Python) or `buildUnsubscribeUrl` (workers), never

@@ -122,6 +122,38 @@ try {
 const missing = await hit('site=cw');
 ok(missing.status === 400 && missing.writes.length === 0, 'no email: 400 and no write');
 
+console.log('\n6. A save that fails says so and alerts the owner');
+const stub = globalThis.fetch;
+const alertEnv = { ...env, RESEND_API_KEY: 'test-resend-key' };
+for (const [name, table, mode] of [['newsletter write refused', 'newsletter_subscribers', 401], ['drip write refused', 'drip_subscribers', 500], ['database unreachable', 'drip_subscribers', 'throw']]) {
+  const mails = [];
+  const patched = [];
+  globalThis.fetch = async (u, init = {}) => {
+    const s = String(u);
+    if (s.includes('api.resend.com')) { mails.push(init.body); return new Response('{}', { status: 200 }); }
+    if (init.method === 'PATCH') patched.push(s);
+    if (s.includes('/' + table)) { if (mode === 'throw') throw new Error('down'); return new Response('no', { status: mode }); }
+    return stub(u, init);
+  };
+  const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${q('reader@example.com', 'cw', cwSig)}`), alertEnv);
+  const html = await res.text();
+  ok(res.status === 503 && !/been unsubscribed/.test(html) && /still on the list/.test(html), `${name}: 503, reader told the truth`, String(res.status));
+  ok(mails.length === 1 && !mails[0].includes('reader@example.com'), `${name}: one owner alert, without the reader's address`);
+  ok(patched.length === 2, `${name}: the other table is still attempted`, String(patched.length));
+}
+globalThis.fetch = stub;
+
+console.log('\n7. One-click POST (RFC 8058)');
+const post = async (qs) => { writes = []; const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${qs}`), env, undefined, 'POST'); return { status: res.status, n: writes.length }; };
+const p1 = await post(q('reader@example.com', 'cw', cwSig));
+ok(p1.status === 200 && p1.n === 2, 'signed POST unsubscribes', `${p1.status}/${p1.n}`);
+const p2 = await post(q('reader@example.com', 'cw'));
+ok(p2.status === 400 && p2.n === 0, 'unsigned POST writes nothing', `${p2.status}/${p2.n}`);
+const p3 = await post(q('victim@example.com', 'cw', cwSig));
+ok(p3.status === 400 && p3.n === 0, 'wrong-sig POST writes nothing', `${p3.status}/${p3.n}`);
+const routed = await mod.default.fetch(new Request(`https://api.test/api/v1/unsubscribe?${q('reader@example.com', 'cw', cwSig)}`, { method: 'POST', body: 'List-Unsubscribe=One-Click', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }), env, {});
+ok(routed.status === 200, 'the worker router accepts the POST', String(routed.status));
+
 console.log('\n5. No sender builds an unsubscribe URL by hand');
 for (const [label, file] of [['api/calculator-api.js', API_JS], ['ketodial/worker/index.js', KD_JS]]) {
   const src = fs.readFileSync(file, 'utf8');
