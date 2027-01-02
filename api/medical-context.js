@@ -312,6 +312,7 @@ function matchesAny(haystack, terms) {
  *   keepDeficit: boolean,
  *   bingeEating: boolean,
  *   excludedFoodTerms: string[],
+ *   medicineExcludedFoodTerms: string[],
  *   hasAnyMedicalContext: boolean
  * }}
  */
@@ -439,6 +440,14 @@ export function deriveMedicalContext(data = {}) {
   // anticoagulation is a prescriber's call about their INR and their dose. The
   // software's move is to leave the item out and say so.
   const excludedFoodTerms = anticoagulant ? ['liver', 'organ'] : [];
+  // THE BLUNT GATE (Brew, 2027-01-01). The list above recognises drug NAMES, so "xeralto"
+  // or "a pill to thin my blood" kept liver in. What is withheld no longer depends on it:
+  // any medicine at all leaves organ meats out, and any reader whose salt we say we
+  // cannot set gets no bacon. The name list only decides who is shown the note above.
+  const medicineExcludedFoodTerms = [
+    ...(hasDeclaredMedications ? ['liver', 'organ'] : []),
+    ...(restrictElectrolyteTargets ? ['bacon'] : []),
+  ];
   // Kept apart from excludedFoodTerms on purpose: that list drives the anticoagulant
   // notes ("this meal plan leaves out organ meats"), which must not fire for pregnancy.
   const pregnancyExcludedFoodTerms = pregnancy ? [...PREGNANCY_EXCLUDED_FOOD_TERMS] : [];
@@ -485,6 +494,7 @@ export function deriveMedicalContext(data = {}) {
     keepDeficit,
     bingeEating,
     excludedFoodTerms,
+    medicineExcludedFoodTerms,
     pregnancyExcludedFoodTerms,
     hasAnyMedicalContext: hasDeclaredConditions || hasDeclaredMedications || hasDeclaredSymptoms
   };
@@ -582,7 +592,8 @@ export function applyCalorieGuidance(macros = {}, ctx = {}) {
  * @returns {string} a comma-separated restriction list for shouldFilterOutFood()
  */
 export function withMedicalFoodExclusions(foodRestrictions, ctx) {
-  const terms = [...((ctx && ctx.excludedFoodTerms) || []), ...((ctx && ctx.pregnancyExcludedFoodTerms) || [])];
+  const terms = [...new Set([...((ctx && ctx.excludedFoodTerms) || []),
+    ...((ctx && ctx.medicineExcludedFoodTerms) || []), ...((ctx && ctx.pregnancyExcludedFoodTerms) || [])])];
   if (!terms.length) return foodRestrictions || '';
   const existing = (foodRestrictions || '').trim();
   return existing ? `${existing}, ${terms.join(', ')}` : terms.join(', ');

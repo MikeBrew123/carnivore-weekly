@@ -74,8 +74,8 @@
  * gentler number is the same clinical judgement in a quieter voice. Mutation-checked:
  * replacing the suppression with "60g" fails this suite.
  *
- * Both groups carry a positive control (a reader with no anticoagulant still gets
- * liver; a reader with no kidney disease still gets their protein target in the
+ * Both groups carry a positive control (a reader on no medicine still has liver in the
+ * food guide; a reader with no kidney disease still gets their protein target in the
  * prompt), because blanket-restricting everybody would otherwise read as a pass.
  */
 
@@ -498,9 +498,8 @@ for (const p of PERSONAS) {
 // assertion that "a warning appears" would have passed on exactly that report. The
 // warning is checked too, but only after the meals are gone.
 //
-// The positive control matters just as much: a reader with no anticoagulant must
-// still get liver. Removing organ meats from everybody would pass the first half of
-// this group and quietly degrade the product for the other 95% of buyers.
+// The positive control matters just as much: a reader on no medicine must still be
+// offered liver in the food guide, or the checks here would pass on an empty database.
 // ===========================================================================
 const ORGAN_MEAT = /\b(liver|organ meats?|beef heart)\b/i;
 
@@ -591,12 +590,14 @@ for (const p of PERSONAS) {
       !/liver[^.\n]{0,30}\d+\s*(?:g|grams?|oz|ounces?)/i.test(rendered[p.id].full),
       excerpt(rendered[p.id].full, /liver/i));
   } else {
-    // Over-correction guard. Carnivore + moderate budget puts liver in the rotation;
-    // if this fails, the fix was applied to everybody instead of to the trigger.
-    check(p.id, 'a reader with no anticoagulant still receives organ meats',
-      organRows.length > 0,
-      'liver was removed from a reader who never declared a blood thinner — that is ' +
-      'over-correction, not a fix');
+    // Since 2027-01-01 (Brew) no plan schedules organ meats: portions are sized like
+    // steak, which put 246 g of liver in one meal. The control moved to the food guide.
+    // If it fails, organ meats were taken from everybody and the checks above prove nothing.
+    check(p.id, 'no organ meat is scheduled or on a shopping list for anyone',
+      organRows.length === 0 && !(sections[4] || '').split('\n').some(l => /^\* \[/.test(l) && ORGAN_MEAT.test(l)), organRows[0] || '');
+    const guideLists = (sections[2] || '').split('\n').some(l => /^- /.test(l) && ORGAN_MEAT.test(l));
+    if (p.form.medications) check(p.id, 'any declared medicine leaves organ meats out of the food guide', !guideLists, '');
+    else check(p.id, 'a reader on no medicine still has liver in the food guide', guideLists, 'over-correction, not a fix');
   }
 }
 

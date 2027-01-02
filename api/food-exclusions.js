@@ -198,7 +198,9 @@ const COOKING_FATS = [
   { name: 'Avocado Oil', category: 'Fats', calPerTbsp: 124, oil: true },
 ];
 export function cookingFatsFor(ex, diet) {
-  const noLand = String(diet || '').toLowerCase().includes('pesc');
+  const d = String(diet || '').toLowerCase();
+  if (d.includes('lion')) return COOKING_FATS.filter(f => f.name === 'Beef Tallow' && !isFoodExcluded(f, ex));
+  const noLand = d.includes('pesc');
   return COOKING_FATS.filter(f => !(noLand && f.land) && !isFoodExcluded(f, ex));
 }
 

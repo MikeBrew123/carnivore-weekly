@@ -200,12 +200,15 @@ for (const [id, persona, sugar] of [['insulin', INSULIN, true], ['bp-med', BPMED
   check('C', `${id}: the stall section stays withheld`, Object.keys(reports).length === 12, `${Object.keys(reports).length} sections`);
 }
 {
-  const { reports: healthy } = await build(HEALTHY);
+  // A medicine leaves organ meats and bacon out (2027-01-01), so the control is a healthy
+  // reader who asked for the same two foods to be left out. Same food, same amounts.
+  const { reports: healthy } = await build({ ...HEALTHY, avoidFoods: 'organ meats, bacon' });
   const { reports: medicated } = await build(BPMED);
+  const list = t => String(t || '').split('\n').filter(l => /^\* \[ \]/.test(l)).join('\n');
   const food = t => String(t || '').split('\n').filter(l => /^\|/.test(l)).join('\n');
   check('C', 'the food is the weight-loss food: same calendar as a healthy reader',
     food(healthy[3]).length > 500 && food(healthy[3]) === food(medicated[3]), `${food(healthy[3]).length} chars of tables`);
-  check('C', 'the grocery list matches it', food(healthy[4]) === food(medicated[4]) && String(medicated[4]).length > 400, '');
+  check('C', 'the grocery list matches it', list(healthy[4]) === list(medicated[4]) && list(medicated[4]).length > 400, '');
   const m3 = String((await build(INSULIN)).reports[3] || '');
   check('C', 'a glucose-lowering reader is told who needs to know before they eat less often',
     /Before you stretch the gap/.test(m3), '');
