@@ -1,0 +1,27 @@
+TITLE: Keto Macro Calculator: Your Daily Numbers | KetoDial
+DESCRIPTION: Free keto macro calculator. Get daily calories, fat, protein and net carbs for your size, age and activity, with plain guides to use them.
+H1: Keto Macro Calculator
+INTRO: Find your daily calories, fat, protein and net carbs. Then learn what to do with them, in plain language.
+---
+<p>KetoDial turns a few details about you into a starting set of daily numbers for keto eating. The results are free. There are also optional paid reports, bought once with no subscription.</p>
+
+<p><strong><a href="/keto-calculator/">Use the keto macro calculator</a></strong></p>
+
+<h2>Why macros and net carbs matter</h2>
+<p>"Eat fewer carbs" is hard to act on at the grocery store. How many is fewer? And what should fill the rest of your plate?</p>
+<p>Macros answer that. They are your fat, protein and carbs, measured in grams. Net carbs are total carbohydrate minus fiber, and keto plans usually keep that part of the day small. With a number for each, you can read a label and decide.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Enter your email, then your sex, age, height, weight, activity level and goal. Use imperial or metric. There is also one question about kidney health.</li>
+<li>The calculator estimates your daily calories and splits them into 70% fat, 25% protein and 5% net carbs. If you answer yes or not sure on kidney health, no personal protein target is shown.</li>
+<li>See your results on the page and get a free plan by email. This also signs you up for follow-up emails over the first weeks and a weekly keto email. You can unsubscribe with one click.</li>
+</ol>
+<p>The calculator is for adults 18 and over.</p>
+
+<h2>Three guides to read next</h2>
+<ul>
+<li><a href="/how-to-calculate-keto-macros/">How to calculate keto macros</a>: see where each number comes from.</li>
+<li><a href="/net-carbs-on-keto/">Net carbs on keto</a>: how much per day, and how to read your labels.</li>
+<li><a href="/keto-calories-for-weight-loss/">Keto calories for weight loss</a>: how the calculator handles losing, maintaining and gaining.</li>
+</ul>

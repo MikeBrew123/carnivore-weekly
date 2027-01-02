@@ -1,0 +1,61 @@
+TITLE: Keto Calories for Weight Loss: How They Are Set
+DESCRIPTION: How our keto calculator sets calories to lose, maintain or gain, with a worked example for a 55-year-old woman and what an estimate can tell you.
+H1: Keto Calories for Weight Loss
+INTRO: Your calorie number sets the size of every other number. Here is how the calculator arrives at it, step by step.
+---
+<h2>Step 1: Resting energy</h2>
+<p>This is an estimate of the energy your body uses at rest. The calculator uses the Mifflin-St Jeor formula, which works from your weight, height, age and sex.</p>
+<p>Let's follow one example: a woman aged 55, 165 cm tall, weighing 75 kg.</p>
+<ul>
+<li>10 x weight in kg = 750</li>
+<li>6.25 x height in cm = 1031.25</li>
+<li>5 x age = 275, which is subtracted</li>
+<li>For women, another 161 is subtracted. For men, 5 is added instead.</li>
+</ul>
+<p>Her resting estimate is 1345.25 calories.</p>
+
+<h2>Step 2: Add your activity</h2>
+<p>Resting energy is then multiplied to cover how you spend your days. The result is called maintenance.</p>
+<table>
+<thead><tr><th>Activity level</th><th>Multiply by</th></tr></thead>
+<tbody>
+<tr><td>Sedentary</td><td>1.2</td></tr>
+<tr><td>Lightly active (1 to 3 workouts a week)</td><td>1.375</td></tr>
+<tr><td>Moderately active (3 to 5)</td><td>1.55</td></tr>
+<tr><td>Very active (6 to 7)</td><td>1.725</td></tr>
+<tr><td>Athlete or physical job</td><td>1.9</td></tr>
+</tbody>
+</table>
+<p>Our example is lightly active, so her maintenance is about 1850 calories.</p>
+
+<h2>Step 3: Apply your goal</h2>
+<table>
+<thead><tr><th>Goal</th><th>Share of maintenance</th><th>In our example</th></tr></thead>
+<tbody>
+<tr><td>Lose</td><td>80%</td><td>1480 calories</td></tr>
+<tr><td>Maintain</td><td>100%</td><td>1850 calories</td></tr>
+<tr><td>Gain</td><td>110%</td><td>2035 calories</td></tr>
+</tbody>
+</table>
+<p>So for weight loss, the calculator takes 20% off maintenance. For her, that is 370 calories fewer each day.</p>
+
+<h2>Step 4: Turn calories into grams</h2>
+<p>At 1480 calories, the split looks like this:</p>
+<table>
+<thead><tr><th>Macro</th><th>Share</th><th>Calories</th><th>Grams a day</th></tr></thead>
+<tbody>
+<tr><td>Fat</td><td>70%</td><td>1036</td><td>about 115</td></tr>
+<tr><td>Protein</td><td>25%</td><td>370</td><td>about 93</td></tr>
+<tr><td>Net carbs</td><td>5%</td><td>74</td><td>about 19</td></tr>
+</tbody>
+</table>
+<p>Fat has 9 calories per gram. Protein and carbs have 4. If you answer yes or not sure to the kidney question, the calculator shows no personal protein target.</p>
+
+<h2>What to expect from an estimate</h2>
+<p>A formula knows only what you type into it. It cannot measure your body, and two people with the same details may not use the same amount of energy.</p>
+<p>Treat your number as a place to start. It does not promise a result or a pace of weight loss.</p>
+<p>Pick the activity level that matches an ordinary week, not your best one. In our example, every step up or down that list changes maintenance, and the other numbers follow.</p>
+<p>When your weight, activity or goal changes, run the numbers again.</p>
+
+<h2>Get your own numbers</h2>
+<p>The <a href="/keto-calculator/">keto calculator</a> does all four steps for you and accepts imperial or metric. For help counting the smallest number on the list, read <a href="/net-carbs-on-keto/">net carbs on keto</a>. To work the sums by hand, see <a href="/how-to-calculate-keto-macros/">how to calculate keto macros</a>.</p>

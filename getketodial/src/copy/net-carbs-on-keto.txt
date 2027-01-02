@@ -1,0 +1,54 @@
+TITLE: Net Carbs on Keto: How Many a Day and How to Count
+DESCRIPTION: How many net carbs a day on keto, and how to work them out from US, Canadian, UK and EU food labels without subtracting fiber twice.
+H1: Net Carbs on Keto
+INTRO: How many to aim for, and how to count them from the label in your hand. The one thing to check first is where the food was labelled.
+---
+<h2>What are net carbs?</h2>
+<p>Net carbs are total carbohydrate minus fiber. Fiber is the part you take out of the count.</p>
+<p>The idea is simple. The catch is that labels in different countries print the numbers differently.</p>
+
+<h2>How many net carbs a day?</h2>
+<p>Keto plans commonly set somewhere around 20 to 50 grams of carbs a day. That is a fairly wide range, so it helps to have one figure of your own to work from.</p>
+<p>Our <a href="/keto-calculator/">keto macro calculator</a> sets net carbs at 5% of your daily calories. Each gram of carbohydrate counts as 4 calories.</p>
+<p>Here is an example. At 1480 calories a day, 5% is 74 calories. Divide by 4 and you get about 19 grams of net carbs.</p>
+<p>Your figure moves with your calorie number. A person with a higher daily total gets more grams from the same 5%.</p>
+
+<h2>US and Canadian labels: subtract the fiber</h2>
+<p>On these labels, total carbohydrate <strong>includes</strong> fiber. You take the fiber away yourself.</p>
+<p>Say a label shows, for one serving:</p>
+<ul>
+<li>Total carbohydrate: 9 g</li>
+<li>Fiber: 4 g</li>
+</ul>
+<p>9 minus 4 leaves <strong>5 grams of net carbs</strong>.</p>
+
+<h2>UK and EU labels: do not subtract again</h2>
+<p>On these labels, the figure called "carbohydrate" already <strong>excludes</strong> fiber. It is your net carb number as it stands.</p>
+<p>The same made-up food, labelled this way, would show:</p>
+<ul>
+<li>Carbohydrate: 5 g</li>
+<li>Fibre: 4 g</li>
+</ul>
+<p>The answer is still <strong>5 grams</strong>. If you subtracted the fibre here, you would get 1 gram, and your count for the day would be too low.</p>
+
+<h2>Side by side</h2>
+<table>
+<thead><tr><th>Label from</th><th>What the carb line includes</th><th>What you do</th></tr></thead>
+<tbody>
+<tr><td>US or Canada</td><td>Fiber is included</td><td>Subtract fiber</td></tr>
+<tr><td>UK or EU</td><td>Fiber is already left out</td><td>Use the number as printed</td></tr>
+</tbody>
+</table>
+
+<h2>Check the serving before you count</h2>
+<p>Look at what amount the figures refer to, then compare it with what is on your plate.</p>
+<p>In our example, one serving has 5 grams of net carbs. Eat two servings and you have had 10 grams. Against a daily figure of 19, that is more than half.</p>
+
+<h2>A simple way to keep track</h2>
+<ol>
+<li>Write your daily net carb number somewhere you will see it.</li>
+<li>Check which kind of label you are reading.</li>
+<li>Adjust for how much you actually eat.</li>
+<li>Add it to your running total for the day.</li>
+</ol>
+<p>Carbs are only one of your three numbers. To see how fat and protein are worked out too, read <a href="/how-to-calculate-keto-macros/">how to calculate keto macros</a>. For the calorie side, see <a href="/keto-calories-for-weight-loss/">keto calories for weight loss</a>.</p>

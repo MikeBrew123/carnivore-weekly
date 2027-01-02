@@ -1,0 +1,17 @@
+TITLE: Keto Calculator: Your Daily Macros
+DESCRIPTION: Get estimated daily calories, fat, protein and net carbs for keto. Enter your email first and we'll send your free plan there.
+H1: Keto Macro Calculator
+INTRO: Enter your email first, because that's where we send your free plan. Then add a few details and your results appear right on the page.
+---
+<h2>What your results mean</h2>
+<ul>
+<li><strong>Calories:</strong> your estimated daily total. "Lose" is 20% below maintenance, "maintain" matches it and "gain" is 10% above.</li>
+<li><strong>Fat:</strong> 70% of those calories, shown in grams.</li>
+<li><strong>Protein:</strong> 25% of calories. If you answer "yes" or "not sure" to the kidney question, we don't show a personal protein target. Your doctor or renal dietitian is the one to set it.</li>
+<li><strong>Net carbs:</strong> 5% of calories. Net carbs means total carbohydrate minus fiber.</li>
+</ul>
+
+<h2>What this calculator doesn't do</h2>
+<p>It gives an estimate from a standard formula. It can't measure your metabolism, diagnose anything or promise weight loss or ketosis. Apart from the kidney question, it doesn't ask about health conditions or medicines. It's for adults 18 and over.</p>
+
+<p>After your results, we email your plan, then follow-up messages over the first weeks and a weekly keto email. You can unsubscribe from marketing emails in one click. Paid reports are optional, with no subscription. See our <a href="/privacy/">privacy page</a>, or learn to <a href="/how-to-calculate-keto-macros/">work out your macros by hand</a>.</p>

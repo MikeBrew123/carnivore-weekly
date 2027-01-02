@@ -1,0 +1,23 @@
+TITLE: Terms of Use | KetoDial
+DESCRIPTION: The terms for using the KetoDial calculator and reports, including age limit, delivery, refunds, personal use and governing law.
+H1: Terms of Use
+INTRO: These terms apply when you use the KetoDial calculator, site and reports. Last updated January 2, 2027.
+---
+<h2>Who may use KetoDial</h2>
+<p>You must be 18 or older.</p>
+<h2>Educational estimates</h2>
+<p>Calculator results and reports are educational estimates. Results are not guaranteed. Nothing provided by KetoDial is medical advice, and we are not doctors.</p>
+<h2>Reports and delivery</h2>
+<p>Reports are digital products. They are delivered by email after you complete the personalization step.</p>
+<h2>Payment</h2>
+<p>Your card statement will show <strong>BREWMEDIA* KETODIAL</strong>.</p>
+<h2>Refunds</h2>
+<p>You may request a refund within 30 days using the "Request a Refund" link in the footer. Approved refunds go back to the original payment method.</p>
+<h2>Personal use</h2>
+<p>Reports are for your personal use. You are welcome to share yours with your doctor or dietitian. You may not resell reports.</p>
+<h2>No warranty and limit of liability</h2>
+<p>The service is provided "as is". We are not liable for health outcomes that result from using it.</p>
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of British Columbia, Canada.</p>
+<h2>Contact</h2>
+<p>Email <a href="mailto:ketodial@carnivoreweekly.com">ketodial@carnivoreweekly.com</a> or visit our <a href="/contact/">contact page</a>. Our <a href="/privacy/">privacy policy</a> explains how we handle your information.</p>

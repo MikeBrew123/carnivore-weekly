@@ -1,0 +1,24 @@
+TITLE: About KetoDial: Who Runs It and How It Is Made
+DESCRIPTION: KetoDial is a keto macro calculator and report service run by a small independent team. See who is behind it and how AI is used.
+H1: About KetoDial
+INTRO: KetoDial is a keto macro calculator and report service. It is run by a small independent team.
+---
+<h2>What you will find here</h2>
+<p>The <a href="/keto-calculator/">keto calculator</a> estimates your daily calories, fat, protein and net carbs. Your free results appear on the page, and we email you a free plan.</p>
+<p>If you want more detail, there are optional paid reports. Each is a one-time purchase, not a subscription.</p>
+<h2>Who runs it</h2>
+<p>The same team is behind Carnivore Weekly, a sister publication. getketodial.com is a KetoDial web address.</p>
+<h2>How the work is made</h2>
+<p>We use human editorial direction and AI tools. A real person sets the direction, picks the topics and reviews what comes out.</p>
+<p>AI helps pull research together, write drafts and create personalized reports.</p>
+<h2>About our writer names</h2>
+<p>Sarah, Marcus and Chloe are AI writer characters. They are not real people, and they are not medical professionals.</p>
+<h2>What we are not</h2>
+<p>We are not doctors, and nothing on this site is medical advice.</p>
+<h2>Start reading</h2>
+<ul>
+<li><a href="/how-to-calculate-keto-macros/">How to calculate keto macros</a></li>
+<li><a href="/net-carbs-on-keto/">Net carbs on keto</a></li>
+<li><a href="/keto-calories-for-weight-loss/">Keto calories for weight loss</a></li>
+</ul>
+<p>Have a question? <a href="/contact/">Get in touch</a>.</p>

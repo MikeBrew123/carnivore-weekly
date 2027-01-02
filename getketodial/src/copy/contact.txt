@@ -1,0 +1,19 @@
+TITLE: Contact KetoDial
+DESCRIPTION: Email KetoDial with questions about the calculator, your report, a refund or your personal data. A real person reads the inbox.
+H1: Contact us
+INTRO: One email address covers everything, and a real person reads the inbox.
+---
+<h2>Email</h2>
+<p><a href="mailto:ketodial@carnivoreweekly.com">ketodial@carnivoreweekly.com</a></p>
+<p>The address is on the Carnivore Weekly domain because the same team runs both. It is the right place for KetoDial questions.</p>
+<h2>What you can write about</h2>
+<ul>
+<li>The calculator or your results</li>
+<li>A paid report or an order</li>
+<li>The emails we send you</li>
+<li>Seeing, correcting or deleting your personal information</li>
+</ul>
+<h2>Refunds</h2>
+<p>To ask for a refund, use the "Request a Refund" link in the footer within 30 days. The <a href="/terms/">terms</a> explain how refunds work.</p>
+<h2>Your information</h2>
+<p>For privacy requests, we reply within a few business days. The <a href="/privacy/">privacy policy</a> sets out what we collect and why.</p>
