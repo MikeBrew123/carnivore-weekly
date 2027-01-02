@@ -123,7 +123,8 @@ def send_one(key, n, email, subject, body, unsub_secret, idempotent=True):
         headers["Idempotency-Key"] = f"cw-new-year-2027-{n}-{log_redaction.ref(email=email)}"
     payload = {"from": FROM, "to": [email], "reply_to": REPLY_TO, "subject": subject,
                "html": body.replace("{{unsubscribe_url}}", url),
-               "headers": {"List-Unsubscribe": f"<{url}>"}}
+               "headers": {"List-Unsubscribe": f"<{url}>",
+                           "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
     detail = ""
     for attempt in range(MAX_TRIES):
         try:

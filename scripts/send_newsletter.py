@@ -266,8 +266,8 @@ def send_via_resend(resend_key, from_email, from_name, reply_to, to_emails, subj
         # Deliberately the SAME signed url personalize_html puts in the body, so
         # the header and the visible link resolve identically and carry the right
         # brand: &site=cw for CW, &site=kd for KD.
-        # RFC 8058 one-click (List-Unsubscribe-Post) is NOT added here: it needs
-        # the endpoint to accept POST, which is a separate change.
+        # List-Unsubscribe-Post is RFC 8058 one-click: Gmail and Yahoo show their
+        # own button and POST the same signed link (2027-01-02).
         unsub_url = unsub_url_for(email, site, unsub_secret)
         payload = {
             "from": f"{from_name} <{from_email}>",
@@ -277,6 +277,7 @@ def send_via_resend(resend_key, from_email, from_name, reply_to, to_emails, subj
             "html": personalized,
             "headers": {
                 "List-Unsubscribe": f"<{unsub_url}>",
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
             },
         }
         # Resend allows ~2 requests/second. Without the throttle below this loop

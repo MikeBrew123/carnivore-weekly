@@ -55,3 +55,12 @@ Change: link words, stray marks, sponsored marks and safety wording. No titles, 
 | https://carnivoreweekly.com/blog/2026-09-02-when-people-say-too-thin.html | 2 | 0 | 10.0 |
 | https://carnivoreweekly.com/blog/2026-02-22-if-i-started-carnivore-2026.html | 1 | 0 | 34.0 |
 | https://carnivoreweekly.com/blog/2026-05-10-carnivore-progress-tracking.html | 1 | 0 | 6.0 |
+
+## Reddit articles rewritten 2027-01-02
+
+Same window (2026-12-03 to 12-30), pulled before the change. Read date 2027-02-01.
+
+| Page | Impressions | Clicks | Position |
+|---|---|---|---|
+| https://carnivoreweekly.com/blog/2026-01-15-two-week-results-reddit.html | 31 | 1 | 9.7 |
+| https://carnivoreweekly.com/blog/2026-01-23-reddit-hacks-tested.html | 0 | 0 | - |

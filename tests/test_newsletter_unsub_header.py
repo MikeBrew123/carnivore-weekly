@@ -11,7 +11,7 @@ WHAT MUST NOT REGRESS:
   - KD newsletter carries List-Unsubscribe pointing at the KD route (site=kd)
   - header url and visible body url stay identical (one unsubscribe, one brand)
   - the KD payload keeps the KD From identity
-  - no RFC 8058 List-Unsubscribe-Post (explicitly out of scope)
+  - RFC 8058 one-click List-Unsubscribe-Post is declared
 
 NO EMAIL IS SENT. requests.post is replaced; every Resend call is captured.
 """
@@ -77,8 +77,8 @@ check("CW", "header does NOT route to kd", "site=kd" not in cw_hdr, cw_hdr)
 check("CW", "From identity unchanged", cw["from"] == "Carnivore Weekly <newsletter@carnivoreweekly.com>", cw["from"])
 check("CW", "header url matches body url",
       cw_hdr.strip("<>") in cw["html"], "header/body mismatch")
-check("CW", "no RFC 8058 one-click (out of scope)",
-      "List-Unsubscribe-Post" not in (cw.get("headers") or {}), str(cw.get("headers")))
+check("CW", "RFC 8058 one-click declared",
+      (cw.get("headers") or {}).get("List-Unsubscribe-Post") == "List-Unsubscribe=One-Click", str(cw.get("headers")))
 
 # ---- KD ----------------------------------------------------------------
 kd = capture("kd")
@@ -92,8 +92,8 @@ check("KD", "KD sends from a verified domain",
       kd["from"].endswith("<ketodial@ketodial.com>"), kd["from"])
 check("KD", "header url matches body url",
       kd_hdr.strip("<>") in kd["html"], "header/body mismatch")
-check("KD", "no RFC 8058 one-click (out of scope)",
-      "List-Unsubscribe-Post" not in (kd.get("headers") or {}), str(kd.get("headers")))
+check("KD", "RFC 8058 one-click declared",
+      (kd.get("headers") or {}).get("List-Unsubscribe-Post") == "List-Unsubscribe=One-Click", str(kd.get("headers")))
 
 # ---- brands cannot cross ----------------------------------------------
 check("ISO", "CW and KD headers differ", cw_hdr != kd_hdr, "identical headers")

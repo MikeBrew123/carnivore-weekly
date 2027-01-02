@@ -76,6 +76,9 @@ id = "022b2eba60cb4e39bec97759109e7acf"
 # and the new Checkout Session carries metadata acquisition_source and
 # recovered_from_checkout. The Command Center shows recovery as its own line.
 # Copy: Brew's approved short version (PR #122). Zero sends ever before this.
+[env.production.triggers]
+crons = ["*/15 * * * *"]
+
 [env.production]
 vars = { ENVIRONMENT = "production", SUPABASE_URL = "https://kwtdpvnjewtahuxjyltn.supabase.co", FRONTEND_URL = "https://carnivoreweekly.com", GA4_MEASUREMENT_ID = "G-NR4JVKW2JV", CW_ABANDON_RECOVERY_ENABLED = "true" }
 

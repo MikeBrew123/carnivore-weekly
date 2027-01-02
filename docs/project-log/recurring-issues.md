@@ -1113,3 +1113,11 @@ Attempts:
 - 2026-09-08 — substitution line built from the reader's plan. Other sections untouched.
 - 2027-01-01 — one parser for every section, `api/food-exclusions.js`; model sections re-asked, then the line is removed; `enforceFoodExclusions()` reads the finished food sections back and stops a report whose lists name an excluded food. `tests/report-allergies.test.mjs`: 13 exclusions x 3 diets x 1/2/3 meals x both form fields, plus real buyers' wording. 9 protections each broken on purpose and caught.
 If recurs: a food name was typed straight into a template, or a reader used a word the parser has no family for. Add it to `FAMILIES`, never a check inside one section.
+
+## ISSUE-118 — Unsubscribe could fail without anyone knowing
+🟢 FIXED — Last: 2027-01-02
+Pattern: an alarm that waits for a reader to hit the failure. The old n8n unsubscribe flow held a cancelled database key; the only failure on record was our own test on 2027-01-01. The live endpoint showed "You've been unsubscribed" without checking the write. Separately, CW drip emails from 2026-06-07 to 07-03 carried a literal `{$unsubscribe}` (8 real readers, 35 emails, fixed 07-04 in 1aa0be47).
+Attempts:
+- 2027-01-02 — n8n flow archived (no reader found holding its link; R10: never revive it). Failed save now shows a 503 page and emails the owner. One-click POST and `List-Unsubscribe-Post` added. `unsubscribe-check.yml` clicks the live link daily for cw/kd/pd and reads the rows back.
+- 2027-01-02 — (Brew) a failed save now offers a follow-up email, queues the removal in KV (`unsub-pending:`), blocks sends with a Resend suppression (all brands while stuck) and retries on a 15 minute cron (`api/unsubscribe-followup.js`).
+If recurs: run `python3 scripts/check_unsubscribe.py`; it names the brand and the table. Worker logs `[unsubscribe] SAVE FAILED`.
