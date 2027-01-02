@@ -6,7 +6,7 @@
     "published",
     "later"
   ],
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "queue": [
     {
       "order": 1,
@@ -329,7 +329,8 @@
         "P1 (never a standalone food or grocery list)"
       ],
       "pair_with": "P13",
-      "status": "queued"
+      "status": "drafted",
+      "slug": "pescatarian-on-a-budget"
     },
     {
       "order": 21,
@@ -344,7 +345,8 @@
         "P13 (owns canned fish recipes: link only)"
       ],
       "pair_with": "P14",
-      "status": "queued"
+      "status": "drafted",
+      "slug": "how-to-cook-fish-without-smell"
     },
     {
       "order": 22,
