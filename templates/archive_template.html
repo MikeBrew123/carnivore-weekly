@@ -30,7 +30,7 @@
     <main id="main-content" class="la-page la-page--wide">
         <h1>ARCHIVE</h1>
         <p class="la-lead">Browse Past Weekly Roundups</p>
-        <h2>{{ total_weeks }} Weeks of Carnivore Content</h2>
+        {% if weeks %}<h2>{{ total_weeks }} Weeks of Carnivore Content</h2>{% endif %}
         <p>Every week, our editorial team watches dozens of carnivore diet videos, reads hundreds of community comments, and distills the most important conversations into a single digest. Each roundup features curated creator highlights, trending topics, audience sentiment analysis, and editorial commentary from our writers Sarah, Marcus, and Chloe. Whether you missed a week or want to revisit a favorite discussion, the full archive is here. Browse past roundups below.</p>
         {% if weeks %}
         <div class="la-grid la-grid--three">
