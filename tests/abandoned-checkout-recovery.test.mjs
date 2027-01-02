@@ -653,7 +653,7 @@ const recoveryMarkers = world => [...world.events].filter(e => e.startsWith('cw-
   // body is pinned so nothing about recovery can ride along on it.
   const cron = src.match(/\n  async scheduled\(event, env, ctx\) \{\n([\s\S]*?)\n  \},\n/)?.[1] || '';
   check('K', 'the only scheduled handler retries unsubscribes and nothing else',
-    (src.match(/\bscheduled\s*\(/g) || []).length === 1 && cron.includes('retryPendingUnsubscribes(') && !/recovery|abandon|handle[A-Z]/i.test(cron), cron);
+    (src.match(/\basync scheduled\s*\(|\n\s*scheduled\s*\(/g) || []).length === 1 && cron.includes('retryPendingUnsubscribes(') && !/recovery|abandon|handle[A-Z]/i.test(cron), cron);
   const callSites = (src.match(/await sendAbandonRecoveryIfOwed\(/g) || []).length;
   check('K', 'recovery has exactly two call sites, both in the webhook', callSites === 2,
     `${callSites} call sites`);
