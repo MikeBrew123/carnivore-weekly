@@ -1,0 +1,68 @@
+TITLE: How to Calculate Keto Macros by Hand
+DESCRIPTION: Work out your keto calories, fat, protein and net carbs by hand, with a worked example for a 55-year-old woman and a simple table.
+H1: How to Calculate Keto Macros by Hand
+INTRO: You need a pocket calculator, a scrap of paper and about ten minutes. We'll go one step at a time, with real numbers beside each step.
+---
+<p>"Macros" is short for macronutrients. On keto, the three you count are fat, protein and net carbs. Before you can split them up, you need a daily calorie number.</p>
+
+<p>Our example is a woman who is 55, 165 cm tall and 75 kg. She's lightly active and wants to lose weight. This method is for adults 18 and over.</p>
+
+<h2>Step 1: Put your numbers in metric</h2>
+<p>The formula uses kilograms and centimetres. If you think in pounds and inches, multiply pounds by 0.4536 to get kilograms. Multiply inches by 2.54 to get centimetres.</p>
+
+<h2>Step 2: Find your resting energy</h2>
+<p>This is roughly what your body uses at rest. The formula is called Mifflin-St Jeor.</p>
+<ul>
+<li><strong>Women:</strong> (10 x weight) + (6.25 x height) - (5 x age) - 161</li>
+<li><strong>Men:</strong> (10 x weight) + (6.25 x height) - (5 x age) + 5</li>
+</ul>
+<p>For our example: 750 + 1031.25 - 275 - 161 = <strong>1345.25 calories</strong>.</p>
+
+<h2>Step 3: Add your activity</h2>
+<p>Multiply your resting number by the line that sounds most like your normal week.</p>
+<ul>
+<li>Sedentary: 1.2</li>
+<li>Lightly active (1 to 3 workouts a week): 1.375</li>
+<li>Moderately active (3 to 5 workouts): 1.55</li>
+<li>Very active (6 to 7 workouts): 1.725</li>
+<li>Athlete or physical job: 1.9</li>
+</ul>
+<p>She's lightly active, so 1345.25 x 1.375 comes to about <strong>1850 calories</strong>. That's her maintenance number, the estimate for staying the same weight.</p>
+<p>Torn between two lines? Start with the lower one and see how it goes.</p>
+
+<h2>Step 4: Adjust for your goal</h2>
+<ul>
+<li><strong>Lose:</strong> multiply maintenance by 0.80</li>
+<li><strong>Maintain:</strong> leave it as it is</li>
+<li><strong>Gain:</strong> multiply maintenance by 1.10</li>
+</ul>
+<p>She wants to lose, so 1850 x 0.80 = <strong>1480 calories a day</strong>.</p>
+
+<h2>Step 5: Split the calories into grams</h2>
+<p>This method gives 70% of calories to fat, 25% to protein and 5% to net carbs. To turn calories into grams, divide fat by 9. Divide protein and carbs by 4.</p>
+
+<table>
+<thead>
+<tr><th>Macro</th><th>Share</th><th>Calories</th><th>Grams a day</th></tr>
+</thead>
+<tbody>
+<tr><td>Fat</td><td>70%</td><td>1036</td><td>115 g</td></tr>
+<tr><td>Protein</td><td>25%</td><td>370</td><td>93 g</td></tr>
+<tr><td>Net carbs</td><td>5%</td><td>74</td><td>19 g</td></tr>
+</tbody>
+</table>
+
+<p>One exception: if you have kidney disease, low kidney function or are on dialysis, or you aren't sure, don't set a protein target from this split.</p>
+
+<h2>Step 6: Count net carbs from the label</h2>
+<p>Net carbs are total carbohydrate minus fiber. Where you live changes how you read the packet.</p>
+<ul>
+<li><strong>US and Canadian labels:</strong> total carbohydrate includes fiber, so subtract the fiber.</li>
+<li><strong>UK and EU labels:</strong> "carbohydrate" already leaves fiber out. Don't subtract it again.</li>
+</ul>
+<p>Keto plans commonly set carbs somewhere around 20 to 50 grams a day. The 19 g in our example sits at the low end. Our guide to <a href="/net-carbs-on-keto/">net carbs on keto</a> goes further.</p>
+
+<h2>What to do with your numbers</h2>
+<p>Write them on a card and stick it on the fridge. They're estimates, a sensible place to start, and they can't promise a result.</p>
+<p>Your weight and activity can change, so run the steps again when they do. For more on the weight-loss figure, see <a href="/keto-calories-for-weight-loss/">keto calories for weight loss</a>.</p>
+<p>Would you rather skip the arithmetic? The <a href="/keto-calculator/">keto calculator</a> does these sums for you.</p>

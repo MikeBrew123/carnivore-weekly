@@ -1,0 +1,28 @@
+
+/* getketodial additions: reading pages in the KetoDial look */
+.doc{max-width:700px;margin:0 auto;padding:40px 24px 56px;font-size:18px;line-height:1.65;color:var(--ink-soft)}
+.doc h1,.gk-hero h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;color:var(--ink);margin-bottom:16px}
+.doc h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;color:var(--ink);margin:36px 0 10px}
+.doc p,.doc ul,.doc ol,.doc table{margin-bottom:16px}
+.doc ul,.doc ol{padding-left:22px}.doc li{margin-bottom:6px}
+.doc a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.doc strong{color:var(--ink)}
+.doc table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:9px 10px;border:1px solid var(--line)}
+.doc th{color:var(--ink)}
+.lede{font-size:20px;line-height:1.55;color:var(--ink-soft);margin-bottom:22px}
+.not-dr{margin-top:32px;padding:16px 18px;border-left:4px solid var(--accent-deep);background:var(--surface);font-size:16px}
+.gk-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:56px}
+.gk-go{display:inline-block;background:var(--panel);color:#fff;font-weight:700;border-radius:12px;padding:16px 24px;font-size:17px}
+.gk-dial{background:var(--panel);border-radius:22px;padding:24px;color:#e2eef7;box-shadow:var(--shadow-lg)}
+.gk-dial svg{width:100%;display:block}
+.gk-dial ul{list-style:none;margin:14px 0}
+.gk-dial li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--panel-line)}
+.gk-dial li i{width:10px;height:10px;border-radius:50%}.gk-dial li b{margin-left:auto}
+.gk-dial figcaption{font-size:14px;color:#9fb8c9}
+.gk-foot{border-top:1px solid var(--line);background:var(--surface);padding:28px 0;font-size:15px;color:var(--ink-muted)}
+.gk-foot p{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0}
+.nav-cta .btn-pill{white-space:nowrap}
+@media(max-width:1040px){.nav-links{gap:18px}.nav-cta{display:none}}
+@media(max-width:860px){.gk-hero{grid-template-columns:1fr;gap:28px;padding-top:32px}}
+@media(max-width:400px){.wrap{padding-left:18px;padding-right:18px}.doc{padding-left:18px;padding-right:18px}.doc table{font-size:14px}.doc th,.doc td{padding:7px 6px}}

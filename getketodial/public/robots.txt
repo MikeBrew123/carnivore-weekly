@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getketodial.com/sitemap.xml
