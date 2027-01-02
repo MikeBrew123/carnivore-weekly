@@ -122,29 +122,73 @@ try {
 const missing = await hit('site=cw');
 ok(missing.status === 400 && missing.writes.length === 0, 'no email: 400 and no write');
 
-console.log('\n6. A save that fails says so and alerts the owner');
+console.log('\n6. A save that fails: truthful page, queued, blocked, reported, retried');
 const stub = globalThis.fetch;
-const alertEnv = { ...env, RESEND_API_KEY: 'test-resend-key' };
+let mails, blocks, kv, dbDown, mailDown;
+const reset = () => {
+  mails = []; blocks = new Set(); kv = new Map(); dbDown = null; mailDown = false;
+};
+const KV = { get: async (k) => (kv.has(k) ? JSON.parse(kv.get(k)) : null), put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); }, list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }) };
+const failEnv = { ...env, RESEND_API_KEY: 'test-resend-key', ETSY_AUTH_KV: KV, OWNER_ALERT_EMAIL: 'owner@example.com' };
+globalThis.fetch = async (u, init = {}) => {
+  const s = String(u);
+  if (s.includes('api.resend.com/emails')) { if (mailDown) return new Response('no', { status: 500 }); mails.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); }
+  if (s.includes('api.resend.com/suppressions')) {
+    const who = init.method === 'POST' ? JSON.parse(init.body).email : decodeURIComponent(s.split('/').pop());
+    if (init.method === 'POST') { blocks.add(who); return new Response('{}', { status: 201 }); }
+    if (init.method === 'DELETE') { blocks.delete(who); return new Response('{}', { status: 200 }); }
+    return new Response('{}', { status: blocks.has(who) ? 200 : 404 });
+  }
+  if (dbDown && s.includes('/' + dbDown.table)) { if (dbDown.mode === 'throw') throw new Error('down'); return new Response('no', { status: dbDown.mode }); }
+  return stub(u, init);
+};
+const click = async (e = failEnv, site = 'cw') => {
+  const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${q('reader@example.com', site, await sign(env, 'reader@example.com', site))}`), e);
+  return { status: res.status, html: await res.text() };
+};
+const press = async (choice, sig, site = 'cw') => mod.default.fetch(new Request('https://api.test/api/v1/unsubscribe/follow-up', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: 'reader@example.com', site, sig, choice }).toString() }), failEnv, {});
+const cron = async () => { const waits = []; for (const [k, v] of kv) { const e = JSON.parse(v); kv.set(k, JSON.stringify({ ...e, at: '2027-01-01T00:00:00Z' })); } await mod.default.scheduled({}, failEnv, { waitUntil: (p) => waits.push(p) }); await Promise.all(waits); };
+const toReader = () => mails.filter((m) => m.to[0] === 'reader@example.com');
+
 for (const [name, table, mode] of [['newsletter write refused', 'newsletter_subscribers', 401], ['drip write refused', 'drip_subscribers', 500], ['database unreachable', 'drip_subscribers', 'throw']]) {
-  const mails = [];
-  const patched = [];
-  globalThis.fetch = async (u, init = {}) => {
-    const s = String(u);
-    if (s.includes('api.resend.com')) { mails.push(init.body); return new Response('{}', { status: 200 }); }
-    if (init.method === 'PATCH') patched.push(s);
-    if (s.includes('/' + table)) { if (mode === 'throw') throw new Error('down'); return new Response('no', { status: mode }); }
-    return stub(u, init);
-  };
-  const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${q('reader@example.com', 'cw', cwSig)}`), alertEnv);
-  const html = await res.text();
-  ok(res.status === 503 && !/been unsubscribed/.test(html) && /still on the list/.test(html), `${name}: 503, reader told the truth`, String(res.status));
-  ok(mails.length === 1 && !mails[0].includes('reader@example.com'), `${name}: one owner alert, without the reader's address`);
-  ok(patched.length === 2, `${name}: the other table is still attempted`, String(patched.length));
+  reset(); dbDown = { table, mode };
+  const r = await click();
+  ok(r.status === 503 && !/been unsubscribed/.test(r.html) && /not off the list yet/.test(r.html), `${name}: 503, no false success`, String(r.status));
+  ok(/reported it/.test(r.html) && /value="yes"/.test(r.html) && /value="no"/.test(r.html), `${name}: says reported, offers both buttons`);
+  ok(kv.size === 1 && blocks.has('reader@example.com'), `${name}: queued and sends blocked`);
+  ok(mails.length === 1 && mails[0].to[0] === 'owner@example.com' && mails[0].html.includes('reader@example.com'), `${name}: one alert, to the owner only, naming the reader`);
 }
+for (const site of ['cw', 'kd', 'pd']) {
+  reset(); dbDown = { table: 'drip_subscribers', mode: 500 }; mailDown = true;
+  const r = await click(failEnv, site);
+  const reply = { cw: 'newsletter', kd: 'ketodial', pd: 'pescodial' }[site] + '@carnivoreweekly.com';
+  ok(!/reported it to/.test(r.html) && r.html.includes(reply) && !/value="yes"/.test(r.html), `${site}, save and report both fail: says so, gives ${reply}`);
+  ok(kv.size === 1, `${site}, save and report both fail: still queued`);
+}
+reset(); dbDown = { table: 'drip_subscribers', mode: 500 };
+await click();
+ok((await press('yes', 'forged')).status === 400, 'forged follow-up is refused');
+ok((await press('yes', cwSig)).status === 200 && JSON.parse([...kv.values()][0]).followUp === true, 'Yes is recorded');
+await cron();
+ok(kv.size === 1 && toReader().length === 0 && blocks.size === 1, 'cron while still broken: nothing sent, still blocked');
+dbDown = null; await cron();
+ok(kv.size === 0 && blocks.size === 0, 'cron after recovery: removed, block lifted');
+ok(toReader().length === 1 && /off the Carnivore Weekly list/.test(toReader()[0].subject), 'Yes gets exactly one confirmation');
+await cron();
+ok(toReader().length === 1, 'and never a second one');
+for (const choice of ['no', null]) {
+  reset(); dbDown = { table: 'drip_subscribers', mode: 500 };
+  await click(); if (choice) await press(choice, cwSig);
+  dbDown = null; await cron();
+  ok(kv.size === 0 && toReader().length === 0, `${choice || 'neither button'}: removed, no email to the reader`);
+}
+reset(); dbDown = { table: 'drip_subscribers', mode: 500 }; blocks.add('reader@example.com');
+await click(); dbDown = null; await cron();
+ok(blocks.has('reader@example.com'), 'a block that was already there (complaint, bounce) is never lifted');
 globalThis.fetch = stub;
 
 console.log('\n7. One-click POST (RFC 8058)');
-const post = async (qs) => { writes = []; const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${qs}`), env, undefined, 'POST'); return { status: res.status, n: writes.length }; };
+const post = async (qs) => { writes = []; const res = await unsubscribe(new URL(`https://api.test/api/v1/unsubscribe?${qs}`), env, 'POST'); return { status: res.status, n: writes.length }; };
 const p1 = await post(q('reader@example.com', 'cw', cwSig));
 ok(p1.status === 200 && p1.n === 2, 'signed POST unsubscribes', `${p1.status}/${p1.n}`);
 const p2 = await post(q('reader@example.com', 'cw'));

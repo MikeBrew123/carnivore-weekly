@@ -647,9 +647,13 @@ const recoveryMarkers = world => [...world.events].filter(e => e.startsWith('cw-
     fn.indexOf('before-recovery-epoch') < fn.indexOf('stripe_webhook_events?stripe_event_id=eq.'));
 
   // The whole isolation argument rests on this: recovery is reachable ONLY from a live
-  // webhook event. No scheduled handler, no sweep, no backfill, so flipping the flag
+  // webhook event. No recovery cron, no sweep, no backfill, so flipping the flag
   // has nothing old to act on.
-  check('K', 'the worker exports no scheduled handler', !/\n\s*async scheduled\s*\(|\n\s*scheduled\s*\(/.test(src));
+  // One cron exists (2027-01-02): it finishes unsubscribes that did not save. Its
+  // body is pinned so nothing about recovery can ride along on it.
+  const cron = src.match(/\n  async scheduled\(event, env, ctx\) \{\n([\s\S]*?)\n  \},\n/)?.[1] || '';
+  check('K', 'the only scheduled handler retries unsubscribes and nothing else',
+    (src.match(/\bscheduled\s*\(/g) || []).length === 1 && cron.includes('retryPendingUnsubscribes(') && !/recovery|abandon|handle[A-Z]/i.test(cron), cron);
   const callSites = (src.match(/await sendAbandonRecoveryIfOwed\(/g) || []).length;
   check('K', 'recovery has exactly two call sites, both in the webhook', callSites === 2,
     `${callSites} call sites`);

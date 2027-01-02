@@ -70,6 +70,7 @@ import {
   checklistStopCopy,
   CHECKLIST_COPY,
 } from './health-checklist.js';
+import { BRANDS as UNSUBSCRIBE_BRANDS, recordFailedUnsubscribe, recordFollowUp, retryPendingUnsubscribes } from './unsubscribe-followup.js';
 import { resolveGoal, detectGoalConflict } from './goal-semantics.js';
 import {
   parseFoodExclusions, isFoodExcluded, excludedFoodsIn, foodProblemsIn, removeExcludedFoods,
@@ -10681,6 +10682,14 @@ async function handleStripeWebhook(request, env) {
 }
 
 export default {
+  // Every 15 minutes: finish unsubscribes that did not save.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(retryPendingUnsubscribes(env, {
+      save: async (email, site) => (await saveUnsubscribe(env, email, site)).failed,
+      owner: ownerAlertAddress(env),
+    }));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -10901,9 +10910,13 @@ export default {
     }
 
     // ===== UNSUBSCRIBE =====
+    if (path === '/api/v1/unsubscribe/follow-up' && method === 'POST') {
+      return await handleUnsubscribeFollowUp(request, env);
+    }
+
     if (path === '/api/v1/unsubscribe' && (method === 'GET' || method === 'POST')) {
       // POST is the RFC 8058 one-click button in Gmail and Yahoo.
-      return await handleUnsubscribe(url, env, ctx, method);
+      return await handleUnsubscribe(url, env, method);
     }
 
     // ===== FEEDBACK PROXY =====
@@ -11004,28 +11017,78 @@ function unsubscribeNoticePage(title, body, status) {
 }
 
 // ===== UNSUBSCRIBE HANDLER =====
-// An unsubscribe that did not save must never look like one that did, and the
-// owner hears about it (2027-01-02). The alert never carries the reader's address.
-async function alertUnsubscribeFailed(env, site, detail) {
-  console.error(`[unsubscribe] SAVE FAILED site=${site} ${detail}`);
-  if (!env.RESEND_API_KEY) return;
-  try {
-    await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
-        to: [ownerAlertAddress(env)],
-        subject: `🚨 An unsubscribe did not save (${site})`,
-        html: `<p>A reader clicked unsubscribe and the database did not save it. They were told it failed.</p><p>Site: ${site}<br>${detail}<br>Time: ${new Date().toISOString()}</p>`,
-      }),
-    });
-  } catch (e) {
-    console.error('[unsubscribe] alert failed:', e && e.message);
-  }
+// An unsubscribe that did not save must never look like one that did.
+// Both tables are always attempted; returns what failed, and the drip rows.
+async function saveUnsubscribe(env, email, site) {
+  const failed = [];
+  let dripRows = [];
+  const patch = async (table, query, prefer, body) => {
+    try {
+      const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${table}?email=eq.${encodeURIComponent(email)}&site=eq.${site}${query}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+          'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          'Prefer': prefer,
+        },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) return res;
+      failed.push(`${table} HTTP ${res.status}`);
+    } catch {
+      failed.push(`${table} unreachable`);
+    }
+    return null;
+  };
+  await patch('newsletter_subscribers', '', 'return=minimal', { status: 'unsubscribed', unsubscribed_at: new Date().toISOString() });
+  const drip = await patch('drip_subscribers', '&select=id', 'return=representation', { unsubscribed: true });
+  // The id only feeds the exit survey; failing to read it is not a failed save.
+  if (drip) { try { dripRows = await drip.json(); } catch { /* anonymous exit answer */ } }
+  return { failed, dripRows };
 }
 
-async function handleUnsubscribe(url, env, ctx, method = 'GET') {
+// Shown instead of success when the save failed. Says "reported" only if it was.
+function unsubscribeFailedPage(email, site, sig, reported) {
+  const b = UNSUBSCRIBE_BRANDS[site];
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const button = (value, label, style) => `<button type="submit" name="choice" value="${value}" style="display:block;width:100%;margin:0 0 12px;padding:15px 14px;border-radius:8px;font-size:16px;line-height:1.35;${style}">${label}</button>`;
+  const body = reported && sig
+    ? `<p style="color:#333;line-height:1.5;">Something went wrong, and you're not off the list yet. We've reported it to our system admin, who will take you off.</p>
+       <p style="color:#333;line-height:1.5;">Would you like an email when it's done?</p>
+       <form method="POST" action="/api/v1/unsubscribe/follow-up" style="margin-top:20px;">
+         <input type="hidden" name="email" value="${esc(email)}"><input type="hidden" name="site" value="${site}"><input type="hidden" name="sig" value="${sig}">
+         ${button('yes', "Yes, email me when I'm off the list", 'border:1px solid #222;background:#222;color:#fff;')}
+         ${button('no', 'No, just take me off. No need to follow up.', 'border:1px solid #bbb;background:#fff;color:#222;')}
+       </form>`
+    : reported
+      ? `<p style="color:#333;line-height:1.5;">Something went wrong, and you're not off the list yet. We've reported it to our system admin, who will take you off.</p>`
+      : `<p style="color:#333;line-height:1.5;">Something went wrong, and you're not off the list yet. We couldn't report it automatically either.</p>
+         <p style="color:#333;line-height:1.5;">Please email <a href="mailto:${b.reply}?subject=Unsubscribe">${b.reply}</a> and we'll take you off.</p>`;
+  return new Response(`<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b.name}</title></head>
+  <body style="font-family:sans-serif;text-align:center;padding:40px 16px;background:#f7f7f7;">
+    <div style="max-width:400px;margin:0 auto;background:#fff;padding:32px 24px;border-radius:12px;">
+      <h2 style="margin:0 0 16px;">${b.name}</h2>${body}
+    </div>
+  </body></html>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+async function handleUnsubscribeFollowUp(request, env) {
+  let form;
+  try { form = await request.formData(); } catch { return unsubscribeNoticePage('Invalid request', 'Please use the unsubscribe link in your most recent email from us.', 400); }
+  const email = normalizeUnsubEmail(String(form.get('email') || ''));
+  const site = DRIP_SURVEY_SITES.includes(form.get('site')) ? form.get('site') : 'cw';
+  if (!email || !(await verifyUnsubscribeSignature(env, email, site, String(form.get('sig') || '')))) {
+    return unsubscribeNoticePage('Invalid request', 'Please use the unsubscribe link in your most recent email from us.', 400);
+  }
+  const followUp = form.get('choice') === 'yes';
+  const saved = await recordFollowUp(env, { email, site, followUp, owner: ownerAlertAddress(env) });
+  const reply = UNSUBSCRIBE_BRANDS[site].reply;
+  if (!saved) return unsubscribeNoticePage('We could not record that', `You will still be taken off. To be sure, email ${reply}.`, 503);
+  return unsubscribeNoticePage('Thank you', followUp ? "We'll send one email when you're off the list." : "We'll take you off. You won't hear from us about it.", 200);
+}
+
+async function handleUnsubscribe(url, env, method = 'GET') {
   const email = url.searchParams.get('email');
   const rawSite = (url.searchParams.get('site') || 'cw').toLowerCase();
   const site = DRIP_SURVEY_SITES.includes(rawSite) ? rawSite : 'cw';
@@ -11059,72 +11122,18 @@ async function handleUnsubscribe(url, env, ctx, method = 'GET') {
     console.warn(`[unsubscribe] legacy unsigned link honoured (site=${site})`);
   }
 
-  // Both tables are always attempted; either one failing is a failure.
-  const failed = [];
-
-  // Update newsletter_subscribers
-  try {
-    const res = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/newsletter_subscribers?email=eq.${encodeURIComponent(cleanEmail)}&site=eq.${site}`,
-      {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
-        'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-        'Prefer': 'return=minimal',
-      },
-      body: JSON.stringify({
-        status: 'unsubscribed',
-        unsubscribed_at: new Date().toISOString(),
-      }),
-    }
-    );
-    if (!res.ok) failed.push(`newsletter_subscribers HTTP ${res.status}`);
-  } catch {
-    failed.push('newsletter_subscribers unreachable');
-  }
-
-  // Also check drip_subscribers (scoped to this site's drip). Returns the id so the
-  // exit survey below can be attributed via a signed ticket (see mintExitTicket).
-  let exitTicket = null;
-  try {
-    const dripRes = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/drip_subscribers?email=eq.${encodeURIComponent(cleanEmail)}&site=eq.${site}&select=id`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
-          'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-          'Prefer': 'return=representation',
-        },
-        body: JSON.stringify({ unsubscribed: true }),
-      }
-    );
-    if (!dripRes.ok) {
-      failed.push(`drip_subscribers HTTP ${dripRes.status}`);
-    } else {
-      // The save has happened. Anything below only affects the exit survey.
-      try {
-        const dripRows = await dripRes.json();
-        if (Array.isArray(dripRows) && dripRows.length === 1) {
-          exitTicket = await mintExitTicket(env, dripRows[0].id, site);
-        }
-      } catch {
-        // Best effort: the exit answer stays anonymous.
-      }
-    }
-  } catch {
-    failed.push('drip_subscribers unreachable');
-  }
+  const { failed, dripRows } = await saveUnsubscribe(env, cleanEmail, site);
 
   if (failed.length) {
-    const alert = alertUnsubscribeFailed(env, site, failed.join(', '));
-    if (ctx && ctx.waitUntil) ctx.waitUntil(alert);
-    else await alert;
-    return unsubscribeNoticePage('We could not unsubscribe you',
-      'Something went wrong on our end and you are still on the list. Please try the link again in a few minutes, or reply to any email from us and ask to be removed.', 503);
+    const { reported } = await recordFailedUnsubscribe(env, { email: cleanEmail, site, detail: failed.join(', '), owner: ownerAlertAddress(env) });
+    const pageSig = await unsubscribeSignature(env, cleanEmail, site);
+    return unsubscribeFailedPage(cleanEmail, site, pageSig, reported);
+  }
+
+  // Exit survey ticket, so the answer below can be attributed to this reader.
+  let exitTicket = null;
+  if (Array.isArray(dripRows) && dripRows.length === 1) {
+    try { exitTicket = await mintExitTicket(env, dripRows[0].id, site); } catch { /* anonymous */ }
   }
 
   const siteName = site === 'kd' ? 'KetoDial' : site === 'pd' ? 'PescoDial' : 'Carnivore Weekly';
