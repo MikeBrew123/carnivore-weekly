@@ -8155,6 +8155,8 @@ function getCorsOrigin(request, env) {
     'https://carnivoreweekly.com',
     'https://ketodial.com',       // KD pages call this worker for the shared refund endpoint
     'https://www.ketodial.com',
+    'https://getketodial.com',     // KetoDial pilot address (newsletter, feedback, refund)
+    'https://www.getketodial.com',
     'https://pescodial.com',      // PescoDial calculator (Brew, 2026-10-03)
     'https://www.pescodial.com',
     'https://pescodial.pages.dev',

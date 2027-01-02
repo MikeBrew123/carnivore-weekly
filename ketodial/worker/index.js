@@ -98,13 +98,19 @@ const BUNDLE_EXPAND = {
 // behaviour when unset.
 
 /** The site the customer is sent back to. Defaults to production. */
-function appBaseUrl(env) {
-  return (env && env.RETURN_URL_BASE) || 'https://ketodial.com';
+function appBaseUrl(env, request) {
+  if (env && env.RETURN_URL_BASE) return env.RETURN_URL_BASE;
+  // getketodial.com pilot: send a buyer back to the address they bought from.
+  // Exact-match allowlist; every other origin (and the webhook) gets ketodial.com.
+  const origin = request && request.headers.get('Origin');
+  return PILOT_ORIGINS.has(origin) ? origin : 'https://ketodial.com';
 }
 
+const PILOT_ORIGINS = new Set(['https://getketodial.com', 'https://www.getketodial.com']);
+
 /** Where Stripe returns the customer after checkout. */
-function returnUrl(env) {
-  return `${appBaseUrl(env)}/?success=true&session_id={CHECKOUT_SESSION_ID}`;
+function returnUrl(env, request) {
+  return `${appBaseUrl(env, request)}/?success=true&session_id={CHECKOUT_SESSION_ID}`;
 }
 
 /** The origin report links are built against. */
@@ -750,7 +756,7 @@ async function handleCheckout(request, env) {
     // still available — we do not block the purchase, disable the button, or ask for
     // a second health intake. The customer buys what we can actually deliver.
     const offer = allowedProducts(deriveKdMedicalContext(checkoutIntake));
-    if (giftCode) return await redeemKdGift(giftCode, offer, { email, name, token }, env);
+    if (giftCode) return await redeemKdGift(giftCode, offer, { email, name, token }, env, request);
     const unavailable = items.filter(i => !offer.allowed.includes(i));
     if (unavailable.length) {
       console.log(`Checkout offer adjusted for ${token}: declined ${unavailable.join(',')} (${offer.reason})`);
@@ -785,7 +791,7 @@ async function handleCheckout(request, env) {
     const sessionParams = new URLSearchParams();
     sessionParams.append('mode', 'payment');
     sessionParams.append('ui_mode', 'embedded');
-    sessionParams.append('return_url', returnUrl(env));
+    sessionParams.append('return_url', returnUrl(env, request));
     // Stripe refuses discounts and allow_promotion_codes together, so a pre-applied
     // promo replaces the "add promotion code" box; every other checkout keeps it.
     const promoKey = typeof body.promo === 'string' ? body.promo.toUpperCase() : '';
@@ -845,7 +851,7 @@ const KD_GIFT_ITEMS = ['doctor', 'meal', 'starter'];
 // Indirection so the gift suite can stand in for the intake store.
 export const kdGiftDeps = { loadAuthoritativeIntake };
 
-async function redeemKdGift(code, offer, { email, name, token }, env) {
+async function redeemKdGift(code, offer, { email, name, token }, env, request) {
   const granted = KD_GIFT_ITEMS.filter(i => offer.allowed.includes(i));
   const recipientEmail = String(email || '').trim().toLowerCase();
   if (!recipientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
@@ -923,7 +929,7 @@ async function redeemKdGift(code, offer, { email, name, token }, env) {
     }
   }
   console.log(`Gift ${code} redeemed (${granted.join(',')}) for session ${token.slice(0, 6)}…`);
-  return jsonResponse(200, { gift: true, return_url: `${appBaseUrl(env)}/?success=true&session_id=${ref}` });
+  return jsonResponse(200, { gift: true, return_url: `${appBaseUrl(env, request)}/?success=true&session_id=${ref}` });
 }
 
 /** A redeemed KD gift, shaped like the paid Stripe session the report paths expect. */
