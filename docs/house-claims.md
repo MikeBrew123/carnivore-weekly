@@ -89,8 +89,8 @@ allowed again (2026-10-17, see changelog).
   (3-4 weeks, no scale or measurement movement), run a 7-day food audit, then
   recalculate targets at current weight. "Don't count" and "audit when stalled"
   are the same position at different stages; posts must present them that way.
-- Liver/organs: 4-8 oz of liver per WEEK is the cap we publish (vitamin A / copper).
-  Meal plans must respect it.
+- Liver: one small serving a WEEK, 4 oz at most (vitamin A / copper). Skip liver
+  and liver capsules if pregnant or could become pregnant. Meal plans must respect it.
 
 ## Adaptation and timelines
 
