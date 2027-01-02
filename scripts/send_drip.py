@@ -697,6 +697,8 @@ def send_email(resend_key, to, subject, html, tags=None, log=True, from_email=No
         "headers": {
             "X-Entity-Ref-ID": f"drip-{to}-{subject[:30]}",
             "List-Unsubscribe": f"<{unsub_url(to)}>",
+            # RFC 8058: the mail app's own unsubscribe button POSTs the link.
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
         },
     }
     if tags:

@@ -10901,8 +10901,9 @@ export default {
     }
 
     // ===== UNSUBSCRIBE =====
-    if (path === '/api/v1/unsubscribe' && method === 'GET') {
-      return await handleUnsubscribe(url, env);
+    if (path === '/api/v1/unsubscribe' && (method === 'GET' || method === 'POST')) {
+      // POST is the RFC 8058 one-click button in Gmail and Yahoo.
+      return await handleUnsubscribe(url, env, ctx, method);
     }
 
     // ===== FEEDBACK PROXY =====
@@ -11003,7 +11004,28 @@ function unsubscribeNoticePage(title, body, status) {
 }
 
 // ===== UNSUBSCRIBE HANDLER =====
-async function handleUnsubscribe(url, env) {
+// An unsubscribe that did not save must never look like one that did, and the
+// owner hears about it (2027-01-02). The alert never carries the reader's address.
+async function alertUnsubscribeFailed(env, site, detail) {
+  console.error(`[unsubscribe] SAVE FAILED site=${site} ${detail}`);
+  if (!env.RESEND_API_KEY) return;
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Carnivore Weekly <newsletter@carnivoreweekly.com>',
+        to: [ownerAlertAddress(env)],
+        subject: `🚨 An unsubscribe did not save (${site})`,
+        html: `<p>A reader clicked unsubscribe and the database did not save it. They were told it failed.</p><p>Site: ${site}<br>${detail}<br>Time: ${new Date().toISOString()}</p>`,
+      }),
+    });
+  } catch (e) {
+    console.error('[unsubscribe] alert failed:', e && e.message);
+  }
+}
+
+async function handleUnsubscribe(url, env, ctx, method = 'GET') {
   const email = url.searchParams.get('email');
   const rawSite = (url.searchParams.get('site') || 'cw').toLowerCase();
   const site = DRIP_SURVEY_SITES.includes(rawSite) ? rawSite : 'cw';
@@ -11025,6 +11047,10 @@ async function handleUnsubscribe(url, env) {
       return unsubscribeNoticePage('Invalid unsubscribe link',
         'This link could not be verified. Please use the unsubscribe link in your most recent email from us, or reply to it and ask to be removed.', 400);
     }
+  } else if (method === 'POST') {
+    // One-click headers only ever carry signed links.
+    return unsubscribeNoticePage('Invalid unsubscribe link',
+      'This link could not be verified. Please use the unsubscribe link in your most recent email from us, or reply to it and ask to be removed.', 400);
   } else if (Date.now() >= LEGACY_UNSUBSCRIBE_CUTOFF_MS) {
     return unsubscribeNoticePage('This unsubscribe link has expired',
       'Please use the unsubscribe link in your most recent email from us, or reply to it and ask to be removed.', 410);
@@ -11033,10 +11059,14 @@ async function handleUnsubscribe(url, env) {
     console.warn(`[unsubscribe] legacy unsigned link honoured (site=${site})`);
   }
 
+  // Both tables are always attempted; either one failing is a failure.
+  const failed = [];
+
   // Update newsletter_subscribers
-  const res = await fetch(
-    `${env.SUPABASE_URL}/rest/v1/newsletter_subscribers?email=eq.${encodeURIComponent(cleanEmail)}&site=eq.${site}`,
-    {
+  try {
+    const res = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/newsletter_subscribers?email=eq.${encodeURIComponent(cleanEmail)}&site=eq.${site}`,
+      {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -11049,7 +11079,11 @@ async function handleUnsubscribe(url, env) {
         unsubscribed_at: new Date().toISOString(),
       }),
     }
-  );
+    );
+    if (!res.ok) failed.push(`newsletter_subscribers HTTP ${res.status}`);
+  } catch {
+    failed.push('newsletter_subscribers unreachable');
+  }
 
   // Also check drip_subscribers (scoped to this site's drip). Returns the id so the
   // exit survey below can be attributed via a signed ticket (see mintExitTicket).
@@ -11068,12 +11102,29 @@ async function handleUnsubscribe(url, env) {
         body: JSON.stringify({ unsubscribed: true }),
       }
     );
-    const dripRows = dripRes.ok ? await dripRes.json() : [];
-    if (Array.isArray(dripRows) && dripRows.length === 1) {
-      exitTicket = await mintExitTicket(env, dripRows[0].id, site);
+    if (!dripRes.ok) {
+      failed.push(`drip_subscribers HTTP ${dripRes.status}`);
+    } else {
+      // The save has happened. Anything below only affects the exit survey.
+      try {
+        const dripRows = await dripRes.json();
+        if (Array.isArray(dripRows) && dripRows.length === 1) {
+          exitTicket = await mintExitTicket(env, dripRows[0].id, site);
+        }
+      } catch {
+        // Best effort: the exit answer stays anonymous.
+      }
     }
   } catch {
-    // Best effort, as before: a failure here leaves the exit answer anonymous.
+    failed.push('drip_subscribers unreachable');
+  }
+
+  if (failed.length) {
+    const alert = alertUnsubscribeFailed(env, site, failed.join(', '));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(alert);
+    else await alert;
+    return unsubscribeNoticePage('We could not unsubscribe you',
+      'Something went wrong on our end and you are still on the list. Please try the link again in a few minutes, or reply to any email from us and ask to be removed.', 503);
   }
 
   const siteName = site === 'kd' ? 'KetoDial' : site === 'pd' ? 'PescoDial' : 'Carnivore Weekly';
